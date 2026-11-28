@@ -158,6 +158,63 @@ body.vit header .logo{pointer-events:none}
 .vit-topo img{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:top;flex:none;border:3px solid #fff;box-shadow:0 8px 24px rgba(11,31,77,.18)}
 .vit-assina{text-align:center;color:#778;margin-top:30px;font-size:14px}
 @media(max-width:520px){.vit-topo{align-items:flex-start}.vit-topo img{width:68px;height:68px}}
+.vit-add{position:absolute;z-index:3;top:auto;bottom:auto;right:14px;margin-top:-26px;width:48px;height:48px;padding:0;border-radius:50%;font:400 28px/1 Inter,sans-serif;display:grid;place-items:center;background:#fff;color:var(--ink);border:1.5px solid #c9cfdb;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.vit-add[aria-pressed=true]{background:#16a34a;color:#fff;border-color:#16a34a;font-size:22px;font-weight:700}
+#vit-barra{background:var(--azul);color:#fff}#vit-barra b{background:#fff;color:var(--azul)}
+#vit-aviso{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);opacity:0;z-index:2100;background:#111827;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;transition:.25s;pointer-events:none;white-space:nowrap}
+#vit-aviso.on{opacity:1;transform:translate(-50%,0)}
+.vit-modal{position:fixed;inset:0;z-index:2000;background:rgba(15,20,35,.5);display:grid;place-items:center;padding:16px}
+.vit-modal.baixo{place-items:end stretch;padding:0}
+.vm-caixa{background:#fff;border-radius:22px;width:min(460px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.vm-folha{background:#fff;border-radius:22px 22px 0 0;padding-bottom:20px}
+.vm-topo{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.vm-topo h3{font-size:22px;font-weight:800}
+.vm-x{border:0;background:none;font-size:34px;line-height:1;cursor:pointer;color:var(--ink)}
+.vm-corpo{padding:18px 22px;overflow:auto;flex:1}
+.vm-busca{display:flex;align-items:center;gap:10px;border:1px solid #d5dae3;border-radius:12px;padding:0 14px;color:#556}
+.vm-busca input{border:0;outline:0;font:inherit;font-size:16px;padding:14px 0;flex:1;min-width:0;background:none}
+.vm-abas{display:flex;gap:22px;margin:16px 0 4px;border-bottom:1px solid var(--line)}
+.vm-abas button{border:0;background:none;font:inherit;font-weight:700;font-size:15px;padding:10px 0;color:#778;border-bottom:3px solid transparent;cursor:pointer}
+.vm-abas button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.vm-op{display:flex;align-items:center;gap:14px;padding:16px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:17px}
+.vm-op input{width:22px;height:22px;accent-color:var(--azul);flex:none}
+.vm-op span{flex:1}.vm-op small{color:#16a34a;font-weight:600;font-size:12px}
+.vm-vazio{color:#667;padding:16px 4px}
+.vm-nova{display:flex;gap:8px;margin-top:14px}.vm-nova[hidden]{display:none}
+.vm-nova input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--azul);border-radius:12px}
+.vm-pe{display:flex;gap:10px;justify-content:flex-end;padding:14px 22px 20px;border-top:1px solid var(--line)}
+.vm-pe .btn{padding:13px 20px}
+.btn-cinza{background:#eef0f4;color:var(--ink)}
+.vm-salvar[disabled]{opacity:.45;pointer-events:none}
+.vm-acao{display:flex;align-items:center;gap:14px;width:100%;padding:18px 22px;font:inherit;font-size:17px;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink)}
+.vm-excluir{color:#b91c1c}
+.vit-busca{margin:18px 0 6px}
+.vit-dica{color:#667;font-size:14px;margin-bottom:6px}
+.vit-card{background:#fff;border:1px solid #dfe3ea;border-radius:20px;padding:8px 22px 14px;margin-bottom:16px}
+.vc-l{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.vc-l small,.vc-comp small{display:block;color:#667;font-size:13px;margin-bottom:4px}
+.vc-nome{font-size:19px;color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.vc-l b{font-weight:500;font-size:17px}
+.vc-qtd{font-size:13px;font-weight:700;color:var(--azul);background:#eef2fa;padding:5px 10px;border-radius:999px}
+.vc-mais{border:0;background:none;font-size:26px;font-weight:800;cursor:pointer;color:var(--ink);padding:4px 8px}
+.vc-comp{padding-top:14px;display:grid;gap:12px;justify-items:start}
+.vc-comp button,.vc-comp a{display:inline-flex;align-items:center;gap:10px;border:0;background:none;font:inherit;font-weight:700;font-size:17px;color:var(--azul2,#2f55d4);cursor:pointer;padding:0}
+.vc-comp svg,.vd-comp svg{width:20px;height:20px;flex:none}
+.vd-topo{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.vd-topo a{font-size:28px;color:var(--ink)}.vd-topo h1{flex:1;font-size:30px;font-weight:800}
+.vd-info{background:#f0f1f4;border-radius:16px;padding:20px;display:grid;gap:6px;margin-bottom:14px}
+.vd-comp{display:flex;gap:10px;flex-wrap:wrap}
+.vd-comp .btn{display:inline-flex;align-items:center;gap:8px}
+.vd-lista{display:grid;gap:14px}
+.vd-item{border:1px solid #dfe3ea;border-radius:18px;overflow:hidden;background:#fff}
+.vd-sup{display:flex;gap:14px;padding:12px;color:var(--ink);border-bottom:1px solid var(--line)}
+.vd-foto{width:110px;height:110px;border-radius:6px;background:#e8ecf4 center/cover;flex:none}
+.vd-sup b{display:block;font-size:17px;line-height:1.3}
+.vd-sup small{display:block;color:#667;margin:4px 0}
+.vd-sup span{font-size:15px}
+.vd-inf{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.vd-inf b{font-size:19px}.vd-inf small{display:block;color:#667;font-size:13px}
+.vd-tira{border:0;background:#fee2e2;color:#b91c1c;font:inherit;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer}
 .modos button[aria-pressed=true]{background:var(--azul);color:#fff;box-shadow:0 6px 16px rgba(11,31,77,.25)}
 .mapa-box{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(11,20,48,.12);height:min(72vh,640px);min-height:440px;margin-bottom:10px}
 .mapa-box[hidden]{display:none}
@@ -504,61 +561,119 @@ const CASINHA = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" str
 const FOTO_JACKSON = "jackson.avif";
 const LS = { get:(k,d)=>{ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
              set:(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
-const VIT = { on: LS.get("vit_on",false), sel: LS.get("vit_sel",[]), salvas: LS.get("vit_salvas",[]), nome: LS.get("vit_nome","") };
-const vitSalvar = () => { LS.set("vit_on",VIT.on); LS.set("vit_sel",VIT.sel); LS.set("vit_salvas",VIT.salvas); LS.set("vit_nome",VIT.nome); vitBarra(); };
-const botaoVit = i => VIT.on && !document.body.classList.contains("vit") ? `<button type="button" class="vit-add" data-vid="${esc(i.id)}" aria-pressed="${VIT.sel.includes(i.id)}">${VIT.sel.includes(i.id)?"✓ Na vitrine":"+ Vitrine"}</button>` : "";
-document.addEventListener("click", e => {
-  const b = e.target.closest(".vit-add"); if(!b) return; e.preventDefault();
-  const id = b.dataset.vid, k = VIT.sel.indexOf(id);
-  if(k>=0) VIT.sel.splice(k,1); else VIT.sel.push(id);
-  vitSalvar(); document.querySelectorAll(`.vit-add[data-vid="${CSS.escape(id)}"]`).forEach(x=>{ const on=VIT.sel.includes(id); x.setAttribute("aria-pressed",on); x.textContent=on?"✓ Na vitrine":"+ Vitrine"; });
-});
+const hoje = () => new Date().toISOString();
+const dataBR = (iso, hora) => { try{ const d=new Date(iso); return d.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"}) + (hora?" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):""); }catch(e){ return ""; } };
+const VIT = { on: LS.get("vit_on",false), lista: LS.get("vit_lista",null) };
+if(!VIT.lista){ VIT.lista = (LS.get("vit_salvas",[])||[]).map((v,k)=>({id:"v"+Date.now()+k, nome:v.nome, ids:v.ids||[], criada:hoje()})); }
+const vitSalvar = () => { LS.set("vit_on",VIT.on); LS.set("vit_lista",VIT.lista); vitBarra(); };
+const vitLink = v => `${location.origin}/#/v/${encodeURIComponent((v.nome||"cliente").trim())}/${v.ids.map(encodeURIComponent).join(",")}`;
+const vitZap = v => `https://wa.me/?text=${encodeURIComponent(`Oi, ${v.nome}! Separei alguns imóveis que combinam com o que você procura. Dá uma olhada: ${vitLink(v)}`)}`;
+const achar = id => IMOVEIS.find(x=>x.id===id);
+const precoTxt = i => i.preco ? (i.mh ? reaisP(i.preco) : "a partir de "+mil(i.preco)) : "Consulte";
+const naVitrine = id => VIT.lista.some(v=>v.ids.includes(id));
+const botaoVit = i => VIT.on && !document.body.classList.contains("vit") ? `<button type="button" class="vit-add" data-vid="${esc(i.id)}" aria-pressed="${naVitrine(i.id)}" aria-label="Adicionar à vitrine">${naVitrine(i.id)?"✓":"+"}</button>` : "";
+const atualizaBotoes = () => document.querySelectorAll(".vit-add").forEach(x=>{ const on=naVitrine(x.dataset.vid); x.setAttribute("aria-pressed",on); x.textContent=on?"✓":"+"; });
 function vitBarra(){
   let b = document.getElementById("vit-barra");
   const mostrar = VIT.on && !document.body.classList.contains("vit") && !location.hash.startsWith("#/vitrines");
   if(!mostrar){ if(b) b.remove(); return; }
   if(!b){ b = document.createElement("a"); b.id="vit-barra"; b.href="#/vitrines"; document.body.append(b); }
-  b.innerHTML = `<b>${VIT.sel.length}</b> na vitrine · Gerar link →`;
+  b.innerHTML = `Minhas vitrines <b>${VIT.lista.length}</b>`;
 }
-const vitLink = (nome, ids) => `${location.origin}/#/v/${encodeURIComponent(nome.trim()||"cliente")}/${ids.map(encodeURIComponent).join(",")}`;
-const achar = id => IMOVEIS.find(x=>x.id===id);
-const precoTxt = i => i.preco ? (i.mh ? reaisP(i.preco) : "a partir de "+mil(i.preco)) : "Consulte";
+function vitAviso(t){ let a=document.getElementById("vit-aviso"); if(!a){ a=document.createElement("div"); a.id="vit-aviso"; document.body.append(a); } a.textContent=t; a.classList.add("on"); clearTimeout(a._t); a._t=setTimeout(()=>a.classList.remove("on"),2200); }
+async function copiar(t){ try{ await navigator.clipboard.writeText(t); }catch(e){ const x=document.createElement("textarea"); x.value=t; document.body.append(x); x.select(); document.execCommand("copy"); x.remove(); } vitAviso("Link copiado"); }
+/* modal Adicionar à vitrine */
+function abrirModal(id){
+  let escolhida = null, aba = "rec", busca = "";
+  const m = document.createElement("div"); m.className="vit-modal"; document.body.append(m); document.body.style.overflow="hidden";
+  const fechar = () => { m.remove(); document.body.style.overflow=""; };
+  const desenha = () => {
+    const lista = (aba==="rec" ? [...VIT.lista].sort((a,b)=>(b.usada||b.criada)>(a.usada||a.criada)?1:-1).slice(0,6) : [...VIT.lista].sort((a,b)=>a.nome.localeCompare(b.nome)))
+      .filter(v=>!busca || v.nome.toLowerCase().includes(busca.toLowerCase()));
+    m.innerHTML = `<div class="vm-caixa" role="dialog" aria-label="Adicionar à vitrine">
+      <div class="vm-topo"><h3>Adicionar à vitrine</h3><button type="button" class="vm-x" aria-label="Fechar">×</button></div>
+      <div class="vm-corpo">
+        <label class="vm-busca"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input placeholder="Pesquisar por nome da vitrine" value="${esc(busca)}"></label>
+        <div class="vm-abas"><button type="button" data-a="rec" aria-pressed="${aba==="rec"}">Usadas recentemente</button><button type="button" data-a="todas" aria-pressed="${aba==="todas"}">Todas as vitrines</button></div>
+        <div class="vm-lista">${lista.length ? lista.map(v=>`<label class="vm-op"><input type="radio" name="vm" value="${v.id}"${escolhida===v.id?" checked":""}><span>${esc(v.nome)}</span>${v.ids.includes(id)?'<small>já tem este imóvel</small>':""}</label>`).join("") : `<p class="vm-vazio">${VIT.lista.length?"Nenhuma vitrine com esse nome.":"Você ainda não tem vitrines. Crie a primeira."}</p>`}</div>
+        <div class="vm-nova" hidden><input placeholder="Nome do cliente (ex: Rafael)" maxlength="40"><button type="button" class="btn btn-azul">Criar</button></div>
+      </div>
+      <div class="vm-pe"><button type="button" class="btn btn-cinza vm-criar">Criar nova vitrine</button><button type="button" class="btn btn-azul vm-salvar"${escolhida?"":" disabled"}>Salvar</button></div></div>`;
+    m.querySelector(".vm-x").onclick = fechar;
+    const bi = m.querySelector(".vm-busca input"); bi.oninput = () => { busca = bi.value; const p=bi.selectionStart; desenha(); const n=m.querySelector(".vm-busca input"); n.focus(); n.setSelectionRange(p,p); };
+    m.querySelectorAll(".vm-abas button").forEach(b=>b.onclick=()=>{ aba=b.dataset.a; desenha(); });
+    m.querySelectorAll(".vm-op input").forEach(r=>r.onchange=()=>{ escolhida=r.value; m.querySelector(".vm-salvar").disabled=false; });
+    const nova = m.querySelector(".vm-nova");
+    m.querySelector(".vm-criar").onclick = () => { nova.hidden=false; nova.querySelector("input").focus(); };
+    const criar = () => { const nome=nova.querySelector("input").value.trim(); if(!nome){ nova.querySelector("input").focus(); return; }
+      const v={id:"v"+Date.now(), nome, ids:[id], criada:hoje(), usada:hoje()}; VIT.lista.unshift(v); vitSalvar(); atualizaBotoes(); fechar(); vitAviso(`Adicionado à vitrine ${nome}`); };
+    nova.querySelector("button").onclick = criar; nova.querySelector("input").onkeydown = e => { if(e.key==="Enter") criar(); };
+    m.querySelector(".vm-salvar").onclick = () => { const v=VIT.lista.find(x=>x.id===escolhida); if(!v) return;
+      if(!v.ids.includes(id)) v.ids.push(id); v.usada=hoje(); vitSalvar(); atualizaBotoes(); fechar(); vitAviso(`Adicionado à vitrine ${v.nome}`); };
+  };
+  m.onclick = e => { if(e.target===m) fechar(); };
+  desenha();
+}
+document.addEventListener("click", e => { const b = e.target.closest(".vit-add"); if(!b) return; e.preventDefault(); e.stopPropagation(); abrirModal(b.dataset.vid); });
+/* páginas Minhas vitrines e detalhe */
+const ICO_COPIA = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg>`;
 function paginaVitrines(){
-  const itens = VIT.sel.map(achar).filter(Boolean);
   return `<section class="sec"><div class="wrap vit-adm">
-    <p class="eyebrow">Só você vê esta página</p><h1 class="titulo">Minhas vitrines</h1>
-    <p class="sub">Escolha os imóveis, coloque o nome do cliente e mande o link. O cliente vê só esses imóveis.</p>
-    <div class="vit-passos"><a class="btn btn-azul" href="#/imoveis">${VIT.sel.length?"+ Escolher mais imóveis":"Escolher imóveis"}</a>
-      ${VIT.sel.length?`<button type="button" class="btn btn-linha" id="vit-limpar">Começar do zero</button>`:""}</div>
-    <h2 class="vit-h">Selecionados (${itens.length})</h2>
-    ${itens.length?`<div class="vit-lista">${itens.map(i=>`<div class="vit-item"><span class="vit-foto" style="background-image:url('${esc(i.foto||"")}')"></span><div><b>${esc(i.nome)}</b><small>${esc(i.bairro)}${i.mh?" · Cód. "+esc(i.c):""} · ${precoTxt(i)}</small></div><button type="button" class="vit-tira" data-vid="${esc(i.id)}" aria-label="Tirar da vitrine">×</button></div>`).join("")}</div>`
-      :`<p class="vit-vazio">Nenhum imóvel ainda. Toque em <b>Escolher imóveis</b> e use o botão <b>+ Vitrine</b> em cada card.</p>`}
-    ${itens.length?`<div class="vit-gerar"><label>Nome do cliente<input id="vit-nome" placeholder="Ex: Maria" value="${esc(VIT.nome)}"></label>
-      <button type="button" class="btn btn-azul" id="vit-gerar">Gerar link da vitrine</button></div><div id="vit-pronto"></div>`:""}
-    ${VIT.salvas.length?`<h2 class="vit-h">Vitrines já criadas</h2><div class="vit-salvas">${VIT.salvas.map((v,k)=>`<div class="vit-salva"><div><b>${esc(v.nome)}</b><small>${v.ids.length} imóveis · ${esc(v.data)}</small></div>
-      <div class="vit-bts"><a class="btn btn-linha" target="_blank" rel="noopener" href="${esc(v.link)}">Abrir</a><button type="button" class="btn btn-linha" data-editar="${k}">Editar</button><button type="button" class="btn btn-linha" data-apagar="${k}">Apagar</button></div></div>`).join("")}</div>`:""}
-    <p class="vit-sair"><button type="button" id="vit-off">Sair do modo vitrine</button></p>
-  </div></section>`;
+    <h1 class="titulo">Minhas vitrines</h1><p class="sub">Compartilhe suas vitrines com seus clientes. Só você vê esta página.</p>
+    <label class="vm-busca vit-busca"><input id="vit-q" placeholder="Busque por nome da vitrine"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></label>
+    <div class="vit-passos"><a class="btn btn-azul" href="#/imoveis">+ Adicionar imóveis</a></div>
+    <p class="vit-dica">Na busca, toque no <b>+</b> de cada imóvel para colocar numa vitrine.</p>
+    <div id="vit-cards"></div>
+    <p class="vit-sair"><button type="button" id="vit-off">Sair do modo vitrine</button></p></div></section>`;
 }
 function ligarVitrines(){
   VIT.on = true; vitSalvar();
-  const re = () => { $("#app").innerHTML = paginaVitrines(); ligarVitrines(); };
-  document.querySelectorAll(".vit-tira").forEach(b=>b.onclick=()=>{ VIT.sel=VIT.sel.filter(x=>x!==b.dataset.vid); vitSalvar(); re(); });
-  const lp=$("#vit-limpar"); if(lp) lp.onclick=()=>{ VIT.sel=[]; VIT.nome=""; vitSalvar(); re(); };
-  $("#vit-off").onclick=()=>{ VIT.on=false; vitSalvar(); location.hash="#/"; };
-  const n=$("#vit-nome"); if(n) n.oninput=()=>{ VIT.nome=n.value; LS.set("vit_nome",VIT.nome); };
-  const g=$("#vit-gerar"); if(g) g.onclick=()=>{
-    const nome=(VIT.nome||"").trim(); if(!nome){ n.focus(); n.placeholder="Escreva o nome do cliente"; return; }
-    const link=vitLink(nome,VIT.sel), data=new Date().toLocaleDateString("pt-BR");
-    const k=VIT.salvas.findIndex(v=>v.nome.toLowerCase()===nome.toLowerCase());
-    const v={nome,ids:[...VIT.sel],link,data}; if(k>=0) VIT.salvas[k]=v; else VIT.salvas.unshift(v); LS.set("vit_salvas",VIT.salvas);
-    const msg=`Oi, ${nome}! Separei alguns imóveis que combinam com o que você procura. Dá uma olhada: ${link}`;
-    $("#vit-pronto").innerHTML=`<div class="vit-ok"><b>Link pronto!</b><input readonly value="${esc(link)}" id="vit-url">
-      <div class="vit-bts"><button type="button" class="btn btn-linha" id="vit-copiar">Copiar link</button><a class="btn btn-azul" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Mandar no WhatsApp</a><a class="btn btn-linha" target="_blank" rel="noopener" href="${esc(link)}">Ver como o cliente</a></div></div>`;
-    $("#vit-copiar").onclick=async()=>{ try{ await navigator.clipboard.writeText(link); }catch(e){ $("#vit-url").select(); document.execCommand("copy"); } $("#vit-copiar").textContent="Copiado ✓"; };
+  const pinta = () => {
+    const q = ($("#vit-q").value||"").toLowerCase();
+    const l = VIT.lista.filter(v=>!q || v.nome.toLowerCase().includes(q));
+    $("#vit-cards").innerHTML = l.length ? l.map(v=>`<div class="vit-card">
+      <div class="vc-l"><div><small>Nome da vitrine</small><a class="vc-nome" href="#/vitrines/${v.id}">${esc(v.nome)}</a></div><button type="button" class="vc-mais" data-id="${v.id}" aria-label="Ações">⋮</button></div>
+      <div class="vc-l"><div><small>Criada em</small><b>${dataBR(v.criada)}</b></div><div class="vc-qtd">${v.ids.length} ${v.ids.length===1?"imóvel":"imóveis"}</div></div>
+      <div class="vc-comp"><small>Compartilhar</small><button type="button" data-copiar="${v.id}">${ICO_COPIA}Copiar link</button><a target="_blank" rel="noopener" href="${vitZap(v)}">${ZAPICO}Enviar por WhatsApp</a></div></div>`).join("")
+      : `<p class="vit-vazio">${VIT.lista.length?"Nenhuma vitrine com esse nome.":"Você ainda não tem vitrines. Vá em <b>+ Adicionar imóveis</b> e toque no <b>+</b> de um imóvel."}</p>`;
+    document.querySelectorAll("[data-copiar]").forEach(b=>b.onclick=()=>copiar(vitLink(VIT.lista.find(v=>v.id===b.dataset.copiar))));
+    document.querySelectorAll(".vc-mais").forEach(b=>b.onclick=()=>acoes(b.dataset.id, pinta));
   };
-  document.querySelectorAll("[data-editar]").forEach(b=>b.onclick=()=>{ const v=VIT.salvas[+b.dataset.editar]; VIT.sel=[...v.ids]; VIT.nome=v.nome; vitSalvar(); re(); scrollTo(0,0); });
-  document.querySelectorAll("[data-apagar]").forEach(b=>b.onclick=()=>{ VIT.salvas.splice(+b.dataset.apagar,1); vitSalvar(); re(); });
+  $("#vit-q").oninput = pinta; pinta();
+  $("#vit-off").onclick=()=>{ VIT.on=false; vitSalvar(); location.hash="#/"; };
+}
+function acoes(id, depois){
+  const v = VIT.lista.find(x=>x.id===id); if(!v) return;
+  const m = document.createElement("div"); m.className="vit-modal baixo"; document.body.append(m);
+  m.innerHTML = `<div class="vm-folha"><div class="vm-topo"><h3>Ações</h3><button type="button" class="vm-x" aria-label="Fechar">×</button></div>
+    <a class="vm-acao" href="#/vitrines/${v.id}">⚙️ Gerenciar vitrine</a><a class="vm-acao" target="_blank" rel="noopener" href="${esc(vitLink(v))}">👁️ Ver como o cliente</a><button type="button" class="vm-acao vm-excluir">🗑️ Excluir vitrine</button></div>`;
+  const fechar = () => m.remove();
+  m.onclick = e => { if(e.target===m) fechar(); }; m.querySelector(".vm-x").onclick = fechar;
+  m.querySelectorAll("a.vm-acao").forEach(a=>a.addEventListener("click",fechar));
+  m.querySelector(".vm-excluir").onclick = () => { if(!m.dataset.ok){ m.dataset.ok=1; m.querySelector(".vm-excluir").textContent="Toque de novo para excluir "+v.nome; return; }
+    VIT.lista = VIT.lista.filter(x=>x.id!==id); vitSalvar(); fechar(); depois && depois(); vitAviso("Vitrine excluída"); };
+}
+async function paginaVitrine(id){
+  const app=$("#app"); const v = VIT.lista.find(x=>x.id===id);
+  if(!v){ app.innerHTML=`<div class="wrap">${espera("Vitrine não encontrada",'<a class="btn btn-linha link-mais" href="#/vitrines">Minhas vitrines</a>')}</div>`; return; }
+  if(v.ids.some(x=>!achar(x))) await (window.__prontosP||Promise.resolve());
+  const pinta = () => {
+    const itens = v.ids.map(achar).filter(Boolean);
+    app.innerHTML = `<section class="sec"><div class="wrap vit-adm">
+      <div class="vd-topo"><a href="#/vitrines" aria-label="Voltar">←</a><h1>${esc(v.nome)}</h1><button type="button" class="vc-mais" aria-label="Ações">⋮</button></div>
+      <div class="vd-info"><b>Criada em</b><span>${dataBR(v.criada,1)}</span></div>
+      <div class="vd-comp"><button type="button" class="btn btn-linha" id="vd-copiar">${ICO_COPIA}Copiar link</button><a class="btn btn-azul" target="_blank" rel="noopener" href="${vitZap(v)}">${ZAPICO}Enviar por WhatsApp</a></div>
+      <h2 class="vit-h">Imóveis dessa vitrine (${itens.length})</h2>
+      ${itens.length ? `<div class="vd-lista">${itens.map(i=>`<div class="vd-item">
+        <a class="vd-sup" href="${i.mh?"#/pronto/"+i.c:"#/imovel/"+i.id}"><span class="vd-foto" style="background-image:url('${esc(i.foto||"")}')"></span><div><b>${esc(i.nome)}</b><small>${esc(i.bairro)}${i.cidade?", "+esc(i.cidade):""}</small><span>${[i.area&&i.area[0]?String(i.area[0]).replace(".",",")+"m²":"", i.dorm&&i.dorm.length?dormTxt(i.dorm):"", i.vagas?i.vagas+(i.vagas>1?" vagas":" vaga"):""].filter(Boolean).join(" • ")}</span></div></a>
+        <div class="vd-inf"><div><b>${i.preco?(i.mh?reaisP(i.preco):mil(i.preco)):"Consulte"}</b>${i.mh?`<small>Cód. ${esc(i.c)}</small>`:""}</div><button type="button" class="vd-tira" data-vid="${esc(i.id)}">Remover</button></div></div>`).join("")}</div>`
+        : `<p class="vit-vazio">Essa vitrine está vazia. Vá em <a href="#/imoveis"><b>Imóveis</b></a> e toque no <b>+</b> para adicionar.</p>`}
+      <div class="vit-passos"><a class="btn btn-azul" href="#/imoveis">+ Adicionar imóveis</a></div></div></section>`;
+    $("#vd-copiar").onclick = () => copiar(vitLink(v));
+    app.querySelector(".vd-topo .vc-mais").onclick = () => acoes(v.id, ()=>{ location.hash="#/vitrines"; });
+    document.querySelectorAll(".vd-tira").forEach(b=>b.onclick=()=>{ v.ids = v.ids.filter(x=>x!==b.dataset.vid); vitSalvar(); pinta(); vitAviso("Imóvel removido"); });
+  };
+  pinta();
 }
 async function mostrarVitrine(nome, lista){
   document.body.classList.add("vit"); sessionStorage.setItem("vit_volta", location.hash); vitBarra();
@@ -576,15 +691,15 @@ async function mostrarVitrine(nome, lista){
 function cardImovel(i, n){
   if(i.mh){
     const msg = `Olá, Jackson! Vi no seu site o imóvel cód. ${i.c} (${i.tipoOrig} em ${i.bairro}) e quero saber mais.`;
-    return `<article class="card pr">${botaoVit(i)}<a class="capa" href="#/pronto/${i.c}" style="background-image:url('${esc(i.foto)}')" aria-label="${esc(i.nome)}"><span class="tag">${esc(i.tipoOrig)}</span><span class="selo">Pronto pra morar</span><span class="cod">Cód. ${esc(i.c)}</span></a>
-      <div class="card-corpo"><h3><a href="#/pronto/${i.c}">${esc(i.nome)}</a></h3><p class="bairro">${esc(i.bairro)} · ${esc(i.cidade)}</p>
+    return `<article class="card pr"><a class="capa" href="#/pronto/${i.c}" style="background-image:url('${esc(i.foto)}')" aria-label="${esc(i.nome)}"><span class="tag">${esc(i.tipoOrig)}</span><span class="selo">Pronto pra morar</span><span class="cod">Cód. ${esc(i.c)}</span></a>
+      <div class="card-corpo">${botaoVit(i)}<h3><a href="#/pronto/${i.c}">${esc(i.nome)}</a></h3><p class="bairro">${esc(i.bairro)} · ${esc(i.cidade)}</p>
       <p class="specs">${[i.area[0]?String(i.area[0]).replace(".",",")+" m²":"", i.suites?i.suites+(i.suites>1?" suítes":" suíte"):"", i.vagas?i.vagas+(i.vagas>1?" vagas":" vaga"):""].filter(Boolean).join(" · ")||"&nbsp;"}</p>
       <p class="preco"><b>${reaisP(i.preco)}</b></p><a class="btn btn-azul" target="_blank" rel="noopener" href="${zap(msg)}">Falar no WhatsApp</a></div></article>`;
   }
   const msg = `Olá, Jackson! Vi o ${i.nome} (${i.bairro}) no seu site e quero saber mais.`;
-  return `<article class="card">${botaoVit(i)}
+  return `<article class="card">
     <a class="capa" href="#/imovel/${i.id}" style="${fundo(i,n)}" aria-label="${esc(i.nome)}">${i.foto?"":PREDIO}<span class="tag">${esc(i.tipo)}</span>${i.regiao?`<span class="zona">${i.regiao==="Votorantim"?"Votorantim":"Zona "+i.regiao}</span>`:""}${i.entrega==="pronto"?`<span class="selo">Pronto pra morar</span>`:i.destaque?`<span class="selo dest">Destaque</span>`:""}</a>
-    <div class="card-corpo">
+    <div class="card-corpo">${botaoVit(i)}
       <h3><a href="#/imovel/${i.id}">${esc(i.nome)}</a></h3>
       <p class="bairro">${esc(i.bairro)}</p>
       <p class="specs">${dormTxt(i.dorm)} · ${faixa(i.area," m²")} · Entrega: ${entregaTxt(i.entrega)}</p>
@@ -984,7 +1099,7 @@ function rota(){
   if(!p || p==="imoveis"){ app.innerHTML = PAGINAS.inicio(); ligarBusca(); if(p==="imoveis") alvo="#imoveis"; }
   else if(p==="imovel"){ app.innerHTML = PAGINAS.imovel(arg); ligarPlanta(arg); }
   else if(p==="prontos"){ location.replace("#/imoveis"); return; }
-  else if(p==="vitrines"){ document.body.classList.remove("vit"); sessionStorage.removeItem("vit_volta"); app.innerHTML = paginaVitrines(); ligarVitrines(); }
+  else if(p==="vitrines"){ document.body.classList.remove("vit"); sessionStorage.removeItem("vit_volta"); VIT.on=true; vitSalvar(); if(arg){ paginaVitrine(arg); } else { app.innerHTML = paginaVitrines(); ligarVitrines(); } }
   else if(p==="v"){ const partes=h.split("/"); let nm=partes[1]||""; try{ nm=decodeURIComponent(nm); }catch(e){} mostrarVitrine(nm, partes.slice(2).join("/")); scrollTo(0,0); return; }
   else if(p==="pronto"){ app.innerHTML = `<div class="wrap" id="pronto-det">${espera("Carregando...","")}</div>`; mostrarPronto(arg); }
   else if(PAGINAS[p] && p!=="inicio" && p!=="imovel"){ app.innerHTML = PAGINAS[p](); }
