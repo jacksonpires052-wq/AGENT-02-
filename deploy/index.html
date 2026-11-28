@@ -111,6 +111,20 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdro
 #p-zona button[style][aria-pressed=true]{background:var(--zc);border-color:var(--zc)}
 #p-zona button[style][aria-pressed=true] svg{stroke:#fff}
 .filtros{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.faixa-valor{grid-column:1/-1;display:grid;gap:10px;margin-top:4px}
+.fv-tit{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fv-caixas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fv-caixas div{border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:#fff}
+.fv-caixas small{display:block;font-size:12px;color:var(--muted)}
+.fv-caixas b{font-size:16px;color:var(--ink)}
+.fv-trilho{position:relative;height:36px;margin:0 15px}
+.fv-trilho::before{content:"";position:absolute;left:0;right:0;top:16px;height:4px;border-radius:4px;background:#dde2ec}
+.fv-fill{position:absolute;top:16px;height:4px;border-radius:4px;background:var(--azul);left:0;right:0}
+.fv-trilho input{position:absolute;left:-15px;width:calc(100% + 30px);top:0;height:36px;margin:0;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;outline:0;background:transparent!important;pointer-events:none;-webkit-appearance:none;appearance:none}
+.fv-trilho input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #c9cfdb;box-shadow:0 3px 8px rgba(0,0,0,.25);cursor:grab}
+.fv-trilho input::-moz-range-thumb{pointer-events:auto;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #c9cfdb;box-shadow:0 3px 8px rgba(0,0,0,.25);cursor:grab}
+.fv-trilho input::-webkit-slider-runnable-track{background:none}
+.fv-trilho input::-moz-range-track{background:none}
 .filtros label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .filtros select{font:inherit;font-size:14px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .filtros .mais{display:none}
@@ -752,7 +766,7 @@ function secaoBusca(){
   const opt = arr => arr.map(([v,t])=>`<option value="${v}">${t}</option>`).join("");
   const anos = [...new Set(IMOVEIS.filter(i=>i.entrega).map(i=>i.entrega.slice(0,4)))].sort();
   const vmin = [[0,"Qualquer"],[170000,"R$ 170 mil"],[200000,"R$ 200 mil"],[250000,"R$ 250 mil"],[300000,"R$ 300 mil"],[400000,"R$ 400 mil"],[600000,"R$ 600 mil"]];
-  const vmax = [[0,"Qualquer"],[220000,"R$ 220 mil"],[260000,"R$ 260 mil"],[300000,"R$ 300 mil"],[400000,"R$ 400 mil"],[500000,"R$ 500 mil"],[600000,"R$ 600 mil"],[800000,"R$ 800 mil"],[1000000,"R$ 1 milhão"],[1500000,"R$ 1,5 milhão"],[2000000,"R$ 2 milhões"],[3000000,"R$ 3 milhões"],[5000000,"R$ 5 milhões"],[10000000,"R$ 10 milhões"],[20000000,"R$ 20 milhões"],[30000000,"R$ 30 milhões"]];
+  const vmax = [[0,"Qualquer"],[220000,"R$ 220 mil"],[260000,"R$ 260 mil"],[300000,"R$ 300 mil"],[400000,"R$ 400 mil"],[500000,"R$ 500 mil"],[600000,"R$ 600 mil"],[800000,"R$ 800 mil"],[1000000,"R$ 1 milhão"],[1500000,"R$ 1,5 milhão"],[2000000,"R$ 2 milhões"],[3000000,"R$ 3 milhões"],[5000000,"R$ 5 milhões"],[10000000,"R$ 10 milhões"]];
   const amin = [[0,"Qualquer"],[25,"25 m²"],[40,"40 m²"],[50,"50 m²"],[70,"70 m²"],[100,"100 m²"]];
   const amax = [[0,"Qualquer"],[40,"40 m²"],[50,"50 m²"],[70,"70 m²"],[100,"100 m²"],[225,"225 m²"]];
   const zonas = [["","Todas"],["Norte","Norte"],["Sul","Sul"],["Leste","Leste"],["Oeste","Oeste"],["Central","Central"],["Votorantim","Votorantim"]];
@@ -765,8 +779,10 @@ function secaoBusca(){
     <div class="filtros" id="filtros">
       <label>Entrega<select id="f-entrega">${opt([["","Qualquer"],["pronto","Pronto para morar"],...anos.map(a=>[a,"Até "+a])])}</select></label>
       <label>Dormitórios<select id="f-dorm">${opt([[0,"Qualquer"],[1,"1+"],[2,"2+"],[3,"3+"],[4,"4+"]])}</select></label>
-      <label>Valor mín.<select id="f-vmin">${opt(vmin)}</select></label>
-      <label>Valor máx.<select id="f-vmax">${opt(vmax)}</select></label>
+      <div class="faixa-valor"><span class="fv-tit">Valor</span>
+        <div class="fv-caixas"><div><small>Mínimo</small><b id="fv-min-t">R$ 0</b></div><div><small>Máximo</small><b id="fv-max-t">R$ 10 milhões+</b></div></div>
+        <div class="fv-trilho"><div class="fv-fill" id="fv-fill"></div><input type="range" id="fv-a" min="0" max="${FV.length-1}" value="0" aria-label="Valor mínimo"><input type="range" id="fv-b" min="0" max="${FV.length-1}" value="${FV.length-1}" aria-label="Valor máximo"></div>
+        <input type="hidden" id="f-vmin" value="0"><input type="hidden" id="f-vmax" value="0"></div>
       <label class="mais">Área mín.<select id="f-amin">${opt(amin)}</select></label>
       <label class="mais">Área máx.<select id="f-amax">${opt(amax)}</select></label>
     </div>
@@ -784,6 +800,8 @@ function secaoBusca(){
 }
 const emCond = i => i.mh ? (/condom|apartamento|duplex|studio|kitnet|loft|flat|cobertura/i.test(i.tipoOrig||"") || !!i.emp)
   : (i.tipo==="Apartamento" || /condom/i.test(i.nome||""));
+const FV = (()=>{ const a=[]; for(let v=0; v<1e6; v+=50000) a.push(v); for(let v=1e6; v<3e6; v+=100000) a.push(v); for(let v=3e6; v<=1e7; v+=500000) a.push(v); return a; })();
+const fvTxt = v => v>=1e6 ? "R$ "+String(+(v/1e6).toFixed(1)).replace(".",",")+(v>=2e6?" milhões":" milhão") : v ? "R$ "+(v/1000)+" mil" : "R$ 0";
 function ligarBusca(){
   const v = id => $("#"+id).value;
   const pronto = e => e==="pronto";
@@ -838,10 +856,20 @@ function ligarBusca(){
   if(MODO==="mapa") setTimeout(()=>modo("mapa"),0);
   document.querySelectorAll("#filtros select").forEach(s=>s.onchange=()=>{pagina=1;filtrar();});
   $("#f-ordem").onchange=()=>{pagina=1;filtrar();};
-  $("#m-vmax").onchange=()=>{ $("#f-vmax").value=$("#m-vmax").value; pagina=1; filtrar(); };
-  $("#f-vmax").addEventListener("change",()=>{ $("#m-vmax").value=$("#f-vmax").value; });
+  const fa=$("#fv-a"), fb=$("#fv-b"), ult=FV.length-1;
+  const fvPinta = () => { const a=+fa.value, b=+fb.value;
+    $("#fv-min-t").textContent = fvTxt(FV[a]); $("#fv-max-t").textContent = b===ult ? "R$ 10 milhões+" : fvTxt(FV[b]);
+    $("#fv-fill").style.left = (a/ult*100)+"%"; $("#fv-fill").style.right = (100-b/ult*100)+"%";
+    $("#f-vmin").value = FV[a]; $("#f-vmax").value = b===ult ? 0 : FV[b];
+    const mv=$("#m-vmax"); if(mv){ const x=+$("#f-vmax").value; mv.value = [...mv.options].some(o=>+o.value===x) ? x : 0; } };
+  let fvT; const fvMuda = () => { fvPinta(); clearTimeout(fvT); fvT=setTimeout(()=>{ pagina=1; filtrar(); },120); };
+  fa.oninput = () => { if(+fa.value > +fb.value) fa.value = fb.value; fvMuda(); };
+  fb.oninput = () => { if(+fb.value < +fa.value) fb.value = fa.value; fvMuda(); };
+  window.__fvReset = () => { fa.value=0; fb.value=ult; fvPinta(); };
+  $("#m-vmax").onchange=()=>{ const x=+$("#m-vmax").value; let k=ult; if(x){ k=FV.findIndex(v=>v>=x); if(k<0) k=ult; } fb.value=Math.max(k,+fa.value); fvPinta(); pagina=1; filtrar(); };
+  fvPinta();
   $("#b-mais").onclick=()=>{const f=$("#filtros");f.classList.toggle("aberto");$("#b-mais").textContent=f.classList.contains("aberto")?"− Menos filtros":"+ Mais filtros";};
-  $("#b-limpar").onclick=()=>{document.querySelectorAll("#filtros select, #m-vmax").forEach(s=>s.selectedIndex=0);filtroZona="";filtroTipo="";filtroCond="";
+  $("#b-limpar").onclick=()=>{document.querySelectorAll("#filtros select, #m-vmax").forEach(s=>s.selectedIndex=0); window.__fvReset && window.__fvReset();filtroZona="";filtroTipo="";filtroCond="";
     $("#b-cond").setAttribute("aria-pressed","false"); ["p-zona","p-tipo"].forEach(id=>document.querySelectorAll(`#${id} button`).forEach((x,k)=>x.setAttribute("aria-pressed",k===0)));pagina=1;filtrar();};
   filtrar();
 }
