@@ -208,7 +208,10 @@ body.vit header .logo{pointer-events:none}
 .ll-tog span::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}
 .ll-tog input:checked+span{background:#16a34a}
 .ll-tog input:checked+span::after{left:16px}
-.vit-ativa{margin:-4px 0 14px;font-size:14px;color:#445}
+.vit-linha{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:-4px 0 14px}
+.vit-linha .ll-tog{font-size:14px;color:var(--ink)}
+.vit-linha .ll-tog small{color:#778;font-weight:600}
+.vit-ativa{margin:0;font-size:14px;color:#445}
 .vit-ativa button{border:0;background:none;color:var(--azul2,#2f55d4);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
 .vit-todos{width:100%;margin:0 0 16px;border:1.5px dashed var(--azul);background:#eef2fa;color:var(--azul);font:inherit;font-weight:700;font-size:15px;padding:13px 16px;border-radius:14px;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px}
 .vit-todos b{background:var(--azul);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px}
@@ -852,21 +855,23 @@ function ligarBusca(){
     const ligado = z => { if(!ativa) return false; const ids=daZona(z); return ids.length>0 && ids.every(x=>ativa.ids.includes(x)); };
     ll.innerHTML = [["","Todas","#0b1f4d",base.length], ...Object.keys(COR_ZONA).map(z=>[z,z,COR_ZONA[z],ct[z]||0])]
       .map(([v,t,c,n])=>{ const bt=`<button type="button" data-v="${v}" style="--zc:${c}" aria-pressed="${filtroZona===v}"${n||v===filtroZona?"":" disabled"}><i></i>${t} <small>${n}</small></button>`;
-        return VIT.on ? `<div class="ll-col">${bt}<label class="ll-tog"${n?"":" hidden"}><input type="checkbox" data-z="${v}"${ligado(v)?" checked":""}><span></span>Todos</label></div>` : bt; }).join("")
+        return bt; }).join("")
       + `<button type="button" class="ll-cond" style="--zc:#0b1f4d" aria-pressed="${!!filtroCond}">${CASINHA}Condomínio</button>`;
-    ll.classList.toggle("com-tog", VIT.on);
+
     ll.querySelectorAll("button[data-v]").forEach(b=>b.onclick=()=>{ const alvo=[...document.querySelectorAll("#p-zona button")].find(x=>x.dataset.v===b.dataset.v); if(alvo) alvo.click(); });
     ll.querySelector(".ll-cond").onclick=()=>$("#b-cond").click();
     const nomeZ = z => !z ? "todos os imóveis" : z==="Votorantim" ? "Votorantim" : "Zona "+z;
-    ll.querySelectorAll(".ll-tog input").forEach(cb=>cb.onchange=()=>{
+    const vt=$("#vit-todos");
+    vt.innerHTML = VIT.on ? `<div class="vit-linha"><label class="ll-tog"${base.filter(i=>!filtroZona||i.regiao===filtroZona).length?"":" hidden"}><input type="checkbox" data-z="${filtroZona}"${ligado(filtroZona)?" checked":""}><span></span>Todos ${filtroZona?(filtroZona==="Votorantim"?"de Votorantim":"da Zona "+filtroZona):"desta busca"} <small>(${lista.length})</small></label>
+      <p class="vit-ativa">${ativa?`Vitrine: <b>${esc(ativa.nome)}</b> (${ativa.ids.length}) · <button type="button">trocar</button>`:`Vitrine: <button type="button">escolher</button>`}</p></div>` : "";
+    if(VIT.on) vt.querySelector(".vit-ativa button").onclick=()=>abrirModal([]);
+    vt.querySelectorAll(".ll-tog input").forEach(cb=>cb.onchange=()=>{
       const ids = daZona(cb.dataset.z), av = VIT.lista.find(v=>v.id===VIT.ativa);
       if(cb.checked){ if(!av){ abrirModal(ids); return; }
         ids.forEach(x=>{ if(!av.ids.includes(x)) av.ids.push(x); }); av.usada=hoje(); vitSalvar(); vitAviso(`${nomeZ(cb.dataset.z)} na vitrine ${av.nome}`); }
       else if(av){ av.ids = av.ids.filter(x=>!ids.includes(x)); vitSalvar(); vitAviso(`${nomeZ(cb.dataset.z)} saiu da vitrine ${av.nome}`); }
       filtrar(); });
-    const vt=$("#vit-todos");
-    vt.innerHTML = VIT.on ? `<p class="vit-ativa">${ativa?`Vitrine: <b>${esc(ativa.nome)}</b> (${ativa.ids.length} imóveis) · <button type="button">trocar</button>`:`Escolha a vitrine: <button type="button">escolher</button>`}</p>` : "";
-    if(VIT.on) vt.querySelector("button").onclick=()=>abrirModal([]);
+
     { const at=ll.querySelector("button[data-v][aria-pressed=true]"); if(at && at.dataset.v) ll.scrollLeft = at.offsetLeft - ll.clientWidth/2 + at.offsetWidth/2; }
     const total = Math.max(1, Math.ceil(lista.length/POR_PAGINA)); pagina = Math.min(pagina,total);
     const parte = lista.slice((pagina-1)*POR_PAGINA, pagina*POR_PAGINA);
