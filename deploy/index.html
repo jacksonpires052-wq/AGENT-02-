@@ -163,6 +163,8 @@ body.vit header .logo{pointer-events:none}
 .mapa-box[hidden]{display:none}
 #mapa{width:100%;height:100%;background:#eef2fb;font-family:Inter,sans-serif}
 #mapa .leaflet-top{top:58px}
+.mapa-vmax{position:absolute;right:12px;bottom:80px;z-index:500;background:#fff;border-radius:14px;padding:6px 8px 6px 12px;font-size:12px;font-weight:700;color:#556;box-shadow:0 8px 20px rgba(11,20,48,.15);display:flex;align-items:center;gap:6px}
+.mapa-vmax select{font:inherit;font-size:14px;font-weight:700;color:var(--azul);border:0;background:#eef2fa;border-radius:10px;padding:6px 8px}
 .mapa-chip{position:absolute;left:14px;bottom:30px;z-index:500;background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink);box-shadow:0 8px 20px rgba(11,20,48,.15);pointer-events:none}
 .pin{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 8px))}
 .pin span{display:block;white-space:nowrap;background:var(--azul);color:#fff;font:700 13px Poppins,sans-serif;padding:6px 11px;border-radius:999px;box-shadow:0 6px 14px rgba(11,31,77,.35);border:2px solid #fff;transition:transform .15s,background .15s;position:relative}
@@ -632,7 +634,7 @@ function secaoBusca(){
   const opt = arr => arr.map(([v,t])=>`<option value="${v}">${t}</option>`).join("");
   const anos = [...new Set(IMOVEIS.filter(i=>i.entrega).map(i=>i.entrega.slice(0,4)))].sort();
   const vmin = [[0,"Qualquer"],[170000,"R$ 170 mil"],[200000,"R$ 200 mil"],[250000,"R$ 250 mil"],[300000,"R$ 300 mil"],[400000,"R$ 400 mil"],[600000,"R$ 600 mil"]];
-  const vmax = [[0,"Qualquer"],[220000,"R$ 220 mil"],[260000,"R$ 260 mil"],[300000,"R$ 300 mil"],[400000,"R$ 400 mil"],[600000,"R$ 600 mil"],[900000,"R$ 900 mil"]];
+  const vmax = [[0,"Qualquer"],[220000,"R$ 220 mil"],[260000,"R$ 260 mil"],[300000,"R$ 300 mil"],[400000,"R$ 400 mil"],[500000,"R$ 500 mil"],[600000,"R$ 600 mil"],[800000,"R$ 800 mil"],[1000000,"R$ 1 milhão"],[1500000,"R$ 1,5 milhão"],[2000000,"R$ 2 milhões"],[3000000,"R$ 3 milhões"]];
   const amin = [[0,"Qualquer"],[25,"25 m²"],[40,"40 m²"],[50,"50 m²"],[70,"70 m²"],[100,"100 m²"]];
   const amax = [[0,"Qualquer"],[40,"40 m²"],[50,"50 m²"],[70,"70 m²"],[100,"100 m²"],[225,"225 m²"]];
   const zonas = [["","Todas"],["Norte","Norte"],["Sul","Sul"],["Leste","Leste"],["Oeste","Oeste"],["Central","Central"],["Votorantim","Votorantim"]];
@@ -656,7 +658,7 @@ function secaoBusca(){
       <label class="ordem">Ordenar<select id="f-ordem"><option value="">Mais relevantes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="entrega">Entrega mais próxima</option></select></label>
       <div class="linha-modos"><div class="modos"><button type="button" id="m-lista" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Lista</button><button type="button" id="m-mapa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Ver no mapa</button></div>
       <div class="modos" id="p-cond"><button type="button" id="b-cond" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Condomínio</button></div></div></div>
-    <div class="mapa-box" id="mapa-box" hidden><div id="mapa"></div><div class="mapa-chip" id="mapa-chip">Carregando o mapa...</div><div class="mapa-leg" id="mapa-leg"></div></div>
+    <div class="mapa-box" id="mapa-box" hidden><div id="mapa"></div><div class="mapa-chip" id="mapa-chip">Carregando o mapa...</div><label class="mapa-vmax">Valor até<select id="m-vmax">${opt(vmax)}</select></label><div class="mapa-leg" id="mapa-leg"></div></div>
     <div class="grade" id="grade"></div>
     <div class="paginas" id="paginas"></div>
   </div></section>`;
@@ -709,8 +711,10 @@ function ligarBusca(){
   if(MODO==="mapa") setTimeout(()=>modo("mapa"),0);
   document.querySelectorAll("#filtros select").forEach(s=>s.onchange=()=>{pagina=1;filtrar();});
   $("#f-ordem").onchange=()=>{pagina=1;filtrar();};
+  $("#m-vmax").onchange=()=>{ $("#f-vmax").value=$("#m-vmax").value; pagina=1; filtrar(); };
+  $("#f-vmax").addEventListener("change",()=>{ $("#m-vmax").value=$("#f-vmax").value; });
   $("#b-mais").onclick=()=>{const f=$("#filtros");f.classList.toggle("aberto");$("#b-mais").textContent=f.classList.contains("aberto")?"− Menos filtros":"+ Mais filtros";};
-  $("#b-limpar").onclick=()=>{document.querySelectorAll("#filtros select").forEach(s=>s.selectedIndex=0);filtroZona="";filtroTipo="";filtroCond="";
+  $("#b-limpar").onclick=()=>{document.querySelectorAll("#filtros select, #m-vmax").forEach(s=>s.selectedIndex=0);filtroZona="";filtroTipo="";filtroCond="";
     $("#b-cond").setAttribute("aria-pressed","false"); ["p-zona","p-tipo"].forEach(id=>document.querySelectorAll(`#${id} button`).forEach((x,k)=>x.setAttribute("aria-pressed",k===0)));pagina=1;filtrar();};
   filtrar();
 }
