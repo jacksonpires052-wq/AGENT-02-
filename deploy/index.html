@@ -208,7 +208,9 @@ body.vit header .logo{pointer-events:none}
 .ll-tog span::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}
 .ll-tog input:checked+span{background:#16a34a}
 .ll-tog input:checked+span::after{left:16px}
-html,body{overflow-x:clip}
+.vit-topo-busca{display:flex;flex-direction:column;gap:4px;padding-top:18px}
+.vit-topo-busca a{font-weight:700;color:var(--azul)}
+.vit-topo-busca b{font-size:22px;font-weight:800}
 .vit-linha{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:-4px 0 14px}
 .vit-linha .ll-tog{font-size:14px;color:var(--ink)}
 .vit-linha .ll-tog small{color:#778;font-weight:600}
@@ -1177,7 +1179,10 @@ function rota(){
   const app = $("#app");
   document.title = "Jackson Pires | Corretor de Imóveis em Sorocaba";
   let alvo = null;
-  if(!p || p==="imoveis"){ app.innerHTML = PAGINAS.inicio(); ligarBusca(); if(p==="imoveis") alvo="#imoveis"; }
+  if(!p || p==="imoveis"){ app.innerHTML = PAGINAS.inicio();
+    if(p==="imoveis" && VIT.on){ [...app.children].forEach(el=>{ if(el.id!=="imoveis") el.remove(); }); const t=document.createElement("div"); t.className="wrap vit-topo-busca"; t.innerHTML=`<a href="#/vitrines">← Minhas vitrines</a><b>Escolha os imóveis para a vitrine</b>`; app.prepend(t); }
+    else if(p==="imoveis") alvo="#imoveis";
+    ligarBusca(); }
   else if(p==="imovel"){ app.innerHTML = PAGINAS.imovel(arg); ligarPlanta(arg); }
   else if(p==="prontos"){ location.replace("#/imoveis"); return; }
   else if(p==="vitrines"){ document.body.classList.remove("vit"); sessionStorage.removeItem("vit_volta"); VIT.on=true; vitSalvar(); if(arg){ paginaVitrine(arg); } else { app.innerHTML = paginaVitrines(); ligarVitrines(); } }
