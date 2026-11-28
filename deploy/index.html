@@ -1011,7 +1011,8 @@ const FOTO_BASE = "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/";
 const pfoto = (f, peq) => !f ? "" : /^https?:/.test(f) ? f : FOTO_BASE + (peq ? f.replace(/(\.\w+)$/,"_p$1") : f);
 const reaisP = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
 let PRONTOS = null, PR = {fin:"venda", tipo:"", cidade:"", bairro:"", dorm:0, vmax:0, ordem:"", pag:1};
-const carregarProntos = () => PRONTOS ? Promise.resolve(PRONTOS) : fetch("/mundo.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>(PRONTOS=d));
+const pegaJson = u => fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+const carregarProntos = () => PRONTOS ? Promise.resolve(PRONTOS) : Promise.all([pegaJson("/mundo.json"), pegaJson("/ae.json")]).then(([m,a])=>(PRONTOS=[...a,...m]));
 const prTitulo = i => `${i.t}${i.d?` com ${i.d} ${i.d>1?"dormitórios":"dormitório"}`:""}`;
 const prPreco = i => PR.fin==="aluguel" ? (i.l ? `<b>${reaisP(i.l)}</b>/mês` : "<b>Consulte</b>") : (i.v ? `<b>${reaisP(i.v)}</b>` : i.l ? `<b>${reaisP(i.l)}</b>/mês` : "<b>Consulte</b>");
 function paginaProntos(){
@@ -1110,13 +1111,14 @@ function zonaPerto(lat,lng){ let m=null, dm=1e9;
 async function integrarProntos(){
   const [dados, geo] = await Promise.all([carregarProntos(), fetch("/geo.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))]);
   if(PRONTOS_NA_BUSCA || !dados.length) return; PRONTOS_NA_BUSCA = true;
-  dados.filter(i=>i.v>0).forEach(i => IMOVEIS.push({ mh:true, c:i.c, id:"mh-"+i.c, nome:prTitulo(i), tipo:tipoBusca(i.t), tipoOrig:i.t, emp:i.e||"",
+  dados.filter(i=>i.v>0).forEach(i => IMOVEIS.push({ mh:true, c:i.c, id:"mh-"+i.c, nome:prTitulo(i), tipo:tipoBusca(i.t), tipoOrig:i.t, emp:i.e||"", la:i.la, lo:i.lo,
     bairro:i.br||"", cidade:i.ci||"", regiao: slug(i.ci||"")==="votorantim" ? "Votorantim" : "", entrega:"pronto", preco:i.v,
     dorm:i.d?[i.d]:[], area:[i.a||0, i.a||0], suites:i.s||0, vagas:i.g||0, plantas:[], lat:null, lng:null, foto:pfoto(i.f&&i.f[0],1) }));
   IMOVEIS.forEach(i=>{ if(!i.mh) return;
     const perto = q => q && Math.abs(q[0]+23.5)<0.4 && Math.abs(q[1]+47.46)<0.5;
     let p = geo[gk(i.bairro)+"|"+gk(i.cidade)], raio = 0.0032, achou = true;
-    if(!perto(p)){ p = geo["|"+gk(i.cidade)]; raio = 0.012; achou = false; }
+    if(i.la && perto([i.la,i.lo])){ p = [i.la,i.lo]; raio = 0.0012; }
+    else if(!perto(p)){ p = geo["|"+gk(i.cidade)]; raio = 0.012; achou = false; }
     if(!perto(p)) return; const [dy,dx] = espalha(i.c, raio); i.lat = p[0]+dy; i.lng = p[1]+dx;
     if(achou && !i.regiao && slug(i.cidade)==="sorocaba") i.regiao = zonaPerto(p[0],p[1]); });
   if($("#grade") && window.__refiltrar) window.__refiltrar();
