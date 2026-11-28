@@ -175,6 +175,7 @@ body.vit header .logo{pointer-events:none}
 .vit-topo img{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:top;flex:none;border:3px solid #fff;box-shadow:0 8px 24px rgba(11,31,77,.18)}
 .vit-mapa{margin:0 0 26px;height:380px;min-height:0}
 .vit-mapa .mapa-leg{display:none}
+.vd-mapa{margin:18px 0 6px}
 .vit-assina{text-align:center;color:#778;margin-top:30px;font-size:14px}
 @media(max-width:520px){.vit-topo{align-items:flex-start}.vit-topo img{width:68px;height:68px}}
 .vit-add{position:absolute;z-index:3;top:auto;bottom:auto;right:14px;margin-top:-26px;width:48px;height:48px;padding:0;border-radius:50%;font:400 28px/1 Inter,sans-serif;display:grid;place-items:center;background:#fff;color:var(--ink);border:1.5px solid #c9cfdb;box-shadow:0 6px 16px rgba(0,0,0,.18)}
@@ -711,6 +712,7 @@ async function paginaVitrine(id){
       <div class="vd-topo"><a href="#/vitrines" aria-label="Voltar">←</a><h1>${esc(v.nome)}</h1><button type="button" class="vd-ren" aria-label="Renomear">✏️</button><button type="button" class="vc-mais" aria-label="Ações">⋮</button></div>
       <div class="vd-info"><b>Criada em</b><span>${dataBR(v.criada,1)}</span></div>
       <div class="vd-comp"><button type="button" class="btn btn-linha" id="vd-copiar">${ICO_COPIA}Copiar link</button><a class="btn btn-azul" target="_blank" rel="noopener" href="${vitZap(v)}">${ZAPICO}Enviar por WhatsApp</a></div>
+      ${itens.some(i=>i.lat&&i.lng)?`<div class="mapa-box vit-mapa vd-mapa" id="mapa-box"><div id="mapa"></div><div class="mapa-chip" id="mapa-chip">Carregando o mapa...</div><div class="mapa-leg" id="mapa-leg"></div></div>`:""}
       <h2 class="vit-h">Imóveis dessa vitrine (${itens.length})</h2>
       ${itens.length ? `<div class="vd-lista">${itens.map(i=>`<div class="vd-item">
         <a class="vd-sup" href="${i.mh?"#/pronto/"+i.c:"#/imovel/"+i.id}"><span class="vd-foto" style="background-image:url('${esc(i.foto||"")}')"></span><div><b>${esc(i.nome)}</b><small>${esc(i.bairro)}${i.cidade?", "+esc(i.cidade):""}</small><span>${[i.area&&i.area[0]?String(i.area[0]).replace(".",",")+"m²":"", i.dorm&&i.dorm.length?dormTxt(i.dorm):"", i.vagas?i.vagas+(i.vagas>1?" vagas":" vaga"):""].filter(Boolean).join(" • ")}</span></div></a>
@@ -719,6 +721,7 @@ async function paginaVitrine(id){
       <div class="vit-passos"><a class="btn btn-azul" href="#/imoveis">+ Adicionar imóveis</a></div></div></section>`;
     $("#vd-copiar").onclick = () => copiar(vitLink(v));
     app.querySelector(".vd-ren").onclick = () => renomearVit(v, app.querySelector(".vd-topo h1"), pinta);
+    if($("#mapa")){ LISTA_ATUAL = itens; BASE_ATUAL = itens; ZONA_ATUAL = ""; desenharMapa(); }
     app.querySelector(".vd-topo .vc-mais").onclick = () => acoes(v.id, ()=>{ location.hash="#/vitrines"; });
     document.querySelectorAll(".vd-tira").forEach(b=>b.onclick=()=>{ v.ids = v.ids.filter(x=>x!==b.dataset.vid); vitSalvar(); pinta(); vitAviso("Imóvel removido"); });
   };
