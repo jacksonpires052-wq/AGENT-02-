@@ -179,6 +179,12 @@ body.vit header .logo{pointer-events:none}
 .vd-mapa{margin:6px 0 6px}
 .vit-modos{margin:0 0 16px}
 .vd-lista+.vit-passos,.vit-adm .vit-modos{margin-top:14px}
+.vit-dorm{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.vit-dorm span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.vit-dorm div{display:flex;gap:8px;flex-wrap:wrap}
+.vit-dorm button{font:inherit;font-weight:700;font-size:15px;min-width:46px;padding:9px 14px;border-radius:999px;border:1px solid #d5dae3;background:#fff;color:var(--ink);cursor:pointer}
+.vit-dorm button[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
+.vit-cont{color:#556;font-size:14px;margin:0 0 12px}.vit-cont:empty{display:none}
 .vit-assina{text-align:center;color:#778;margin-top:30px;font-size:14px}
 @media(max-width:520px){.vit-topo{align-items:flex-start}.vit-topo img{width:68px;height:68px}}
 .vit-add{position:absolute;z-index:3;top:auto;bottom:auto;right:14px;margin-top:-26px;width:48px;height:48px;padding:0;border-radius:50%;font:400 28px/1 Inter,sans-serif;display:grid;place-items:center;background:#fff;color:var(--ink);border:1.5px solid #c9cfdb;box-shadow:0 6px 16px rgba(0,0,0,.18)}
@@ -747,27 +753,45 @@ async function paginaVitrine(id){
 }
 function vitModos(itens, esconder){
   const box=$("#mapa-box"), bl=document.querySelector(".vit-modos .vm-lista"), bm=document.querySelector(".vit-modos .vm-mapa"); if(!box||!bl) return;
+  const pega = () => typeof itens==="function" ? itens() : itens;
   const modo = m => { bl.setAttribute("aria-pressed", m==="lista"); bm.setAttribute("aria-pressed", m==="mapa"); box.hidden = m!=="mapa";
     esconder.forEach(sel=>{ const el=document.querySelector(sel); if(el) el.style.display = m==="mapa" ? "none" : ""; });
-    if(m==="mapa"){ LISTA_ATUAL = itens; BASE_ATUAL = itens; ZONA_ATUAL = ""; desenharMapa(); } };
+    if(m==="mapa"){ const l=pega(); LISTA_ATUAL = l; BASE_ATUAL = l; ZONA_ATUAL = ""; desenharMapa(); } };
   bl.onclick=()=>modo("lista"); bm.onclick=()=>modo("mapa");
+  return { mapaAberto: () => !box.hidden, redesenha: () => { if(!box.hidden){ const l=pega(); LISTA_ATUAL=l; BASE_ATUAL=l; desenharMapa(); } } };
 }
+
 async function mostrarVitrine(nome, lista){
   document.body.classList.add("vit"); sessionStorage.setItem("vit_volta", location.hash); vitBarra();
   const app=$("#app"); app.innerHTML=`<div class="wrap">${espera("Carregando sua seleção...","")}</div>`;
   const ids=(lista||"").split(/[.,]/).filter(Boolean).map(vitDecod);
   if(ids.some(x=>!achar(x))) await (window.__prontosP||Promise.resolve());
   const itens=ids.map(achar).filter(Boolean);
+  const dormMax = i => i.dorm && i.dorm.length ? Math.max(...i.dorm) : 0;
+  const temD = (i,d) => d===4 ? dormMax(i)>=4 : (i.dorm||[]).includes(d);
+  const opcoes = [1,2,3,4].filter(d=>itens.some(i=>temD(i,d)));
   document.title=`Seleção para ${nome} | Jackson Pires`;
   app.innerHTML=`<section class="sec vit-cli"><div class="wrap">
     <div class="vit-topo"><img src="${FOTO_JACKSON}" alt="Jackson Pires"><div><p class="eyebrow">Seleção exclusiva</p><h1 class="titulo">Olá, ${esc(nome)}!</h1>
     <p class="sub">Separei ${itens.length} ${itens.length===1?"imóvel":"imóveis"} que combinam com o que você procura. Gostou de algum? Me chama no WhatsApp.</p></div></div>
-    ${itens.some(i=>i.lat&&i.lng)?`<div class="modos vit-modos"><button type="button" class="vm-lista" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Lista</button><button type="button" class="vm-mapa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Ver no mapa</button></div><div class="mapa-box vit-mapa" id="mapa-box" hidden><div id="mapa"></div><div class="mapa-chip" id="mapa-chip">Carregando o mapa...</div><div class="mapa-leg" id="mapa-leg"></div></div>`:""}
-    <div class="grade" id="vit-grade">${itens.slice(0,24).map((i,n)=>cardImovel(i,n)).join("")||"<p>Essa seleção não está mais disponível. Me chama no WhatsApp que eu te ajudo.</p>"}</div>
-    ${itens.length>24?`<p style="text-align:center;margin-top:22px"><button type="button" class="btn btn-linha" id="vit-mais">Ver mais imóveis</button></p>`:""}
+    ${itens.some(i=>i.lat&&i.lng)?`<div class="modos vit-modos"><button type="button" class="vm-lista" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Lista</button><button type="button" class="vm-mapa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Ver no mapa</button></div>`:""}
+    ${opcoes.length>1?`<div class="vit-dorm"><span>Dormitórios</span><div>${[0,...opcoes].map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===0}">${d===0?"Todos":d===4?"4+":d}</button>`).join("")}</div></div>`:""}
+    ${itens.some(i=>i.lat&&i.lng)?`<div class="mapa-box vit-mapa" id="mapa-box" hidden><div id="mapa"></div><div class="mapa-chip" id="mapa-chip">Carregando o mapa...</div><div class="mapa-leg" id="mapa-leg"></div></div>`:""}
+    <p class="vit-cont" id="vit-cont"></p>
+    <div class="grade" id="vit-grade"></div>
+    <p style="text-align:center;margin-top:22px"><button type="button" class="btn btn-linha" id="vit-mais" hidden>Ver mais imóveis</button></p>
     <p class="vit-assina">Jackson Pires · Corretor de imóveis · CRECI-SP 323400</p></div></section>`;
-  vitModos(itens, ["#vit-grade","#vit-mais"]);
-  let mostra=24; const bm=$("#vit-mais"); if(bm) bm.onclick=()=>{ const g=$("#vit-grade"); g.insertAdjacentHTML("beforeend", itens.slice(mostra,mostra+24).map((i,n)=>cardImovel(i,mostra+n)).join("")); mostra+=24; if(mostra>=itens.length) bm.remove(); };
+  let dSel=0, atual=itens, mostra=0;
+  const g=$("#vit-grade"), bm=$("#vit-mais");
+  const mais = () => { g.insertAdjacentHTML("beforeend", atual.slice(mostra,mostra+24).map((i,n)=>cardImovel(i,mostra+n)).join("")); mostra+=24; bm.hidden = mostra>=atual.length; };
+  const ctrl = vitModos(()=>atual, ["#vit-grade","#vit-mais","#vit-cont"]);
+  const aplica = () => { atual = dSel ? itens.filter(i=>temD(i,dSel)) : itens; mostra=0;
+    g.innerHTML = atual.length ? "" : "<p>Nenhum imóvel com essa quantidade de dormitórios nessa seleção.</p>";
+    $("#vit-cont").textContent = dSel ? `${atual.length} ${atual.length===1?"imóvel":"imóveis"} com ${dSel===4?"4 ou mais":dSel} ${dSel===1?"dormitório":"dormitórios"}` : "";
+    if(atual.length) mais(); else bm.hidden=true; ctrl && ctrl.redesenha(); };
+  bm.onclick = mais;
+  document.querySelectorAll(".vit-dorm button").forEach(b=>b.onclick=()=>{ dSel=+b.dataset.d; document.querySelectorAll(".vit-dorm button").forEach(x=>x.setAttribute("aria-pressed", x===b)); aplica(); });
+  aplica();
 }
 function cardImovel(i, n){
   if(i.mh){
