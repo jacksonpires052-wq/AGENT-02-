@@ -1029,7 +1029,7 @@ const pfoto = (f, peq) => !f ? "" : f[0]==="~" ? AE_BASE + f.slice(1) : /^https?
 const reaisP = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
 let PRONTOS = null, PR = {fin:"venda", tipo:"", cidade:"", bairro:"", dorm:0, vmax:0, ordem:"", pag:1};
 const pegaJson = u => fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]);
-const carregarProntos = () => PRONTOS ? Promise.resolve(PRONTOS) : Promise.all([pegaJson("/mundo.json"), pegaJson("/ae.json")]).then(([m,a])=>(PRONTOS=[...a,...m]));
+const carregarProntos = () => PRONTOS ? Promise.resolve(PRONTOS) : Promise.all([pegaJson("/mundo.json"), pegaJson("/ae.json")]).then(([m,a])=>(PRONTOS=[...a,...m].filter(i=>i.v>0)));
 const prTitulo = i => `${i.t}${i.d?` com ${i.d} ${i.d>1?"dormitórios":"dormitório"}`:""}`;
 const prPreco = i => PR.fin==="aluguel" ? (i.l ? `<b>${reaisP(i.l)}</b>/mês` : "<b>Consulte</b>") : (i.v ? `<b>${reaisP(i.v)}</b>` : i.l ? `<b>${reaisP(i.l)}</b>/mês` : "<b>Consulte</b>");
 function paginaProntos(){
@@ -1106,7 +1106,7 @@ async function mostrarPronto(cod){
       ${fotos.length>1?`<div class="caixa"><h2>Fotos</h2><div class="galeria">${fotos.map((g,k)=>`<button type="button" data-zoom="${esc(pfoto(g))}" aria-label="Ampliar foto ${k+1}"><img loading="lazy" src="${esc(pfoto(g,k>0))}" alt="Foto ${k+1}"></button>`).join("")}</div></div>`:""}
       <div class="caixa"><h2>Localização</h2><p><b>${esc(i.br)}</b><br>${esc(i.ci||"")} - SP</p><p class="sub" style="margin-top:8px">O endereço exato eu passo na hora de agendar a visita.</p></div>
     </div><aside><div class="caixa">
-      <h2>Valores</h2><div class="pr-precos">${i.v?`<div><small>Venda</small><b>${reaisP(i.v)}</b></div>`:""}${i.l?`<div><small>Aluguel</small><b>${reaisP(i.l)}</b>/mês</div>`:""}${!i.v&&!i.l?"<div><b>Consulte</b></div>":""}</div>
+      <h2>Valores</h2><div class="pr-precos">${i.v?`<div><small>Venda</small><b>${reaisP(i.v)}</b></div>`:""}${!i.v?"<div><b>Consulte</b></div>":""}</div>
       <a class="btn btn-azul" style="margin-top:16px;width:100%" target="_blank" rel="noopener" href="${zap(msg)}">${ZAPICO}Agendar visita no WhatsApp</a>
     </div></aside></div>`;
 }
