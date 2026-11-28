@@ -3,6 +3,7 @@ import json, os, unicodedata, re
 H = os.path.expanduser('~')
 def slug(s): return re.sub(r'[^a-z0-9]','', unicodedata.normalize('NFD', s or '').encode('ascii','ignore').decode().lower())
 CORTE = 789000
+PRE = 'https://axvliw1bcpyx.objectstorage.sa-vinhedo-1.oci.customer-oci.com/n/axvliw1bcpyx/b/ksi/o/'
 ae = [i for i in json.load(open(H+'/ae_bruto.json')) if int(i['c']) >= CORTE and i['v'] > 0]
 mundo = json.load(open(H+'/mundo.json'))
 def chave(t, br, a, d, v): return (slug(t)[:6], slug(br), int(round(float(a or 0))), int(d or 0), int(round(float(v or 0)/1000)))
@@ -16,7 +17,7 @@ for i in ae:
     if k in chaves or (capa and capa in capas): rep_i += 1; continue
     chaves.add(k); capas.add(capa)
     o = {'c': 'AE'+i['c'], 't': i['t'], 'v': i['v'], 'l': i['l'], 'd': i['d'], 's': i['s'], 'g': i['g'], 'a': i['a'],
-         'br': i['br'], 'ci': i['ci'], 'e': i['e'], 'f': i['f'][:15], 'dt': i['dt']}
+         'br': i['br'], 'ci': i['ci'], 'e': i['e'], 'f': [('~'+f[len(PRE):]) if f.startswith(PRE) else f for f in i['f'][:10]], 'dt': i['dt']}
     if i.get('lat') and i.get('lng'): o['la'] = round(i['lat'],5); o['lo'] = round(i['lng'],5)
     saida.append(o)
 json.dump(saida, open(H+'/ae.json','w'), ensure_ascii=False, separators=(',',':'))

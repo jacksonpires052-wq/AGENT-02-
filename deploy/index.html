@@ -1008,7 +1008,8 @@ function ligarPlanta(id){
 document.addEventListener("click", e => { const z = e.target.closest("[data-zoom]"); if(!z) return; const o=$("#zoom"); o.querySelector("img").src=z.dataset.zoom; o.classList.add("aberto"); });
 /* ---------- prontos para morar (carteira de parceiros) ---------- */
 const FOTO_BASE = "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/";
-const pfoto = (f, peq) => !f ? "" : /^https?:/.test(f) ? f : FOTO_BASE + (peq ? f.replace(/(\.\w+)$/,"_p$1") : f);
+const AE_BASE = "https://axvliw1bcpyx.objectstorage.sa-vinhedo-1.oci.customer-oci.com/n/axvliw1bcpyx/b/ksi/o/";
+const pfoto = (f, peq) => !f ? "" : f[0]==="~" ? AE_BASE + f.slice(1) : /^https?:/.test(f) ? f : FOTO_BASE + (peq ? f.replace(/(\.\w+)$/,"_p$1") : f);
 const reaisP = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
 let PRONTOS = null, PR = {fin:"venda", tipo:"", cidade:"", bairro:"", dorm:0, vmax:0, ordem:"", pag:1};
 const pegaJson = u => fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]);
