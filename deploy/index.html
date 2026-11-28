@@ -613,7 +613,7 @@ VIT.ativa = LS.get("vit_ativa","");
 const vitSalvar = () => { LS.set("vit_on",VIT.on); LS.set("vit_lista",VIT.lista); LS.set("vit_ativa",VIT.ativa||""); vitBarra(); };
 const vitCod = id => { let m=/^mh-AE(\d+)$/.exec(id); if(m) return "2"+(+m[1]).toString(36); m=/^mh-(\d+)$/.exec(id); if(m) return "1"+(+m[1]).toString(36); return encodeURIComponent(id); };
 const vitDecod = t => { try{ t=decodeURIComponent(t); }catch(e){} if(/^1[0-9a-z]+$/.test(t)) return "mh-"+parseInt(t.slice(1),36); if(/^2[0-9a-z]+$/.test(t)) return "mh-AE"+parseInt(t.slice(1),36); return t; };
-const vitLink = v => `${location.origin}/#/v/${encodeURIComponent((v.nome||"cliente").trim())}/${v.ids.map(vitCod).join(".")}`;
+const vitLink = v => `${location.origin}/v/#/v/${encodeURIComponent((v.nome||"cliente").trim())}/${v.ids.map(vitCod).join(".")}`;
 const vitMsg = v => { const n=v.ids.length, p=(v.nome||"").trim().split(/\s+/)[0];
   return `Oi, ${p}! Tudo bem? 😊\n\nMuito obrigado pela confiança em me deixar te ajudar nessa escolha tão importante. Encontrar o lar certo muda a vida da gente, e eu quero estar do seu lado em cada passo. 🏡\n\nSeparei com carinho ${n===1?"um imóvel que combina":n+" imóveis que combinam"} com o que você me contou. É só tocar no link, olhar com calma as fotos, os valores e a localização no mapa.\n\nGostou de algum? Me responde aqui com o código do imóvel que eu já organizo a visita pra você. 🔑\n\n👉 ${vitLink(v)}\n\nJackson Pires\nCorretor de imóveis · CRECI-SP 323400`; };
 const vitZap = v => `https://wa.me/?text=${encodeURIComponent(vitMsg(v))}`;
