@@ -173,6 +173,8 @@ body.vit header .logo{pointer-events:none}
 .vit-vazio{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:18px;color:#556}
 .vit-topo{display:flex;gap:18px;align-items:center;margin-bottom:26px}
 .vit-topo img{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:top;flex:none;border:3px solid #fff;box-shadow:0 8px 24px rgba(11,31,77,.18)}
+.vit-mapa{margin:0 0 26px;height:380px;min-height:0}
+.vit-mapa .mapa-leg{display:none}
 .vit-assina{text-align:center;color:#778;margin-top:30px;font-size:14px}
 @media(max-width:520px){.vit-topo{align-items:flex-start}.vit-topo img{width:68px;height:68px}}
 .vit-add{position:absolute;z-index:3;top:auto;bottom:auto;right:14px;margin-top:-26px;width:48px;height:48px;padding:0;border-radius:50%;font:400 28px/1 Inter,sans-serif;display:grid;place-items:center;background:#fff;color:var(--ink);border:1.5px solid #c9cfdb;box-shadow:0 6px 16px rgba(0,0,0,.18)}
@@ -732,9 +734,11 @@ async function mostrarVitrine(nome, lista){
   app.innerHTML=`<section class="sec vit-cli"><div class="wrap">
     <div class="vit-topo"><img src="${FOTO_JACKSON}" alt="Jackson Pires"><div><p class="eyebrow">Seleção exclusiva</p><h1 class="titulo">Olá, ${esc(nome)}!</h1>
     <p class="sub">Separei ${itens.length} ${itens.length===1?"imóvel":"imóveis"} que combinam com o que você procura. Gostou de algum? Me chama no WhatsApp.</p></div></div>
+    ${itens.some(i=>i.lat&&i.lng)?`<div class="mapa-box vit-mapa" id="mapa-box"><div id="mapa"></div><div class="mapa-chip" id="mapa-chip">Carregando o mapa...</div><div class="mapa-leg" id="mapa-leg"></div></div>`:""}
     <div class="grade" id="vit-grade">${itens.slice(0,24).map((i,n)=>cardImovel(i,n)).join("")||"<p>Essa seleção não está mais disponível. Me chama no WhatsApp que eu te ajudo.</p>"}</div>
     ${itens.length>24?`<p style="text-align:center;margin-top:22px"><button type="button" class="btn btn-linha" id="vit-mais">Ver mais imóveis</button></p>`:""}
     <p class="vit-assina">Jackson Pires · Corretor de imóveis · CRECI-SP 323400</p></div></section>`;
+  if($("#mapa")){ LISTA_ATUAL = itens; BASE_ATUAL = itens; ZONA_ATUAL = ""; desenharMapa(); }
   let mostra=24; const bm=$("#vit-mais"); if(bm) bm.onclick=()=>{ const g=$("#vit-grade"); g.insertAdjacentHTML("beforeend", itens.slice(mostra,mostra+24).map((i,n)=>cardImovel(i,mostra+n)).join("")); mostra+=24; if(mostra>=itens.length) bm.remove(); };
 }
 function cardImovel(i, n){
