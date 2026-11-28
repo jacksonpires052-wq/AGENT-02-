@@ -645,7 +645,7 @@ function secaoBusca(){
   return `<section id="imoveis" style="padding-top:20px"><div class="wrap"><div class="painel">
     <h2 style="font-size:clamp(24px,3vw,32px)">Encontre o imóvel ideal para você</h2>
     <p class="sub">Use os filtros abaixo e escolha a região logo acima dos imóveis.</p>
-    <div class="pilulas" id="p-zona" hidden>${zonas.map(([v,t],k)=>`<button type="button" data-v="${v}" aria-pressed="${k===0}"${v?` style="--zc:${corZona(v)}"`:""}>${PIN}${t}</button>`).join("")}</div>
+    <div class="pilulas" id="p-zona" style="display:none">${zonas.map(([v,t],k)=>`<button type="button" data-v="${v}" aria-pressed="${k===0}"${v?` style="--zc:${corZona(v)}"`:""}>${PIN}${t}</button>`).join("")}</div>
     <div class="pilulas" id="p-tipo">${tipos.map(([v,t],k)=>`<button type="button" data-v="${v}" aria-pressed="${k===0}">${t}</button>`).join("")}</div>
     <div class="filtros" id="filtros">
       <label>Entrega<select id="f-entrega">${opt([["","Qualquer"],["pronto","Pronto para morar"],...anos.map(a=>[a,"Até "+a])])}</select></label>
