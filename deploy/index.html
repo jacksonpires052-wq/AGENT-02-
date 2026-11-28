@@ -233,6 +233,12 @@ body.vit header .logo{pointer-events:none}
 .vm-acao{display:flex;align-items:center;gap:14px;width:100%;padding:18px 22px;font:inherit;font-size:17px;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink)}
 .vm-excluir{color:#b91c1c}
 .vit-busca{margin:18px 0 6px}
+.vit-nova{background:#eef2fa;border:1px solid #d6def0;border-radius:18px;padding:16px;margin:16px 0 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.vn-linha .btn{flex:none;padding:12px 18px}
+.vit-nova>b{font-size:17px}
+.vn-linha{display:flex;gap:8px}
+.vn-linha input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #c9d2e4;border-radius:12px;background:#fff}
+.vit-nova small{color:#667;font-size:13px}
 .vit-dica{color:#667;font-size:14px;margin-bottom:6px}
 .vit-card{background:#fff;border:1px solid #dfe3ea;border-radius:20px;padding:8px 22px 14px;margin-bottom:16px}
 .vc-l{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -676,8 +682,10 @@ function paginaVitrines(){
   return `<section class="sec"><div class="wrap vit-adm">
     <h1 class="titulo">Minhas vitrines</h1><p class="sub">Compartilhe suas vitrines com seus clientes. Só você vê esta página.</p>
     <label class="vm-busca vit-busca"><input id="vit-q" placeholder="Busque por nome da vitrine"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></label>
-    <div class="vit-passos"><a class="btn btn-azul" href="#/imoveis">+ Adicionar imóveis</a></div>
-    <p class="vit-dica">Na busca, toque no <b>+</b> de cada imóvel para colocar numa vitrine.</p>
+    <div class="vit-nova"><b>Criar nova vitrine</b><div class="vn-linha"><input id="vn-nome" placeholder="Nome do cliente (ex: Damáris)" maxlength="40"><button type="button" class="btn btn-azul" id="vn-criar">Criar</button></div>
+      <small>Depois de criar, você já vai direto escolher os imóveis dela.</small></div>
+    <div class="vit-passos"><a class="btn btn-linha" href="#/imoveis">+ Adicionar imóveis</a></div>
+    <p class="vit-dica">Na busca, toque no <b>+</b> de cada imóvel ou ligue o <b>Todos</b> da região.</p>
     <div id="vit-cards"></div>
     <p class="vit-sair"><button type="button" id="vit-off">Sair do modo vitrine</button></p></div></section>`;
 }
@@ -695,6 +703,9 @@ function ligarVitrines(){
     document.querySelectorAll(".vc-mais").forEach(b=>b.onclick=()=>acoes(b.dataset.id, pinta));
   };
   $("#vit-q").oninput = pinta; pinta();
+  const criar = () => { const i=$("#vn-nome"), nome=i.value.trim(); if(!nome){ i.focus(); i.placeholder="Escreva o nome do cliente"; return; }
+    const v={id:"v"+Date.now(), nome, ids:[], criada:hoje(), usada:hoje()}; VIT.lista.unshift(v); VIT.ativa=v.id; vitSalvar(); vitAviso(`Vitrine ${nome} criada`); location.hash="#/imoveis"; };
+  $("#vn-criar").onclick = criar; $("#vn-nome").onkeydown = e => { if(e.key==="Enter"){ e.preventDefault(); criar(); } };
   $("#vit-off").onclick=()=>{ VIT.on=false; vitSalvar(); location.hash="#/"; };
 }
 function acoes(id, depois){
