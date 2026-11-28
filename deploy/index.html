@@ -116,7 +116,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdro
 .fv-caixas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fv-caixas div{border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:#fff}
 .fv-caixas small{display:block;font-size:12px;color:var(--muted)}
-.fv-caixas b{font-size:16px;color:var(--ink)}
+.fv-caixas div{padding:6px 8px}
+.fv-linha{display:flex;align-items:center;gap:4px;padding:0!important;border:0!important}
+.fv-linha input{flex:1;min-width:0;width:100%;border:0!important;padding:4px 0!important;font:inherit;font-weight:700;font-size:15px;color:var(--ink);text-align:center;background:none!important;box-shadow:none!important}
+.fv-pm{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #d5dae3;background:#f4f6fa;font-size:18px;font-weight:700;color:var(--azul);cursor:pointer;line-height:1;touch-action:manipulation;user-select:none}
 .fv-trilho{position:relative;height:36px;margin:0 15px}
 .fv-trilho::before{content:"";position:absolute;left:0;right:0;top:16px;height:4px;border-radius:4px;background:#dde2ec}
 .fv-fill{position:absolute;top:16px;height:4px;border-radius:4px;background:var(--azul);left:0;right:0}
@@ -797,7 +800,8 @@ function secaoBusca(){
       <label>Entrega<select id="f-entrega">${opt([["","Qualquer"],["pronto","Pronto para morar"],...anos.map(a=>[a,"Até "+a])])}</select></label>
       <label>Dormitórios<select id="f-dorm">${opt([[0,"Qualquer"],[1,"1+"],[2,"2+"],[3,"3+"],[4,"4+"]])}</select></label>
       <div class="faixa-valor"><span class="fv-tit">Valor</span>
-        <div class="fv-caixas"><div><small>Mínimo</small><b id="fv-min-t">R$ 0</b></div><div><small>Máximo</small><b id="fv-max-t">R$ 10 milhões+</b></div></div>
+        <div class="fv-caixas"><div><small>Mínimo (R$)</small><div class="fv-linha"><button type="button" class="fv-pm" data-k="a" data-d="-1" aria-label="Diminuir mínimo">−</button><input id="fv-min-t" inputmode="numeric" value="0" aria-label="Valor mínimo"><button type="button" class="fv-pm" data-k="a" data-d="1" aria-label="Aumentar mínimo">+</button></div></div>
+          <div><small>Máximo (R$)</small><div class="fv-linha"><button type="button" class="fv-pm" data-k="b" data-d="-1" aria-label="Diminuir máximo">−</button><input id="fv-max-t" inputmode="numeric" value="10 mi+" aria-label="Valor máximo"><button type="button" class="fv-pm" data-k="b" data-d="1" aria-label="Aumentar máximo">+</button></div></div></div>
         <div class="fv-trilho"><div class="fv-fill" id="fv-fill"></div><input type="range" id="fv-a" min="0" max="${FV.length-1}" value="0" aria-label="Valor mínimo"><input type="range" id="fv-b" min="0" max="${FV.length-1}" value="${FV.length-1}" aria-label="Valor máximo"></div>
         <input type="hidden" id="f-vmin" value="0"><input type="hidden" id="f-vmax" value="0"></div>
       <label class="mais">Área mín.<select id="f-amin">${opt(amin)}</select></label>
@@ -818,8 +822,12 @@ function secaoBusca(){
 }
 const emCond = i => i.mh ? (/condom|apartamento|duplex|studio|kitnet|loft|flat|cobertura/i.test(i.tipoOrig||"") || !!i.emp)
   : (i.tipo==="Apartamento" || /condom/i.test(i.nome||""));
-const FV = (()=>{ const a=[]; for(let v=0; v<1e6; v+=50000) a.push(v); for(let v=1e6; v<3e6; v+=100000) a.push(v); for(let v=3e6; v<=1e7; v+=500000) a.push(v); return a; })();
-const fvTxt = v => v>=1e6 ? "R$ "+String(+(v/1e6).toFixed(1)).replace(".",",")+(v>=2e6?" milhões":" milhão") : v ? "R$ "+(v/1000)+" mil" : "R$ 0";
+const FV = (()=>{ const a=[]; for(let v=0; v<1e6; v+=1000) a.push(v); for(let v=1e6; v<3e6; v+=10000) a.push(v); for(let v=3e6; v<=1e7; v+=50000) a.push(v); return a; })();
+const fvTxt = v => v>=1e6 ? "R$ "+String(+(v/1e6).toFixed(2)).replace(".",",")+(v>=2e6?" milhões":" milhão") : v ? "R$ "+(v/1000)+" mil" : "R$ 0";
+const fvLer = t => { t=String(t||"").toLowerCase().replace(/r\$|\s/g,""); let m=1; if(/milh|mi$/.test(t)) m=1e6; else if(/mil|k/.test(t)) m=1e3;
+  const n=parseFloat(t.replace(/[^\d,.]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",",".")); if(isNaN(n)) return null; let v=n*m; if(m===1 && n<10000) v=n*1000; return Math.round(v); };
+const fvCurto = v => v>=1e6 ? String(+(v/1e6).toFixed(2)).replace(".",",")+" mi" : v ? (v/1000)+" mil" : "0";
+const fvIdx = v => { let k=FV.findIndex(x=>x>=v); return k<0 ? FV.length-1 : k; };
 function ligarBusca(){
   const v = id => $("#"+id).value;
   const pronto = e => e==="pronto";
@@ -890,7 +898,8 @@ function ligarBusca(){
   $("#f-ordem").onchange=()=>{pagina=1;filtrar();};
   const fa=$("#fv-a"), fb=$("#fv-b"), ult=FV.length-1;
   const fvPinta = () => { const a=+fa.value, b=+fb.value;
-    $("#fv-min-t").textContent = fvTxt(FV[a]); $("#fv-max-t").textContent = b===ult ? "R$ 10 milhões+" : fvTxt(FV[b]);
+    if(document.activeElement!==$("#fv-min-t")) $("#fv-min-t").value = fvCurto(FV[a]);
+    if(document.activeElement!==$("#fv-max-t")) $("#fv-max-t").value = b===ult ? "10 mi+" : fvCurto(FV[b]);
     $("#fv-fill").style.left = (a/ult*100)+"%"; $("#fv-fill").style.right = (100-b/ult*100)+"%";
     $("#f-vmin").value = FV[a]; $("#f-vmax").value = b===ult ? 0 : FV[b];
     const mv=$("#m-vmax"); if(mv){ const x=+$("#f-vmax").value; mv.value = [...mv.options].some(o=>+o.value===x) ? x : 0; } };
@@ -898,6 +907,12 @@ function ligarBusca(){
   fa.oninput = () => { if(+fa.value > +fb.value) fa.value = fb.value; fvMuda(); };
   fb.oninput = () => { if(+fb.value < +fa.value) fb.value = fa.value; fvMuda(); };
   window.__fvReset = () => { fa.value=0; fb.value=ult; fvPinta(); };
+  document.querySelectorAll(".fv-pm").forEach(bt=>{ let rep; const passo=()=>{ const el=bt.dataset.k==="a"?fa:fb; el.value=Math.min(ult,Math.max(0,+el.value+ +bt.dataset.d)); el.oninput(); };
+    bt.onclick=passo; bt.onpointerdown=()=>{ rep=setTimeout(function r(){ passo(); rep=setTimeout(r,70); },450); }; ["pointerup","pointerleave","pointercancel"].forEach(ev=>bt.addEventListener(ev,()=>clearTimeout(rep))); });
+  [["#fv-min-t",fa],["#fv-max-t",fb]].forEach(([sel,el])=>{ const inp=$(sel);
+    inp.onfocus=()=>inp.select();
+    const aplica=()=>{ const v=fvLer(inp.value); if(v!==null){ el.value=fvIdx(v); el.oninput(); } inp.blur(); fvPinta(); };
+    inp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); aplica(); } }; inp.onchange=aplica; inp.onblur=()=>fvPinta(); });
   $("#m-vmax").onchange=()=>{ const x=+$("#m-vmax").value; let k=ult; if(x){ k=FV.findIndex(v=>v>=x); if(k<0) k=ult; } fb.value=Math.max(k,+fa.value); fvPinta(); pagina=1; filtrar(); };
   fvPinta();
   $("#b-mais").onclick=()=>{const f=$("#filtros");f.classList.toggle("aberto");$("#b-mais").textContent=f.classList.contains("aberto")?"− Menos filtros":"+ Mais filtros";};
