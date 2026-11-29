@@ -692,7 +692,9 @@ const FC_ZONAS = ["Zona Norte","Zona Sul","Zona Leste","Zona Oeste","Centro","Zo
 const fcZonas = i => { const z=[], r=i.regiao||""; if(r==="Central") z.push("Centro"); else if(r==="Votorantim") z.push("Votorantim"); else if(r) z.push("Zona "+r);
   if(/industrial/i.test((i.bairro||"")+" "+(i.emp||""))) z.push("Zona Industrial"); return z; };
 const fcCond = i => (i.mh ? (i.emp||"") : (i.nome||"")).trim();
-const fcVazio = () => ({zonas:[], tipos:[], cidade:"", bairro:"", cond:"", bairros:[], quartos:0, suites:0, vagas:0, amin:"", amax:"", vmin:"", vmax:""});
+let GEM = {}; fetch("/gem.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(g=>{ GEM=g||{}; }).catch(()=>{});
+const fcCasa = i => /^Casa/.test(fcCat(i)) || /sobrado/i.test(i.tipo||"");
+const fcVazio = () => ({zonas:[], tipos:[], cidade:"", bairro:"", cond:"", bairros:[], gem:0, quartos:0, suites:0, vagas:0, amin:"", amax:"", vmin:"", vmax:""});
 const fcNorm = t => (t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
 function fcPassa(i, F){
   if(!F) return true;
@@ -701,6 +703,7 @@ function fcPassa(i, F){
   if(F.cidade && fcNorm(i.cidade||"Sorocaba")!==fcNorm(F.cidade)) return false;
   if(F.bairro && fcNorm(i.bairro)!==fcNorm(F.bairro)) return false;
   if(F.cond && fcNorm(fcCond(i))!==fcNorm(F.cond)) return false;
+  if(F.gem){ if(!fcCasa(i)) return false; const g=GEM[i.id]===1; if(F.gem===1 ? !g : g) return false; }
   if(F.quartos){ const d=fcDorm(i); if(F.quartos===4 ? !(d.length && Math.max(...d)>=4) : !d.includes(F.quartos)) return false; }
   if(F.suites && fcSuites(i) < F.suites) return false;
   if(F.vagas && fcVagas(i) < F.vagas) return false;
@@ -711,7 +714,7 @@ function fcPassa(i, F){
   if(F.vmax && (i.preco||0) > +F.vmax) return false;
   return true;
 }
-const fcQtd = F => !F ? 0 : (F.zonas&&F.zonas.length?1:0)+(F.tipos.length?1:0)+(F.cidade?1:0)+(F.bairro?1:0)+(F.cond?1:0)+(F.quartos?1:0)+(F.suites?1:0)+(F.vagas?1:0)+((F.amin||F.amax)?1:0)+((F.vmin||F.vmax)?1:0);
+const fcQtd = F => !F ? 0 : (F.zonas&&F.zonas.length?1:0)+(F.tipos.length?1:0)+(F.cidade?1:0)+(F.bairro?1:0)+(F.cond?1:0)+(F.gem?1:0)+(F.quartos?1:0)+(F.suites?1:0)+(F.vagas?1:0)+((F.amin||F.amax)?1:0)+((F.vmin||F.vmax)?1:0);
 /* abre o painel: base = imóveis para contar e montar listas; F = estado atual; opc.valor mostra a parte de valor */
 function fcLigaValor(m, F, mudou){
   const fa=m.querySelector("#fcv-a"), fb=m.querySelector("#fcv-b"), ult=FV.length-1, ti=m.querySelector("#fcv-min"), tx=m.querySelector("#fcv-max");
@@ -755,6 +758,7 @@ function abrirFiltro(base, F0, aoFiltrar, opc={}){
         <p class="fc-tit">Cidade</p><select class="fc-sel" id="fc-cid"><option value="">Todas as cidades</option>${cidades.map(c=>`<option${F.cidade===c?" selected":""}>${esc(c)}</option>`).join("")}</select>
         <p class="fc-tit">Bairro</p><select class="fc-sel" id="fc-bai"><option value="">Todos</option>${listaB.map(b=>`<option${fcNorm(F.bairro)===fcNorm(b)?" selected":""}>${esc(b)}</option>`).join("")}</select>
         <p class="fc-tit">Condomínio</p><select class="fc-sel" id="fc-con"><option value="">Todos</option>${listaC.map(c=>`<option${fcNorm(F.cond)===fcNorm(c)?" selected":""}>${esc(c)}</option>`).join("")}</select>
+        ${linha("Casa geminada","gem",[[1,"Sim"],[2,"Não"]])}
         ${linha("Quartos","quartos",[[1,"1"],[2,"2"],[3,"3"],[4,"4+"]])}
         ${linha("Suítes","suites",[[1,"1+"],[2,"2+"],[3,"3+"],[4,"4+"]])}
         ${linha("Vagas","vagas",[[1,"1+"],[2,"2+"],[3,"3+"],[4,"4+"]])}
