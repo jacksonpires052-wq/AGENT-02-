@@ -113,6 +113,44 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdro
 #p-zona button[style][aria-pressed=true] svg{stroke:#fff}
 .filtros{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
 .faixa-valor{grid-column:1/-1;display:grid;gap:10px;margin-top:4px}
+.like-bt{position:absolute;z-index:4;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.95);font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.card.pr .like-bt,.card .like-bt{top:12px;right:12px}
+.like-bt.pulo{animation:pulo .35s ease}
+@keyframes pulo{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+body.vit .card .capa .tag-zona,body.vit .card .capa .zona{display:none}
+#like-barra{position:fixed;left:12px;right:84px;bottom:16px;z-index:70;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 12px 30px rgba(11,20,48,.2);font-size:14px;color:#445;max-width:520px}
+#like-barra.tem{background:var(--azul);color:#fff;border-color:var(--azul)}
+#like-barra button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:10px 16px;background:#25d366;color:#fff;cursor:pointer;white-space:nowrap}
+.fc-tela{position:fixed;inset:0;z-index:2200;background:rgba(15,20,35,.5);display:flex;justify-content:center;align-items:flex-end}
+.fc-caixa{background:#fff;width:min(560px,100%);height:min(92vh,100%);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:700px){.fc-tela{align-items:center}.fc-caixa{border-radius:22px;height:min(88vh,860px)}}
+.fc-topo{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.fc-topo b{font-size:20px;font-weight:800}
+.fc-x{border:0;background:#fee2e2;color:#b91c1c;width:38px;height:38px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer}
+.fc-corpo{flex:1;overflow:auto;padding:6px 20px 20px;-webkit-overflow-scrolling:touch}
+.fc-tit{font-size:17px;font-weight:700;margin:20px 0 10px}
+.fc-sub{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 8px}
+.fc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.fc-chips button,.fc-esc button{font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;border:1px solid #d5dae3;background:#fff;color:var(--ink);cursor:pointer}
+.fc-chips button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.fc-sel,.fc-busca input,.fc-dois input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #d5dae3;border-radius:12px;background:#fff}
+.fc-esc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.fc-esc button{background:var(--azul);border-color:var(--azul);color:#fff}
+.fc-lista{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.fc-lista button{display:block;width:100%;text-align:left;font:inherit;font-size:15px;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:#fff;cursor:pointer;text-transform:uppercase;color:#334}
+.fc-nada{padding:12px 14px;color:#778}
+.fc-seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #d5dae3;border-radius:12px;overflow:hidden}
+.fc-seg button{font:inherit;font-size:16px;padding:13px 0;border:0;border-right:1px solid #d5dae3;background:#fff;cursor:pointer;color:var(--ink)}
+.fc-seg button:last-child{border-right:0}
+.fc-seg button[aria-pressed=true]{background:var(--azul);color:#fff;font-weight:700}
+.fc-dois{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fc-pe{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.fc-limpar{font:inherit;font-weight:700;border:0;background:none;color:var(--azul);padding:0 10px;cursor:pointer}
+.fc-ir{flex:1;font:inherit;font-weight:800;font-size:17px;border:0;border-radius:14px;padding:15px;background:var(--azul);color:#fff;cursor:pointer}
+.fc-ir b{background:#fff;color:var(--azul);border-radius:999px;padding:1px 10px;margin:0 4px}
+.fc-abrir{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;padding:11px 18px;border-radius:999px;border:1.5px solid var(--azul);background:#fff;color:var(--azul);cursor:pointer}
+.fc-abrir b{background:var(--azul);color:#fff;border-radius:999px;padding:0 8px;font-size:13px}
+.fc-abrir.on{background:var(--azul);color:#fff}.fc-abrir.on b{background:#fff;color:var(--azul)}
 .fv-tit{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .fv-caixas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fv-caixas div{border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:#fff}
@@ -184,7 +222,9 @@ body.vit header .logo{pointer-events:none}
 .vit-dorm div{display:flex;gap:8px;flex-wrap:wrap}
 .vit-dorm button{font:inherit;font-weight:700;font-size:15px;min-width:46px;padding:9px 14px;border-radius:999px;border:1px solid #d5dae3;background:#fff;color:var(--ink);cursor:pointer}
 .vit-dorm button[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
-.vit-cont{color:#556;font-size:14px;margin:0 0 12px}.vit-cont:empty{display:none}
+.fc-linha{margin:0 0 14px}
+.vit-cont{color:#556;font-size:14px;margin:0 0 12px}
+.vit-cont button{border:0;background:none;font:inherit;color:var(--azul);font-weight:700;text-decoration:underline;cursor:pointer;padding:0}.vit-cont:empty{display:none}
 .vit-assina{text-align:center;color:#778;margin-top:30px;font-size:14px}
 @media(max-width:520px){.vit-topo{align-items:flex-start}.vit-topo img{width:68px;height:68px}}
 .vit-add{position:absolute;z-index:3;top:auto;bottom:auto;right:14px;margin-top:-26px;width:48px;height:48px;padding:0;border-radius:50%;font:400 28px/1 Inter,sans-serif;display:grid;place-items:center;background:#fff;color:var(--ink);border:1.5px solid #c9cfdb;box-shadow:0 6px 16px rgba(0,0,0,.18)}
@@ -614,6 +654,97 @@ const fundo = (i,n) => i.foto ? `background-image:url('${esc(i.foto)}')` : `back
 
 /* ---------- pedaços reutilizáveis ---------- */
 const CASINHA = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>`;
+/* ===== FILTRO COMPLETO (estilo AE) ===== */
+const FC_RES = ["Apartamento","Casa","Casa em Condomínio","Chácara","Flat","Kitnet/Conjugado","Sobrado","Terreno"];
+const FC_COM = ["Área Rural","Barracão/Galpão","Hotel/Pousada","Imóvel Comercial","Loja","Prédio Comercial","Sala Comercial","Terreno Comercial"];
+function fcCat(i){
+  const t = (i.tipoOrig || i.tipo || "").toLowerCase();
+  if(/terreno comercial/.test(t)) return "Terreno Comercial";
+  if(/kitnet|conjugad/.test(t)) return "Kitnet/Conjugado";
+  if(/flat|loft|studio|st[uú]dio/.test(t)) return "Flat";
+  if(/apart|duplex|cobertura|garden/.test(t)) return "Apartamento";
+  if(/sobrado|assobradad/.test(t)) return "Sobrado";
+  if(/ch[aá]cara|s[ií]tio|fazenda/.test(t)) return "Chácara";
+  if(/galp|barrac|industrial/.test(t)) return "Barracão/Galpão";
+  if(/hotel|pousada/.test(t)) return "Hotel/Pousada";
+  if(/loja|ponto/.test(t)) return "Loja";
+  if(/pr[eé]dio/.test(t)) return "Prédio Comercial";
+  if(/sala|conjunto/.test(t)) return "Sala Comercial";
+  if(/[aá]rea|rural/.test(t)) return "Área Rural";
+  if(/comercial/.test(t)) return "Imóvel Comercial";
+  if(/terreno|lote/.test(t)) return "Terreno";
+  if(/casa/.test(t) && /condom/.test(t)) return "Casa em Condomínio";
+  if(/casa|t[eé]rrea/.test(t)) return /condom/.test(i.emp||"") || (!i.mh && /condom|residencial/i.test(i.nome||"")) ? "Casa em Condomínio" : "Casa";
+  return i.tipo || "Casa";
+}
+const fcSuites = i => i.mh ? (i.suites||0) : (i.suite ? 1 : 0);
+const fcVagas = i => i.mh ? (i.vagas||0) : (i.garagem ? (i.vagaDupla ? 2 : 1) : 0);
+const fcDorm = i => i.dorm || [];
+const fcVazio = () => ({tipos:[], cidade:"", bairros:[], quartos:0, suites:0, vagas:0, amin:"", amax:"", vmin:"", vmax:""});
+const fcNorm = t => (t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+function fcPassa(i, F){
+  if(!F) return true;
+  if(F.tipos.length && !F.tipos.includes(fcCat(i))) return false;
+  if(F.cidade && fcNorm(i.cidade||"Sorocaba")!==fcNorm(F.cidade)) return false;
+  if(F.bairros.length){ const b=fcNorm(i.bairro), e=fcNorm(i.emp||""); if(!F.bairros.some(x=>{ const n=fcNorm(x); return n===b || (e && n===e); })) return false; }
+  if(F.quartos){ const d=fcDorm(i); if(F.quartos===4 ? !(d.length && Math.max(...d)>=4) : !d.includes(F.quartos)) return false; }
+  if(F.suites && fcSuites(i) < F.suites) return false;
+  if(F.vagas && fcVagas(i) < F.vagas) return false;
+  const a = i.area ? (i.area[1]||i.area[0]||0) : 0, a0 = i.area ? (i.area[0]||0) : 0;
+  if(F.amin && a < +F.amin) return false;
+  if(F.amax && a0 > +F.amax) return false;
+  if(F.vmin && (i.preco||0) < +F.vmin*1000) return false;
+  if(F.vmax && (i.preco||0) > +F.vmax*1000) return false;
+  return true;
+}
+const fcQtd = F => !F ? 0 : (F.tipos.length?1:0)+(F.cidade?1:0)+(F.bairros.length?1:0)+(F.quartos?1:0)+(F.suites?1:0)+(F.vagas?1:0)+((F.amin||F.amax)?1:0)+((F.vmin||F.vmax)?1:0);
+/* abre o painel: base = imóveis para contar e montar listas; F = estado atual; opc.valor mostra a parte de valor */
+function abrirFiltro(base, F0, aoFiltrar, opc={}){
+  const F = JSON.parse(JSON.stringify(F0||fcVazio()));
+  const m = document.createElement("div"); m.className="fc-tela"; document.body.append(m); document.body.style.overflow="hidden";
+  const fechar = () => { m.remove(); document.body.style.overflow=""; };
+  const cidades = [...new Set(base.map(i=>i.cidade||"Sorocaba").filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  const tiposTem = new Set(base.map(fcCat));
+  let busca = "";
+  const nomesBairro = () => { const s=new Map();
+    base.filter(i=>!F.cidade || fcNorm(i.cidade||"Sorocaba")===fcNorm(F.cidade)).forEach(i=>{ [i.bairro, i.emp].forEach(n=>{ if(n && n.trim()){ const k=fcNorm(n); if(!s.has(k)) s.set(k, n.trim()); } }); });
+    return [...s.values()].sort((a,b)=>a.localeCompare(b)); };
+  const conta = () => base.filter(i=>fcPassa(i,F)).length;
+  const grupo = (tit, lista) => { const l=lista.filter(t=>tiposTem.has(t)); return l.length ? `<p class="fc-sub">${tit}</p><div class="fc-chips">${l.map(t=>`<button type="button" data-tipo="${esc(t)}" aria-pressed="${F.tipos.includes(t)}">${esc(t)}</button>`).join("")}</div>` : ""; };
+  const linha = (tit, k, ops) => `<p class="fc-tit">${tit}</p><div class="fc-seg">${ops.map(([v,t])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${F[k]===v}">${t}</button>`).join("")}</div>`;
+  const desenha = () => {
+    const bl = nomesBairro().filter(n=>!F.bairros.includes(n) && (!busca || fcNorm(n).includes(fcNorm(busca)))).slice(0,40);
+    m.innerHTML = `<div class="fc-caixa" role="dialog" aria-label="Filtrar imóveis">
+      <div class="fc-topo"><b>Filtrar imóveis</b><button type="button" class="fc-x" aria-label="Fechar">×</button></div>
+      <div class="fc-corpo">
+        <p class="fc-tit">Tipo do imóvel</p>${grupo("Residenciais", FC_RES)}${grupo("Comerciais", FC_COM)}
+        <p class="fc-tit">Cidade</p><select class="fc-sel" id="fc-cid"><option value="">Todas as cidades</option>${cidades.map(c=>`<option${F.cidade===c?" selected":""}>${esc(c)}</option>`).join("")}</select>
+        <p class="fc-tit">Bairro ou condomínio</p>
+        <div class="fc-busca"><input id="fc-q" placeholder="Digite o bairro ou condomínio" value="${esc(busca)}" autocomplete="off"></div>
+        ${F.bairros.length?`<div class="fc-esc">${F.bairros.map(b=>`<button type="button" data-tira="${esc(b)}">${esc(b)} ×</button>`).join("")}</div>`:""}
+        <div class="fc-lista">${bl.map(n=>`<button type="button" data-bairro="${esc(n)}">${esc(n)}</button>`).join("") || `<p class="fc-nada">Nenhum bairro encontrado.</p>`}</div>
+        ${linha("Quartos","quartos",[[1,"1"],[2,"2"],[3,"3"],[4,"4+"]])}
+        ${linha("Suítes","suites",[[1,"1+"],[2,"2+"],[3,"3+"],[4,"4+"]])}
+        ${linha("Vagas","vagas",[[1,"1+"],[2,"2+"],[3,"3+"],[4,"4+"]])}
+        ${opc.valor?`<p class="fc-tit">Valor (em mil reais)</p><div class="fc-dois"><input id="fc-vmin" inputmode="numeric" placeholder="Mínimo" value="${esc(F.vmin)}"><input id="fc-vmax" inputmode="numeric" placeholder="Máximo" value="${esc(F.vmax)}"></div>`:""}
+        <p class="fc-tit">Área (m²)</p><div class="fc-dois"><input id="fc-amin" inputmode="numeric" placeholder="Mínima" value="${esc(F.amin)}"><input id="fc-amax" inputmode="numeric" placeholder="Máxima" value="${esc(F.amax)}"></div>
+      </div>
+      <div class="fc-pe"><button type="button" class="fc-limpar">Limpar</button><button type="button" class="fc-ir">Filtrar <b>${conta()}</b> imóveis</button></div></div>`;
+    m.querySelector(".fc-x").onclick = fechar;
+    m.querySelectorAll("[data-tipo]").forEach(b=>b.onclick=()=>{ const t=b.dataset.tipo; F.tipos = F.tipos.includes(t) ? F.tipos.filter(x=>x!==t) : [...F.tipos,t]; desenha(); });
+    m.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ const k=b.dataset.k, v=+b.dataset.v; F[k] = F[k]===v ? 0 : v; desenha(); });
+    m.querySelector("#fc-cid").onchange = e => { F.cidade = e.target.value; F.bairros=[]; desenha(); };
+    const q = m.querySelector("#fc-q"); q.oninput = () => { busca=q.value; const p=q.selectionStart; const y=m.querySelector(".fc-corpo").scrollTop; desenha(); const n=m.querySelector("#fc-q"); n.focus(); n.setSelectionRange(p,p); m.querySelector(".fc-corpo").scrollTop=y; };
+    m.querySelectorAll("[data-bairro]").forEach(b=>b.onclick=()=>{ F.bairros.push(b.dataset.bairro); busca=""; const y=m.querySelector(".fc-corpo").scrollTop; desenha(); m.querySelector(".fc-corpo").scrollTop=y; });
+    m.querySelectorAll("[data-tira]").forEach(b=>b.onclick=()=>{ F.bairros=F.bairros.filter(x=>x!==b.dataset.tira); const y=m.querySelector(".fc-corpo").scrollTop; desenha(); m.querySelector(".fc-corpo").scrollTop=y; });
+    ["amin","amax","vmin","vmax"].forEach(k=>{ const el=m.querySelector("#fc-"+k); if(el) el.onchange=()=>{ F[k]=el.value.replace(/\D/g,""); const y=m.querySelector(".fc-corpo").scrollTop; desenha(); m.querySelector(".fc-corpo").scrollTop=y; }; });
+    m.querySelector(".fc-limpar").onclick = () => { Object.assign(F, fcVazio()); busca=""; desenha(); };
+    m.querySelector(".fc-ir").onclick = () => { ["amin","amax","vmin","vmax"].forEach(k=>{ const el=m.querySelector("#fc-"+k); if(el) F[k]=el.value.replace(/\D/g,""); }); fechar(); aoFiltrar(F); };
+  };
+  m.onclick = e => { if(e.target===m) fechar(); };
+  desenha();
+}
+let FILTRO_C = null;
 /* ===== VITRINE ===== */
 const FOTO_JACKSON = "jackson.avif";
 const LS = { get:(k,d)=>{ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
@@ -763,6 +894,7 @@ function vitModos(itens, esconder){
 
 async function mostrarVitrine(nome, lista){
   document.body.classList.add("vit"); sessionStorage.setItem("vit_volta", location.hash); vitBarra();
+  LIKE.chave = (lista||"").slice(0,200) + "|" + nome; LIKE.nome = nome; likeLer(); sessionStorage.setItem("vit_like", JSON.stringify({chave:LIKE.chave, nome}));
   const app=$("#app"); app.innerHTML=`<div class="wrap">${espera("Carregando sua seleção...","")}</div>`;
   const ids=(lista||"").split(/[.,]/).filter(Boolean).map(vitDecod);
   if(ids.some(x=>!achar(x))) await (window.__prontosP||Promise.resolve());
@@ -775,7 +907,7 @@ async function mostrarVitrine(nome, lista){
     <div class="vit-topo"><img src="${FOTO_JACKSON}" alt="Jackson Pires"><div><p class="eyebrow">Seleção exclusiva</p><h1 class="titulo">Olá, ${esc(nome)}!</h1>
     <p class="sub">Separei ${itens.length} ${itens.length===1?"imóvel":"imóveis"} que combinam com o que você procura. Gostou de algum? Me chama no WhatsApp.</p></div></div>
     ${itens.some(i=>i.lat&&i.lng)?`<div class="modos vit-modos"><button type="button" class="vm-lista" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Lista</button><button type="button" class="vm-mapa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Ver no mapa</button></div>`:""}
-    ${opcoes.length>1?`<div class="vit-dorm"><span>Dormitórios</span><div>${[0,...opcoes].map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===0}">${d===0?"Todos":d===4?"4+":d}</button>`).join("")}</div></div>`:""}
+    ${itens.length>1?`<div class="fc-linha"><button type="button" class="fc-abrir" id="fc-vit">☰ Filtrar imóveis</button></div>`:""}
     ${itens.some(i=>i.lat&&i.lng)?`<div class="mapa-box vit-mapa" id="mapa-box" hidden><div id="mapa"></div><div class="mapa-chip" id="mapa-chip">Carregando o mapa...</div><div class="mapa-leg" id="mapa-leg"></div></div>`:""}
     <p class="vit-cont" id="vit-cont"></p>
     <div class="grade" id="vit-grade"></div>
@@ -785,26 +917,55 @@ async function mostrarVitrine(nome, lista){
   const g=$("#vit-grade"), bm=$("#vit-mais");
   const mais = () => { g.insertAdjacentHTML("beforeend", atual.slice(mostra,mostra+24).map((i,n)=>cardImovel(i,mostra+n)).join("")); mostra+=24; bm.hidden = mostra>=atual.length; };
   const ctrl = vitModos(()=>atual, ["#vit-grade","#vit-mais","#vit-cont"]);
-  const aplica = () => { atual = dSel ? itens.filter(i=>temD(i,dSel)) : itens; mostra=0;
-    g.innerHTML = atual.length ? "" : "<p>Nenhum imóvel com essa quantidade de dormitórios nessa seleção.</p>";
-    $("#vit-cont").textContent = dSel ? `${atual.length} ${atual.length===1?"imóvel":"imóveis"} com ${dSel===4?"4 ou mais":dSel} ${dSel===1?"dormitório":"dormitórios"}` : "";
+  likeBarra();
+  let FV_C = null;
+  const aplica = () => { atual = itens.filter(i=>fcPassa(i, FV_C)); mostra=0;
+    g.innerHTML = atual.length ? "" : "<p>Nenhum imóvel com esses filtros. Toque em Filtrar imóveis e mude a busca.</p>";
+    const q=fcQtd(FV_C), fb=$("#fc-vit"); if(fb){ fb.innerHTML=`☰ Filtrar imóveis${q?` <b>${q}</b>`:""}`; fb.classList.toggle("on", !!q); }
+    $("#vit-cont").innerHTML = q ? `${atual.length} de ${itens.length} imóveis · <button type="button" id="fc-vit-limpa">limpar filtro</button>` : "";
+    const lp=$("#fc-vit-limpa"); if(lp) lp.onclick=()=>{ FV_C=null; aplica(); };
     if(atual.length) mais(); else bm.hidden=true; ctrl && ctrl.redesenha(); };
   bm.onclick = mais;
-  document.querySelectorAll(".vit-dorm button").forEach(b=>b.onclick=()=>{ dSel=+b.dataset.d; document.querySelectorAll(".vit-dorm button").forEach(x=>x.setAttribute("aria-pressed", x===b)); aplica(); });
+  const fv=$("#fc-vit"); if(fv) fv.onclick=()=>abrirFiltro(itens, FV_C, F=>{ FV_C = fcQtd(F) ? F : null; aplica(); }, {valor:true});
   aplica();
+}
+/* ===== CURTIR NA VITRINE ===== */
+const LIKE = { chave:"", nome:"", ids:[] };
+const naVitCli = () => document.body.classList.contains("vit") && !!LIKE.chave;
+const likeLer = () => { LIKE.ids = LS.get("likes_"+LIKE.chave, []); };
+const likeSalvar = () => { LS.set("likes_"+LIKE.chave, LIKE.ids); likeBarra(); };
+const botaoLike = i => naVitCli() ? `<button type="button" class="like-bt" data-lid="${esc(i.id)}" aria-pressed="${LIKE.ids.includes(i.id)}" aria-label="Curtir">${LIKE.ids.includes(i.id)?"❤️":"🤍"}</button>` : "";
+document.addEventListener("click", e => { const b=e.target.closest(".like-bt"); if(!b) return; e.preventDefault(); e.stopPropagation();
+  const id=b.dataset.lid; LIKE.ids = LIKE.ids.includes(id) ? LIKE.ids.filter(x=>x!==id) : [...LIKE.ids, id]; likeSalvar();
+  document.querySelectorAll(`.like-bt[data-lid="${CSS.escape(id)}"]`).forEach(x=>{ const on=LIKE.ids.includes(id); x.setAttribute("aria-pressed",on); x.textContent=on?"❤️":"🤍"; if(on){ x.classList.remove("pulo"); void x.offsetWidth; x.classList.add("pulo"); } }); });
+function likeBarra(){
+  let b=document.getElementById("like-barra");
+  if(!naVitCli()){ if(b) b.remove(); return; }
+  if(!b){ b=document.createElement("div"); b.id="like-barra"; document.body.append(b); }
+  const n=LIKE.ids.length;
+  b.innerHTML = n ? `<span>❤️ <b>${n}</b> ${n===1?"imóvel curtido":"imóveis curtidos"}</span><button type="button">Concluir</button>` : `<span>Toque no 🤍 dos imóveis que você gostou</span>`;
+  b.classList.toggle("tem", !!n);
+  const bt=b.querySelector("button"); if(bt) bt.onclick=likeConcluir;
+}
+function likeConcluir(){
+  const itens = LIKE.ids.map(achar).filter(Boolean); if(!itens.length) return;
+  const lnk = i => `${location.origin}/${i.mh?"#/pronto/"+i.c:"#/imovel/"+i.id}`;
+  const linhas = itens.map((i,k)=>`${k+1}. ${i.nome}, ${i.bairro}${i.cidade?" ("+i.cidade+")":""}${i.preco?" · "+(i.mh?reaisP(i.preco):"a partir de "+mil(i.preco)):""}${i.mh?" · Cód. "+i.c:""}\n${lnk(i)}`).join("\n\n");
+  const msg = `Oi, Jackson! Aqui é ${LIKE.nome||"o cliente"}. 😊\n\nVi a seleção que você me mandou e curti ${itens.length===1?"este imóvel":"estes "+itens.length+" imóveis"}:\n\n${linhas}\n\nPodemos conversar sobre eles?`;
+  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 }
 function cardImovel(i, n){
   if(i.mh){
     const msg = `Olá, Jackson! Vi no seu site o imóvel cód. ${i.c} (${i.tipoOrig} em ${i.bairro}) e quero saber mais.`;
     return `<article class="card pr"><a class="capa" href="#/pronto/${i.c}" style="background-image:url('${esc(i.foto)}')" aria-label="${esc(i.nome)}"><span class="tag">${esc(i.tipoOrig)}</span><span class="selo">Pronto pra morar</span><span class="cod">Cód. ${esc(i.c)}</span></a>
-      <div class="card-corpo">${botaoVit(i)}<h3><a href="#/pronto/${i.c}">${esc(i.nome)}</a></h3><p class="bairro">${esc(i.bairro)} · ${esc(i.cidade)}</p>
+      <div class="card-corpo">${botaoVit(i)}${botaoLike(i)}<h3><a href="#/pronto/${i.c}">${esc(i.nome)}</a></h3><p class="bairro">${esc(i.bairro)} · ${esc(i.cidade)}</p>
       <p class="specs">${[i.area[0]?String(i.area[0]).replace(".",",")+" m²":"", i.suites?i.suites+(i.suites>1?" suítes":" suíte"):"", i.vagas?i.vagas+(i.vagas>1?" vagas":" vaga"):""].filter(Boolean).join(" · ")||"&nbsp;"}</p>
       <p class="preco"><b>${reaisP(i.preco)}</b></p><a class="btn btn-azul" target="_blank" rel="noopener" href="${zap(msg)}">Falar no WhatsApp</a></div></article>`;
   }
   const msg = `Olá, Jackson! Vi o ${i.nome} (${i.bairro}) no seu site e quero saber mais.`;
   return `<article class="card">
     <a class="capa" href="#/imovel/${i.id}" style="${fundo(i,n)}" aria-label="${esc(i.nome)}">${i.foto?"":PREDIO}<span class="tag">${esc(i.tipo)}</span>${i.regiao?`<span class="zona">${i.regiao==="Votorantim"?"Votorantim":"Zona "+i.regiao}</span>`:""}${i.entrega==="pronto"?`<span class="selo">Pronto pra morar</span>`:i.destaque?`<span class="selo dest">Destaque</span>`:""}</a>
-    <div class="card-corpo">${botaoVit(i)}
+    <div class="card-corpo">${botaoVit(i)}${botaoLike(i)}
       <h3><a href="#/imovel/${i.id}">${esc(i.nome)}</a></h3>
       <p class="bairro">${esc(i.bairro)}</p>
       <p class="specs">${dormTxt(i.dorm)} · ${faixa(i.area," m²")} · Entrega: ${entregaTxt(i.entrega)}</p>
@@ -880,6 +1041,7 @@ function secaoBusca(){
     </div>
     <div class="botoes-filtro"><button type="button" id="b-mais">+ Mais filtros</button><button type="button" id="b-limpar">Limpar filtros</button></div>
     </div>
+    <div class="fc-linha"><button type="button" class="fc-abrir" id="fc-abrir">☰ Filtro completo</button></div>
     <div class="barra-res"><p class="contagem" id="contagem"></p>
       <label class="ordem">Ordenar<select id="f-ordem"><option value="">Mais relevantes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="entrega">Entrega mais próxima</option></select></label>
       <div class="linha-modos"><div class="modos"><button type="button" id="m-lista" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Lista</button><button type="button" id="m-mapa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Ver no mapa</button></div>
@@ -905,7 +1067,7 @@ function ligarBusca(){
   const filtrar = window.__refiltrar = () => {
     const cd=filtroCond, e=v("f-entrega"), d=+v("f-dorm"), vmin=+v("f-vmin"), vmax=+v("f-vmax"), amin=+v("f-amin"), amax=+v("f-amax");
     const base = IMOVEIS.filter(i =>
-      (!filtroTipo || i.tipo===filtroTipo) && (!cd || (cd==="sim")===emCond(i)) &&
+      (!filtroTipo || i.tipo===filtroTipo) && (!cd || (cd==="sim")===emCond(i)) && fcPassa(i, FILTRO_C) &&
       (!e || (e==="pronto" ? pronto(i.entrega) : (i.entrega && i.entrega.slice(0,4)<=e))) &&
       (i.dorm.length?Math.max(...i.dorm):0)>=d && (!vmin || (i.preco && i.preco>=vmin)) && (!vmax || (i.preco && i.preco<=vmax)) &&
       i.area[1]>=amin && (!amax || i.area[0]<=amax));
@@ -918,6 +1080,7 @@ function ligarBusca(){
     BASE_ATUAL = base; ZONA_ATUAL = filtroZona;
     LISTA_ATUAL = lista; if(MODO==="mapa") desenharMapa();
     const ct = {}; base.forEach(i=>{ ct[i.regiao]=(ct[i.regiao]||0)+1; });
+    { const fb=$("#fc-abrir"), q=fcQtd(FILTRO_C); fb.innerHTML = `☰ Filtro completo${q?` <b>${q}</b>`:""}`; fb.classList.toggle("on", !!q); }
     const ll = $("#lista-leg"), ativa = VIT.on ? VIT.lista.find(v=>v.id===VIT.ativa) : null;
     const daZona = z => base.filter(i=>!z || i.regiao===z).map(i=>i.id);
     const ligado = z => { if(!ativa) return false; const ids=daZona(z); return ids.length>0 && ids.every(x=>ativa.ids.includes(x)); };
@@ -991,7 +1154,8 @@ function ligarBusca(){
   $("#m-vmax").onchange=()=>{ const x=+$("#m-vmax").value; let k=ult; if(x){ k=FV.findIndex(v=>v>=x); if(k<0) k=ult; } fb.value=Math.max(k,+fa.value); fvPinta(); pagina=1; filtrar(); };
   fvPinta();
   $("#b-mais").onclick=()=>{const f=$("#filtros");f.classList.toggle("aberto");$("#b-mais").textContent=f.classList.contains("aberto")?"− Menos filtros":"+ Mais filtros";};
-  $("#b-limpar").onclick=()=>{document.querySelectorAll("#filtros select, #m-vmax").forEach(s=>s.selectedIndex=0); window.__fvReset && window.__fvReset();filtroZona="";filtroTipo="";filtroCond="";
+  $("#fc-abrir").onclick=()=>abrirFiltro(IMOVEIS, FILTRO_C, F=>{ FILTRO_C = fcQtd(F) ? F : null; pagina=1; filtrar(); const g=$("#contagem"); if(g) g.scrollIntoView({behavior:"smooth",block:"center"}); });
+  $("#b-limpar").onclick=()=>{ FILTRO_C=null;document.querySelectorAll("#filtros select, #m-vmax").forEach(s=>s.selectedIndex=0); window.__fvReset && window.__fvReset();filtroZona="";filtroTipo="";filtroCond="";
     $("#b-cond").setAttribute("aria-pressed","false"); ["p-zona","p-tipo"].forEach(id=>document.querySelectorAll(`#${id} button`).forEach((x,k)=>x.setAttribute("aria-pressed",k===0)));pagina=1;filtrar();};
   filtrar();
 }
@@ -1260,7 +1424,10 @@ function rota(){
   const volta = sessionStorage.getItem("vit_volta"), det = p==="imovel"||p==="pronto";
   document.body.classList.toggle("vit", !!volta && det);
   if(volta && det){ const v=document.createElement("a"); v.className="vit-volta"; v.href=volta; v.textContent="← Voltar à seleção"; app.prepend(v); }
-  else if(p!=="vitrines") sessionStorage.removeItem("vit_volta");
+  else if(p!=="vitrines"){ sessionStorage.removeItem("vit_volta"); sessionStorage.removeItem("vit_like"); }
+  if(volta && det){ try{ const l=JSON.parse(sessionStorage.getItem("vit_like")||"null"); if(l){ LIKE.chave=l.chave; LIKE.nome=l.nome; likeLer(); } }catch(e){} }
+  else if(p!=="v"){ LIKE.chave=""; }
+  likeBarra();
   ligarForm(); preencherGlobais(); vitBarra();
   document.querySelectorAll(".menu a").forEach(a=>a.classList.toggle("ativo", a.dataset.p===p));
   $("#menu").classList.remove("aberto");
