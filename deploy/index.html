@@ -188,6 +188,7 @@ body.fc-aberto .mapa-box{visibility:hidden}
 .barra-res{flex-wrap:wrap}
 .modos button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .card{position:relative}
+.gem-bt{display:inline-block;margin:0 0 8px;font:inherit;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;border:1.5px solid #c9cfdb;background:#fff;color:#334;cursor:pointer}.gem-bt[aria-pressed="true"]{background:#16a34a;border-color:#16a34a;color:#fff}
 .vit-add{position:absolute;z-index:3;top:10px;right:10px;font:inherit;font-size:13px;font-weight:700;border:2px solid #fff;background:#f59e0b;color:#1f1300;padding:7px 12px;border-radius:999px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .vit-add[aria-pressed=true]{background:#16a34a;color:#fff}
 #vit-barra{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;background:#f59e0b;color:#1f1300;font-weight:700;padding:13px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap;font-size:15px}
@@ -692,6 +693,8 @@ const fcZonas = i => { const z=[], r=i.regiao||""; if(r==="Central") z.push("Cen
   if(/industrial/i.test((i.bairro||"")+" "+(i.emp||""))) z.push("Zona Industrial"); return z; };
 const fcCond = i => (i.mh ? (i.emp||"") : (i.nome||"")).trim();
 let GEM = {}; fetch("/gem.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(g=>{ GEM=g||{}; }).catch(()=>{});
+let GEM_V = null; let GEM_M = (()=>{ try{ return JSON.parse(localStorage.getItem("gem_m")||"{}")||{}; }catch(e){ return {}; } })();
+const gemDe = i => GEM_V ? (GEM_V[i.id]?1:0) : (i.id in GEM_M ? GEM_M[i.id] : (GEM[i.id]===1?1:0));
 const fcCasa = i => /^Casa/.test(fcCat(i)) || /sobrado/i.test(i.tipo||"");
 const fcVazio = () => ({zonas:[], tipos:[], cidade:"", bairro:"", cond:"", bairros:[], gem:0, quartos:0, suites:0, vagas:0, amin:"", amax:"", vmin:"", vmax:""});
 const fcNorm = t => (t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
@@ -702,7 +705,7 @@ function fcPassa(i, F){
   if(F.cidade && fcNorm(i.cidade||"Sorocaba")!==fcNorm(F.cidade)) return false;
   if(F.bairro && fcNorm(i.bairro)!==fcNorm(F.bairro)) return false;
   if(F.cond && fcNorm(fcCond(i))!==fcNorm(F.cond)) return false;
-  if(F.gem){ if(!fcCasa(i)) return false; const g=GEM[i.id]===1; if(F.gem===1 ? !g : g) return false; }
+  if(F.gem){ if(!fcCasa(i)) return false; const g=gemDe(i)===1; if(F.gem===1 ? !g : g) return false; }
   if(F.quartos){ const d=fcDorm(i); if(F.quartos===4 ? !(d.length && Math.max(...d)>=4) : !d.includes(F.quartos)) return false; }
   if(F.suites && fcSuites(i) < F.suites) return false;
   if(F.vagas && fcVagas(i) < F.vagas) return false;
@@ -810,7 +813,8 @@ const vitDec = t => { const s=atob(t.replace(/-/g,"+").replace(/_/g,"/")), by=[.
   let q=vi(); const mapa={}; IMOVEIS.forEach(x=>{ if(!/^mh-/.test(x.id)) mapa[vitH(x.id)]=x.id; });
   while(q--){ const h=by[i]<<16|by[i+1]<<8|by[i+2]; i+=3; if(mapa[h]) out.push(mapa[h]); }
   return out; };
-const vitLinkLongo = v => `${location.origin}/v/#/c/${encodeURIComponent((v.nome||"cliente").trim().split(/\s+/)[0])}/${vitEnc(v.ids)}`;
+const vitGem = v => vitEnc(v.ids.filter(id=>{ const i=IMOVEIS.find(x=>x.id===id); return i && fcCasa(i) && gemDe(i)===1; }));
+const vitLinkLongo = v => `${location.origin}/v/#/c/${encodeURIComponent((v.nome||"cliente").trim().split(/\s+/)[0])}/${vitEnc(v.ids)}/${vitGem(v)}`;
 const vitLink = v => (v.curto && v.curto.sig===curtoSig(v)) ? `${location.origin}/v/${v.curto.cod}` : vitLinkLongo(v);
 const vitMsg = v => { const n=v.ids.length, p=(v.nome||"").trim().split(/\s+/)[0];
   return `Oi, ${p}! Tudo bem? 😊\n\nMuito obrigado pela confiança em me deixar te ajudar nessa escolha tão importante. Encontrar o lar certo muda a vida da gente, e eu quero estar do seu lado em cada passo. 🏡\n\nSeparei com carinho ${n===1?"um imóvel que combina":n+" imóveis que combinam"} com o que você me contou. É só tocar no link, olhar com calma as fotos, os valores e a localização no mapa.\n\nGostou de algum? Me responde aqui com o código do imóvel que eu já organizo a visita pra você. 🔑\n\n👉 ${vitLink(v)}\n\nJackson Pires\nCorretor de imóveis · CRECI-SP 323400`; };
@@ -819,6 +823,8 @@ const achar = id => IMOVEIS.find(x=>x.id===id);
 const precoTxt = i => i.preco ? (i.mh ? reaisP(i.preco) : "a partir de "+mil(i.preco)) : "Consulte";
 const naVitrine = id => VIT.lista.some(v=>v.ids.includes(id));
 const botaoVit = i => VIT.on && !document.body.classList.contains("vit") ? `<button type="button" class="vit-add" data-vid="${esc(i.id)}" aria-pressed="${naVitrine(i.id)}" aria-label="Adicionar à vitrine">${naVitrine(i.id)?"✓":"+"}</button>` : "";
+const botaoGem = i => VIT.on && !document.body.classList.contains("vit") && fcCasa(i) ? `<button type="button" class="gem-bt" data-gem="${esc(i.id)}" aria-pressed="${gemDe(i)===1}">${gemDe(i)===1?"✓ Geminada":"Geminada?"}</button>` : "";
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-gem]"); if(!b) return; e.preventDefault(); e.stopPropagation(); const id=b.dataset.gem, i=IMOVEIS.find(x=>x.id===id); if(!i) return; GEM_M[id]=gemDe(i)===1?0:1; try{ localStorage.setItem("gem_m",JSON.stringify(GEM_M)); }catch(er){} document.querySelectorAll(`[data-gem="${id}"]`).forEach(x=>{ const on=GEM_M[id]===1; x.setAttribute("aria-pressed",on); x.textContent=on?"✓ Geminada":"Geminada?"; }); if(typeof vitCurtos==="function") vitCurtos(); vitAviso(GEM_M[id]?"Marcada como geminada":"Marcada como não geminada"); }, true);
 const atualizaBotoes = () => document.querySelectorAll(".vit-add").forEach(x=>{ const on=naVitrine(x.dataset.vid); x.setAttribute("aria-pressed",on); x.textContent=on?"✓":"+"; });
 function vitBarra(){
   let b = document.getElementById("vit-barra");
@@ -831,7 +837,7 @@ function vitAviso(t){ let a=document.getElementById("vit-aviso"); if(!a){ a=docu
 /* link curto: banco do Firebase, apaga após 72h sem uso */
 const FSV = "https://firestore.googleapis.com/v1/projects/fernandabrandao-ab276/databases/(default)/documents/v";
 const curtoExp = () => new Date(Date.now()+72*3600e3).toISOString();
-const curtoSig = v => (v.nome||"cliente").trim().split(/\s+/)[0].slice(0,40)+"|"+vitEnc(v.ids);
+const curtoSig = v => (v.nome||"cliente").trim().split(/\s+/)[0].slice(0,40)+"|"+vitEnc(v.ids)+"/"+vitGem(v);
 async function curtoLer(cod){ try{ const r=await fetch(`${FSV}/${cod}`,{cache:"no-store"}); if(!r.ok) return null; const f=(await r.json()).fields||{};
   if(!(Date.parse((f.exp||{}).timestampValue||0)>Date.now())){ fetch(`${FSV}/${cod}`,{method:"DELETE"}).catch(()=>{}); return null; }
   return {n:(f.n||{}).stringValue||"", c:(f.c||{}).stringValue||""}; }catch(e){ return null; } }
@@ -1050,14 +1056,14 @@ function cardImovel(i, n){
   if(i.mh){
     const msg = `Olá, Jackson! Vi no seu site o imóvel cód. ${i.c} (${i.tipoOrig} em ${i.bairro}) e quero saber mais.`;
     return `<article class="card pr"><a class="capa" href="#/pronto/${i.c}" style="background-image:url('${esc(i.foto)}')" aria-label="${esc(i.nome)}"><span class="tag">${esc(i.tipoOrig)}</span><span class="selo">Pronto pra morar</span><span class="cod">Cód. ${esc(i.c)}</span></a>
-      <div class="card-corpo">${botaoVit(i)}${botaoLike(i)}<h3><a href="#/pronto/${i.c}">${esc(i.nome)}</a></h3><p class="bairro">${esc(i.bairro)} · ${esc(i.cidade)}</p>
+      <div class="card-corpo">${botaoVit(i)}${botaoLike(i)}${botaoGem(i)}<h3><a href="#/pronto/${i.c}">${esc(i.nome)}</a></h3><p class="bairro">${esc(i.bairro)} · ${esc(i.cidade)}</p>
       <p class="specs">${[i.area[0]?String(i.area[0]).replace(".",",")+" m²":"", i.suites?i.suites+(i.suites>1?" suítes":" suíte"):"", i.vagas?i.vagas+(i.vagas>1?" vagas":" vaga"):""].filter(Boolean).join(" · ")||"&nbsp;"}</p>
       <p class="preco"><b>${reaisP(i.preco)}</b></p><a class="btn btn-azul" target="_blank" rel="noopener" href="${zap(msg)}">Falar no WhatsApp</a></div></article>`;
   }
   const msg = `Olá, Jackson! Vi o ${i.nome} (${i.bairro}) no seu site e quero saber mais.`;
   return `<article class="card">
     <a class="capa" href="#/imovel/${i.id}" style="${fundo(i,n)}" aria-label="${esc(i.nome)}">${i.foto?"":PREDIO}<span class="tag">${esc(i.tipo)}</span>${i.regiao?`<span class="zona">${i.regiao==="Votorantim"?"Votorantim":"Zona "+i.regiao}</span>`:""}${i.entrega==="pronto"?`<span class="selo">Pronto pra morar</span>`:i.destaque?`<span class="selo dest">Destaque</span>`:""}</a>
-    <div class="card-corpo">${botaoVit(i)}${botaoLike(i)}
+    <div class="card-corpo">${botaoVit(i)}${botaoLike(i)}${botaoGem(i)}
       <h3><a href="#/imovel/${i.id}">${esc(i.nome)}</a></h3>
       <p class="bairro">${esc(i.bairro)}</p>
       <p class="specs">${dormTxt(i.dorm)} · ${faixa(i.area," m²")} · Entrega: ${entregaTxt(i.entrega)}</p>
@@ -1508,6 +1514,7 @@ function rota(){
   { const m=/^\/v\/([a-z0-9]{6})\/?$/.exec(location.pathname); if(m && !location.hash){ document.body.classList.add("vit"); abrirCurto(m[1]); return; } }
   const h = location.hash.replace(/^#\/?/,"");
   const [p, arg] = h.split("/");
+  if(p!=="c" && !sessionStorage.getItem("vit_volta")) GEM_V=null;
   const app = $("#app");
   document.title = "Jackson Pires | Corretor de Imóveis em Sorocaba";
   let alvo = null;
@@ -1518,7 +1525,7 @@ function rota(){
   else if(p==="imovel"){ app.innerHTML = PAGINAS.imovel(arg); ligarPlanta(arg); }
   else if(p==="prontos"){ location.replace("#/imoveis"); return; }
   else if(p==="vitrines"){ document.body.classList.remove("vit"); sessionStorage.removeItem("vit_volta"); VIT.on=true; vitSalvar(); if(arg){ paginaVitrine(arg); } else { app.innerHTML = paginaVitrines(); ligarVitrines(); } }
-  else if(p==="c"){ const partes=h.split("/"); let nm=partes[1]||""; try{ nm=decodeURIComponent(nm); }catch(e){} let ids=[]; try{ ids=vitDec(partes[2]||""); }catch(e){} mostrarVitrine(nm, ids.map(vitCod).join(".")); scrollTo(0,0); return; }
+  else if(p==="c"){ const partes=h.split("/"); let nm=partes[1]||""; try{ nm=decodeURIComponent(nm); }catch(e){} let ids=[]; try{ ids=vitDec(partes[2]||""); }catch(e){} GEM_V=null; if(partes[3]){ try{ GEM_V={}; vitDec(partes[3]).forEach(x=>GEM_V[x]=1); }catch(e){ GEM_V=null; } } mostrarVitrine(nm, ids.map(vitCod).join(".")); scrollTo(0,0); return; }
   else if(p==="v"){ const partes=h.split("/"); let nm=partes[1]||""; try{ nm=decodeURIComponent(nm); }catch(e){} mostrarVitrine(nm, partes.slice(2).join("/")); scrollTo(0,0); return; }
   else if(p==="pronto"){ app.innerHTML = `<div class="wrap" id="pronto-det">${espera("Carregando...","")}</div>`; mostrarPronto(arg); }
   else if(PAGINAS[p] && p!=="inicio" && p!=="imovel"){ app.innerHTML = PAGINAS[p](); }
