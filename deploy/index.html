@@ -1244,14 +1244,14 @@ async function desenharMapa(){
   const pts = LISTA_ATUAL.filter(i=>i.lat && i.lng);
   const pinPreco = i => L.divIcon({className:"",html:`<div class="pin" style="--pc:${corZona(i.regiao)}"><span>${i.preco ? mil(i.preco) : "Consulte"}</span></div>`,iconSize:[0,0]});
   const pinPonto = i => L.divIcon({className:"",html:`<div class="ponto" style="--pc:${corZona(i.regiao)}"></div>`,iconSize:[16,16],iconAnchor:[8,8]});
-  const usaPonto = () => semGrupo && pts.length > 40 && MAPA.getZoom() < 15;
+  const usaPonto = () => false;
   const marcas = [];
   if(MAPA.__trocaPin) MAPA.off("zoomend", MAPA.__trocaPin);
   MAPA.__trocaPin = semGrupo ? () => { const p=usaPonto(); marcas.forEach(([mk,i])=>{ if(mk.__ponto!==p){ mk.setIcon(p?pinPonto(i):pinPreco(i)); mk.__ponto=p; } }); } : null;
   if(MAPA.__trocaPin) MAPA.on("zoomend", MAPA.__trocaPin);
   pts.forEach(i=>{
-    const mk = L.marker([i.lat,i.lng],{icon: semGrupo && pts.length>40 ? pinPonto(i) : pinPreco(i),title:i.nome+" · "+(i.preco?mil(i.preco):""),riseOnHover:true,zona:i.regiao});
-    mk.__ponto = semGrupo && pts.length>40; marcas.push([mk,i]);
+    const mk = L.marker([i.lat,i.lng],{icon: pinPreco(i),title:i.nome+" · "+(i.preco?mil(i.preco):""),riseOnHover:true,zona:i.regiao});
+    mk.__ponto = false; marcas.push([mk,i]);
     const msg = i.mh ? `Olá, Jackson! Vi no mapa do seu site o imóvel cód. ${i.c} (${i.nome}, ${i.bairro}) e quero saber mais.` : `Olá, Jackson! Vi o ${i.nome} (${i.bairro}) no mapa do seu site e quero saber mais.`;
     mk.bindPopup(`<div class="pop">${i.foto?`<img src="${esc(i.foto)}" alt="${esc(i.nome)}" loading="lazy">`:""}<div><h4>${esc(i.nome)}</h4><p>${esc(i.bairro)}${i.dorm.length?" · "+dormTxt(i.dorm):""}${i.area[0]?" · "+(i.mh?i.area[0]+" m²":faixa(i.area," m²")):""}</p><p class="pp">${i.mh?(i.preco?reaisP(i.preco):"Consulte"):i.preco?"A partir de "+mil(i.preco):"Consulte o valor"}</p>${i.mh?'<p style="font-size:12px;color:#777">Localização aproximada do bairro</p>':""}<div class="bts"><a class="l" href="${i.mh?"#/pronto/"+i.c:"#/imovel/"+i.id}">Ver detalhes</a><a class="z" target="_blank" rel="noopener" href="${zap(msg)}">WhatsApp</a></div></div></div>`,{maxWidth:260,minWidth:260,offset:[0,-36],autoPanPadding:[30,30]});
     CAMADA.addLayer(mk);
@@ -1265,7 +1265,6 @@ async function desenharMapa(){
   const leg = $("#mapa-leg"), ativo = leg.querySelector("button[aria-pressed=true]"); if(ativo) leg.scrollLeft = ativo.offsetLeft - leg.clientWidth/2 + ativo.offsetWidth/2;
   $("#mapa-chip").textContent = pts.length ? pts.length + (pts.length===1?" imóvel no mapa":" imóveis no mapa") : "Nenhum imóvel com esses filtros";
   setTimeout(()=>{ MAPA.invalidateSize(); if(pts.length) MAPA.fitBounds(L.latLngBounds(pts.map(i=>[i.lat,i.lng])),{padding:[60,60],maxZoom:15}); if(MAPA.__trocaPin) MAPA.__trocaPin(); },60);
-  if(semGrupo && pts.length>40) $("#mapa-chip").textContent += " · dê zoom para ver os preços";
 }
 
 /* ---------- páginas ---------- */
