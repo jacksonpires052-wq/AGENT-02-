@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /v/{id} {
+      allow get: if true;
+      allow list, delete: if false;
+      allow create: if id.matches('^[a-z0-9]{6}$')
+        && request.resource.data.keys().hasOnly(['n', 'c', 'exp'])
+        && request.resource.data.n is string && request.resource.data.n.size() <= 40
+        && request.resource.data.c is string && request.resource.data.c.size() <= 6000
+        && request.resource.data.exp is timestamp
+        && request.resource.data.exp <= request.time + duration.value(73, 'h');
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['exp'])
+        && request.resource.data.exp is timestamp
+        && request.resource.data.exp <= request.time + duration.value(73, 'h');
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
