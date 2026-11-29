@@ -684,14 +684,16 @@ const fcDorm = i => i.dorm || [];
 const FC_ZONAS = ["Zona Norte","Zona Sul","Zona Leste","Zona Oeste","Centro","Zona Industrial","Votorantim"];
 const fcZonas = i => { const z=[], r=i.regiao||""; if(r==="Central") z.push("Centro"); else if(r==="Votorantim") z.push("Votorantim"); else if(r) z.push("Zona "+r);
   if(/industrial/i.test((i.bairro||"")+" "+(i.emp||""))) z.push("Zona Industrial"); return z; };
-const fcVazio = () => ({zonas:[], tipos:[], cidade:"", bairros:[], quartos:0, suites:0, vagas:0, amin:"", amax:"", vmin:"", vmax:""});
+const fcCond = i => (i.mh ? (i.emp||"") : (i.nome||"")).trim();
+const fcVazio = () => ({zonas:[], tipos:[], cidade:"", bairro:"", cond:"", bairros:[], quartos:0, suites:0, vagas:0, amin:"", amax:"", vmin:"", vmax:""});
 const fcNorm = t => (t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
 function fcPassa(i, F){
   if(!F) return true;
   if(F.zonas && F.zonas.length && !fcZonas(i).some(z=>F.zonas.includes(z))) return false;
   if(F.tipos.length && !F.tipos.includes(fcCat(i))) return false;
   if(F.cidade && fcNorm(i.cidade||"Sorocaba")!==fcNorm(F.cidade)) return false;
-  if(F.bairros.length){ const b=fcNorm(i.bairro), e=fcNorm(i.emp||""); if(!F.bairros.some(x=>{ const n=fcNorm(x); return n===b || (e && n===e); })) return false; }
+  if(F.bairro && fcNorm(i.bairro)!==fcNorm(F.bairro)) return false;
+  if(F.cond && fcNorm(fcCond(i))!==fcNorm(F.cond)) return false;
   if(F.quartos){ const d=fcDorm(i); if(F.quartos===4 ? !(d.length && Math.max(...d)>=4) : !d.includes(F.quartos)) return false; }
   if(F.suites && fcSuites(i) < F.suites) return false;
   if(F.vagas && fcVagas(i) < F.vagas) return false;
@@ -702,7 +704,7 @@ function fcPassa(i, F){
   if(F.vmax && (i.preco||0) > +F.vmax) return false;
   return true;
 }
-const fcQtd = F => !F ? 0 : (F.zonas&&F.zonas.length?1:0)+(F.tipos.length?1:0)+(F.cidade?1:0)+(F.bairros.length?1:0)+(F.quartos?1:0)+(F.suites?1:0)+(F.vagas?1:0)+((F.amin||F.amax)?1:0)+((F.vmin||F.vmax)?1:0);
+const fcQtd = F => !F ? 0 : (F.zonas&&F.zonas.length?1:0)+(F.tipos.length?1:0)+(F.cidade?1:0)+(F.bairro?1:0)+(F.cond?1:0)+(F.quartos?1:0)+(F.suites?1:0)+(F.vagas?1:0)+((F.amin||F.amax)?1:0)+((F.vmin||F.vmax)?1:0);
 /* abre o painel: base = imóveis para contar e montar listas; F = estado atual; opc.valor mostra a parte de valor */
 function fcLigaValor(m, F, mudou){
   const fa=m.querySelector("#fcv-a"), fb=m.querySelector("#fcv-b"), ult=FV.length-1, ti=m.querySelector("#fcv-min"), tx=m.querySelector("#fcv-max");
@@ -734,17 +736,18 @@ function abrirFiltro(base, F0, aoFiltrar, opc={}){
   const grupo = (tit, lista) => { const l=lista.filter(t=>tiposTem.has(t)); return l.length ? `<p class="fc-sub">${tit}</p><div class="fc-chips">${l.map(t=>`<button type="button" data-tipo="${esc(t)}" aria-pressed="${F.tipos.includes(t)}">${esc(t)}</button>`).join("")}</div>` : ""; };
   const linha = (tit, k, ops) => `<p class="fc-tit">${tit}</p><div class="fc-seg">${ops.map(([v,t])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${F[k]===v}">${t}</button>`).join("")}</div>`;
   const desenha = () => {
-    const bl = nomesBairro().filter(n=>!F.bairros.includes(n) && (!busca || fcNorm(n).includes(fcNorm(busca)))).slice(0,40);
+    const naCid = base.filter(i=>!F.cidade || fcNorm(i.cidade||"Sorocaba")===fcNorm(F.cidade));
+    const uniq = arr => { const m2=new Map(); arr.forEach(n=>{ if(n && n.trim()){ const k=fcNorm(n); if(!m2.has(k)) m2.set(k,n.trim()); } }); return [...m2.values()].sort((a,b)=>a.localeCompare(b,"pt")); };
+    const listaB = uniq(naCid.map(i=>i.bairro));
+    const listaC = uniq(naCid.filter(i=>!F.bairro || fcNorm(i.bairro)===fcNorm(F.bairro)).map(fcCond));
     m.innerHTML = `<div class="fc-caixa" role="dialog" aria-label="Filtrar imóveis">
       <div class="fc-topo"><b>Filtrar imóveis</b><button type="button" class="fc-x" aria-label="Fechar">×</button></div>
       <div class="fc-corpo">
         ${opc.zona?(()=>{ const tem=new Set(base.flatMap(fcZonas)); const l=FC_ZONAS.filter(z=>tem.has(z)); return l.length?`<p class="fc-tit">Zona</p><div class="fc-chips">${l.map(z=>`<button type="button" data-zona="${esc(z)}" aria-pressed="${F.zonas.includes(z)}">${esc(z)}</button>`).join("")}</div>`:""; })():""}
         <p class="fc-tit">Tipo do imóvel</p>${grupo("Residenciais", FC_RES)}${grupo("Comerciais", FC_COM)}
         <p class="fc-tit">Cidade</p><select class="fc-sel" id="fc-cid"><option value="">Todas as cidades</option>${cidades.map(c=>`<option${F.cidade===c?" selected":""}>${esc(c)}</option>`).join("")}</select>
-        <p class="fc-tit">Bairro ou condomínio</p>
-        <div class="fc-busca"><input id="fc-q" placeholder="Digite o bairro ou condomínio" value="${esc(busca)}" autocomplete="off"></div>
-        ${F.bairros.length?`<div class="fc-esc">${F.bairros.map(b=>`<button type="button" data-tira="${esc(b)}">${esc(b)} ×</button>`).join("")}</div>`:""}
-        <div class="fc-lista">${bl.map(n=>`<button type="button" data-bairro="${esc(n)}">${esc(n)}</button>`).join("") || `<p class="fc-nada">Nenhum bairro encontrado.</p>`}</div>
+        <p class="fc-tit">Bairro</p><select class="fc-sel" id="fc-bai"><option value="">Todos os bairros</option>${listaB.map(b=>`<option${fcNorm(F.bairro)===fcNorm(b)?" selected":""}>${esc(b)}</option>`).join("")}</select>
+        <p class="fc-tit">Condomínio</p><select class="fc-sel" id="fc-con"><option value="">Todos os condomínios</option>${listaC.map(c=>`<option${fcNorm(F.cond)===fcNorm(c)?" selected":""}>${esc(c)}</option>`).join("")}</select>
         ${linha("Quartos","quartos",[[1,"1"],[2,"2"],[3,"3"],[4,"4+"]])}
         ${linha("Suítes","suites",[[1,"1+"],[2,"2+"],[3,"3+"],[4,"4+"]])}
         ${linha("Vagas","vagas",[[1,"1+"],[2,"2+"],[3,"3+"],[4,"4+"]])}
@@ -759,10 +762,10 @@ function abrirFiltro(base, F0, aoFiltrar, opc={}){
     m.querySelectorAll("[data-zona]").forEach(b=>b.onclick=()=>{ const z=b.dataset.zona; F.zonas = F.zonas.includes(z) ? F.zonas.filter(x=>x!==z) : [...F.zonas,z]; const y=m.querySelector(".fc-corpo").scrollTop; desenha(); m.querySelector(".fc-corpo").scrollTop=y; });
     m.querySelectorAll("[data-tipo]").forEach(b=>b.onclick=()=>{ const t=b.dataset.tipo; F.tipos = F.tipos.includes(t) ? F.tipos.filter(x=>x!==t) : [...F.tipos,t]; desenha(); });
     m.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ const k=b.dataset.k, v=+b.dataset.v; F[k] = F[k]===v ? 0 : v; desenha(); });
-    m.querySelector("#fc-cid").onchange = e => { F.cidade = e.target.value; F.bairros=[]; desenha(); };
-    const q = m.querySelector("#fc-q"); q.oninput = () => { busca=q.value; const p=q.selectionStart; const y=m.querySelector(".fc-corpo").scrollTop; desenha(); const n=m.querySelector("#fc-q"); n.focus(); n.setSelectionRange(p,p); m.querySelector(".fc-corpo").scrollTop=y; };
-    m.querySelectorAll("[data-bairro]").forEach(b=>b.onclick=()=>{ F.bairros.push(b.dataset.bairro); busca=""; const y=m.querySelector(".fc-corpo").scrollTop; desenha(); m.querySelector(".fc-corpo").scrollTop=y; });
-    m.querySelectorAll("[data-tira]").forEach(b=>b.onclick=()=>{ F.bairros=F.bairros.filter(x=>x!==b.dataset.tira); const y=m.querySelector(".fc-corpo").scrollTop; desenha(); m.querySelector(".fc-corpo").scrollTop=y; });
+    const guarda = () => m.querySelector(".fc-corpo").scrollTop;
+    m.querySelector("#fc-cid").onchange = e => { F.cidade = e.target.value; F.bairro=""; F.cond=""; const y=guarda(); desenha(); m.querySelector(".fc-corpo").scrollTop=y; };
+    m.querySelector("#fc-bai").onchange = e => { F.bairro = e.target.value; F.cond=""; const y=guarda(); desenha(); m.querySelector(".fc-corpo").scrollTop=y; };
+    m.querySelector("#fc-con").onchange = e => { F.cond = e.target.value; const y=guarda(); desenha(); m.querySelector(".fc-corpo").scrollTop=y; };
     if(opc.valor) fcLigaValor(m, F, () => { const n=m.querySelector(".fc-ir b"); if(n) n.textContent=conta(); });
     ["amin","amax"].forEach(k=>{ const el=m.querySelector("#fc-"+k); if(el) el.onchange=()=>{ F[k]=el.value.replace(/\D/g,""); const y=m.querySelector(".fc-corpo").scrollTop; desenha(); m.querySelector(".fc-corpo").scrollTop=y; }; });
     m.querySelector(".fc-limpar").onclick = () => { Object.assign(F, fcVazio()); busca=""; desenha(); };
