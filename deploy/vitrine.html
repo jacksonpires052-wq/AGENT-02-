@@ -1235,7 +1235,7 @@ async function desenharMapa(){
     CAMADA = null;
   }
   if(CAMADA) MAPA.removeLayer(CAMADA);
-  const semGrupo = !!document.querySelector(".vit-modos");
+  const semGrupo = false;
   CAMADA = semGrupo ? L.featureGroup() : L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:50,spiderfyOnMaxZoom:true,
     iconCreateFunction:c=>{
       const ms=c.getAllChildMarkers(), n=ms.length, t=n<10?48:n<30?56:64, cont={};
