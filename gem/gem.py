@@ -10,11 +10,11 @@ def get(u, tent=3):
 def norm(t): return unicodedata.normalize('NFD', html.unescape(t or '').lower()).encode('ascii','ignore').decode()
 NAO = re.compile(r'\b(nao|sem ser|nunca)\s+(e\s+)?(ger?minad|geminhad)|\bisolad[ao]s?\b|\bindependente\b|sem parede (encostad|compartilhad|em comum)')
 SIM = re.compile(r'\bger?minad[ao]s?\b|\bgeminhad[ao]s?\b|parede (compartilhad|em comum)|meia parede')
+NEG = re.compile(r'\b(nao|sem ser|nunca)\s+(e\s+)?(ger?minad|geminhad)')
 def classe(t):
     t = norm(t)
-    if NAO.search(t): return 0
-    if SIM.search(t): return 1
-    return None
+    if not t: return None
+    return 1 if (SIM.search(t) and not NEG.search(t)) else 0
 def casa(t): return 'casa' in norm(t) or 'sobrado' in norm(t)
 out = {}; n = {'ae':0,'mh':0}
 # AE
@@ -50,8 +50,9 @@ def mh1(c):
     s = slug.get(c)
     if not s: return 'mh-'+c, ''
     h = get(f'https://mundohouse.com.br/imovel/{s}')
-    ds = re.findall(r'<meta[^>]+name="description"[^>]+content="([^"]*)"', h) + re.findall(r'"Descricao(?:Web)?":("(?:[^"\\]|\\.)*")', h)
-    txt = ' '.join(json.loads(d) if d.startswith('"') else d for d in ds)
+    u = h.replace('\\"', '"')
+    ds = re.findall(r'<meta[^>]+name="description"[^>]+content="([^"]*)"', h) + re.findall(r'"Descricao(?:Web)?":"(.*?)","', u) + re.findall(r'"(?:Caracteristicas|InfraEstrutura)":(\{.*?\})', u)
+    txt = ' '.join(ds)
     return 'mh-'+c, txt
 with cf.ThreadPoolExecutor(12) as ex:
     for k,(cod,d) in enumerate(ex.map(mh1, sorted(cods))):
