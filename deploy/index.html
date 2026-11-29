@@ -793,7 +793,20 @@ VIT.ativa = LS.get("vit_ativa","");
 const vitSalvar = () => { LS.set("vit_on",VIT.on); LS.set("vit_lista",VIT.lista); LS.set("vit_ativa",VIT.ativa||""); vitBarra(); };
 const vitCod = id => { let m=/^mh-AE(\d+)$/.exec(id); if(m) return "2"+(+m[1]).toString(36); m=/^mh-(\d+)$/.exec(id); if(m) return "1"+(+m[1]).toString(36); return encodeURIComponent(id); };
 const vitDecod = t => { try{ t=decodeURIComponent(t); }catch(e){} if(/^1[0-9a-z]+$/.test(t)) return "mh-"+parseInt(t.slice(1),36); if(/^2[0-9a-z]+$/.test(t)) return "mh-AE"+parseInt(t.slice(1),36); return t; };
-const vitLink = v => `${location.origin}/v/#/v/${encodeURIComponent((v.nome||"cliente").trim())}/${v.ids.map(vitCod).join(".")}`;
+const vitH = s => { let h=0x811c9dc5; for(let k=0;k<s.length;k++){ h^=s.charCodeAt(k); h=Math.imul(h,0x01000193)>>>0; } return h&0xffffff; };
+const vitEnc = ids => { const A=[],B=[],C=[];
+  ids.forEach(id=>{ let m=/^mh-AE(\d+)$/.exec(id); if(m) return B.push(+m[1]); m=/^mh-(\d+)$/.exec(id); if(m) return A.push(+m[1]); C.push(vitH(id)); });
+  const by=[], vi=n=>{ do{ let b=n&127; n=Math.floor(n/128); by.push(n?b|128:b); }while(n); };
+  [A,B].forEach(L=>{ L.sort((a,b)=>a-b); vi(L.length); let p=0; L.forEach(n=>{ vi(n-p); p=n; }); });
+  vi(C.length); C.forEach(h=>by.push(h>>16&255,h>>8&255,h&255));
+  return btoa(String.fromCharCode(...by)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
+const vitDec = t => { const s=atob(t.replace(/-/g,"+").replace(/_/g,"/")), by=[...s].map(c=>c.charCodeAt(0)); let i=0;
+  const vi=()=>{ let n=0,m=1,b; do{ b=by[i++]; n+=(b&127)*m; m*=128; }while(b&128); return n; }, out=[];
+  ["mh-","mh-AE"].forEach(pre=>{ let q=vi(),p=0; while(q--){ p+=vi(); out.push(pre+p); } });
+  let q=vi(); const mapa={}; IMOVEIS.forEach(x=>{ if(!/^mh-/.test(x.id)) mapa[vitH(x.id)]=x.id; });
+  while(q--){ const h=by[i]<<16|by[i+1]<<8|by[i+2]; i+=3; if(mapa[h]) out.push(mapa[h]); }
+  return out; };
+const vitLink = v => `${location.origin}/v/#/c/${encodeURIComponent((v.nome||"cliente").trim().split(/\s+/)[0])}/${vitEnc(v.ids)}`;
 const vitMsg = v => { const n=v.ids.length, p=(v.nome||"").trim().split(/\s+/)[0];
   return `Oi, ${p}! Tudo bem? 😊\n\nMuito obrigado pela confiança em me deixar te ajudar nessa escolha tão importante. Encontrar o lar certo muda a vida da gente, e eu quero estar do seu lado em cada passo. 🏡\n\nSeparei com carinho ${n===1?"um imóvel que combina":n+" imóveis que combinam"} com o que você me contou. É só tocar no link, olhar com calma as fotos, os valores e a localização no mapa.\n\nGostou de algum? Me responde aqui com o código do imóvel que eu já organizo a visita pra você. 🔑\n\n👉 ${vitLink(v)}\n\nJackson Pires\nCorretor de imóveis · CRECI-SP 323400`; };
 const vitZap = v => `https://wa.me/?text=${encodeURIComponent(vitMsg(v))}`;
@@ -1472,6 +1485,7 @@ function rota(){
   else if(p==="imovel"){ app.innerHTML = PAGINAS.imovel(arg); ligarPlanta(arg); }
   else if(p==="prontos"){ location.replace("#/imoveis"); return; }
   else if(p==="vitrines"){ document.body.classList.remove("vit"); sessionStorage.removeItem("vit_volta"); VIT.on=true; vitSalvar(); if(arg){ paginaVitrine(arg); } else { app.innerHTML = paginaVitrines(); ligarVitrines(); } }
+  else if(p==="c"){ const partes=h.split("/"); let nm=partes[1]||""; try{ nm=decodeURIComponent(nm); }catch(e){} let ids=[]; try{ ids=vitDec(partes[2]||""); }catch(e){} mostrarVitrine(nm, ids.map(vitCod).join(".")); scrollTo(0,0); return; }
   else if(p==="v"){ const partes=h.split("/"); let nm=partes[1]||""; try{ nm=decodeURIComponent(nm); }catch(e){} mostrarVitrine(nm, partes.slice(2).join("/")); scrollTo(0,0); return; }
   else if(p==="pronto"){ app.innerHTML = `<div class="wrap" id="pronto-det">${espera("Carregando...","")}</div>`; mostrarPronto(arg); }
   else if(PAGINAS[p] && p!=="inicio" && p!=="imovel"){ app.innerHTML = PAGINAS[p](); }
@@ -1481,7 +1495,7 @@ function rota(){
   if(volta && det){ const v=document.createElement("a"); v.className="vit-volta"; v.href=volta; v.textContent="← Voltar à seleção"; app.prepend(v); }
   else if(p!=="vitrines"){ sessionStorage.removeItem("vit_volta"); sessionStorage.removeItem("vit_like"); }
   if(volta && det){ try{ const l=JSON.parse(sessionStorage.getItem("vit_like")||"null"); if(l){ LIKE.chave=l.chave; LIKE.nome=l.nome; likeLer(); } }catch(e){} }
-  else if(p!=="v"){ LIKE.chave=""; }
+  else if(p!=="v" && p!=="c"){ LIKE.chave=""; }
   likeBarra();
   ligarForm(); preencherGlobais(); vitBarra();
   document.querySelectorAll(".menu a").forEach(a=>a.classList.toggle("ativo", a.dataset.p===p));
