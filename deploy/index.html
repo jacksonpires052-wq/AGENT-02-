@@ -682,7 +682,7 @@ const fcVagas = i => i.mh ? (i.vagas||0) : (i.garagem ? (i.vagaDupla ? 2 : 1) : 
 const fcDorm = i => i.dorm || [];
 const FC_ZONAS = ["Zona Norte","Zona Sul","Zona Leste","Zona Oeste","Centro","Zona Industrial","Votorantim"];
 const fcZonas = i => { const z=[], r=i.regiao||""; if(r==="Central") z.push("Centro"); else if(r==="Votorantim") z.push("Votorantim"); else if(r) z.push("Zona "+r);
-  if(/industrial|distrito/i.test((i.bairro||"")+" "+(i.emp||""))) z.push("Zona Industrial"); return z; };
+  if(/industrial/i.test((i.bairro||"")+" "+(i.emp||""))) z.push("Zona Industrial"); return z; };
 const fcVazio = () => ({zonas:[], tipos:[], cidade:"", bairros:[], quartos:0, suites:0, vagas:0, amin:"", amax:"", vmin:"", vmax:""});
 const fcNorm = t => (t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
 function fcPassa(i, F){
