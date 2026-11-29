@@ -745,8 +745,8 @@ function abrirFiltro(base, F0, aoFiltrar, opc={}){
         ${opc.zona?(()=>{ const tem=new Set(base.flatMap(fcZonas)); const l=FC_ZONAS.filter(z=>tem.has(z)); return l.length?`<p class="fc-tit">Zona</p><div class="fc-chips">${l.map(z=>`<button type="button" data-zona="${esc(z)}" aria-pressed="${F.zonas.includes(z)}">${esc(z)}</button>`).join("")}</div>`:""; })():""}
         <p class="fc-tit">Tipo do imóvel</p>${grupo("Residenciais", FC_RES)}${grupo("Comerciais", FC_COM)}
         <p class="fc-tit">Cidade</p><select class="fc-sel" id="fc-cid"><option value="">Todas as cidades</option>${cidades.map(c=>`<option${F.cidade===c?" selected":""}>${esc(c)}</option>`).join("")}</select>
-        <p class="fc-tit">Bairro</p><select class="fc-sel" id="fc-bai"><option value="">Todos os bairros</option>${listaB.map(b=>`<option${fcNorm(F.bairro)===fcNorm(b)?" selected":""}>${esc(b)}</option>`).join("")}</select>
-        <p class="fc-tit">Condomínio</p><select class="fc-sel" id="fc-con"><option value="">Todos os condomínios</option>${listaC.map(c=>`<option${fcNorm(F.cond)===fcNorm(c)?" selected":""}>${esc(c)}</option>`).join("")}</select>
+        <p class="fc-tit">Bairro</p><select class="fc-sel" id="fc-bai"><option value="">Todos</option>${listaB.map(b=>`<option${fcNorm(F.bairro)===fcNorm(b)?" selected":""}>${esc(b)}</option>`).join("")}</select>
+        <p class="fc-tit">Condomínio</p><select class="fc-sel" id="fc-con"><option value="">Todos</option>${listaC.map(c=>`<option${fcNorm(F.cond)===fcNorm(c)?" selected":""}>${esc(c)}</option>`).join("")}</select>
         ${linha("Quartos","quartos",[[1,"1"],[2,"2"],[3,"3"],[4,"4+"]])}
         ${linha("Suítes","suites",[[1,"1+"],[2,"2+"],[3,"3+"],[4,"4+"]])}
         ${linha("Vagas","vagas",[[1,"1+"],[2,"2+"],[3,"3+"],[4,"4+"]])}
