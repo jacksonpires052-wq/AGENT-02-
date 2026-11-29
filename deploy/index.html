@@ -680,10 +680,14 @@ function fcCat(i){
 const fcSuites = i => i.mh ? (i.suites||0) : (i.suite ? 1 : 0);
 const fcVagas = i => i.mh ? (i.vagas||0) : (i.garagem ? (i.vagaDupla ? 2 : 1) : 0);
 const fcDorm = i => i.dorm || [];
-const fcVazio = () => ({tipos:[], cidade:"", bairros:[], quartos:0, suites:0, vagas:0, amin:"", amax:"", vmin:"", vmax:""});
+const FC_ZONAS = ["Zona Norte","Zona Sul","Zona Leste","Zona Oeste","Centro","Zona Industrial","Votorantim"];
+const fcZonas = i => { const z=[], r=i.regiao||""; if(r==="Central") z.push("Centro"); else if(r==="Votorantim") z.push("Votorantim"); else if(r) z.push("Zona "+r);
+  if(/industrial|distrito/i.test((i.bairro||"")+" "+(i.emp||""))) z.push("Zona Industrial"); return z; };
+const fcVazio = () => ({zonas:[], tipos:[], cidade:"", bairros:[], quartos:0, suites:0, vagas:0, amin:"", amax:"", vmin:"", vmax:""});
 const fcNorm = t => (t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
 function fcPassa(i, F){
   if(!F) return true;
+  if(F.zonas && F.zonas.length && !fcZonas(i).some(z=>F.zonas.includes(z))) return false;
   if(F.tipos.length && !F.tipos.includes(fcCat(i))) return false;
   if(F.cidade && fcNorm(i.cidade||"Sorocaba")!==fcNorm(F.cidade)) return false;
   if(F.bairros.length){ const b=fcNorm(i.bairro), e=fcNorm(i.emp||""); if(!F.bairros.some(x=>{ const n=fcNorm(x); return n===b || (e && n===e); })) return false; }
@@ -697,7 +701,7 @@ function fcPassa(i, F){
   if(F.vmax && (i.preco||0) > +F.vmax) return false;
   return true;
 }
-const fcQtd = F => !F ? 0 : (F.tipos.length?1:0)+(F.cidade?1:0)+(F.bairros.length?1:0)+(F.quartos?1:0)+(F.suites?1:0)+(F.vagas?1:0)+((F.amin||F.amax)?1:0)+((F.vmin||F.vmax)?1:0);
+const fcQtd = F => !F ? 0 : (F.zonas&&F.zonas.length?1:0)+(F.tipos.length?1:0)+(F.cidade?1:0)+(F.bairros.length?1:0)+(F.quartos?1:0)+(F.suites?1:0)+(F.vagas?1:0)+((F.amin||F.amax)?1:0)+((F.vmin||F.vmax)?1:0);
 /* abre o painel: base = imóveis para contar e montar listas; F = estado atual; opc.valor mostra a parte de valor */
 function fcLigaValor(m, F, mudou){
   const fa=m.querySelector("#fcv-a"), fb=m.querySelector("#fcv-b"), ult=FV.length-1, ti=m.querySelector("#fcv-min"), tx=m.querySelector("#fcv-max");
@@ -716,7 +720,7 @@ function fcLigaValor(m, F, mudou){
   pinta();
 }
 function abrirFiltro(base, F0, aoFiltrar, opc={}){
-  const F = JSON.parse(JSON.stringify(F0||fcVazio()));
+  const F = Object.assign(fcVazio(), JSON.parse(JSON.stringify(F0||{})));
   const m = document.createElement("div"); m.className="fc-tela"; document.body.append(m); document.body.style.overflow="hidden";
   const fechar = () => { m.remove(); document.body.style.overflow=""; };
   const cidades = [...new Set(base.map(i=>i.cidade||"Sorocaba").filter(Boolean))].sort((a,b)=>a.localeCompare(b));
@@ -733,6 +737,7 @@ function abrirFiltro(base, F0, aoFiltrar, opc={}){
     m.innerHTML = `<div class="fc-caixa" role="dialog" aria-label="Filtrar imóveis">
       <div class="fc-topo"><b>Filtrar imóveis</b><button type="button" class="fc-x" aria-label="Fechar">×</button></div>
       <div class="fc-corpo">
+        ${opc.zona?(()=>{ const tem=new Set(base.flatMap(fcZonas)); const l=FC_ZONAS.filter(z=>tem.has(z)); return l.length?`<p class="fc-tit">Zona</p><div class="fc-chips">${l.map(z=>`<button type="button" data-zona="${esc(z)}" aria-pressed="${F.zonas.includes(z)}">${esc(z)}</button>`).join("")}</div>`:""; })():""}
         <p class="fc-tit">Tipo do imóvel</p>${grupo("Residenciais", FC_RES)}${grupo("Comerciais", FC_COM)}
         <p class="fc-tit">Cidade</p><select class="fc-sel" id="fc-cid"><option value="">Todas as cidades</option>${cidades.map(c=>`<option${F.cidade===c?" selected":""}>${esc(c)}</option>`).join("")}</select>
         <p class="fc-tit">Bairro ou condomínio</p>
@@ -750,6 +755,7 @@ function abrirFiltro(base, F0, aoFiltrar, opc={}){
       </div>
       <div class="fc-pe"><button type="button" class="fc-limpar">Limpar</button><button type="button" class="fc-ir">Filtrar <b>${conta()}</b> imóveis</button></div></div>`;
     m.querySelector(".fc-x").onclick = fechar;
+    m.querySelectorAll("[data-zona]").forEach(b=>b.onclick=()=>{ const z=b.dataset.zona; F.zonas = F.zonas.includes(z) ? F.zonas.filter(x=>x!==z) : [...F.zonas,z]; const y=m.querySelector(".fc-corpo").scrollTop; desenha(); m.querySelector(".fc-corpo").scrollTop=y; });
     m.querySelectorAll("[data-tipo]").forEach(b=>b.onclick=()=>{ const t=b.dataset.tipo; F.tipos = F.tipos.includes(t) ? F.tipos.filter(x=>x!==t) : [...F.tipos,t]; desenha(); });
     m.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ const k=b.dataset.k, v=+b.dataset.v; F[k] = F[k]===v ? 0 : v; desenha(); });
     m.querySelector("#fc-cid").onchange = e => { F.cidade = e.target.value; F.bairros=[]; desenha(); };
@@ -900,7 +906,7 @@ async function paginaVitrine(id){
     $("#vd-copiar").onclick = () => copiar(vitLink(v));
     app.querySelector(".vd-ren").onclick = () => renomearVit(v, app.querySelector(".vd-topo h1"), pinta);
     vitModos(itens, [".vd-lista","#vd-mais"]);
-    const fa=$("#fc-adm"); if(fa) fa.onclick=()=>abrirFiltro(todos, FA, F=>{ FA = fcQtd(F) ? F : null; mostraA=30; pinta(); }, {valor:true});
+    const fa=$("#fc-adm"); if(fa) fa.onclick=()=>abrirFiltro(todos, FA, F=>{ FA = fcQtd(F) ? F : null; mostraA=30; pinta(); }, {valor:true, zona:true});
     const fl=$("#fc-adm-limpa"); if(fl) fl.onclick=()=>{ FA=null; mostraA=30; pinta(); };
     const vm=$("#vd-mais"); if(vm) vm.onclick=()=>{ const y=scrollY; mostraA+=30; pinta(); scrollTo(0,y); };
     app.querySelector(".vd-topo .vc-mais").onclick = () => acoes(v.id, ()=>{ location.hash="#/vitrines"; });
@@ -952,7 +958,7 @@ async function mostrarVitrine(nome, lista){
     const lp=$("#fc-vit-limpa"); if(lp) lp.onclick=()=>{ FV_C=null; aplica(); };
     if(atual.length) mais(); else bm.hidden=true; ctrl && ctrl.redesenha(); };
   bm.onclick = mais;
-  const fv=$("#fc-vit"); if(fv) fv.onclick=()=>abrirFiltro(itens, FV_C, F=>{ FV_C = fcQtd(F) ? F : null; aplica(); }, {valor:true});
+  const fv=$("#fc-vit"); if(fv) fv.onclick=()=>abrirFiltro(itens, FV_C, F=>{ FV_C = fcQtd(F) ? F : null; aplica(); }, {valor:true, zona:true});
   aplica();
 }
 /* ===== CURTIR NA VITRINE ===== */
