@@ -861,22 +861,28 @@ async function paginaVitrine(id){
   const app=$("#app"); const v = VIT.lista.find(x=>x.id===id);
   if(!v){ app.innerHTML=`<div class="wrap">${espera("Vitrine não encontrada",'<a class="btn btn-linha link-mais" href="#/vitrines">Minhas vitrines</a>')}</div>`; return; }
   if(v.ids.some(x=>!achar(x))) await (window.__prontosP||Promise.resolve());
+  let FA = null, mostraA = 30;
   const pinta = () => {
-    const itens = v.ids.map(achar).filter(Boolean);
+    const todos = v.ids.map(achar).filter(Boolean), itens = todos.filter(i=>fcPassa(i, FA)), qf = fcQtd(FA);
     app.innerHTML = `<section class="sec"><div class="wrap vit-adm">
       <div class="vd-topo"><a href="#/vitrines" aria-label="Voltar">←</a><h1>${esc(v.nome)}</h1><button type="button" class="vd-ren" aria-label="Renomear">✏️</button><button type="button" class="vc-mais" aria-label="Ações">⋮</button></div>
       <div class="vd-info"><b>Criada em</b><span>${dataBR(v.criada,1)}</span></div>
       <div class="vd-comp"><button type="button" class="btn btn-linha" id="vd-copiar">${ICO_COPIA}Copiar link</button><a class="btn btn-azul" target="_blank" rel="noopener" href="${vitZap(v)}">${ZAPICO}Enviar por WhatsApp</a></div>
       ${itens.some(i=>i.lat&&i.lng)?`<div class="modos vit-modos"><button type="button" class="vm-lista" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Lista</button><button type="button" class="vm-mapa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Ver no mapa</button></div><div class="mapa-box vit-mapa vd-mapa" id="mapa-box" hidden><div id="mapa"></div><div class="mapa-chip" id="mapa-chip">Carregando o mapa...</div><div class="mapa-leg" id="mapa-leg"></div></div>`:""}
-      <h2 class="vit-h">Imóveis dessa vitrine (${itens.length})</h2>
-      ${itens.length ? `<div class="vd-lista">${itens.map(i=>`<div class="vd-item">
+      ${todos.length>1?`<div class="fc-linha"><button type="button" class="fc-abrir${qf?" on":""}" id="fc-adm">☰ Filtrar imóveis${qf?` <b>${qf}</b>`:""}</button></div>`:""}
+      <h2 class="vit-h">Imóveis dessa vitrine (${qf?`${itens.length} de ${todos.length}`:todos.length})</h2>
+      ${qf?`<p class="vit-cont">Filtro ligado · <button type="button" id="fc-adm-limpa">limpar filtro</button></p>`:""}
+      ${itens.length ? `<div class="vd-lista">${itens.slice(0,mostraA).map(i=>`<div class="vd-item">
         <a class="vd-sup" href="${i.mh?"#/pronto/"+i.c:"#/imovel/"+i.id}"><span class="vd-foto" style="background-image:url('${esc(i.foto||"")}')"></span><div><b>${esc(i.nome)}</b><small>${esc(i.bairro)}${i.cidade?", "+esc(i.cidade):""}</small><span>${[i.area&&i.area[0]?String(i.area[0]).replace(".",",")+"m²":"", i.dorm&&i.dorm.length?dormTxt(i.dorm):"", i.vagas?i.vagas+(i.vagas>1?" vagas":" vaga"):""].filter(Boolean).join(" • ")}</span></div></a>
-        <div class="vd-inf"><div><b>${i.preco?(i.mh?reaisP(i.preco):mil(i.preco)):"Consulte"}</b>${i.mh?`<small>Cód. ${esc(i.c)}</small>`:""}</div><button type="button" class="vd-tira" data-vid="${esc(i.id)}">Remover</button></div></div>`).join("")}</div>`
-        : `<p class="vit-vazio">Essa vitrine está vazia. Vá em <a href="#/imoveis"><b>Imóveis</b></a> e toque no <b>+</b> para adicionar.</p>`}
+        <div class="vd-inf"><div><b>${i.preco?(i.mh?reaisP(i.preco):mil(i.preco)):"Consulte"}</b>${i.mh?`<small>Cód. ${esc(i.c)}</small>`:""}</div><button type="button" class="vd-tira" data-vid="${esc(i.id)}">Remover</button></div></div>`).join("")}</div>${itens.length>mostraA?`<p style="text-align:center;margin-top:16px"><button type="button" class="btn btn-linha" id="vd-mais">Ver mais (${itens.length-mostraA})</button></p>`:""}`
+        : qf ? `<p class="vit-vazio">Nenhum imóvel dessa vitrine com esse filtro.</p>` : `<p class="vit-vazio">Essa vitrine está vazia. Vá em <a href="#/imoveis"><b>Imóveis</b></a> e toque no <b>+</b> para adicionar.</p>`}
       <div class="vit-passos"><a class="btn btn-azul" href="#/imoveis">+ Adicionar imóveis</a></div></div></section>`;
     $("#vd-copiar").onclick = () => copiar(vitLink(v));
     app.querySelector(".vd-ren").onclick = () => renomearVit(v, app.querySelector(".vd-topo h1"), pinta);
-    vitModos(itens, [".vd-lista"]);
+    vitModos(itens, [".vd-lista","#vd-mais"]);
+    const fa=$("#fc-adm"); if(fa) fa.onclick=()=>abrirFiltro(todos, FA, F=>{ FA = fcQtd(F) ? F : null; mostraA=30; pinta(); }, {valor:true});
+    const fl=$("#fc-adm-limpa"); if(fl) fl.onclick=()=>{ FA=null; mostraA=30; pinta(); };
+    const vm=$("#vd-mais"); if(vm) vm.onclick=()=>{ const y=scrollY; mostraA+=30; pinta(); scrollTo(0,y); };
     app.querySelector(".vd-topo .vc-mais").onclick = () => acoes(v.id, ()=>{ location.hash="#/vitrines"; });
     document.querySelectorAll(".vd-tira").forEach(b=>b.onclick=()=>{ v.ids = v.ids.filter(x=>x!==b.dataset.vid); vitSalvar(); pinta(); vitAviso("Imóvel removido"); });
   };
