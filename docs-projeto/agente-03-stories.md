@@ -1,5 +1,7 @@
 # Agente 03: stories diários (desde 28/11/2026: 1 boletim + 1 imóvel por dia)
 
+> ATENÇÃO RODADA (nota do Agente 08, 28/11 22h): o lembrete "Rodada Agente 03 de 29/11" foi escrito às 5h45 de 28/11, ANTES do Jackson reduzir para 2 por dia, e ainda fala em 8 stories (4+4, posições 9 a 12, 8 conferências). Vale este doc: faça só 2 pastas com o arquivo fila (2026-11-29-01-<slug> com "edicao": 1 e "total": 1, e 2026-11-29-01b-emp-<slug>), 2 conferências (07h11 e 19h41 com placar) e o imóvel segue a lista a partir de Zafira (posição 6). No lembrete do dia 30, escreva já no formato 1+1. Desde 28/11 o stories.js publica primeiro a pasta de hoje; sobra de dia anterior só sai se faltar a de hoje.
+
 Pedido do Jackson em 13/11: as notícias do mercado imobiliário saem **apenas como story**, **sem a foto dele**, com nome e CRECI 323400. Os Reels de notícia foram desligados. Este doc vale no lugar das regras antigas de agente-03.md, que ficam como histórico.
 
 Pedido de 23/11: metade dos stories passa a ser lançamento de Sorocaba, intercalado com as notícias.

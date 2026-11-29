@@ -1,6 +1,6 @@
 // Agente 03 (desde 13/11/2026): as notícias saem SÓ como story.
 // Cada disparo do relógio publica UM story da fila: stories/<AAAA-MM-DD-NN-assunto>/ com story.jpg e o arquivo vazio 'fila'.
-// Sai sempre o mais antigo da fila (ordem do nome). Guarda o que saiu em publicado.json e nunca repete.
+// Sai primeiro o de hoje, em ordem do nome; sem nenhum de hoje, o mais antigo da fila. Guarda o que saiu em publicado.json e nunca repete.
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
@@ -30,8 +30,12 @@ async function main() {
   const fila = fs.readdirSync(PASTA).sort().filter(d =>
     fs.existsSync(path.join(PASTA, d, 'fila')) && fs.existsSync(path.join(PASTA, d, 'story.jpg')) && !lerPub(d).story);
   if (!fila.length) return resumo('Fila de stories vazia: nenhuma notícia esperando.');
-  const d = fila[0];
-  resumo(`Fila: ${fila.length} story(s). Publicando agora: ${d}`);
+  // Melhoria contínua 28/11: sai primeiro o story de HOJE (data de Brasília no nome da pasta). Sobra de dia anterior
+  // só sai se não houver nenhum de hoje (serve de reserva). Evita boletim velho no lugar do boletim do dia.
+  const hojeSP = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  const deHoje = fila.filter(x => x.startsWith(hojeSP + '-'));
+  const d = (deHoje.length ? deHoje : fila)[0];
+  resumo(`Fila: ${fila.length} story(s), ${deHoje.length} de hoje (${hojeSP}). Publicando agora: ${d}`);
 
   const raw = f => `https://raw.githubusercontent.com/${REPO}/main/stories/${encodeURIComponent(d)}/${f}`;
   // Desde 20/11: se houver story.mp4 (versão animada), tenta o vídeo; se o Instagram recusar, cai para o story.jpg.
