@@ -1,29 +1,24 @@
-# Relatório do Agente 06 · 27/11/2026
+# Relatório do Agente 06 · 28/11/2026
 
 ## Conta
-- Seguidores agora: 985
+- Seguidores agora: 1.242 (+257 no dia)
 - Alcance do perfil: 0 · views: 0 · contas que interagiram: 0
 - Cliques no link da bio: 0
 
 ## Reels de ontem
-- Publicados: 5
+- Publicados: 3
 - Alcance médio por Reels: 0 (semana anterior: 0, +0%)
 - Envios a cada mil alcançados: 0.0 · salvos a cada mil: 0.0
 
 **Os 3 melhores**
-- 20h · TUTORIAL: como arrumar 35 anos de dívida pro marido pagar 💅😂 · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgQ6a8Hqbi_/
-- 19h · Sabia que Sorocaba tá abrindo uma avenida que liga a Zona Oeste à Zona Norte com · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgQy-mHqxlw/
-- 7h · Qual foi o seu primeiro passo? Me conta aqui nos comentários 👇 · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgPe9nkq_NS/
-
-**Os 3 mais fracos**
-- 7h · Qual foi o seu primeiro passo? Me conta aqui nos comentários 👇 · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgPe9nkq_NS/
-- 6h · Tá vindo pra Sorocaba e não sabe em qual zona morar? 🏠 · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgPZW6Xq3AQ/
-- 0h · Você sabe quais cidades da Grande São Paulo mais tiveram casa furtada esse ano?  · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgOqpZ_qxyd/
+- 17h · Tá se mudando pra Sorocaba e quer morar perto, mas com mais sossego? 🏡 · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgTGyV4q9oq/
+- 13h · Sabia que quem mora em Sorocaba tá pertinho dos Natais mais bonitos de São Paulo · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgSvOs1KEd7/
+- 7h · A nova rodoviária de Sorocaba vai ficar longe demais... ou no lugar certo? 🚌 · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgR_ieIqoB6/
 
 ## Melhores horários (7 dias)
 - 0h: alcance médio 0 (1 Reels)
 - 6h: alcance médio 0 (3 Reels)
-- 7h: alcance médio 0 (3 Reels)
+- 7h: alcance médio 0 (4 Reels)
 - 8h: alcance médio 0 (1 Reels)
 - 9h: alcance médio 0 (1 Reels)
 
