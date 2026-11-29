@@ -1223,7 +1223,8 @@ async function desenharMapa(){
     CAMADA = null;
   }
   if(CAMADA) MAPA.removeLayer(CAMADA);
-  CAMADA = L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:50,spiderfyOnMaxZoom:true,
+  const semGrupo = !!document.querySelector(".vit-modos");
+  CAMADA = semGrupo ? L.featureGroup() : L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:50,spiderfyOnMaxZoom:true,
     iconCreateFunction:c=>{
       const ms=c.getAllChildMarkers(), n=ms.length, t=n<10?48:n<30?56:64, cont={};
       ms.forEach(m=>{ cont[m.options.zona]=(cont[m.options.zona]||0)+1; });
