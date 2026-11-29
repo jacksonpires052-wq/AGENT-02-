@@ -223,6 +223,10 @@ body.vit header .logo{pointer-events:none}
 .vit-dorm button{font:inherit;font-weight:700;font-size:15px;min-width:46px;padding:9px 14px;border-radius:999px;border:1px solid #d5dae3;background:#fff;color:var(--ink);cursor:pointer}
 .vit-dorm button[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
 .fc-linha{margin:0 0 14px}
+.vit-linha-modos{margin:0 0 16px}
+.vit-linha-modos .vit-modos{margin:0}
+.vit-linha-modos .fc-abrir{padding:10px 14px;flex:none}
+@media(max-width:520px){.vit-linha-modos .fc-abrir{font-size:13px;padding:8px 11px}}
 .vit-cont{color:#556;font-size:14px;margin:0 0 12px}
 .vit-cont button{border:0;background:none;font:inherit;color:var(--azul);font-weight:700;text-decoration:underline;cursor:pointer;padding:0}.vit-cont:empty{display:none}
 .vit-assina{text-align:center;color:#778;margin-top:30px;font-size:14px}
@@ -908,7 +912,7 @@ async function paginaVitrine(id){
       <div class="vit-passos"><a class="btn btn-azul" href="#/imoveis">+ Adicionar imóveis</a></div></div></section>`;
     $("#vd-copiar").onclick = () => copiar(vitLink(v));
     app.querySelector(".vd-ren").onclick = () => renomearVit(v, app.querySelector(".vd-topo h1"), pinta);
-    vitModos(itens, [".vd-lista","#vd-mais"]);
+    vitModos(itens, [".vd-lista","#vd-mais"]); juntaFiltro("#fc-adm");
     const fa=$("#fc-adm"); if(fa) fa.onclick=()=>abrirFiltro(todos, FA, F=>{ FA = fcQtd(F) ? F : null; mostraA=30; pinta(); }, {valor:true, zona:true});
     const fl=$("#fc-adm-limpa"); if(fl) fl.onclick=()=>{ FA=null; mostraA=30; pinta(); };
     const vm=$("#vd-mais"); if(vm) vm.onclick=()=>{ const y=scrollY; mostraA+=30; pinta(); scrollTo(0,y); };
@@ -916,6 +920,11 @@ async function paginaVitrine(id){
     document.querySelectorAll(".vd-tira").forEach(b=>b.onclick=()=>{ v.ids = v.ids.filter(x=>x!==b.dataset.vid); vitSalvar(); pinta(); vitAviso("Imóvel removido"); });
   };
   pinta();
+}
+function juntaFiltro(sel){
+  const m=document.querySelector(".vit-modos"), b=document.querySelector(sel); if(!b) return;
+  const lin=b.closest(".fc-linha"); b.innerHTML=b.innerHTML.replace("Filtrar imóveis","Filtrar");
+  if(m){ const w=document.createElement("div"); w.className="linha-modos vit-linha-modos"; m.before(w); w.append(m,b); if(lin) lin.remove(); }
 }
 function vitModos(itens, esconder){
   const box=$("#mapa-box"), bl=document.querySelector(".vit-modos .vm-lista"), bm=document.querySelector(".vit-modos .vm-mapa"); if(!box||!bl) return;
@@ -951,12 +960,12 @@ async function mostrarVitrine(nome, lista){
   let dSel=0, atual=itens, mostra=0;
   const g=$("#vit-grade"), bm=$("#vit-mais");
   const mais = () => { g.insertAdjacentHTML("beforeend", atual.slice(mostra,mostra+24).map((i,n)=>cardImovel(i,mostra+n)).join("")); mostra+=24; bm.hidden = mostra>=atual.length; };
-  const ctrl = vitModos(()=>atual, ["#vit-grade","#vit-mais","#vit-cont"]);
+  const ctrl = vitModos(()=>atual, ["#vit-grade","#vit-mais","#vit-cont"]); juntaFiltro("#fc-vit");
   likeBarra();
   let FV_C = null;
   const aplica = () => { atual = itens.filter(i=>fcPassa(i, FV_C)); mostra=0;
     g.innerHTML = atual.length ? "" : "<p>Nenhum imóvel com esses filtros. Toque em Filtrar imóveis e mude a busca.</p>";
-    const q=fcQtd(FV_C), fb=$("#fc-vit"); if(fb){ fb.innerHTML=`☰ Filtrar imóveis${q?` <b>${q}</b>`:""}`; fb.classList.toggle("on", !!q); }
+    const q=fcQtd(FV_C), fb=$("#fc-vit"); if(fb){ fb.innerHTML=`☰ Filtrar${fb.closest(".vit-linha-modos")?"":" imóveis"}${q?` <b>${q}</b>`:""}`; fb.classList.toggle("on", !!q); }
     $("#vit-cont").innerHTML = q ? `${atual.length} de ${itens.length} imóveis · <button type="button" id="fc-vit-limpa">limpar filtro</button>` : "";
     const lp=$("#fc-vit-limpa"); if(lp) lp.onclick=()=>{ FV_C=null; aplica(); };
     if(atual.length) mais(); else bm.hidden=true; ctrl && ctrl.redesenha(); };
