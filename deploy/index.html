@@ -142,6 +142,7 @@ body.vit .card .capa .tag-zona,body.vit .card .capa .zona{display:none}
 .fc-seg button{font:inherit;font-size:16px;padding:13px 0;border:0;border-right:1px solid #d5dae3;background:#fff;cursor:pointer;color:var(--ink)}
 .fc-seg button:last-child{border-right:0}
 .fc-seg button[aria-pressed=true]{background:var(--azul);color:#fff;font-weight:700}
+.fc-valor{margin-top:0}
 .fc-dois{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fc-pe{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
 .fc-limpar{font:inherit;font-weight:700;border:0;background:none;color:var(--azul);padding:0 10px;cursor:pointer}
@@ -692,12 +693,28 @@ function fcPassa(i, F){
   const a = i.area ? (i.area[1]||i.area[0]||0) : 0, a0 = i.area ? (i.area[0]||0) : 0;
   if(F.amin && a < +F.amin) return false;
   if(F.amax && a0 > +F.amax) return false;
-  if(F.vmin && (i.preco||0) < +F.vmin*1000) return false;
-  if(F.vmax && (i.preco||0) > +F.vmax*1000) return false;
+  if(F.vmin && (i.preco||0) < +F.vmin) return false;
+  if(F.vmax && (i.preco||0) > +F.vmax) return false;
   return true;
 }
 const fcQtd = F => !F ? 0 : (F.tipos.length?1:0)+(F.cidade?1:0)+(F.bairros.length?1:0)+(F.quartos?1:0)+(F.suites?1:0)+(F.vagas?1:0)+((F.amin||F.amax)?1:0)+((F.vmin||F.vmax)?1:0);
 /* abre o painel: base = imóveis para contar e montar listas; F = estado atual; opc.valor mostra a parte de valor */
+function fcLigaValor(m, F, mudou){
+  const fa=m.querySelector("#fcv-a"), fb=m.querySelector("#fcv-b"), ult=FV.length-1, ti=m.querySelector("#fcv-min"), tx=m.querySelector("#fcv-max");
+  fa.value = F.vmin ? fvIdx(+F.vmin) : 0; fb.value = F.vmax ? fvIdx(+F.vmax) : ult;
+  const pinta = () => { const a=+fa.value, b=+fb.value;
+    if(document.activeElement!==ti) ti.value = fvCurto(FV[a]); if(document.activeElement!==tx) tx.value = b===ult ? "10 mi+" : fvCurto(FV[b]);
+    m.querySelector("#fcv-fill").style.left=(a/ult*100)+"%"; m.querySelector("#fcv-fill").style.right=(100-b/ult*100)+"%";
+    F.vmin = a ? String(FV[a]) : ""; F.vmax = b===ult ? "" : String(FV[b]); };
+  let t; const muda = () => { pinta(); clearTimeout(t); t=setTimeout(mudou,120); };
+  fa.oninput=()=>{ if(+fa.value>+fb.value) fa.value=fb.value; muda(); };
+  fb.oninput=()=>{ if(+fb.value<+fa.value) fb.value=fa.value; muda(); };
+  m.querySelectorAll(".fc-valor .fv-pm").forEach(bt=>{ let rep; const passo=()=>{ const el=bt.dataset.k==="a"?fa:fb; el.value=Math.min(ult,Math.max(0,+el.value+ +bt.dataset.d)); el.oninput(); };
+    bt.onclick=passo; bt.onpointerdown=()=>{ rep=setTimeout(function r(){ passo(); rep=setTimeout(r,70); },450); }; ["pointerup","pointerleave","pointercancel"].forEach(ev=>bt.addEventListener(ev,()=>clearTimeout(rep))); });
+  [[ti,fa],[tx,fb]].forEach(([inp,el])=>{ inp.onfocus=()=>inp.select(); const ap=()=>{ const v=fvLer(inp.value); if(v!==null){ el.value=fvIdx(v); el.oninput(); } inp.blur(); pinta(); };
+    inp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); ap(); } }; inp.onchange=ap; inp.onblur=()=>pinta(); });
+  pinta();
+}
 function abrirFiltro(base, F0, aoFiltrar, opc={}){
   const F = JSON.parse(JSON.stringify(F0||fcVazio()));
   const m = document.createElement("div"); m.className="fc-tela"; document.body.append(m); document.body.style.overflow="hidden";
@@ -725,7 +742,10 @@ function abrirFiltro(base, F0, aoFiltrar, opc={}){
         ${linha("Quartos","quartos",[[1,"1"],[2,"2"],[3,"3"],[4,"4+"]])}
         ${linha("Suítes","suites",[[1,"1+"],[2,"2+"],[3,"3+"],[4,"4+"]])}
         ${linha("Vagas","vagas",[[1,"1+"],[2,"2+"],[3,"3+"],[4,"4+"]])}
-        ${opc.valor?`<p class="fc-tit">Valor (em mil reais)</p><div class="fc-dois"><input id="fc-vmin" inputmode="numeric" placeholder="Mínimo" value="${esc(F.vmin)}"><input id="fc-vmax" inputmode="numeric" placeholder="Máximo" value="${esc(F.vmax)}"></div>`:""}
+        ${opc.valor?`<p class="fc-tit">Valor</p><div class="faixa-valor fc-valor">
+          <div class="fv-caixas"><div><small>Mínimo (R$)</small><div class="fv-linha"><button type="button" class="fv-pm" data-k="a" data-d="-1" aria-label="Diminuir mínimo">−</button><input id="fcv-min" inputmode="numeric" aria-label="Valor mínimo"><button type="button" class="fv-pm" data-k="a" data-d="1" aria-label="Aumentar mínimo">+</button></div></div>
+            <div><small>Máximo (R$)</small><div class="fv-linha"><button type="button" class="fv-pm" data-k="b" data-d="-1" aria-label="Diminuir máximo">−</button><input id="fcv-max" inputmode="numeric" aria-label="Valor máximo"><button type="button" class="fv-pm" data-k="b" data-d="1" aria-label="Aumentar máximo">+</button></div></div></div>
+          <div class="fv-trilho"><div class="fv-fill" id="fcv-fill"></div><input type="range" id="fcv-a" min="0" max="${FV.length-1}" aria-label="Valor mínimo"><input type="range" id="fcv-b" min="0" max="${FV.length-1}" aria-label="Valor máximo"></div></div>`:""}
         <p class="fc-tit">Área (m²)</p><div class="fc-dois"><input id="fc-amin" inputmode="numeric" placeholder="Mínima" value="${esc(F.amin)}"><input id="fc-amax" inputmode="numeric" placeholder="Máxima" value="${esc(F.amax)}"></div>
       </div>
       <div class="fc-pe"><button type="button" class="fc-limpar">Limpar</button><button type="button" class="fc-ir">Filtrar <b>${conta()}</b> imóveis</button></div></div>`;
@@ -736,9 +756,10 @@ function abrirFiltro(base, F0, aoFiltrar, opc={}){
     const q = m.querySelector("#fc-q"); q.oninput = () => { busca=q.value; const p=q.selectionStart; const y=m.querySelector(".fc-corpo").scrollTop; desenha(); const n=m.querySelector("#fc-q"); n.focus(); n.setSelectionRange(p,p); m.querySelector(".fc-corpo").scrollTop=y; };
     m.querySelectorAll("[data-bairro]").forEach(b=>b.onclick=()=>{ F.bairros.push(b.dataset.bairro); busca=""; const y=m.querySelector(".fc-corpo").scrollTop; desenha(); m.querySelector(".fc-corpo").scrollTop=y; });
     m.querySelectorAll("[data-tira]").forEach(b=>b.onclick=()=>{ F.bairros=F.bairros.filter(x=>x!==b.dataset.tira); const y=m.querySelector(".fc-corpo").scrollTop; desenha(); m.querySelector(".fc-corpo").scrollTop=y; });
-    ["amin","amax","vmin","vmax"].forEach(k=>{ const el=m.querySelector("#fc-"+k); if(el) el.onchange=()=>{ F[k]=el.value.replace(/\D/g,""); const y=m.querySelector(".fc-corpo").scrollTop; desenha(); m.querySelector(".fc-corpo").scrollTop=y; }; });
+    if(opc.valor) fcLigaValor(m, F, () => { const n=m.querySelector(".fc-ir b"); if(n) n.textContent=conta(); });
+    ["amin","amax"].forEach(k=>{ const el=m.querySelector("#fc-"+k); if(el) el.onchange=()=>{ F[k]=el.value.replace(/\D/g,""); const y=m.querySelector(".fc-corpo").scrollTop; desenha(); m.querySelector(".fc-corpo").scrollTop=y; }; });
     m.querySelector(".fc-limpar").onclick = () => { Object.assign(F, fcVazio()); busca=""; desenha(); };
-    m.querySelector(".fc-ir").onclick = () => { ["amin","amax","vmin","vmax"].forEach(k=>{ const el=m.querySelector("#fc-"+k); if(el) F[k]=el.value.replace(/\D/g,""); }); fechar(); aoFiltrar(F); };
+    m.querySelector(".fc-ir").onclick = () => { ["amin","amax"].forEach(k=>{ const el=m.querySelector("#fc-"+k); if(el) F[k]=el.value.replace(/\D/g,""); }); fechar(); aoFiltrar(F); };
   };
   m.onclick = e => { if(e.target===m) fechar(); };
   desenha();
