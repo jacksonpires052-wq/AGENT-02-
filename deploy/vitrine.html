@@ -1031,7 +1031,7 @@ async function mostrarVitrine(nome, lista){
 }
 /* ===== ESCOLAS TOP 10 (Enem 2025) ===== */
 const ESCOLAS = { p:[["Colégio Uirapuru","Jardim Emília",666.15,-23.51569,-47.46142],["Colégio COC Santa Rosália","Jardim Santa Rosália",662.44,-23.48498,-47.43912],["Colégio Ser Sorocaba","Parque Campolim",661.52,-23.52951,-47.47028],["Colégio Sorocaba","Jardim Maria Eugênia",644.55,-23.45306,-47.48393],["Colégio Santa Escolástica","Centro",635.59,-23.49813,-47.45352],["Anglo Sorocaba","Parque Campolim",626.10,-23.52189,-47.46371],["Colégio Veritas Jd. São Paulo","Vila Espírito Santo",622.37,-23.51907,-47.49422],["Colégio Salesiano São José","Vila Independência",614.53,-23.50999,-47.46928],["Colégio Ápice","Vila Carvalho",613.68,-23.49271,-47.46689],["Colégio OSE","Centro",612.99,-23.50001,-47.46012]],
-  u:[["IFSP Campus Sorocaba","Jardim Santa Rosália",604.69,-23.4870,-47.4440],["ETEC Rubens de Faria e Souza","Jardim Vergueiro",596.14,-23.50769,-47.45613],["ETEC Fernando Prestes","Jardim Paulistano",593.61,-23.51178,-47.47119]] };
+  u:[["IFSP Campus Sorocaba","Av. Dr. José Bella Netto, perto do Hospital Regional",604.69,-23.52694,-47.51795],["ETEC Rubens de Faria e Souza","Jardim Vergueiro",596.14,-23.50769,-47.45613],["ETEC Fernando Prestes","Jardim Paulistano",593.61,-23.51178,-47.47119]] };
 const ESC_RAIO = 4;
 const kmEntre = (a,b,c,d) => { const R=6371, r=x=>x*Math.PI/180, dl=r(c-a), dg=r(d-b), h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dg/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
 const kmTxt = k => k<1 ? Math.round(k*1000/50)*50+" m" : k.toFixed(1).replace(".",",")+" km";
