@@ -174,7 +174,7 @@ body.fc-aberto .mapa-box{visibility:hidden}
 .filtros label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .filtros select{font:inherit;font-size:14px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .filtros .mais{display:none}
-.filtros.aberto .mais{display:flex}
+.filtros.aberto .mais{display:flex}.filtros.aberto .faixa-area{display:grid}
 .botoes-filtro{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
 .botoes-filtro button{background:none;border:0;color:var(--azul2);font-weight:600;cursor:pointer;font-size:14px;font-family:inherit}
 @media(max-width:900px){.filtros{grid-template-columns:repeat(2,1fr)}.painel{padding:20px}}
@@ -1234,8 +1234,11 @@ function secaoBusca(){
           <div><small>Máximo (R$)</small><div class="fv-linha"><button type="button" class="fv-pm" data-k="b" data-d="-1" aria-label="Diminuir máximo">−</button><input id="fv-max-t" inputmode="numeric" value="10 mi+" aria-label="Valor máximo"><button type="button" class="fv-pm" data-k="b" data-d="1" aria-label="Aumentar máximo">+</button></div></div></div>
         <div class="fv-trilho"><div class="fv-fill" id="fv-fill"></div><input type="range" id="fv-a" min="0" max="${FV.length-1}" value="0" aria-label="Valor mínimo"><input type="range" id="fv-b" min="0" max="${FV.length-1}" value="${FV.length-1}" aria-label="Valor máximo"></div>
         <input type="hidden" id="f-vmin" value="0"><input type="hidden" id="f-vmax" value="0"></div>
-      <label class="mais">Área mín.<select id="f-amin">${opt(amin)}</select></label>
-      <label class="mais">Área máx.<select id="f-amax">${opt(amax)}</select></label>
+      <div class="faixa-valor faixa-area mais"><span class="fv-tit">Área (m²)</span>
+        <div class="fv-caixas"><div><small>Mínima (m²)</small><div class="fv-linha"><button type="button" class="fv-pm" data-ar="a" data-d="-1" aria-label="Diminuir área mínima">−</button><input id="fa-min-t" inputmode="numeric" value="0" aria-label="Área mínima"><button type="button" class="fv-pm" data-ar="a" data-d="1" aria-label="Aumentar área mínima">+</button></div></div>
+          <div><small>Máxima (m²)</small><div class="fv-linha"><button type="button" class="fv-pm" data-ar="b" data-d="-1" aria-label="Diminuir área máxima">−</button><input id="fa-max-t" inputmode="numeric" value="1000+" aria-label="Área máxima"><button type="button" class="fv-pm" data-ar="b" data-d="1" aria-label="Aumentar área máxima">+</button></div></div></div>
+        <div class="fv-trilho"><div class="fv-fill" id="fa-fill"></div><input type="range" id="fa-a" min="0" max="200" value="0" aria-label="Área mínima"><input type="range" id="fa-b" min="0" max="200" value="200" aria-label="Área máxima"></div>
+        <input type="hidden" id="f-amin" value="0"><input type="hidden" id="f-amax" value="0"></div>
     </div>
     <div class="botoes-filtro"><button type="button" id="b-mais">+ Mais filtros</button><button type="button" id="b-limpar">Limpar filtros</button></div>
     </div>
@@ -1348,7 +1351,7 @@ function ligarBusca(){
   fa.oninput = () => { if(+fa.value > +fb.value) fa.value = fb.value; fvMuda(); };
   fb.oninput = () => { if(+fb.value < +fa.value) fb.value = fa.value; fvMuda(); };
   window.__fvReset = () => { fa.value=0; fb.value=ult; fvPinta(); };
-  document.querySelectorAll(".fv-pm").forEach(bt=>{ let rep; const passo=()=>{ const el=bt.dataset.k==="a"?fa:fb; el.value=Math.min(ult,Math.max(0,+el.value+ +bt.dataset.d)); el.oninput(); };
+  document.querySelectorAll(".fv-pm[data-k]").forEach(bt=>{ let rep; const passo=()=>{ const el=bt.dataset.k==="a"?fa:fb; el.value=Math.min(ult,Math.max(0,+el.value+ +bt.dataset.d)); el.oninput(); };
     bt.onclick=passo; bt.onpointerdown=()=>{ rep=setTimeout(function r(){ passo(); rep=setTimeout(r,70); },450); }; ["pointerup","pointerleave","pointercancel"].forEach(ev=>bt.addEventListener(ev,()=>clearTimeout(rep))); });
   [["#fv-min-t",fa],["#fv-max-t",fb]].forEach(([sel,el])=>{ const inp=$(sel);
     inp.onfocus=()=>inp.select();
@@ -1356,9 +1359,24 @@ function ligarBusca(){
     inp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); aplica(); } }; inp.onchange=aplica; inp.onblur=()=>fvPinta(); });
   $("#m-vmax").onchange=()=>{ const x=+$("#m-vmax").value; let k=ult; if(x){ k=FV.findIndex(v=>v>=x); if(k<0) k=ult; } fb.value=Math.max(k,+fa.value); fvPinta(); pagina=1; filtrar(); };
   fvPinta();
+  { const aa=$("#fa-a"), ab=$("#fa-b"), U=200, m2=k=>k*5;
+    const pinta=()=>{ const a=+aa.value, b=+ab.value;
+      if(document.activeElement!==$("#fa-min-t")) $("#fa-min-t").value = a? m2(a)+" m²" : "0";
+      if(document.activeElement!==$("#fa-max-t")) $("#fa-max-t").value = b===U ? "1000+" : m2(b)+" m²";
+      $("#fa-fill").style.left=(a/U*100)+"%"; $("#fa-fill").style.right=(100-b/U*100)+"%";
+      $("#f-amin").value=m2(a); $("#f-amax").value = b===U ? 0 : m2(b); };
+    let t; const muda=()=>{ pinta(); clearTimeout(t); t=setTimeout(()=>{ pagina=1; filtrar(); },120); };
+    aa.oninput=()=>{ if(+aa.value>+ab.value) aa.value=ab.value; muda(); }; ab.oninput=()=>{ if(+ab.value<+aa.value) ab.value=aa.value; muda(); };
+    window.__faReset=()=>{ aa.value=0; ab.value=U; pinta(); };
+    document.querySelectorAll(".fv-pm[data-ar]").forEach(bt=>{ let rep; const passo=()=>{ const el=bt.dataset.ar==="a"?aa:ab; el.value=Math.min(U,Math.max(0,+el.value+ +bt.dataset.d)); el.oninput(); };
+      bt.onclick=passo; bt.onpointerdown=()=>{ rep=setTimeout(function r(){ passo(); rep=setTimeout(r,70); },450); }; ["pointerup","pointerleave","pointercancel"].forEach(ev=>bt.addEventListener(ev,()=>clearTimeout(rep))); });
+    [["#fa-min-t",aa],["#fa-max-t",ab]].forEach(([sel,el])=>{ const inp=$(sel); inp.onfocus=()=>inp.select();
+      const aplica=()=>{ const n=parseInt(String(inp.value).replace(/\D/g,""),10); if(!isNaN(n)) { el.value=Math.min(U,Math.max(0,Math.round(n/5))); el.oninput(); } inp.blur(); pinta(); };
+      inp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); aplica(); } }; inp.onchange=aplica; inp.onblur=()=>pinta(); });
+    pinta(); }
   $("#b-mais").onclick=()=>{const f=$("#filtros");f.classList.toggle("aberto");$("#b-mais").textContent=f.classList.contains("aberto")?"− Menos filtros":"+ Mais filtros";};
   $("#fc-abrir").onclick=()=>abrirFiltro(IMOVEIS, FILTRO_C, F=>{ FILTRO_C = fcQtd(F) ? F : null; pagina=1; filtrar(); const g=$("#contagem"); if(g) g.scrollIntoView({behavior:"smooth",block:"center"}); });
-  $("#b-limpar").onclick=()=>{ FILTRO_C=null;document.querySelectorAll("#filtros select, #m-vmax").forEach(s=>s.selectedIndex=0); window.__fvReset && window.__fvReset();filtroZona="";filtroTipo="";filtroCond="";
+  $("#b-limpar").onclick=()=>{ FILTRO_C=null;document.querySelectorAll("#filtros select, #m-vmax").forEach(s=>s.selectedIndex=0); window.__fvReset && window.__fvReset(); window.__faReset && window.__faReset();filtroZona="";filtroTipo="";filtroCond="";
     $("#b-cond").setAttribute("aria-pressed","false"); ["p-zona","p-tipo"].forEach(id=>document.querySelectorAll(`#${id} button`).forEach((x,k)=>x.setAttribute("aria-pressed",k===0)));pagina=1;filtrar();};
   filtrar();
 }
