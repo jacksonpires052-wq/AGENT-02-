@@ -1268,7 +1268,7 @@ function ligarBusca(){
       (!filtroTipo || i.tipo===filtroTipo) && (!cd || (cd==="sim")===emCond(i)) && fcPassa(i, FILTRO_C) &&
       (!e || (e==="pronto" ? pronto(i.entrega) : (i.entrega && i.entrega.slice(0,4)<=e))) &&
       (i.dorm.length?Math.max(...i.dorm):0)>=d && (!vmin || (i.preco && i.preco>=vmin)) && (!vmax || (i.preco && i.preco<=vmax)) &&
-      i.area[1]>=amin && (!amax || i.area[0]<=amax));
+      (!amin || (i.area[0]||i.area[1]||0)>=amin) && (!amax || i.area[0]<=amax));
     const lista = base.filter(i => !filtroZona || i.regiao===filtroZona);
     const ord = $("#f-ordem") ? $("#f-ordem").value : "", semP = 1e12;
     const quando = i => i.entrega==="pronto" ? "0" : (i.entrega || "9999");
