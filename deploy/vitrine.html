@@ -1073,29 +1073,31 @@ async function escMapa(box, L0, abertaK, perto, foco){
   else if(pts.length) m.fitBounds(L.latLngBounds(pts),{padding:[40,40],maxZoom:14});
   setTimeout(()=>m.invalidateSize(),80);
 }
-function escolasLiga(pega){ let foco="";
-  const lin=document.querySelector(".vit-linha-modos")||document.querySelector(".vit-modos"); if(!lin) return;
+function escolasLiga(pega, cfg={}){ let foco="", lim=48;
+  const C=Object.assign({linha:".vit-linha-modos", antes:"#vit-cont", esconde:["#vit-grade","#vit-mais","#vit-cont","#mapa-box"], modos:".vit-modos button", sel:"da sua seleção"}, cfg);
+  const lin=document.querySelector(C.linha)||document.querySelector(".vit-modos"); if(!lin) return;
   const b=document.createElement("button"); b.type="button"; b.className="fc-abrir esc-abrir"; b.innerHTML="🎓 Escolas";
-  if(lin.classList.contains("vit-linha-modos")) lin.append(b); else lin.after(b);
-  const box=document.createElement("div"); box.id="vit-esc"; box.hidden=true; document.querySelector("#vit-cont").before(box);
-  const esconde=["#vit-grade","#vit-mais","#vit-cont","#mapa-box"]; let rede="p", nivel="enem", aberta=-1, fase="t";
+  if(lin.classList.contains("vit-linha-modos")||lin.classList.contains("linha-modos")) lin.append(b); else lin.after(b);
+  const box=document.createElement("div"); box.id="vit-esc"; box.hidden=true; document.querySelector(C.antes).before(box);
+  const esconde=C.esconde; let rede="p", nivel="enem", aberta=-1, fase="t";
   const fecha=()=>{ box.hidden=true; b.classList.remove("on"); esconde.forEach(s=>{ const el=document.querySelector(s); if(el && s!=="#mapa-box") el.style.display=""; }); };
-  document.querySelectorAll(".vit-modos button").forEach(x=>x.addEventListener("click",fecha));
+  document.querySelectorAll(C.modos).forEach(x=>x.addEventListener("click",fecha));
   const desenha=()=>{ const obra = i => !i.mh && i.entrega!=="pronto", itens=pega().filter(i=>i.lat&&i.lng&&!FC_COM.includes(fcCat(i))&&!/Terreno|Rural/.test(fcCat(i))&&(fase==="t"||(fase==="o"?obra(i):!obra(i)))), L0=ESCOLAS[rede], max=L0[0][2];
     const pertoDe = e => itens.map(i=>[i,kmEntre(e[3],e[4],i.lat,i.lng)]).filter(x=>x[1]<=ESC_RAIO).sort((a,c)=>a[1]-c[1]);
     const niv = `<div class="esc-niveis">${[["enem","Ensino Médio (Enem)"],["f1","Fundamental 1"],["f2","Fundamental 2"]].map(([v,t])=>`<button type="button" data-n="${v}" aria-pressed="${nivel===v}">${t}${v!=="enem"?" <small>em construção</small>":""}</button>`).join("")}</div>`;
     if(nivel!=="enem"){ box.innerHTML=`<h2 class="esc-tit">Melhores escolas de Sorocaba</h2>${niv}<div class="esc-obra">🚧<b>Em construção</b><p>Em breve o ranking das melhores escolas do ${nivel==="f1"?"Fundamental 1 (1º ao 5º ano)":"Fundamental 2 (6º ao 9º ano)"} de Sorocaba, com o mapa e os imóveis perto de cada uma.</p></div>`;
       box.querySelectorAll(".esc-niveis button").forEach(x=>x.onclick=()=>{ nivel=x.dataset.n; aberta=-1; desenha(); }); return; }
-    box.innerHTML=`<h2 class="esc-tit">Melhores escolas de Sorocaba</h2>${niv}<p class="esc-sub">Toque numa escola, na lista ou no mapa, para ver os imóveis da sua seleção em até ${ESC_RAIO} km dela.</p>
+    box.innerHTML=`<h2 class="esc-tit">Melhores escolas de Sorocaba</h2>${niv}<p class="esc-sub">Toque numa escola, na lista ou no mapa, para ver os imóveis ${C.sel} em até ${ESC_RAIO} km dela.</p>
       <div class="fc-seg esc-rede"><button type="button" data-r="p" aria-pressed="${rede==="p"}">Particulares</button><button type="button" data-r="u" aria-pressed="${rede==="u"}">Públicas</button></div>
       <div class="esc-fases">${[["t","Todos"],["p","✅ Prontos"],["o","🏗️ Em construção"]].map(([v,t])=>`<button type="button" data-fa="${v}" aria-pressed="${fase===v}">${t}</button>`).join("")}</div>
       <div class="esc-mapa-box"><div id="esc-mapa"></div><div class="esc-mapa-chip">${aberta>=0?`${esc(L0[aberta][0])} · raio de ${ESC_RAIO} km`:`${L0.length} escolas · toque num número`}</div><button type="button" class="esc-todos" hidden>Ver todos os imóveis</button></div>
       ${L0.map((e,k)=>{ const perto=pertoDe(e);
         return `<div class="esc-card${perto.length?"":" vazio"}${aberta===k?" on":""}" data-k="${k}"><div class="esc-pos${k<3?" top":""}">${k+1}º</div><div class="esc-meio"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p><div class="esc-barra"><i style="width:${Math.max(8,Math.round((e[2]-500)/(max-500)*100))}%"></i></div>
-          <span class="esc-qtd">${perto.length?`🏠 ${perto.length} ${perto.length===1?"imóvel":"imóveis"} em até ${ESC_RAIO} km`:`Nenhum imóvel da seleção em até ${ESC_RAIO} km`}</span></div><div class="esc-nota"><b>${e[2].toFixed(1).replace(".",",")}</b><small>média Enem</small></div></div>
-          ${aberta===k&&perto.length?`<div class="grade esc-grade">${perto.map(([i,d],n)=>escCapa(cardImovel(i,n), i).replace('<div class="card-corpo">',`<div class="card-corpo"><div class="esc-dist-linha"><span class="esc-dist">📍 ${kmTxt(d)} da escola</span></div>`)).join("")}</div>`:""}`; }).join("")}
+          <span class="esc-qtd">${perto.length?`🏠 ${perto.length} ${perto.length===1?"imóvel":"imóveis"} em até ${ESC_RAIO} km`:`Nenhum imóvel ${C.sel} em até ${ESC_RAIO} km`}</span></div><div class="esc-nota"><b>${e[2].toFixed(1).replace(".",",")}</b><small>média Enem</small></div></div>
+          ${aberta===k&&perto.length?`<div class="grade esc-grade">${perto.slice(0,lim).map(([i,d],n)=>escCapa(cardImovel(i,n), i).replace('<div class="card-corpo">',`<div class="card-corpo"><div class="esc-dist-linha"><span class="esc-dist">📍 ${kmTxt(d)} da escola</span></div>`)).join("")}</div>${perto.length>lim?`<p style="text-align:center"><button type="button" class="btn btn-linha esc-mais">Ver mais imóveis (${perto.length-lim})</button></p>`:""}`:""}`; }).join("")}
       <p class="esc-fonte">Média geral no Enem 2025, com notas do Inep reunidas pelo site Melhor Escola. Ranking não oficial: o Inep não divulga ranking de escolas. Distâncias em linha reta.</p>`;
-    const abre = k => { foco=""; if(!pertoDe(L0[k]).length && aberta!==k){ aberta=k; } else aberta = aberta===k ? -1 : k; desenha(); const mb=box.querySelector(".esc-mapa-box"); if(mb) mb.scrollIntoView({block:"start",behavior:"smooth"}); };
+    const mm=box.querySelector(".esc-mais"); if(mm) mm.onclick=()=>{ lim+=48; const y=scrollY; desenha(); scrollTo(0,y); };
+    const abre = k => { foco=""; lim=48; if(!pertoDe(L0[k]).length && aberta!==k){ aberta=k; } else aberta = aberta===k ? -1 : k; desenha(); const mb=box.querySelector(".esc-mapa-box"); if(mb) mb.scrollIntoView({block:"start",behavior:"smooth"}); };
     box.querySelectorAll(".esc-niveis button").forEach(x=>x.onclick=()=>{ nivel=x.dataset.n; aberta=-1; desenha(); });
     box.querySelectorAll(".esc-rede button").forEach(x=>x.onclick=()=>{ rede=x.dataset.r; aberta=-1; desenha(); });
     box.querySelectorAll(".esc-fases button").forEach(x=>x.onclick=()=>{ fase=x.dataset.fa; desenha(); });
@@ -1110,7 +1112,8 @@ function escolasLiga(pega){ let foco="";
     escMapa(mp, L0, aberta, aberta>=0?pertoDe(L0[aberta]):[]);
     likeBarra(); };
   b.onclick=()=>{ if(!box.hidden){ fecha(); return; } box.hidden=false; b.classList.add("on"); esconde.forEach(s=>{ const el=document.querySelector(s); if(!el) return; if(s==="#mapa-box") el.hidden=true; else el.style.display="none"; });
-    document.querySelectorAll(".vit-modos button").forEach(x=>x.setAttribute("aria-pressed","false")); desenha(); };
+    document.querySelectorAll(C.modos).forEach(x=>x.setAttribute("aria-pressed","false")); desenha(); };
+  window.__escRedesenha = () => { if(!box.hidden && box.isConnected) desenha(); };
 }
 /* ===== CURTIR NA VITRINE ===== */
 const LIKE = { chave:"", nome:"", ids:[] };
@@ -1261,7 +1264,7 @@ function ligarBusca(){
     if(ord==="maior") lista.sort((a,b)=>(b.preco||0)-(a.preco||0));
     if(ord==="entrega") lista.sort((a,b)=>quando(a)<quando(b)?-1:quando(a)>quando(b)?1:0);
     BASE_ATUAL = base; ZONA_ATUAL = filtroZona;
-    LISTA_ATUAL = lista; if(MODO==="mapa") desenharMapa();
+    LISTA_ATUAL = lista; if(MODO==="mapa") desenharMapa(); if(window.__escRedesenha) window.__escRedesenha();
     const ct = {}; base.forEach(i=>{ ct[i.regiao]=(ct[i.regiao]||0)+1; });
     { const fb=$("#fc-abrir"), q=fcQtd(FILTRO_C); fb.innerHTML = `☰ Filtro completo${q?` <b>${q}</b>`:""}`; fb.classList.toggle("on", !!q); }
     const ll = $("#lista-leg"), ativa = VIT.on ? VIT.lista.find(v=>v.id===VIT.ativa) : null;
@@ -1314,6 +1317,7 @@ function ligarBusca(){
     $("#mapa-box").hidden = m!=="mapa"; $("#grade").style.display = m==="mapa"?"none":""; $("#lista-leg").style.display = m==="mapa"?"none":""; $("#paginas").style.display = m==="mapa"?"none":"";
     if(m==="mapa") desenharMapa(); };
   $("#m-lista").onclick=()=>modo("lista"); $("#m-mapa").onclick=()=>modo("mapa");
+  escolasLiga(()=>LISTA_ATUAL, {linha:".barra-res .linha-modos", antes:"#lista-leg", esconde:["#grade","#lista-leg","#paginas","#vit-todos","#mapa-box"], modos:"#m-lista,#m-mapa", sel:"à venda"});
   if(MODO==="mapa") setTimeout(()=>modo("mapa"),0);
   document.querySelectorAll("#filtros select").forEach(s=>s.onchange=()=>{pagina=1;filtrar();});
   $("#f-ordem").onchange=()=>{pagina=1;filtrar();};
