@@ -1035,7 +1035,10 @@ const ESCOLAS = { p:[["Colégio Uirapuru","Jardim Emília",666.15,-23.51569,-47.
 const ESC_RAIO = 3;
 const kmEntre = (a,b,c,d) => { const R=6371, r=x=>x*Math.PI/180, dl=r(c-a), dg=r(d-b), h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dg/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
 const kmTxt = k => k<1 ? Math.round(k*1000/50)*50+" m" : k.toFixed(1).replace(".",",")+" km";
-let ESC_MAPA=null;
+let ESC_MAPA=null; const ESC_ROTAS={};
+async function escRota(la1,lo1,la2,lo2){ const k=[la1,lo1,la2,lo2].map(x=>x.toFixed(5)).join(","); if(ESC_ROTAS[k]) return ESC_ROTAS[k];
+  try{ const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${lo2},${la2};${lo1},${la1}?overview=full&geometries=geojson`); if(!r.ok) return null; const j=await r.json(), rt=j.routes&&j.routes[0]; if(!rt) return null;
+    return ESC_ROTAS[k]={km:rt.distance/1000, min:Math.max(1,Math.round(rt.duration/60*1.3)), pts:rt.geometry.coordinates.map(([x,y])=>[y,x])}; }catch(e){ return null; } }
 async function escMapa(box, L0, abertaK, perto, foco){
   try{ await carregarLeaflet(); }catch(e){ box.innerHTML='<p class="esc-sub" style="padding:14px">Não deu para carregar o mapa agora.</p>'; return; }
   if(ESC_MAPA){ try{ ESC_MAPA.remove(); }catch(e){} }
@@ -1050,7 +1053,12 @@ async function escMapa(box, L0, abertaK, perto, foco){
   if(abertaK>=0){ const e=L0[abertaK];
     L.circle([e[3],e[4]],{radius:ESC_RAIO*1000,color:"#13204a",weight:2,fillColor:"#13204a",fillOpacity:foco?.03:.07,dashArray:"6 6"}).addTo(m);
     if(foco){ const fp=perto.find(([i])=>i.id===foco); if(fp){ const [i,d]=fp;
-      L.polyline([[e[3],e[4]],[i.lat,i.lng]],{color:"#16a34a",weight:4,dashArray:"8 8"}).addTo(m).bindTooltip(`📍 ${kmTxt(d)} até a escola`,{permanent:true,direction:"center",className:"esc-linha-tip"});
+      const reta=L.polyline([[e[3],e[4]],[i.lat,i.lng]],{color:"#16a34a",weight:4,dashArray:"8 8",opacity:.6}).addTo(m).bindTooltip(`🚗 calculando o caminho de carro...`,{permanent:true,direction:"center",className:"esc-linha-tip"});
+      escRota(e[3],e[4],i.lat,i.lng).then(r=>{ if(ESC_MAPA!==m) return; if(!r){ reta.setTooltipContent(`📍 ${kmTxt(d)} em linha reta`); return; }
+        m.removeLayer(reta); const ln=L.polyline(r.pts,{color:"#16a34a",weight:5}).addTo(m);
+        const meio=r.pts[Math.floor(r.pts.length/2)]; L.tooltip({permanent:true,direction:"center",className:"esc-linha-tip"}).setLatLng(meio).setContent(`🚗 ${kmTxt(r.km)} de carro · ${r.min} min`).addTo(m);
+        m.fitBounds(ln.getBounds(),{padding:[60,60],maxZoom:16});
+        const ch=document.querySelector(".esc-mapa-chip"); if(ch) ch.textContent=`${fcCat(i)} · 🚗 ${kmTxt(r.km)} · ${r.min} min do ${e[0]}`; });
       const ic=L.divIcon({className:"",html:`<div class="pin" style="--pc:${corZona(i.regiao)}"><span>${i.preco?mil(i.preco):"Consulte"}</span></div>`,iconSize:[0,0]});
       L.marker([i.lat,i.lng],{icon:ic,zIndexOffset:2000}).addTo(m).bindPopup(`<a class="esc-pop" href="${i.mh?"#/pronto/"+i.c:"#/imovel/"+i.id}"><b>${esc(i.nome)}</b><br>${esc(i.bairro||"")}<br>${i.preco?mil(i.preco):""}</a>`);
       m.fitBounds(L.latLngBounds([[e[3],e[4]],[i.lat,i.lng]]),{padding:[70,70],maxZoom:16}); setTimeout(()=>m.invalidateSize(),80); return; } }
@@ -1089,7 +1097,7 @@ function escolasLiga(pega){ let foco="";
     const mp=box.querySelector("#esc-mapa"); mp.addEventListener("escola",ev=>abre(ev.detail));
     const chip=box.querySelector(".esc-mapa-chip"), bt=box.querySelector(".esc-todos");
     const mapaFoco = id => { foco=id; const p=aberta>=0?pertoDe(L0[aberta]):[], fp=p.find(([i])=>i.id===id);
-      chip.textContent = fp ? `${fcCat(fp[0])} · ${kmTxt(fp[1])} do ${L0[aberta][0]}` : `${esc(L0[aberta][0])} · raio de ${ESC_RAIO} km`; bt.hidden=!fp;
+      chip.textContent = fp ? `${fcCat(fp[0])} · calculando de carro...` : `${esc(L0[aberta][0])} · raio de ${ESC_RAIO} km`; bt.hidden=!fp;
       escMapa(mp, L0, aberta, p, fp?id:""); };
     bt.onclick=()=>{ foco=""; bt.hidden=true; chip.textContent=`${L0[aberta][0]} · raio de ${ESC_RAIO} km`; escMapa(mp, L0, aberta, pertoDe(L0[aberta])); };
     box.querySelectorAll(".esc-vermapa").forEach(x=>x.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); mapaFoco(x.dataset.f); box.querySelector(".esc-mapa-box").scrollIntoView({block:"start",behavior:"smooth"}); });
