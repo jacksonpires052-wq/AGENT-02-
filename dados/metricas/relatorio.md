@@ -1,24 +1,29 @@
-# Relatório do Agente 06 · 28/11/2026
+# Relatório do Agente 06 · 29/11/2026
 
 ## Conta
-- Seguidores agora: 1.242 (+257 no dia)
+- Seguidores agora: 1.459 (+217 no dia)
 - Alcance do perfil: 0 · views: 0 · contas que interagiram: 0
 - Cliques no link da bio: 0
 
 ## Reels de ontem
-- Publicados: 3
+- Publicados: 7
 - Alcance médio por Reels: 0 (semana anterior: 0, +0%)
 - Envios a cada mil alcançados: 0.0 · salvos a cada mil: 0.0
 
 **Os 3 melhores**
-- 17h · Tá se mudando pra Sorocaba e quer morar perto, mas com mais sossego? 🏡 · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgTGyV4q9oq/
-- 13h · Sabia que quem mora em Sorocaba tá pertinho dos Natais mais bonitos de São Paulo · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgSvOs1KEd7/
-- 7h · A nova rodoviária de Sorocaba vai ficar longe demais... ou no lugar certo? 🚌 · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgR_ieIqoB6/
+- 17h · Você sabe como uma fazenda de cana, aqui do lado de Sorocaba, virou o condomínio · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgVuax_qp0k/
+- 16h · Mesmo salário, mesma casa. Por que um paga quase o dobro de entrada? 🤔 · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgVlbdiKNg9/
+- 15h · Seu vizinho de porta pode ter pagado menos que você no mesmo prédio. E ninguém t · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgVcQOuKu4k/
+
+**Os 3 mais fracos**
+- 14h · Se esse salão fosse meu pra anunciar, eu mostraria assim 👀 · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgVVF5lK_Bm/
+- 13h · Mais de mil famílias pagaram apartamento na planta em Sorocaba e nunca pegaram a · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgVTtKgKyt0/
+- 7h · Sobraram só 5 apartamentos com esse preço na Zona Sul de Sorocaba 👀 · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DgUnyZMKLIh/
 
 ## Melhores horários (7 dias)
 - 0h: alcance médio 0 (1 Reels)
 - 6h: alcance médio 0 (3 Reels)
-- 7h: alcance médio 0 (4 Reels)
+- 7h: alcance médio 0 (5 Reels)
 - 8h: alcance médio 0 (1 Reels)
 - 9h: alcance médio 0 (1 Reels)
 
