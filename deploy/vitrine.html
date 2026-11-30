@@ -716,7 +716,7 @@ function fcPassa(i, F){
   if(F.suites && fcSuites(i) < F.suites) return false;
   if(F.vagas && fcVagas(i) < F.vagas) return false;
   const a = i.area ? (i.area[1]||i.area[0]||0) : 0, a0 = i.area ? (i.area[0]||0) : 0;
-  if(F.amin && a < +F.amin) return false;
+  if(F.amin && (a0||a) < +F.amin) return false;
   if(F.amax && a0 > +F.amax) return false;
   if(F.vmin && (i.preco||0) < +F.vmin) return false;
   if(F.vmax && (i.preco||0) > +F.vmax) return false;
