@@ -1043,7 +1043,7 @@ function escolasLiga(pega){
   const esconde=["#vit-grade","#vit-mais","#vit-cont","#mapa-box"]; let rede="p", aberta=-1;
   const fecha=()=>{ box.hidden=true; b.classList.remove("on"); esconde.forEach(s=>{ const el=document.querySelector(s); if(el && s!=="#mapa-box") el.style.display=""; }); };
   document.querySelectorAll(".vit-modos button").forEach(x=>x.addEventListener("click",fecha));
-  const desenha=()=>{ const itens=pega().filter(i=>i.lat&&i.lng), L=ESCOLAS[rede], max=L[0][2];
+  const desenha=()=>{ const itens=pega().filter(i=>i.lat&&i.lng&&!FC_COM.includes(fcCat(i))&&!/Terreno|Rural/.test(fcCat(i))), L=ESCOLAS[rede], max=L[0][2];
     box.innerHTML=`<h2 class="esc-tit">Melhores escolas de Sorocaba no Enem</h2><p class="esc-sub">Toque numa escola para ver os imóveis da sua seleção em até ${ESC_RAIO} km dela.</p>
       <div class="fc-seg esc-rede"><button type="button" data-r="p" aria-pressed="${rede==="p"}">Particulares</button><button type="button" data-r="u" aria-pressed="${rede==="u"}">Públicas</button></div>
       ${L.map((e,k)=>{ const perto=itens.map(i=>[i,kmEntre(e[3],e[4],i.lat,i.lng)]).filter(x=>x[1]<=ESC_RAIO).sort((a,c)=>a[1]-c[1]);
