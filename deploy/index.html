@@ -188,6 +188,7 @@ body.fc-aberto .mapa-box{visibility:hidden}
 .barra-res{flex-wrap:wrap}
 .modos button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .card{position:relative}
+.esc-niveis{display:flex;gap:8px;overflow-x:auto;margin:6px 0 12px;padding-bottom:2px}.esc-niveis button{flex:0 0 auto;border:1.5px solid #c9cfdb;background:#fff;color:#13204a;font:inherit;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:999px}.esc-niveis button small{display:block;font-weight:600;font-size:10.5px;color:#b45309}.esc-niveis button[aria-pressed="true"]{background:#13204a;border-color:#13204a;color:#fff}.esc-niveis button[aria-pressed="true"] small{color:#fcd34d}.esc-obra{background:#fff;border:1.5px dashed #c9cfdb;border-radius:18px;padding:28px 18px;text-align:center;font-size:34px}.esc-obra b{display:block;font-size:20px;margin-top:6px}.esc-obra p{font-size:14px;color:#5b6478;margin:8px 0 0}.esc-mapa-box{position:relative;height:340px;border-radius:18px;overflow:hidden;border:1px solid #e3e7ef;margin-bottom:14px;isolation:isolate;z-index:0}#esc-mapa{position:absolute;inset:0}.esc-mapa-chip{position:absolute;z-index:500;left:10px;top:10px;background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.15)}.esc-pin{transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;white-space:nowrap}.esc-pin b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f5b400;color:#3a2a00;border:2.5px solid #fff;font-size:13px;box-shadow:0 3px 10px rgba(0,0,0,.3)}.esc-pin.on b{background:#13204a;color:#fff;width:36px;height:36px}.esc-pin span{background:#13204a;color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}.esc-card.on{border-color:#13204a;box-shadow:0 0 0 2px #13204a inset}.esc-pop{color:#13204a;text-decoration:none;display:block;padding:10px 12px;font-size:13px}body.fc-aberto .esc-mapa-box{visibility:hidden}
 .esc-abrir.on{background:var(--ink);color:#fff}#vit-esc{margin-top:8px}.esc-tit{font-size:22px;margin:14px 0 4px}.esc-sub{color:#5b6478;margin:0 0 14px;font-size:14px}.esc-rede{grid-template-columns:1fr 1fr!important;margin-bottom:14px}.esc-card{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e3e7ef;border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer}.esc-card.vazio{opacity:.6;cursor:default}.esc-pos{flex:0 0 44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:17px;background:#eef1f7}.esc-pos.top{background:#f5b400;color:#3a2a00}.esc-meio{flex:1;min-width:0}.esc-card h3{margin:0;font-size:15.5px;line-height:1.3}.esc-card p{margin:3px 0 0;color:#5b6478;font-size:13px}.esc-nota{text-align:right}.esc-nota b{display:block;font-size:20px}.esc-nota small{color:#5b6478;font-size:11px}.esc-barra{height:6px;background:#eef1f7;border-radius:9px;margin-top:8px;overflow:hidden}.esc-barra i{display:block;height:100%;background:var(--ink);border-radius:9px}.esc-qtd{display:inline-block;margin-top:7px;font-size:12.5px;font-weight:700;color:#0f7a3a;background:#e7f6ec;padding:4px 10px;border-radius:999px}.esc-card.vazio .esc-qtd{color:#5b6478;background:#eef1f7}.esc-grade{margin:4px 0 18px}.esc-dist{display:inline-block;margin:0 0 8px;font-size:12px;font-weight:700;color:#13204a;background:#eef1f7;padding:3px 9px;border-radius:999px}.esc-fonte{font-size:12px;color:#5b6478;margin-top:16px;line-height:1.5}
 .gem-bt{display:inline-block;margin:0 0 8px;font:inherit;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;border:1.5px solid #c9cfdb;background:#fff;color:#334;cursor:pointer}.gem-bt[aria-pressed="true"]{background:#16a34a;border-color:#16a34a;color:#fff}
 .vit-add{position:absolute;z-index:3;top:10px;right:10px;font:inherit;font-size:13px;font-weight:700;border:2px solid #fff;background:#f59e0b;color:#1f1300;padding:7px 12px;border-radius:999px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25)}
@@ -1034,24 +1035,53 @@ const ESCOLAS = { p:[["Colégio Uirapuru","Jardim Emília",666.15,-23.51569,-47.
 const ESC_RAIO = 4;
 const kmEntre = (a,b,c,d) => { const R=6371, r=x=>x*Math.PI/180, dl=r(c-a), dg=r(d-b), h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dg/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
 const kmTxt = k => k<1 ? Math.round(k*1000/50)*50+" m" : k.toFixed(1).replace(".",",")+" km";
+let ESC_MAPA=null;
+async function escMapa(box, L0, abertaK, perto){
+  try{ await carregarLeaflet(); }catch(e){ box.innerHTML='<p class="esc-sub" style="padding:14px">Não deu para carregar o mapa agora.</p>'; return; }
+  if(ESC_MAPA){ try{ ESC_MAPA.remove(); }catch(e){} }
+  const m = ESC_MAPA = L.map(box,{zoomControl:false,scrollWheelZoom:false}).setView([-23.5,-47.46],12);
+  L.control.zoom({position:"topright"}).addTo(m);
+  const ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+  L.tileLayer(ESRI+"World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:16,attribution:'Mapa &copy; Esri, HERE, Garmin, &copy; OpenStreetMap'}).addTo(m);
+  L.tileLayer(ESRI+"World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:16}).addTo(m);
+  const pts=[];
+  L0.forEach((e,k)=>{ const on=k===abertaK; const ic=L.divIcon({className:"",html:`<div class="esc-pin${on?" on":""}"><b>${k+1}</b>${on?`<span>${esc(e[0])}</span>`:""}</div>`,iconSize:[0,0]});
+    L.marker([e[3],e[4]],{icon:ic,zIndexOffset:on?1000:0}).addTo(m).on("click",()=>box.dispatchEvent(new CustomEvent("escola",{detail:k}))); if(abertaK<0||on) pts.push([e[3],e[4]]); });
+  if(abertaK>=0){ const e=L0[abertaK];
+    L.circle([e[3],e[4]],{radius:ESC_RAIO*1000,color:"#13204a",weight:2,fillColor:"#13204a",fillOpacity:.07,dashArray:"6 6"}).addTo(m);
+    perto.forEach(([i])=>{ const ic=L.divIcon({className:"",html:`<div class="pin" style="--pc:${corZona(i.regiao)}"><span>${i.preco?mil(i.preco):"Consulte"}</span></div>`,iconSize:[0,0]});
+      L.marker([i.lat,i.lng],{icon:ic}).addTo(m).bindPopup(`<a class="esc-pop" href="${i.mh?"#/pronto/"+i.c:"#/imovel/"+i.id}"><b>${esc(i.nome)}</b><br>${esc(i.bairro||"")}<br>${i.preco?mil(i.preco):""}</a>`); });
+    m.fitBounds(L.latLng(e[3],e[4]).toBounds(ESC_RAIO*2000),{padding:[10,10]}); }
+  else if(pts.length) m.fitBounds(L.latLngBounds(pts),{padding:[40,40],maxZoom:14});
+  setTimeout(()=>m.invalidateSize(),80);
+}
 function escolasLiga(pega){
   const lin=document.querySelector(".vit-linha-modos")||document.querySelector(".vit-modos"); if(!lin) return;
   const b=document.createElement("button"); b.type="button"; b.className="fc-abrir esc-abrir"; b.innerHTML="🎓 Escolas";
   if(lin.classList.contains("vit-linha-modos")) lin.append(b); else lin.after(b);
   const box=document.createElement("div"); box.id="vit-esc"; box.hidden=true; document.querySelector("#vit-cont").before(box);
-  const esconde=["#vit-grade","#vit-mais","#vit-cont","#mapa-box"]; let rede="p", aberta=-1;
+  const esconde=["#vit-grade","#vit-mais","#vit-cont","#mapa-box"]; let rede="p", nivel="enem", aberta=-1;
   const fecha=()=>{ box.hidden=true; b.classList.remove("on"); esconde.forEach(s=>{ const el=document.querySelector(s); if(el && s!=="#mapa-box") el.style.display=""; }); };
   document.querySelectorAll(".vit-modos button").forEach(x=>x.addEventListener("click",fecha));
-  const desenha=()=>{ const itens=pega().filter(i=>i.lat&&i.lng&&!FC_COM.includes(fcCat(i))&&!/Terreno|Rural/.test(fcCat(i))), L=ESCOLAS[rede], max=L[0][2];
-    box.innerHTML=`<h2 class="esc-tit">Melhores escolas de Sorocaba no Enem</h2><p class="esc-sub">Toque numa escola para ver os imóveis da sua seleção em até ${ESC_RAIO} km dela.</p>
+  const desenha=()=>{ const itens=pega().filter(i=>i.lat&&i.lng&&!FC_COM.includes(fcCat(i))&&!/Terreno|Rural/.test(fcCat(i))), L0=ESCOLAS[rede], max=L0[0][2];
+    const pertoDe = e => itens.map(i=>[i,kmEntre(e[3],e[4],i.lat,i.lng)]).filter(x=>x[1]<=ESC_RAIO).sort((a,c)=>a[1]-c[1]);
+    const niv = `<div class="esc-niveis">${[["enem","Ensino Médio (Enem)"],["f1","Fundamental 1"],["f2","Fundamental 2"]].map(([v,t])=>`<button type="button" data-n="${v}" aria-pressed="${nivel===v}">${t}${v!=="enem"?" <small>em construção</small>":""}</button>`).join("")}</div>`;
+    if(nivel!=="enem"){ box.innerHTML=`<h2 class="esc-tit">Melhores escolas de Sorocaba</h2>${niv}<div class="esc-obra">🚧<b>Em construção</b><p>Em breve o ranking das melhores escolas do ${nivel==="f1"?"Fundamental 1 (1º ao 5º ano)":"Fundamental 2 (6º ao 9º ano)"} de Sorocaba, com o mapa e os imóveis perto de cada uma.</p></div>`;
+      box.querySelectorAll(".esc-niveis button").forEach(x=>x.onclick=()=>{ nivel=x.dataset.n; aberta=-1; desenha(); }); return; }
+    box.innerHTML=`<h2 class="esc-tit">Melhores escolas de Sorocaba</h2>${niv}<p class="esc-sub">Toque numa escola, na lista ou no mapa, para ver os imóveis da sua seleção em até ${ESC_RAIO} km dela.</p>
       <div class="fc-seg esc-rede"><button type="button" data-r="p" aria-pressed="${rede==="p"}">Particulares</button><button type="button" data-r="u" aria-pressed="${rede==="u"}">Públicas</button></div>
-      ${L.map((e,k)=>{ const perto=itens.map(i=>[i,kmEntre(e[3],e[4],i.lat,i.lng)]).filter(x=>x[1]<=ESC_RAIO).sort((a,c)=>a[1]-c[1]);
-        return `<div class="esc-card${perto.length?"":" vazio"}" data-k="${k}"><div class="esc-pos${k<3?" top":""}">${k+1}º</div><div class="esc-meio"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p><div class="esc-barra"><i style="width:${Math.max(8,Math.round((e[2]-500)/(max-500)*100))}%"></i></div>
+      <div class="esc-mapa-box"><div id="esc-mapa"></div><div class="esc-mapa-chip">${aberta>=0?`${esc(L0[aberta][0])} · raio de ${ESC_RAIO} km`:`${L0.length} escolas · toque num número`}</div></div>
+      ${L0.map((e,k)=>{ const perto=pertoDe(e);
+        return `<div class="esc-card${perto.length?"":" vazio"}${aberta===k?" on":""}" data-k="${k}"><div class="esc-pos${k<3?" top":""}">${k+1}º</div><div class="esc-meio"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p><div class="esc-barra"><i style="width:${Math.max(8,Math.round((e[2]-500)/(max-500)*100))}%"></i></div>
           <span class="esc-qtd">${perto.length?`🏠 ${perto.length} ${perto.length===1?"imóvel":"imóveis"} em até ${ESC_RAIO} km`:`Nenhum imóvel da seleção em até ${ESC_RAIO} km`}</span></div><div class="esc-nota"><b>${e[2].toFixed(1).replace(".",",")}</b><small>média Enem</small></div></div>
           ${aberta===k&&perto.length?`<div class="grade esc-grade">${perto.map(([i,d],n)=>cardImovel(i,n).replace('<div class="card-corpo">',`<div class="card-corpo"><span class="esc-dist">📍 ${kmTxt(d)} da escola</span>`)).join("")}</div>`:""}`; }).join("")}
       <p class="esc-fonte">Média geral no Enem 2025, com notas do Inep reunidas pelo site Melhor Escola. Ranking não oficial: o Inep não divulga ranking de escolas. Distâncias em linha reta.</p>`;
+    const abre = k => { if(!pertoDe(L0[k]).length && aberta!==k){ aberta=k; } else aberta = aberta===k ? -1 : k; desenha(); const mb=box.querySelector(".esc-mapa-box"); if(mb) mb.scrollIntoView({block:"start",behavior:"smooth"}); };
+    box.querySelectorAll(".esc-niveis button").forEach(x=>x.onclick=()=>{ nivel=x.dataset.n; aberta=-1; desenha(); });
     box.querySelectorAll(".esc-rede button").forEach(x=>x.onclick=()=>{ rede=x.dataset.r; aberta=-1; desenha(); });
-    box.querySelectorAll(".esc-card").forEach(c=>c.onclick=()=>{ if(c.classList.contains("vazio")) return; const k=+c.dataset.k; aberta = aberta===k ? -1 : k; desenha(); const a=box.querySelector(`.esc-card[data-k="${k}"]`); if(a) a.scrollIntoView({block:"start",behavior:"smooth"}); });
+    box.querySelectorAll(".esc-card").forEach(c=>c.onclick=()=>{ if(c.classList.contains("vazio")) return; abre(+c.dataset.k); });
+    const mp=box.querySelector("#esc-mapa"); mp.addEventListener("escola",ev=>abre(ev.detail));
+    escMapa(mp, L0, aberta, aberta>=0?pertoDe(L0[aberta]):[]);
     likeBarra(); };
   b.onclick=()=>{ if(!box.hidden){ fecha(); return; } box.hidden=false; b.classList.add("on"); esconde.forEach(s=>{ const el=document.querySelector(s); if(!el) return; if(s==="#mapa-box") el.hidden=true; else el.style.display="none"; });
     document.querySelectorAll(".vit-modos button").forEach(x=>x.setAttribute("aria-pressed","false")); desenha(); };
