@@ -1049,8 +1049,9 @@ async function escMapa(box, L0, abertaK, perto){
     L.marker([e[3],e[4]],{icon:ic,zIndexOffset:on?1000:0}).addTo(m).on("click",()=>box.dispatchEvent(new CustomEvent("escola",{detail:k}))); if(abertaK<0||on) pts.push([e[3],e[4]]); });
   if(abertaK>=0){ const e=L0[abertaK];
     L.circle([e[3],e[4]],{radius:ESC_RAIO*1000,color:"#13204a",weight:2,fillColor:"#13204a",fillOpacity:.07,dashArray:"6 6"}).addTo(m);
+    const grp = L.markerClusterGroup ? L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:45,spiderfyOnMaxZoom:true}) : L.featureGroup(); grp.addTo(m);
     perto.forEach(([i])=>{ const ic=L.divIcon({className:"",html:`<div class="pin" style="--pc:${corZona(i.regiao)}"><span>${i.preco?mil(i.preco):"Consulte"}</span></div>`,iconSize:[0,0]});
-      L.marker([i.lat,i.lng],{icon:ic}).addTo(m).bindPopup(`<a class="esc-pop" href="${i.mh?"#/pronto/"+i.c:"#/imovel/"+i.id}"><b>${esc(i.nome)}</b><br>${esc(i.bairro||"")}<br>${i.preco?mil(i.preco):""}</a>`); });
+      L.marker([i.lat,i.lng],{icon:ic}).addTo(grp).bindPopup(`<a class="esc-pop" href="${i.mh?"#/pronto/"+i.c:"#/imovel/"+i.id}"><b>${esc(i.nome)}</b><br>${esc(i.bairro||"")}<br>${i.preco?mil(i.preco):""}</a>`); });
     m.fitBounds(L.latLng(e[3],e[4]).toBounds(ESC_RAIO*2000),{padding:[10,10]}); }
   else if(pts.length) m.fitBounds(L.latLngBounds(pts),{padding:[40,40],maxZoom:14});
   setTimeout(()=>m.invalidateSize(),80);
