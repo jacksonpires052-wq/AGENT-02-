@@ -1800,7 +1800,12 @@ async function carregarPainel(){
   if(mudou){ const y = scrollY; rota(); scrollTo(0,y); }
 }
 window.addEventListener("hashchange", rota);
-window.__prontosP = integrarProntos();
+function normCidades(){ const chave=c=>fcNorm(String(c||"").replace(/\s*[-/]\s*SP$/i,"")), cont={}, melhor={};
+  const fixos={"jardim emilia":"Sorocaba"};
+  IMOVEIS.forEach(i=>{ if(!i.cidade) return; const k=chave(i.cidade), o=String(i.cidade).replace(/\s*[-/]\s*SP$/i,"").trim(); cont[k]=cont[k]||{}; cont[k][o]=(cont[k][o]||0)+1; });
+  Object.keys(cont).forEach(k=>{ melhor[k]=fixos[k]||Object.entries(cont[k]).sort((a,b)=>b[1]-a[1])[0][0]; });
+  IMOVEIS.forEach(i=>{ if(i.cidade) i.cidade=melhor[chave(i.cidade)]||i.cidade; }); }
+window.__prontosP = integrarProntos().then(r=>{ try{ normCidades(); }catch(e){} return r; });
 rota();
 carregarPainel();
 </script>
