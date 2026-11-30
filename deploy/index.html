@@ -1002,9 +1002,9 @@ async function mostrarVitrine(nome, lista){
   const dormMax = i => i.dorm && i.dorm.length ? Math.max(...i.dorm) : 0;
   const temD = (i,d) => d===4 ? dormMax(i)>=4 : (i.dorm||[]).includes(d);
   const opcoes = [1,2,3,4].filter(d=>itens.some(i=>temD(i,d)));
-  document.title=`Seleção para ${nome} | Jackson Pires`;
+  const generico=/^(escolas?|todos|geral|clientes?|vitrine.*|instagram|direct)$/i.test((nome||"").trim()); document.title=generico?"Imóveis perto das melhores escolas | Jackson Pires":`Seleção para ${nome} | Jackson Pires`;
   app.innerHTML=`<section class="sec vit-cli"><div class="wrap">
-    <div class="vit-topo"><img src="${FOTO_JACKSON}" alt="Jackson Pires"><div><p class="eyebrow">Seleção exclusiva</p><h1 class="titulo">Olá, ${esc(nome)}!</h1>
+    <div class="vit-topo"><img src="${FOTO_JACKSON}" alt="Jackson Pires"><div><p class="eyebrow">Seleção exclusiva</p><h1 class="titulo">${generico?"Olá! 👋":`Olá, ${esc(nome)}!`}</h1>
     <p class="sub">Separei ${itens.length} ${itens.length===1?"imóvel":"imóveis"} que combinam com o que você procura. Gostou de algum? Me chama no WhatsApp.</p></div></div>
     ${itens.some(i=>i.lat&&i.lng)?`<div class="modos vit-modos"><button type="button" class="vm-lista" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Lista</button><button type="button" class="vm-mapa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Ver no mapa</button></div>`:""}
     ${itens.length>1?`<div class="fc-linha"><button type="button" class="fc-abrir" id="fc-vit">☰ Filtrar imóveis</button></div>`:""}
