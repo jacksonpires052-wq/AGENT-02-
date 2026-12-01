@@ -1033,7 +1033,7 @@
     "fonte": "Census Bureau (via HousingWire)",
     "link": "https://www.housingwire.com/articles/new-home-sales-october-2026/",
     "data_noticia": "2026-11-25",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261125-fortaleza-outubro-155bi",
@@ -1047,7 +1047,7 @@
     "fonte": "Sinduscon Ceará (via Jornal do Comércio do Ceará)",
     "link": "https://jcce.com.br/mercado-imobiliario-de-fortaleza-e-regiao-metropolitana-movimenta-r-155-bilhao-em-outubro/",
     "data_noticia": "2026-11-25",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261124-credito-habitacional-1443tri",
