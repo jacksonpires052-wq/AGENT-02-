@@ -136,6 +136,7 @@ body.fc-aberto .mapa-box{visibility:hidden}
 .fc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .fc-chips button,.fc-esc button{font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;border:1px solid #d5dae3;background:#fff;color:var(--ink);cursor:pointer}
 .fc-chips button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.busca-cond{grid-column:1/-1;display:grid;gap:8px;margin-top:4px}.busca-cond .fc-ms-sel{margin:0}.busca-cond .fc-ms-sel:empty{display:none}.bc-in{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #d5dae3;border-radius:12px;background:#fff}.busca-cond .fc-sug{margin-top:0;border:1px solid #e3e8f2}
 .fc-obs{font-weight:500;font-size:12px;color:#5a6680;margin-left:4px}.fc-ms-sel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.fc-ms-chip{border:0;border-radius:999px;background:#0b1f4d;color:#fff;font:inherit;font-size:13.5px;font-weight:600;padding:8px 12px;cursor:pointer;text-align:left}.fc-ms-chip span{opacity:.8;margin-left:4px;font-size:16px}#fc-cbusca{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #d5dae3;border-radius:12px;background:#fff}.fc-sug{display:flex;flex-direction:column;max-height:260px;overflow:auto;margin-top:6px;border-radius:12px}.fc-sug button{display:flex;justify-content:space-between;gap:10px;align-items:center;border:0;border-bottom:1px solid #eef1f6;background:#fff;font:inherit;font-size:15px;padding:11px 12px;text-align:left;cursor:pointer;color:#0b1430}.fc-sug button:active{background:#e7eeff}.fc-sug button small{color:#5a6680;font-size:12px;flex:none}.fc-sug button::before{content:"+";font-weight:800;color:#16337a;margin-right:-2px}.fc-sug button span{flex:1}.fc-sug-mais{font-size:12.5px;color:#5a6680;padding:8px 4px;margin:0}
 .fc-sel,.fc-busca input,.fc-dois input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #d5dae3;border-radius:12px;background:#fff}
 .fc-esc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -1247,6 +1248,10 @@ function secaoBusca(){
           <div><small>Máximo (R$)</small><div class="fv-linha"><button type="button" class="fv-pm" data-k="b" data-d="-1" aria-label="Diminuir máximo">−</button><input id="fv-max-t" inputmode="numeric" value="10 mi+" aria-label="Valor máximo"><button type="button" class="fv-pm" data-k="b" data-d="1" aria-label="Aumentar máximo">+</button></div></div></div>
         <div class="fv-trilho"><div class="fv-fill" id="fv-fill"></div><input type="range" id="fv-a" min="0" max="${FV.length-1}" value="0" aria-label="Valor mínimo"><input type="range" id="fv-b" min="0" max="${FV.length-1}" value="${FV.length-1}" aria-label="Valor máximo"></div>
         <input type="hidden" id="f-vmin" value="0"><input type="hidden" id="f-vmax" value="0"></div>
+      <div class="busca-cond"><span class="fv-tit">Condomínio <small class="fc-obs" style="text-transform:none;letter-spacing:0">pode escolher vários</small></span>
+        <div class="fc-ms-sel" id="bc-sel"></div>
+        <input id="bc-in" class="bc-in" type="search" autocomplete="off" placeholder="🔎 Digite o nome do condomínio" aria-label="Pesquisar condomínio">
+        <div class="fc-sug" id="bc-sug" hidden></div></div>
       <div class="faixa-valor faixa-area mais"><span class="fv-tit">Área (m²)</span>
         <div class="fv-caixas"><div><small>Mínima (m²)</small><div class="fv-linha"><button type="button" class="fv-pm" data-ar="a" data-d="-1" aria-label="Diminuir área mínima">−</button><input id="fa-min-t" inputmode="numeric" value="0" aria-label="Área mínima"><button type="button" class="fv-pm" data-ar="a" data-d="1" aria-label="Aumentar área mínima">+</button></div></div>
           <div><small>Máxima (m²)</small><div class="fv-linha"><button type="button" class="fv-pm" data-ar="b" data-d="-1" aria-label="Diminuir área máxima">−</button><input id="fa-max-t" inputmode="numeric" value="1000+" aria-label="Área máxima"><button type="button" class="fv-pm" data-ar="b" data-d="1" aria-label="Aumentar área máxima">+</button></div></div></div>
@@ -1279,9 +1284,9 @@ function ligarBusca(){
   const v = id => $("#"+id).value;
   const pronto = e => e==="pronto";
   const filtrar = window.__refiltrar = () => {
-    const cd=filtroCond, e=v("f-entrega"), d=+v("f-dorm"), vmin=+v("f-vmin"), vmax=+v("f-vmax"), amin=+v("f-amin"), amax=+v("f-amax");
+    const bcs=new Set((window.__bcSel||[]).map(fcNorm)); const cd=filtroCond, e=v("f-entrega"), d=+v("f-dorm"), vmin=+v("f-vmin"), vmax=+v("f-vmax"), amin=+v("f-amin"), amax=+v("f-amax");
     const base = IMOVEIS.filter(i =>
-      (!filtroTipo || i.tipo===filtroTipo) && (!cd || (cd==="sim")===emCond(i)) && fcPassa(i, FILTRO_C) &&
+      (!filtroTipo || i.tipo===filtroTipo) && (!bcs.size || bcs.has(fcNorm(fcCond(i)))) && (!cd || (cd==="sim")===emCond(i)) && fcPassa(i, FILTRO_C) &&
       (!e || (e==="pronto" ? pronto(i.entrega) : (i.entrega && i.entrega.slice(0,4)<=e))) &&
       (i.dorm.length?Math.max(...i.dorm):0)>=d && (!vmin || (i.preco && i.preco>=vmin)) && (!vmax || (i.preco && i.preco<=vmax)) &&
       (!amin || (i.area[0]||i.area[1]||0)>=amin) && (!amax || i.area[0]<=amax));
@@ -1389,7 +1394,16 @@ function ligarBusca(){
     pinta(); }
   $("#b-mais").onclick=()=>{const f=$("#filtros");f.classList.toggle("aberto");$("#b-mais").textContent=f.classList.contains("aberto")?"− Menos filtros":"+ Mais filtros";};
   $("#fc-abrir").onclick=()=>abrirFiltro(IMOVEIS, FILTRO_C, F=>{ FILTRO_C = fcQtd(F) ? F : null; pagina=1; filtrar(); const g=$("#contagem"); if(g) g.scrollIntoView({behavior:"smooth",block:"center"}); });
-  $("#b-limpar").onclick=()=>{ FILTRO_C=null;document.querySelectorAll("#filtros select, #m-vmax").forEach(s=>s.selectedIndex=0); window.__fvReset && window.__fvReset(); window.__faReset && window.__faReset();filtroZona="";filtroTipo="";filtroCond="";
+  { window.__bcSel=[]; const inp=$("#bc-in"), sug=$("#bc-sug"), sel=$("#bc-sel");
+    let todos=[], qtd={}, feito=-1; const monta=()=>{ if(feito===IMOVEIS.length) return; feito=IMOVEIS.length; const nomes=new Map(); qtd={}; IMOVEIS.forEach(i=>{ const n=fcCond(i); if(!n) return; const k=fcNorm(n); if(!nomes.has(k)) nomes.set(k,n); qtd[k]=(qtd[k]||0)+1; }); todos=[...nomes.values()].sort((a,b)=>a.localeCompare(b,"pt")); };
+    const pintaSel=()=>{ sel.innerHTML=window.__bcSel.map(c=>`<button type="button" class="fc-ms-chip" data-tira="${esc(c)}">${esc(c)} <span aria-hidden="true">×</span></button>`).join("");
+      sel.querySelectorAll("[data-tira]").forEach(b=>b.onclick=()=>{ window.__bcSel=window.__bcSel.filter(c=>c!==b.dataset.tira); pintaSel(); filtrar(); }); };
+    const mostra=()=>{ monta(); const q=fcNorm(inp.value); if(!q){ sug.hidden=true; sug.innerHTML=""; return; } const ja=new Set(window.__bcSel.map(fcNorm));
+      const l=todos.filter(c=>!ja.has(fcNorm(c)) && q.split(/\s+/).every(p=>fcNorm(c).includes(p))).slice(0,40);
+      sug.hidden=false; sug.innerHTML = l.length ? l.map(c=>`<button type="button" data-poe="${esc(c)}"><span>${esc(c)}</span><small>${qtd[fcNorm(c)]||""}</small></button>`).join("") : `<p class="fc-sug-mais">Nenhum condomínio com esse nome</p>`;
+      sug.querySelectorAll("[data-poe]").forEach(b=>b.onclick=()=>{ window.__bcSel.push(b.dataset.poe); inp.value=""; mostra(); pintaSel(); filtrar(); }); };
+    inp.oninput=mostra; window.__bcReset=()=>{ window.__bcSel=[]; inp.value=""; mostra(); pintaSel(); }; }
+  $("#b-limpar").onclick=()=>{ FILTRO_C=null; window.__bcReset && window.__bcReset();document.querySelectorAll("#filtros select, #m-vmax").forEach(s=>s.selectedIndex=0); window.__fvReset && window.__fvReset(); window.__faReset && window.__faReset();filtroZona="";filtroTipo="";filtroCond="";
     $("#b-cond").setAttribute("aria-pressed","false"); ["p-zona","p-tipo"].forEach(id=>document.querySelectorAll(`#${id} button`).forEach((x,k)=>x.setAttribute("aria-pressed",k===0)));pagina=1;filtrar();};
   filtrar();
 }
