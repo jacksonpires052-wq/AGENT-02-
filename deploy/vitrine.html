@@ -136,6 +136,7 @@ body.fc-aberto .mapa-box{visibility:hidden}
 .fc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .fc-chips button,.fc-esc button{font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;border:1px solid #d5dae3;background:#fff;color:var(--ink);cursor:pointer}
 .fc-chips button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.fc-obs{font-weight:500;font-size:12px;color:#5a6680;margin-left:4px}.fc-ms-sel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.fc-ms-chip{border:0;border-radius:999px;background:#0b1f4d;color:#fff;font:inherit;font-size:13.5px;font-weight:600;padding:8px 12px;cursor:pointer;text-align:left}.fc-ms-chip span{opacity:.8;margin-left:4px;font-size:16px}#fc-cbusca{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #d5dae3;border-radius:12px;background:#fff}.fc-sug{display:flex;flex-direction:column;max-height:260px;overflow:auto;margin-top:6px;border-radius:12px}.fc-sug button{display:flex;justify-content:space-between;gap:10px;align-items:center;border:0;border-bottom:1px solid #eef1f6;background:#fff;font:inherit;font-size:15px;padding:11px 12px;text-align:left;cursor:pointer;color:#0b1430}.fc-sug button:active{background:#e7eeff}.fc-sug button small{color:#5a6680;font-size:12px;flex:none}.fc-sug button::before{content:"+";font-weight:800;color:#16337a;margin-right:-2px}.fc-sug button span{flex:1}.fc-sug-mais{font-size:12.5px;color:#5a6680;padding:8px 4px;margin:0}
 .fc-sel,.fc-busca input,.fc-dois input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #d5dae3;border-radius:12px;background:#fff}
 .fc-esc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .fc-esc button{background:var(--azul);border-color:var(--azul);color:#fff}
@@ -702,7 +703,7 @@ let GEM = {}; fetch("/gem.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).th
 let GEM_V = null; let GEM_M = (()=>{ try{ return JSON.parse(localStorage.getItem("gem_m")||"{}")||{}; }catch(e){ return {}; } })();
 const gemDe = i => GEM_V ? (GEM_V[i.id]?1:0) : (i.id in GEM_M ? GEM_M[i.id] : (GEM[i.id]===1?1:0));
 const fcCasa = i => /^Casa/.test(fcCat(i)) || /sobrado/i.test(i.tipo||"");
-const fcVazio = () => ({zonas:[], tipos:[], cidade:"", bairro:"", cond:"", bairros:[], gem:0, quartos:0, suites:0, vagas:0, amin:"", amax:"", vmin:"", vmax:""});
+const fcVazio = () => ({zonas:[], tipos:[], cidade:"", bairro:"", cond:"", conds:[], bairros:[], gem:0, quartos:0, suites:0, vagas:0, amin:"", amax:"", vmin:"", vmax:""});
 const fcNorm = t => (t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
 function fcPassa(i, F){
   if(!F) return true;
@@ -710,7 +711,7 @@ function fcPassa(i, F){
   if(F.tipos.length && !F.tipos.includes(fcCat(i))) return false;
   if(F.cidade && fcNorm(i.cidade||"Sorocaba")!==fcNorm(F.cidade)) return false;
   if(F.bairro && fcNorm(i.bairro)!==fcNorm(F.bairro)) return false;
-  if(F.cond && fcNorm(fcCond(i))!==fcNorm(F.cond)) return false;
+  { const cs=[...(F.conds||[]), ...(F.cond?[F.cond]:[])]; if(cs.length && !cs.some(c=>fcNorm(c)===fcNorm(fcCond(i)))) return false; }
   if(F.gem){ if(!fcCasa(i)) return false; const g=gemDe(i)===1; if(F.gem===1 ? !g : g) return false; }
   if(F.quartos){ const d=fcDorm(i); if(F.quartos===4 ? !(d.length && Math.max(...d)>=4) : !d.includes(F.quartos)) return false; }
   if(F.suites && fcSuites(i) < F.suites) return false;
@@ -722,7 +723,7 @@ function fcPassa(i, F){
   if(F.vmax && (i.preco||0) > +F.vmax) return false;
   return true;
 }
-const fcQtd = F => !F ? 0 : (F.zonas&&F.zonas.length?1:0)+(F.tipos.length?1:0)+(F.cidade?1:0)+(F.bairro?1:0)+(F.cond?1:0)+(F.gem?1:0)+(F.quartos?1:0)+(F.suites?1:0)+(F.vagas?1:0)+((F.amin||F.amax)?1:0)+((F.vmin||F.vmax)?1:0);
+const fcQtd = F => !F ? 0 : (F.zonas&&F.zonas.length?1:0)+(F.tipos.length?1:0)+(F.cidade?1:0)+(F.bairro?1:0)+((F.cond||(F.conds&&F.conds.length))?1:0)+(F.gem?1:0)+(F.quartos?1:0)+(F.suites?1:0)+(F.vagas?1:0)+((F.amin||F.amax)?1:0)+((F.vmin||F.vmax)?1:0);
 /* abre o painel: base = imóveis para contar e montar listas; F = estado atual; opc.valor mostra a parte de valor */
 function fcLigaValor(m, F, mudou){
   const fa=m.querySelector("#fcv-a"), fb=m.querySelector("#fcv-b"), ult=FV.length-1, ti=m.querySelector("#fcv-min"), tx=m.querySelector("#fcv-max");
@@ -742,6 +743,7 @@ function fcLigaValor(m, F, mudou){
 }
 function abrirFiltro(base, F0, aoFiltrar, opc={}){
   const F = Object.assign(fcVazio(), JSON.parse(JSON.stringify(F0||{})));
+  if(F.cond){ if(!F.conds.some(c=>fcNorm(c)===fcNorm(F.cond))) F.conds.push(F.cond); F.cond=""; }
   const m = document.createElement("div"); m.className="fc-tela"; document.body.append(m); document.body.style.overflow="hidden"; document.body.classList.add("fc-aberto");
   const fechar = () => { m.remove(); document.body.style.overflow=""; document.body.classList.remove("fc-aberto"); };
   const cidades = [...new Set(base.map(i=>i.cidade||"Sorocaba").filter(Boolean))].sort((a,b)=>a.localeCompare(b));
@@ -765,7 +767,10 @@ function abrirFiltro(base, F0, aoFiltrar, opc={}){
         <p class="fc-tit">Tipo do imóvel</p>${grupo("Residenciais", FC_RES)}${grupo("Comerciais", FC_COM)}
         <p class="fc-tit">Cidade</p><select class="fc-sel" id="fc-cid"><option value="">Todas as cidades</option>${cidades.map(c=>`<option${F.cidade===c?" selected":""}>${esc(c)}</option>`).join("")}</select>
         <p class="fc-tit">Bairro</p><select class="fc-sel" id="fc-bai"><option value="">Todos</option>${listaB.map(b=>`<option${fcNorm(F.bairro)===fcNorm(b)?" selected":""}>${esc(b)}</option>`).join("")}</select>
-        <p class="fc-tit">Condomínio</p><select class="fc-sel" id="fc-con"><option value="">Todos</option>${listaC.map(c=>`<option${fcNorm(F.cond)===fcNorm(c)?" selected":""}>${esc(c)}</option>`).join("")}</select>
+        <p class="fc-tit">Condomínio <small class="fc-obs">pode escolher vários</small></p><div class="fc-ms">
+          ${F.conds.length?`<div class="fc-ms-sel">${F.conds.map(c=>`<button type="button" class="fc-ms-chip" data-tira="${esc(c)}">${esc(c)} <span aria-hidden="true">×</span></button>`).join("")}</div>`:""}
+          <input id="fc-cbusca" type="search" autocomplete="off" placeholder="🔎 Digite o nome do condomínio" aria-label="Pesquisar condomínio">
+          <div class="fc-sug" id="fc-sug"></div></div>
         ${linha("Casa geminada","gem",[[1,"Sim"],[2,"Não"]])}
         ${linha("Quartos","quartos",[[1,"1"],[2,"2"],[3,"3"],[4,"4+"]])}
         ${linha("Suítes","suites",[[1,"1+"],[2,"2+"],[3,"3+"],[4,"4+"]])}
@@ -782,9 +787,17 @@ function abrirFiltro(base, F0, aoFiltrar, opc={}){
     m.querySelectorAll("[data-tipo]").forEach(b=>b.onclick=()=>{ const t=b.dataset.tipo; F.tipos = F.tipos.includes(t) ? F.tipos.filter(x=>x!==t) : [...F.tipos,t]; desenha(); });
     m.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ const k=b.dataset.k, v=+b.dataset.v; F[k] = F[k]===v ? 0 : v; desenha(); });
     const guarda = () => m.querySelector(".fc-corpo").scrollTop;
-    m.querySelector("#fc-cid").onchange = e => { F.cidade = e.target.value; F.bairro=""; F.cond=""; const y=guarda(); desenha(); m.querySelector(".fc-corpo").scrollTop=y; };
-    m.querySelector("#fc-bai").onchange = e => { F.bairro = e.target.value; F.cond=""; const y=guarda(); desenha(); m.querySelector(".fc-corpo").scrollTop=y; };
-    m.querySelector("#fc-con").onchange = e => { F.cond = e.target.value; const y=guarda(); desenha(); m.querySelector(".fc-corpo").scrollTop=y; };
+    m.querySelector("#fc-cid").onchange = e => { F.cidade = e.target.value; F.bairro=""; F.cond=""; F.conds=[]; const y=guarda(); desenha(); m.querySelector(".fc-corpo").scrollTop=y; };
+    m.querySelector("#fc-bai").onchange = e => { F.bairro = e.target.value; F.cond=""; F.conds=[]; const y=guarda(); desenha(); m.querySelector(".fc-corpo").scrollTop=y; };
+    { const inp=m.querySelector("#fc-cbusca"), sug=m.querySelector("#fc-sug");
+      const qtdC = {}; naCid.filter(i=>!F.bairro || fcNorm(i.bairro)===fcNorm(F.bairro)).forEach(i=>{ const k=fcNorm(fcCond(i)); if(k) qtdC[k]=(qtdC[k]||0)+1; });
+      const mostra = () => { const q=fcNorm(inp.value); const ja=new Set(F.conds.map(fcNorm));
+        const l=listaC.filter(c=>!ja.has(fcNorm(c)) && (!q || q.split(/\s+/).every(p=>fcNorm(c).includes(p))));
+        sug.innerHTML = l.length ? l.slice(0, q?40:12).map(c=>`<button type="button" data-poe="${esc(c)}"><span>${esc(c)}</span><small>${qtdC[fcNorm(c)]||""}</small></button>`).join("") + (!q && l.length>12 ? `<p class="fc-sug-mais">Digite para achar os outros ${l.length-12}</p>` : "")
+          : `<p class="fc-sug-mais">${q?"Nenhum condomínio com esse nome":""}</p>`;
+        sug.querySelectorAll("[data-poe]").forEach(b=>b.onclick=()=>{ F.conds.push(b.dataset.poe); const y=guarda(); desenha(); m.querySelector(".fc-corpo").scrollTop=y; const n=m.querySelector("#fc-cbusca"); if(n && window.matchMedia("(hover:hover)").matches) n.focus(); }); };
+      inp.oninput = mostra; mostra();
+      m.querySelectorAll("[data-tira]").forEach(b=>b.onclick=()=>{ F.conds=F.conds.filter(c=>c!==b.dataset.tira); const y=guarda(); desenha(); m.querySelector(".fc-corpo").scrollTop=y; }); }
     if(opc.valor) fcLigaValor(m, F, () => { const n=m.querySelector(".fc-ir b"); if(n) n.textContent=conta(); });
     ["amin","amax"].forEach(k=>{ const el=m.querySelector("#fc-"+k); if(el) el.onchange=()=>{ F[k]=el.value.replace(/\D/g,""); const y=m.querySelector(".fc-corpo").scrollTop; desenha(); m.querySelector(".fc-corpo").scrollTop=y; }; });
     m.querySelector(".fc-limpar").onclick = () => { Object.assign(F, fcVazio()); busca=""; desenha(); };
