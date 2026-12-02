@@ -1064,7 +1064,7 @@ async function mostrarVitrine(nome, lista){
   let dSel=0, atual=itens, mostra=0;
   const g=$("#vit-grade"), bm=$("#vit-mais");
   const mais = () => { g.insertAdjacentHTML("beforeend", atual.slice(mostra,mostra+24).map((i,n)=>cardImovel(i,mostra+n)).join("")); mostra+=24; bm.hidden = mostra>=atual.length; };
-  const ctrl = vitModos(()=>atual, ["#vit-grade","#vit-mais","#vit-cont"]); juntaFiltro("#fc-vit"); escolasLiga(()=>atual); parqueLiga(()=>atual);
+  const ctrl = vitModos(()=>atual, ["#vit-grade","#vit-mais","#vit-cont"]); juntaFiltro("#fc-vit"); escolasLiga(()=>atual);
   likeBarra();
   let FV_C = null;
   const aplica = () => { atual = itens.filter(i=>fcPassa(i, FV_C)); mostra=0;
