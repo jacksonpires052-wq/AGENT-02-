@@ -1064,7 +1064,7 @@ async function mostrarVitrine(nome, lista){
   let dSel=0, atual=itens, mostra=0;
   const g=$("#vit-grade"), bm=$("#vit-mais");
   const mais = () => { g.insertAdjacentHTML("beforeend", atual.slice(mostra,mostra+24).map((i,n)=>cardImovel(i,mostra+n)).join("")); mostra+=24; bm.hidden = mostra>=atual.length; };
-  const ctrl = vitModos(()=>atual, ["#vit-grade","#vit-mais","#vit-cont"]); juntaFiltro("#fc-vit"); escolasLiga(()=>atual);
+  const ctrl = vitModos(()=>atual, ["#vit-grade","#vit-mais","#vit-cont"]); juntaFiltro("#fc-vit"); escolasLiga(()=>atual); parqueLiga(()=>atual);
   likeBarra();
   let FV_C = null;
   const aplica = () => { atual = itens.filter(i=>fcPassa(i, FV_C)); mostra=0;
@@ -1202,18 +1202,18 @@ async function mostrarCacau(nome){
   document.title = "Morar e investir perto do Cacau Park | Jackson Pires";
   const app=$("#app"); app.innerHTML=`<div class="wrap">${espera("Separando os imóveis perto do parque...","")}</div>`;
   await (window.__prontosP||Promise.resolve());
-  const casa = i => /^Casa|Sobrado/.test(fcCat(i)) || /sobrado/i.test(i.tipo||""), terr = i => fcCat(i)==="Terreno";
+  const casa = i => /^Casa|Sobrado/.test(fcCat(i)) || /sobrado/i.test(i.tipo||""), terr = i => fcCat(i)==="Terreno", apto = i => /Apartamento|Kitnet|Studio|Cobertura|Duplex|Flat|Loft/i.test(fcCat(i));
   const dm = i => i.dorm && i.dorm.length ? Math.max(...i.dorm) : 0;
-  const todos = IMOVEIS.filter(i=>i.lat&&i.lng&&i.preco>0&&((casa(i)&&dm(i)>=2)||terr(i)))
+  const todos = IMOVEIS.filter(i=>i.lat&&i.lng&&i.preco>0&&((casa(i)&&dm(i)>=2)||apto(i)||terr(i)))
     .map(i=>[i,kmEntre(PARQUE[3],PARQUE[4],i.lat,i.lng)]).filter(x=>x[1]<=PQ_RAIO).sort((a,c)=>a[1]-c[1]);
-  const grupos = { t:["Todos",()=>true], c:["🏠 Casas 2+ quartos",i=>casa(i)&&!fcCond(i)], cc:["🏡 Casas em condomínio",i=>casa(i)&&!!fcCond(i)], r:["🌳 Terrenos",terr] };
+  const grupos = { t:["Todos",()=>true], c:["🏠 Casas 2+ quartos",i=>casa(i)&&!fcCond(i)], cc:["🏡 Casas em condomínio",i=>casa(i)&&!!fcCond(i)], a:["🏢 Apartamentos",apto], r:["🌳 Terrenos",terr] };
   let g="t", lim=24, foco="";
   const ICO = PQ_ICONE.replace(/width="26" height="26"/,'width="64" height="64"');
   app.innerHTML=`<section class="cx-hero"><div class="cx-fogos" aria-hidden="true">${Array.from({length:14},(_,k)=>`<i style="--x:${(k*37)%100}%;--y:${(k*53)%70}%;--d:${(k%7)*.6}s;--c:${["#ffd27a","#ff9ad5","#9be7ff","#fff1c1"][k%4]}"></i>`).join("")}</div>
     <div class="wrap cx-hero-in"><div class="cx-selo">${ICO}</div>
       <p class="cx-eyebrow">${nome?`Seleção exclusiva para ${esc(nome)}`:"Seleção exclusiva"}</p>
       <h1 class="cx-tit">Morar e investir<br>perto do <span>Cacau Park</span></h1>
-      <p class="cx-sub">O maior parque temático da América Latina está nascendo na Castelo Branco, entre Itu e Sorocaba. Separei as casas e os terrenos mais perto dele.</p>
+      <p class="cx-sub">O maior parque temático da América Latina está nascendo na Castelo Branco, entre Itu e Sorocaba. Separei as casas, os apartamentos e os terrenos mais perto dele. Toque no 🤍 dos que você gostar.</p>
       <div class="cx-num"><div><b>dez/2027</b><small>abertura prevista</small></div><div><b>3 mil</b><small>empregos diretos</small></div><div><b>${todos.length}</b><small>imóveis em até ${PQ_RAIO} km</small></div></div>
       <a class="cx-zap" target="_blank" rel="noopener" href="https://wa.me/${WHATS}?text=${encodeURIComponent(`Olá, Jackson! ${nome?"Aqui é "+nome+". ":""}Vi a seleção de imóveis perto do Cacau Park e quero conversar.`)}">${ZAPICO} Falar com o Jackson</a></div></section>
     <section class="sec cx-corpo"><div class="wrap">
