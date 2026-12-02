@@ -1145,7 +1145,7 @@
     "fonte": "Portas (com Forbes)",
     "link": "https://portas.com.br/noticias/apos-compra-pela-brookfield-redoor-aposta-em-software-e-multifamily/",
     "data_noticia": "2026-11-26",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261125-freddie-mac-721",
@@ -1187,7 +1187,7 @@
     "fonte": "BIS (via Wise Voter)",
     "link": "https://wisevoter.com/world/2026/11/26/global-real-house-prices-fall-q2-2026",
     "data_noticia": "2026-11-26",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261127-desemprego-51",
@@ -1215,7 +1215,7 @@
     "fonte": "FGV Ibre, via SindusCon-SP",
     "link": "https://sindusconsp.com.br/incc-m-cresce-030-em-novembro/",
     "data_noticia": "2026-11-26",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261127-ifix-semana-514",
@@ -1229,6 +1229,90 @@
     "fonte": "Suno, com dados da B3",
     "link": "https://www.suno.com.br/noticias/ifix-fecha-semana-com-alta-de-5/",
     "data_noticia": "2026-11-27",
+    "usada": false
+  },
+  {
+    "id": "20261130-abecip-poupanca-151bi",
+    "coletada_em": "2026-12-02 04:52",
+    "categoria": "Crédito e juros",
+    "titulo": "Crédito da poupança sobe 11,1% em outubro",
+    "fato": "Os bancos financiaram R$ 15,14 bilhões em imóveis com dinheiro da poupança (SBPE) em outubro, alta de 11,1% sobre setembro e de 2% sobre outubro de 2025. De janeiro a outubro, já são R$ 161,3 bilhões, 27% a mais que no mesmo período do ano passado.",
+    "numero": "R$ 15,1 bi",
+    "detalhe": "A alta veio quase toda da Caixa (+31,8% no mês). Itaú e Santander recuaram depois de subir os juros, e o número de imóveis financiados caiu 7,3% em relação a outubro de 2025.",
+    "pra_voce": "O crédito continua saindo, principalmente pela Caixa, que não mexeu nas taxas. Quem vai financiar deve simular em mais de um banco, porque a diferença de juros entre eles aumentou.",
+    "fonte": "Abecip, via Portas",
+    "link": "https://portas.com.br/noticias/credito-imobiliario-com-recursos-da-poupanca-cresce-111-em-outubro-e-soma-r-151-bi-diz-abecip/",
+    "data_noticia": "2026-11-30",
+    "usada": false
+  },
+  {
+    "id": "20261127-trabuco-juros-futuros",
+    "coletada_em": "2026-12-02 04:52",
+    "categoria": "Crédito e juros",
+    "titulo": "Juros futuros desabam com Trabuco na Fazenda",
+    "fato": "Os juros futuros caíram forte depois da confirmação de Luiz Carlos Trabuco como ministro da Fazenda. O DI para janeiro de 2030 recuou 0,79 ponto, de 14,58% para 13,79% ao ano, no quinto dia seguido de queda.",
+    "numero": "-0,79 ponto",
+    "detalhe": "Os bancos ainda não baixaram os juros do financiamento, que subiram depois da eleição. A Selic segue em 13,75%, e o mercado espera que ela fique parada na reunião do Copom de 9 de dezembro.",
+    "pra_voce": "Juros futuros mais baixos abrem espaço para os bancos aliviarem as taxas da casa própria nos próximos meses. Quem está negociando pode acompanhar as simulações de perto.",
+    "fonte": "CNN Brasil",
+    "link": "https://www.cnnbrasil.com.br/economia/money/mercado/juros-futuros-hoje-27-novembro-2026/",
+    "data_noticia": "2026-11-27",
+    "usada": false
+  },
+  {
+    "id": "20261201-hgre11-compra-475mi",
+    "coletada_em": "2026-12-02 04:52",
+    "categoria": "Investimento/FII",
+    "titulo": "Fundo da Patria compra 3 prédios em SP por R$ 475 mi",
+    "fato": "O fundo imobiliário HGRE11, da Patria, comprou três imóveis de escritórios em Pinheiros e no Itaim Bibi, em São Paulo, por R$ 475,05 milhões, com retorno estimado de 8% a 10,4% ao ano em aluguel.",
+    "numero": "R$ 475 mi",
+    "detalhe": "Um dos prédios está vago e outro só fica pronto em dezembro de 2028. A renda mínima garantida pelo vendedor dura só 12 meses, e mais da metade do preço será paga em 2027, com correção pelo IPCA.",
+    "pra_voce": "Mostra que os grandes fundos seguem apostando em imóvel bem localizado mesmo com juros altos. Para o pequeno investidor, o FII é um jeito de ter renda de aluguel sem comprar o imóvel inteiro.",
+    "fonte": "InfoMoney",
+    "link": "https://www.infomoney.com.br/onde-investir/fii-do-patria-compra-tres-imoveis-corporativos-em-sao-paulo-por-r-475-milhoes/",
+    "data_noticia": "2026-12-01",
+    "usada": false
+  },
+  {
+    "id": "20261201-australia-queda-17",
+    "coletada_em": "2026-12-02 04:52",
+    "categoria": "Mundo",
+    "titulo": "Austrália: casa cai 1,7% e tem pior queda em 40 anos",
+    "fato": "O valor das casas na Austrália caiu 1,7% em novembro e já está 8,5% abaixo do pico, a maior queda desde o início da série, em meados dos anos 1980. Em Brisbane, a queda foi de 3% só no mês.",
+    "numero": "-8,5%",
+    "detalhe": "O interior resiste melhor que as capitais (-1,2% contra -1,9% no mês). O motivo principal é o juro: o banco central subiu a taxa cinco vezes em 2026, e as vendas caíram 28% em um ano.",
+    "pra_voce": "É o efeito do juro alto no preço do imóvel. Quando o crédito encarece, a venda trava e o preço cede. No Brasil, onde a Selic também está alta, quem compra à vista ou com boa entrada ganha força para negociar.",
+    "fonte": "Cotality",
+    "link": "https://www.cotality.com/au/insights/articles/australian-home-values-post-largest-decline-in-at-least-40-years",
+    "data_noticia": "2026-12-01",
+    "usada": false
+  },
+  {
+    "id": "20261201-uk-nationwide-zero",
+    "coletada_em": "2026-12-02 04:52",
+    "categoria": "Mundo",
+    "titulo": "Reino Unido: preço da casa para de subir no ano",
+    "fato": "O preço médio da casa no Reino Unido ficou estável em 12 meses (0,0%) em novembro, a alta mais fraca desde janeiro de 2024, segundo o Nationwide. No mês, caiu 0,2%, para 273.104 libras.",
+    "numero": "0,0%",
+    "detalhe": "O economista do Nationwide diz que parece mais uma pausa do que uma piora de verdade: o emprego segue firme, a renda cresce mais que o preço da casa e a dívida das famílias está perto do menor nível em 20 anos.",
+    "pra_voce": "Juros subindo esfriam o preço até em mercados fortes. Para quem compra, momento de juro alto costuma dar mais poder de negociação.",
+    "fonte": "Nationwide, via The Intermediary",
+    "link": "https://theintermediary.co.uk/2026/12/annual-house-price-growth-stalls-in-november-nationwide/",
+    "data_noticia": "2026-12-01",
+    "usada": false
+  },
+  {
+    "id": "20261130-euribor-prestacao-sobe",
+    "coletada_em": "2026-12-02 04:52",
+    "categoria": "Mundo",
+    "titulo": "Portugal: prestação da casa sobe até 114 euros",
+    "fato": "A Euribor de 6 meses, a taxa mais usada no crédito à habitação em Portugal, passou de 3% na média de novembro, pela primeira vez em cerca de dois anos. Num empréstimo de 200 mil euros, a prestação sobe até 114 euros em dezembro.",
+    "numero": "+114 euros",
+    "detalhe": "Mesmo com a alta, a prestação do exemplo ainda fica abaixo da de dezembro de 2023, porque a dívida já diminuiu. Os 71 economistas ouvidos pela Reuters esperam nova alta de juros do BCE em 17 de dezembro.",
+    "pra_voce": "Lá, o financiamento é de taxa variável e a parcela muda com os juros. No Brasil, a maior parte é de taxa fixa mais TR, o que dá mais previsibilidade para quem financia.",
+    "fonte": "CNN Portugal",
+    "link": "https://cnnportugal.iol.pt/euribor-6-meses/euribor-12-meses/taxas-euribor-continuam-escalada-e-levam-a-novo-aumento-na-prestacao-da-casa-em-dezembro/20261130/6b0976050cf2c0fc744b7d5e",
+    "data_noticia": "2026-11-30",
     "usada": false
   }
 ]
