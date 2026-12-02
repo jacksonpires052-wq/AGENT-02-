@@ -1066,7 +1066,7 @@ let ESC_MAPA=null; const ESC_ROTAS={};
 async function escRota(la1,lo1,la2,lo2){ const k=[la1,lo1,la2,lo2].map(x=>x.toFixed(5)).join(","); if(ESC_ROTAS[k]) return ESC_ROTAS[k];
   try{ const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${lo2},${la2};${lo1},${la1}?overview=full&geometries=geojson`); if(!r.ok) return null; const j=await r.json(), rt=j.routes&&j.routes[0]; if(!rt) return null;
     return ESC_ROTAS[k]={km:rt.distance/1000, min:Math.max(1,Math.round(rt.duration/60*1.3)), pts:rt.geometry.coordinates.map(([x,y])=>[y,x])}; }catch(e){ return null; } }
-async function escMapa(box, L0, abertaK, perto, foco, op={}){ const RAIO=op.raio||ESC_RAIO, rot=op.rot||(k=>k+1), achaChip=()=>box.parentNode.querySelector(".esc-mapa-chip");
+async function escMapa(box, L0, abertaK, perto, foco, op={}){ const RAIO=op.raio||ESC_RAIO, RT=op.rota||null, rot=op.rot||(k=>k+1), achaChip=()=>box.parentNode.querySelector(".esc-mapa-chip");
   try{ await carregarLeaflet(); }catch(e){ box.innerHTML='<p class="esc-sub" style="padding:14px">Não deu para carregar o mapa agora.</p>'; return; }
   if(ESC_MAPA){ try{ ESC_MAPA.remove(); }catch(e){} }
   const m = ESC_MAPA = L.map(box,{zoomControl:false,scrollWheelZoom:false}).setView([-23.5,-47.46],12);
@@ -1080,8 +1080,8 @@ async function escMapa(box, L0, abertaK, perto, foco, op={}){ const RAIO=op.raio
   if(abertaK>=0){ const e=L0[abertaK];
     L.circle([e[3],e[4]],{radius:RAIO*1000,color:"#13204a",weight:2,fillColor:"#13204a",fillOpacity:foco?.03:.07,dashArray:"6 6"}).addTo(m);
     if(foco){ const fp=perto.find(([i])=>i.id===foco); if(fp){ const [i,d]=fp;
-      const reta=L.polyline([[e[3],e[4]],[i.lat,i.lng]],{color:"#16a34a",weight:4,dashArray:"8 8",opacity:.6}).addTo(m).bindTooltip(`🚗 calculando o caminho de carro...`,{permanent:true,direction:"center",className:"esc-linha-tip"});
-      escRota(e[3],e[4],i.lat,i.lng).then(r=>{ if(ESC_MAPA!==m) return; if(!r){ reta.setTooltipContent(`📍 ${kmTxt(d)} em linha reta`); return; }
+      const ra=RT||[e[3],e[4]]; const reta=L.polyline([ra,[i.lat,i.lng]],{color:"#16a34a",weight:4,dashArray:"8 8",opacity:.6}).addTo(m).bindTooltip(`🚗 calculando o caminho de carro...`,{permanent:true,direction:"center",className:"esc-linha-tip"});
+      escRota(ra[0],ra[1],i.lat,i.lng).then(r=>{ if(ESC_MAPA!==m) return; if(!r){ reta.setTooltipContent(`📍 ${kmTxt(d)} em linha reta`); return; }
         m.removeLayer(reta); const ln=L.polyline(r.pts,{color:"#16a34a",weight:5}).addTo(m);
         const meio=r.pts[Math.floor(r.pts.length/2)]; L.tooltip({permanent:true,direction:"center",className:"esc-linha-tip"}).setLatLng(meio).setContent(`🚗 ${kmTxt(r.km)} de carro · ${r.min} min`).addTo(m);
         m.fitBounds(ln.getBounds(),{padding:[60,60],maxZoom:16});
@@ -1140,7 +1140,7 @@ function escolasLiga(pega, cfg={}){ let foco="", lim=48;
   window.__escRedesenha = () => { if(!box.hidden && box.isConnected) desenha(); };
 }
 /* ===== CACAU PARK ===== */
-const PARQUE = ["Cacau Park","Castelo Branco, entre Itu e Sorocaba",0,-23.379890,-47.386416], PQ_RAIO = 5;
+const PARQUE = ["Cacau Park","Castelo Branco, entre Itu e Sorocaba",0,-23.379890,-47.386416], PQ_RAIO = 5, PQ_ACESSO = [-23.38311,-47.39083];
 function parqueLiga(pega){ let fase="t", foco="", lim=48;
   const itensPerto = () => pega().filter(i=>i.lat&&i.lng&&!FC_COM.includes(fcCat(i))).map(i=>[i,kmEntre(PARQUE[3],PARQUE[4],i.lat,i.lng)]).filter(x=>x[1]<=PQ_RAIO).sort((a,c)=>a[1]-c[1]);
   if(!itensPerto().length) return;
@@ -1159,8 +1159,8 @@ function parqueLiga(pega){ let fase="t", foco="", lim=48;
       <div class="esc-mapa-box"><div id="pq-mapa" style="position:absolute;inset:0"></div><div class="esc-mapa-chip">🍫 Cacau Park · raio de ${PQ_RAIO} km</div><button type="button" class="esc-todos" hidden>Ver todos os imóveis</button></div>
       <div class="grade esc-grade">${lista.slice(0,lim).map(([i,d],n)=>escCapa(cardImovel(i,n), i).replace('<div class="card-corpo">',`<div class="card-corpo"><div class="esc-dist-linha"><span class="esc-dist">📍 ${kmTxt(d)} do Cacau Park</span></div>`)).join("")}</div>
       ${lista.length>lim?`<p style="text-align:center"><button type="button" class="btn btn-linha esc-mais">Ver mais imóveis (${lista.length-lim})</button></p>`:""}
-      <p class="esc-fonte">Localização do parque pelas coordenadas publicadas do projeto. Distâncias em linha reta; toque em "Ver no mapa" para ver o caminho de carro.</p>`;
-    const mp=box.querySelector("#pq-mapa"), chip=box.querySelector(".esc-mapa-chip"), bt=box.querySelector(".esc-todos"), op={raio:PQ_RAIO, rot:()=>"🍫", cls:"pq-pin"};
+      <p class="esc-fonte">Localização do parque pelas coordenadas publicadas do projeto. Distâncias em linha reta; toque em "Ver no mapa" para ver o caminho de carro até o parque, pela Estrada Mário Monteiro de Carvalho, ao lado da Castelo Branco.</p>`;
+    const mp=box.querySelector("#pq-mapa"), chip=box.querySelector(".esc-mapa-chip"), bt=box.querySelector(".esc-todos"), op={raio:PQ_RAIO, rot:()=>"🍫", cls:"pq-pin", rota:PQ_ACESSO};
     const mostra=()=>escMapa(mp,[PARQUE],0,lista,foco,op);
     box.querySelectorAll(".esc-fases button").forEach(x=>x.onclick=()=>{ fase=x.dataset.fa; foco=""; lim=48; desenha(); });
     const mm=box.querySelector(".esc-mais"); if(mm) mm.onclick=()=>{ lim+=48; const y=scrollY; desenha(); scrollTo(0,y); };
