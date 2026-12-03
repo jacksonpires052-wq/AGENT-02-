@@ -1089,7 +1089,7 @@
     "fonte": "Banco Central (via CNN Brasil/Sim Notícias e Viva)",
     "link": "https://simnoticias.com.br/cnn-brasil/saldo-das-operacoes-de-credito-avanca-04-em-outubro-e-soma-r-75-tri/",
     "data_noticia": "2026-11-27",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261127-familias-renda-29",
@@ -1103,7 +1103,7 @@
     "fonte": "Banco Central (via Agência Brasil)",
     "link": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-11/endividamento-das-familias-chega-50-renda-comprometida-e-de-29",
     "data_noticia": "2026-11-27",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261125-itau-entra-mcmv",
@@ -1131,7 +1131,7 @@
     "fonte": "Portas (com Folha de S.Paulo)",
     "link": "https://portas.com.br/noticias/black-friday-de-imoveis-reune-descontos-e-carencia-veja-cuidados-antes-de-comprar/",
     "data_noticia": "2026-11-27",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261126-redoor-10mil-aluguel",
@@ -1159,7 +1159,7 @@
     "fonte": "Freddie Mac (via RateZip e WRE News)",
     "link": "https://www.ratezip.com/news/mortgage-rates-today-2026-11-27",
     "data_noticia": "2026-11-27",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261127-eua-estoque-94",
@@ -1173,7 +1173,7 @@
     "fonte": "Realtor.com (via WRE News)",
     "link": "https://wrenews.com/housing-inventory-november-21-2026-realtor/",
     "data_noticia": "2026-11-27",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261126-bis-preco-real-mundo-17",
@@ -1229,7 +1229,7 @@
     "fonte": "Suno, com dados da B3",
     "link": "https://www.suno.com.br/noticias/ifix-fecha-semana-com-alta-de-5/",
     "data_noticia": "2026-11-27",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261130-abecip-poupanca-151bi",
@@ -1257,7 +1257,7 @@
     "fonte": "CNN Brasil",
     "link": "https://www.cnnbrasil.com.br/economia/money/mercado/juros-futuros-hoje-27-novembro-2026/",
     "data_noticia": "2026-11-27",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261201-hgre11-compra-475mi",
@@ -1313,6 +1313,104 @@
     "fonte": "CNN Portugal",
     "link": "https://cnnportugal.iol.pt/euribor-6-meses/euribor-12-meses/taxas-euribor-continuam-escalada-e-levam-a-novo-aumento-na-prestacao-da-casa-em-dezembro/20261130/6b0976050cf2c0fc744b7d5e",
     "data_noticia": "2026-11-30",
+    "usada": false
+  },
+  {
+    "id": "20261202-fipezap-nov-032",
+    "coletada_em": "2026-12-03 04:58",
+    "categoria": "Brasil",
+    "titulo": "Preço do imóvel sobe 0,32% em novembro",
+    "fato": "O índice FipeZap mostrou alta de 0,32% no preço dos imóveis residenciais em novembro, mais devagar que nos meses anteriores. No ano, a alta soma 4,87%, acima da inflação esperada de 4,33%. O metro quadrado médio no país está em R$ 10.100.",
+    "numero": "0,32%",
+    "detalhe": "Nem todo lugar sobe: 9 capitais tiveram queda, com Campo Grande caindo 2,41% no mês. O juro alto está freando o mercado.",
+    "pra_voce": "Com os preços subindo mais devagar, quem compra agora tem mais espaço para negociar, mas o imóvel segue ganhando da inflação no ano.",
+    "fonte": "FipeZap, via CNN Brasil",
+    "link": "https://www.cnnbrasil.com.br/economia/fipezap-preco-dos-imoveis-residenciais-desacelera-com-alta-de-032-em-novembro/",
+    "data_noticia": "2026-12-02",
+    "usada": false
+  },
+  {
+    "id": "20261202-distratos-218",
+    "coletada_em": "2026-12-03 04:58",
+    "categoria": "Brasil",
+    "titulo": "Distrato chega a 21,8% no médio e alto padrão",
+    "fato": "Os cancelamentos de compra de imóvel na planta chegaram a 21,8% das vendas de médio e alto padrão entre janeiro e agosto de 2026, segundo a Abrainc. No mercado todo, o índice foi de 13,1%.",
+    "numero": "21,8%",
+    "detalhe": "No Minha Casa, Minha Vida o distrato é bem menor, de 11,3%. E quem desiste pode perder até 25% do que pagou, ou até 50% em alguns casos.",
+    "pra_voce": "Antes de assinar na planta, confira se o financiamento vai ser aprovado e leia a cláusula de cancelamento. Desistir depois custa caro.",
+    "fonte": "Abrainc, via Diário do Poder",
+    "link": "https://diariodopoder.com.br/dinheiro/e12-dinheiro/distratos-atingem-218-das-vendas-de-imoveis-de-medio-e-alto-padrao",
+    "data_noticia": "2026-12-02",
+    "usada": false
+  },
+  {
+    "id": "20261201-baixada-usados-1141",
+    "coletada_em": "2026-12-03 04:58",
+    "categoria": "Brasil",
+    "titulo": "Baixada Santista: aluguel de usados sobe 11,41%",
+    "fato": "Pesquisa do Creci-SP em nove cidades da Baixada Santista mostrou alta de 11,41% nas locações e de 3,01% nas vendas de imóveis usados em outubro. Apartamentos de 2 dormitórios foram os mais procurados.",
+    "numero": "11,41%",
+    "detalhe": "A alta veio depois de meses de queda, então é recuperação e não um salto. O financiamento da Caixa respondeu por 37% das vendas.",
+    "pra_voce": "Imóvel usado de 2 dormitórios segue sendo o mais fácil de vender e alugar. Para quem investe, é o perfil com mais saída.",
+    "fonte": "Creci-SP, via g1",
+    "link": "https://g1.globo.com/sp/santos-regiao/noticia/2026/12/01/vendas-e-locacoes-de-imoveis-usados-crescem-na-baixada-santista.ghtml",
+    "data_noticia": "2026-12-01",
+    "usada": false
+  },
+  {
+    "id": "20261130-focus-ipca-517",
+    "coletada_em": "2026-12-03 04:58",
+    "categoria": "Crédito e juros",
+    "titulo": "Mercado vê inflação de 5,17% e Selic parada",
+    "fato": "O Boletim Focus de 30 de novembro subiu a previsão de inflação de 2026 para 5,17%, acima do teto da meta de 4,5%. A Selic esperada para o fim do ano segue em 13,75%, e o Copom decide nos dias 8 e 9 de dezembro.",
+    "numero": "5,17%",
+    "detalhe": "Para o fim de 2027, o mercado vê a Selic em 13%, um corte de só 0,75 ponto no ano todo.",
+    "pra_voce": "Juro do financiamento não deve cair rápido. Quem espera a Selic despencar para comprar pode esperar demais; o melhor é simular com a taxa de hoje.",
+    "fonte": "Banco Central (Focus), via O Especialista Safra",
+    "link": "https://oespecialista.safra.com.br/boletim-focus-inflacao-selic/",
+    "data_noticia": "2026-11-30",
+    "usada": false
+  },
+  {
+    "id": "20261202-pib-recua-04",
+    "coletada_em": "2026-12-03 04:58",
+    "categoria": "Crédito e juros",
+    "titulo": "PIB cai 0,4%, 1ª queda em cinco anos",
+    "fato": "O PIB do Brasil recuou 0,4% no terceiro trimestre, a primeira queda em cinco anos, segundo o IBGE. Economistas apontam o juro alto como principal freio do consumo e do investimento.",
+    "numero": "-0,4%",
+    "detalhe": "A construção foi na contramão e cresceu 2% no trimestre, puxada por obras de infraestrutura.",
+    "pra_voce": "Economia fraca aumenta a pressão para o juro cair em 2027. Se isso vier, o financiamento fica mais barato e a procura por imóvel volta a subir.",
+    "fonte": "IBGE, via O Globo e Portas",
+    "link": "https://portas.com.br/noticias/pib-da-construcao-cresce-2-no-3-trimestre-e-indica-vigor-da-infraestrutura-e-resiliencia-do-setor-diz-ibge/",
+    "data_noticia": "2026-12-02",
+    "usada": false
+  },
+  {
+    "id": "20261202-eua-2027-menor-1995",
+    "coletada_em": "2026-12-03 04:58",
+    "categoria": "Mundo",
+    "titulo": "EUA: venda de casa em 2027 deve ser a menor desde 1995",
+    "fato": "A previsão da Realtor.com para 2027 indica venda de casas usadas caindo 2,9%, para cerca de 3,89 milhões, o menor nível desde 1995. O juro do financiamento deve ficar em média em 6,9%.",
+    "numero": "3,89 milhões",
+    "detalhe": "Com mais casas à venda e vendedores precisando negociar, o comprador ganha poder de barganha, mas o juro alto segura a compra.",
+    "pra_voce": "Juro alto trava o mercado no mundo todo. No Brasil, o mesmo vale: quem tem crédito aprovado hoje negocia melhor.",
+    "fonte": "Realtor.com, via USA Today",
+    "link": "https://www.usatoday.com/story/money/personal-finance/real-estate/2026/12/02/2027-housing-market-forecast-mortgage-rates-home-sales/93037345007/",
+    "data_noticia": "2026-12-02",
+    "usada": false
+  },
+  {
+    "id": "20261202-vancouver-queda-57",
+    "coletada_em": "2026-12-03 04:58",
+    "categoria": "Mundo",
+    "titulo": "Canadá: venda de casa em Vancouver cai 5,7%",
+    "fato": "Vancouver vendeu 1.741 imóveis em novembro, queda de 5,7% em um ano e 23,4% abaixo da média de 10 anos, segundo a associação de corretores local (GVR). O preço de referência caiu 5,6%, para 1,055 milhão de dólares canadenses.",
+    "numero": "-5,7%",
+    "detalhe": "Há muita oferta: os imóveis à venda estão 25,4% acima da média de 10 anos. E os sobrados e geminados tiveram alta de 5,4% nas vendas.",
+    "pra_voce": "Quando sobra imóvel e falta comprador, o preço cede. Vale olhar o estoque da sua cidade antes de fechar o valor.",
+    "fonte": "Greater Vancouver Realtors",
+    "link": "https://www.nwfdailynews.com/press-release/story/154863/november-home-sales-remain-below-historical-averages-in-metro-vancouver/",
+    "data_noticia": "2026-12-02",
     "usada": false
   }
 ]
