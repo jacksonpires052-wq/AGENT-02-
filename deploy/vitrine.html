@@ -1942,6 +1942,7 @@ async function integrarProntos(){
     else if(!perto(p)){ p = geo["|"+gk(i.cidade)]; raio = 0.012; achou = false; }
     if(!perto(p)) return; const [dy,dx] = espalha(i.c, raio); i.lat = p[0]+dy; i.lng = p[1]+dx;
     if(achou && !i.regiao && slug(i.cidade)==="sorocaba") i.regiao = zonaPerto(p[0],p[1]); });
+  try{ zonaInd(); }catch(e){}
   if($("#grade") && window.__refiltrar) window.__refiltrar();
 }
 
