@@ -727,7 +727,7 @@ let GEM = {}; fetch("/gem.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).th
 let GEM_V = null; let GEM_M = (()=>{ try{ return JSON.parse(localStorage.getItem("gem_m")||"{}")||{}; }catch(e){ return {}; } })();
 const gemDe = i => GEM_V ? (GEM_V[i.id]?1:0) : (i.id in GEM_M ? GEM_M[i.id] : (GEM[i.id]===1?1:0));
 const fcCasa = i => /^Casa/.test(fcCat(i)) || /sobrado/i.test(i.tipo||"");
-const fcVazio = () => ({zonas:[], tipos:[], cidade:"", bairro:"", cond:"", conds:[], bairros:[], gem:0, quartos:0, suites:0, vagas:0, amin:"", amax:"", vmin:"", vmax:""});
+const fcVazio = () => ({zonas:[], tipos:[], cidade:"", bairro:"", cond:"", conds:[], bairros:[], gem:0, fase:0, quartos:0, suites:0, vagas:0, amin:"", amax:"", vmin:"", vmax:""});
 const fcNorm = t => (t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
 function fcPassa(i, F){
   if(!F) return true;
@@ -736,6 +736,7 @@ function fcPassa(i, F){
   if(F.cidade && fcNorm(i.cidade||"Sorocaba")!==fcNorm(F.cidade)) return false;
   if(F.bairro && fcNorm(i.bairro)!==fcNorm(F.bairro)) return false;
   { const cs=[...(F.conds||[]), ...(F.cond?[F.cond]:[])]; if(cs.length && !cs.some(c=>fcNorm(c)===fcNorm(fcCond(i)))) return false; }
+  if(F.fase){ const lan = !i.mh && i.entrega!=="pronto"; if(F.fase===1 ? lan : !lan) return false; }
   if(F.gem){ if(!fcCasa(i)) return false; const g=gemDe(i)===1; if(F.gem===1 ? !g : g) return false; }
   if(F.quartos){ const d=fcDorm(i); if(F.quartos===4 ? !(d.length && Math.max(...d)>=4) : !d.includes(F.quartos)) return false; }
   if(F.suites && fcSuites(i) < F.suites) return false;
@@ -747,7 +748,7 @@ function fcPassa(i, F){
   if(F.vmax && (i.preco||0) > +F.vmax) return false;
   return true;
 }
-const fcQtd = F => !F ? 0 : (F.zonas&&F.zonas.length?1:0)+(F.tipos.length?1:0)+(F.cidade?1:0)+(F.bairro?1:0)+((F.cond||(F.conds&&F.conds.length))?1:0)+(F.gem?1:0)+(F.quartos?1:0)+(F.suites?1:0)+(F.vagas?1:0)+((F.amin||F.amax)?1:0)+((F.vmin||F.vmax)?1:0);
+const fcQtd = F => !F ? 0 : (F.zonas&&F.zonas.length?1:0)+(F.tipos.length?1:0)+(F.cidade?1:0)+(F.bairro?1:0)+((F.cond||(F.conds&&F.conds.length))?1:0)+(F.gem?1:0)+(F.fase?1:0)+(F.quartos?1:0)+(F.suites?1:0)+(F.vagas?1:0)+((F.amin||F.amax)?1:0)+((F.vmin||F.vmax)?1:0);
 /* abre o painel: base = imóveis para contar e montar listas; F = estado atual; opc.valor mostra a parte de valor */
 function fcLigaValor(m, F, mudou){
   const fa=m.querySelector("#fcv-a"), fb=m.querySelector("#fcv-b"), ult=FV.length-1, ti=m.querySelector("#fcv-min"), tx=m.querySelector("#fcv-max");
@@ -795,6 +796,7 @@ function abrirFiltro(base, F0, aoFiltrar, opc={}){
           ${F.conds.length?`<div class="fc-ms-sel">${F.conds.map(c=>`<button type="button" class="fc-ms-chip" data-tira="${esc(c)}">${esc(c)} <span aria-hidden="true">×</span></button>`).join("")}</div>`:""}
           <input id="fc-cbusca" type="search" autocomplete="off" placeholder="🔎 Digite o nome do condomínio" aria-label="Pesquisar condomínio">
           <div class="fc-sug" id="fc-sug"></div></div>
+        ${linha("Situação","fase",[[1,"✅ Pronto para morar"],[2,"🏗️ Lançamento"]])}
         ${linha("Casa geminada","gem",[[1,"Sim"],[2,"Não"]])}
         ${linha("Quartos","quartos",[[1,"1"],[2,"2"],[3,"3"],[4,"4+"]])}
         ${linha("Suítes","suites",[[1,"1+"],[2,"2+"],[3,"3+"],[4,"4+"]])}
@@ -1338,7 +1340,7 @@ function secaoBusca(){
     <div class="pilulas" id="p-zona" style="display:none">${zonas.map(([v,t],k)=>`<button type="button" data-v="${v}" aria-pressed="${k===0}"${v?` style="--zc:${corZona(v)}"`:""}>${PIN}${t}</button>`).join("")}</div>
     <div class="pilulas" id="p-tipo">${tipos.map(([v,t],k)=>`<button type="button" data-v="${v}" aria-pressed="${k===0}">${t}</button>`).join("")}</div>
     <div class="filtros" id="filtros">
-      <label>Entrega<select id="f-entrega">${opt([["","Qualquer"],["pronto","Pronto para morar"],...anos.map(a=>[a,"Até "+a])])}</select></label>
+      <label>Entrega<select id="f-entrega">${opt([["","Qualquer"],["pronto","Pronto para morar"],["lanc","Lançamento (em obra)"],...anos.map(a=>[a,"Até "+a])])}</select></label>
       <label>Dormitórios<select id="f-dorm">${opt([[0,"Qualquer"],[1,"1+"],[2,"2+"],[3,"3+"],[4,"4+"]])}</select></label>
       <div class="faixa-valor"><span class="fv-tit">Valor</span>
         <div class="fv-caixas"><div><small>Mínimo (R$)</small><div class="fv-linha"><button type="button" class="fv-pm" data-k="a" data-d="-1" aria-label="Diminuir mínimo">−</button><input id="fv-min-t" inputmode="numeric" value="0" aria-label="Valor mínimo"><button type="button" class="fv-pm" data-k="a" data-d="1" aria-label="Aumentar mínimo">+</button></div></div>
@@ -1384,7 +1386,7 @@ function ligarBusca(){
     const bcs=new Set((window.__bcSel||[]).map(fcNorm)); const cd=filtroCond, e=v("f-entrega"), d=+v("f-dorm"), vmin=+v("f-vmin"), vmax=+v("f-vmax"), amin=+v("f-amin"), amax=+v("f-amax");
     const base = IMOVEIS.filter(i =>
       (!filtroTipo || i.tipo===filtroTipo) && (!bcs.size || bcs.has(fcNorm(fcCond(i)))) && (!cd || (cd==="sim")===emCond(i)) && fcPassa(i, FILTRO_C) &&
-      (!e || (e==="pronto" ? pronto(i.entrega) : (i.entrega && i.entrega.slice(0,4)<=e))) &&
+      (!e || (e==="pronto" ? pronto(i.entrega) : e==="lanc" ? (!i.mh && !pronto(i.entrega)) : (i.entrega && i.entrega.slice(0,4)<=e))) &&
       (i.dorm.length?Math.max(...i.dorm):0)>=d && (!vmin || (i.preco && i.preco>=vmin)) && (!vmax || (i.preco && i.preco<=vmax)) &&
       (!amin || (i.area[0]||i.area[1]||0)>=amin) && (!amax || i.area[0]<=amax));
     const lista = base.filter(i => !filtroZona || i.regiao===filtroZona);
