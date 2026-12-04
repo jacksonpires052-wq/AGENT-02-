@@ -686,7 +686,7 @@ const CORES = [["#3b63d9","#0b1f4d"],["#16337a","#0b1430"],["#5277e6","#16337a"]
 const PREDIO = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="12" y="10" width="26" height="44" rx="2"/><rect x="38" y="24" width="16" height="30" rx="2"/><path d="M18 18h4M28 18h4M18 26h4M28 26h4M18 34h4M28 34h4M43 32h6M43 40h6M22 54v-8h6v8"/></svg>';
 const ZAPICO = '<svg class="ico" viewBox="0 0 24 24"><use href="#i-zap"/></svg>';
 const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg>';
-const COR_ZONA = {Norte:"#2563eb", Sul:"#16a34a", Leste:"#ea580c", Oeste:"#9333ea", Central:"#0891b2", Votorantim:"#db2777"};
+const COR_ZONA = {Norte:"#2563eb", Sul:"#16a34a", Leste:"#ea580c", Oeste:"#9333ea", Central:"#0891b2", Industrial:"#92400e", Votorantim:"#db2777"};
 const corZona = z => COR_ZONA[z] || "#0b1f4d";
 const PIN = '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 const fundo = (i,n) => i.foto ? `background-image:url('${esc(i.foto)}')` : `background:linear-gradient(135deg,${CORES[n%4][0]},${CORES[n%4][1]})`;
@@ -1975,7 +1975,12 @@ function normCidades(){ const chave=c=>fcNorm(String(c||"").replace(/\s*[-/]\s*S
   IMOVEIS.forEach(i=>{ if(!i.cidade) return; const k=chave(i.cidade), o=String(i.cidade).replace(/\s*[-/]\s*SP$/i,"").trim(); cont[k]=cont[k]||{}; cont[k][o]=(cont[k][o]||0)+1; });
   Object.keys(cont).forEach(k=>{ melhor[k]=fixos[k]||Object.entries(cont[k]).sort((a,b)=>b[1]-a[1])[0][0]; });
   IMOVEIS.forEach(i=>{ if(i.cidade) i.cidade=melhor[chave(i.cidade)]||i.cidade; }); }
-window.__prontosP = integrarProntos().then(r=>{ try{ normCidades(); }catch(e){} return r; });
+/* Zona Industrial de Sorocaba: Éden, Cajuru do Sul, Campininha, Iporanga, Aparecidinha e vizinhos no nordeste da cidade */
+function zonaInd(){ IMOVEIS.forEach(i=>{ if(i.regiao==="Votorantim" || (i.cidade && !/sorocaba/i.test(i.cidade))) return;
+  const b=fcNorm((i.bairro||"")+" "+(i.emp||"")), geo = i.lat && i.lng && i.lat>-23.455 && i.lng>-47.435;
+  if(/\b(eden|cajuru|campininha|iporanga|aparecidinha)\b/.test(b) || geo) i.regiao="Industrial"; }); }
+try{ zonaInd(); }catch(e){}
+window.__prontosP = integrarProntos().then(r=>{ try{ normCidades(); zonaInd(); }catch(e){} return r; });
 rota();
 carregarPainel();
 </script>
