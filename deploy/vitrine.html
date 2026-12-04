@@ -1979,6 +1979,7 @@ function normCidades(){ const chave=c=>fcNorm(String(c||"").replace(/\s*[-/]\s*S
 /* Zona Industrial de Sorocaba: Éden, Cajuru do Sul, Campininha, Iporanga, Aparecidinha e vizinhos no nordeste da cidade */
 function zonaInd(){ IMOVEIS.forEach(i=>{ if(i.regiao==="Votorantim" || (i.cidade && !/sorocaba/i.test(i.cidade))) return;
   const b=fcNorm((i.bairro||"")+" "+(i.emp||"")), geo = i.lat && i.lng && i.lat>-23.455 && i.lng>-47.435;
+  if(/^centro$/.test(fcNorm(i.bairro||""))){ if(i.regiao==="Industrial") i.regiao="Central"; return; }
   if(/\b(eden|cajuru|campininha|iporanga|aparecidinha)\b/.test(b) || geo) i.regiao="Industrial"; }); }
 try{ zonaInd(); }catch(e){}
 window.__prontosP = integrarProntos().then(r=>{ try{ normCidades(); zonaInd(); }catch(e){} return r; });
