@@ -2119,16 +2119,21 @@ async function mostrarPronto(cod, alug){
     <div class="imovel-grid"><div>
       <div class="caixa"><p class="eyebrow">Detalhes do imóvel</p><h2>Ficha técnica</h2><div class="ficha">${ficha.map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div></div>
       <div class="caixa pr-desc" id="pr-desc" hidden><h2>Descrição</h2><div class="pr-desc-txt"></div><button type="button" class="pr-desc-mais" hidden>Ler mais</button></div>
-      ${fotos.length>1?`<div class="caixa"><h2>Fotos</h2><div class="galeria">${fotos.map((g,k)=>`<button type="button" data-zoom="${esc(pfoto(g))}" aria-label="Ampliar foto ${k+1}"><img loading="lazy" src="${esc(pfoto(g,k>0))}" alt="Foto ${k+1}"></button>`).join("")}</div></div>`:""}
+      <div class="caixa" id="pr-gal"${fotos.length>1?"":" hidden"}><h2>Fotos <small class="pr-gal-n">${fotos.length}</small></h2><div class="galeria">${prGal(fotos)}</div></div>
       <div class="caixa"><h2>Localização</h2><p><b>${esc(i.br)}</b><br>${esc(i.ci||"")} - SP</p><p class="sub" style="margin-top:8px">O endereço exato eu passo na hora de agendar a visita.</p></div>
     </div><aside><div class="caixa">
       <h2>Valores</h2><div class="pr-precos">${i.v?`<div><small>Venda</small><b>${reaisP(i.v)}</b></div>`:""}${i.l?`<div><small>Aluguel</small><b>${reaisP(i.l)}/mês</b></div>`:""}${!i.v&&!i.l?"<div><b>Consulte</b></div>":""}</div>
       <a class="btn btn-azul" style="margin-top:16px;width:100%" target="_blank" rel="noopener" href="${zap(msg)}">${ZAPICO}Agendar visita no WhatsApp</a>
     </div></aside></div>`;
-  prDescricao(i.c);
+  prDescricao(i.c); prFotos(i.c, fotos.length);
 }
 
-const DESC_CACHE = {};
+const DESC_CACHE = {}, FOTO_CACHE = {};
+const prGal = fotos => fotos.map((g,k)=>`<button type="button" data-zoom="${esc(pfoto(g))}" aria-label="Ampliar foto ${k+1}"><img loading="lazy" src="${esc(pfoto(g,k>0))}" alt="Foto ${k+1}"></button>`).join("");
+async function prFotos(c, tem){ const n=String(c).replace(/\D/g,""); const sh=n.slice(-2).padStart(2,"0");
+  try{ if(!FOTO_CACHE[sh]) FOTO_CACHE[sh]=fetch(`/fotos/${sh}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+    const L=(await FOTO_CACHE[sh])[String(c)]; const box=document.getElementById("pr-gal"); if(!L||!box||L.length<=tem) return;
+    box.querySelector(".galeria").innerHTML=prGal(L); box.querySelector(".pr-gal-n").textContent=L.length; box.hidden=false; }catch(e){} }
 async function prDescricao(c){ const n=String(c).replace(/\D/g,""); const sh=n.slice(-2).padStart(2,"0");
   try{ if(!DESC_CACHE[sh]) DESC_CACHE[sh]=fetch(`/desc/${sh}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));
     const t=(await DESC_CACHE[sh])[String(c)]; const box=document.getElementById("pr-desc"); if(!t||!box) return;
