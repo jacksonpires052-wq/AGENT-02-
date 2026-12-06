@@ -197,7 +197,7 @@ body.fc-aberto .mapa-box{visibility:hidden}
 .al-like{position:absolute;top:10px;right:10px;border:0;background:#fff;border-radius:50%;width:40px;height:40px;font-size:19px;box-shadow:0 4px 12px rgba(0,0,0,.15);cursor:pointer;z-index:2}.al-sec .card-corpo{position:relative}
 .al-barra[hidden]{display:none!important}.al-barra{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;display:flex;align-items:center;gap:12px;background:#0b1f4d;color:#fff;border-radius:999px;padding:8px 8px 8px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:700;max-width:94vw}.al-barra button{border:0;background:#25d366;color:#fff;font:inherit;font-weight:800;border-radius:999px;padding:11px 16px;cursor:pointer;white-space:nowrap}
 .al-modos{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.al-modos button{border:1px solid #0b1f4d;background:#fff;color:#0b1f4d;border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}.al-modos button[aria-pressed="true"]{background:#0b1f4d;color:#fff}.al-modos .al-m-esc{border-color:#16a34a;color:#15803d}.al-modos .al-m-esc[aria-pressed="true"]{background:#16a34a;color:#fff}
-.al-valor{margin:6px 0 12px}.al-valor .fv-linha input{font-size:14px;letter-spacing:-.2px}.al-mapa{margin:6px 0 14px}
+.al-valor{margin:6px 0 12px}.al-valor .fv-linha input{font-size:14px;letter-spacing:-.2px}.al-como{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px 14px;margin:0 0 14px}.al-como summary{font-weight:800;cursor:pointer;color:#0b1f4d}.al-como ol{margin:10px 0 2px;padding-left:20px;display:grid;gap:6px;line-height:1.45}.al-mapa{margin:6px 0 14px}
 .al-esc-tit{font-size:20px;margin:14px 0 2px}.al-esc-sub{color:#5a6680;margin:0 0 10px}
 .al-esc-lista{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px}.al-esc-lista button{flex:0 0 auto;max-width:230px;text-align:left;border:1px solid #d5dae3;background:#fff;border-radius:14px;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer;display:grid;gap:2px;color:#0b1430}.al-esc-lista button b{color:#16a34a}.al-esc-lista small{color:#5a6680;font-size:12px}.al-esc-lista button[aria-pressed="true"]{background:#0b1f4d;color:#fff;border-color:#0b1f4d}.al-esc-lista button[aria-pressed="true"] small{color:#cdd7f3}.al-esc-lista button[aria-pressed="true"] b{color:#7ee2a0}
 #vit-share [hidden],.al-sec [hidden],#vit-alug [hidden]{display:none!important}
@@ -1327,15 +1327,22 @@ async function mostrarAluguel(nome, abreEsc, alvo){
   const L = L0.map(i=>{ const o={ al:true, mh:true, c:i.c, id:"al-"+i.c, nome:prTitulo(i), tipo:tipoBusca(i.t), tipoOrig:i.t, bairro:i.br||"", cidade:i.ci||"", preco:i.l, area:[i.a||0,i.a||0], dorm:i.d?[i.d]:[], suites:i.s||0, vagas:i.g||0, foto:pfoto(i.f&&i.f[0],1), dt:i.dt||"", regiao:"", raw:i };
     let p=geo[gk(o.bairro)+"|"+gk(o.cidade)], raio=0.0032; if(!perto(p)){ p=geo["|"+gk(o.cidade)]; raio=0.012; }
     if(perto(p)){ const [dy,dx]=espalha(o.c,raio); o.lat=p[0]+dy; o.lng=p[1]+dx; } return o; });
-  const VMAX=10000, PASSO=100;
-  const F = {t:"", b:"", d:0, vmin:0, vmax:0, ord:"rec"}; let lim=24, modo="lista", escK=0, foco="";
+  const VMAX=10000, PASSO=100, AMAX=500, APASSO=10;
+  const F = {t:"", b:"", d:0, vmin:0, vmax:0, amin:0, amax:0, ord:"rec"}; let lim=24, modo="lista", escK=0, foco="";
   const bairros=[...new Set(L.map(i=>i.bairro.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt"));
   const tipos=["Casa","Casa em condomínio","Apartamento","Comercial","Terreno","Outros"].filter(t=>L.some(i=>alTipo(i.tipoOrig)===t));
   const ESCP = ESCOLAS.p;
   const vtxt = v => v>=VMAX ? reaisP(VMAX)+"+" : reaisP(v);
   app.innerHTML=`<section class="${alvo?"al-sec al-dentro":"sec al-sec"}"><div class="${alvo?"":"wrap"}">
     ${vit?`<h2 class="al-v-tit">🔑 ${nome?"Olá, "+esc(nome.split(" ")[0])+"! ":""}Imóveis para alugar</h2>
-    <p class="sub">Toque no 🤍 dos que você gostar e, no final, em <b>Enviar</b>. A sua lista chega direto no meu WhatsApp.</p>`
+    <p class="sub">Toque no 🤍 dos que você gostar e, no final, em <b>Enviar</b>. A sua lista chega direto no meu WhatsApp.</p>
+    <details class="al-como"><summary>📋 Como usar</summary><ol>
+      <li>Ajuste a régua de valor com o mínimo e o máximo que você quer pagar por mês.</li>
+      <li>Se quiser, ajuste também a régua de metragem.</li>
+      <li>Escolha o tipo: casa, casa em condomínio ou apartamento. Dá pra escolher o bairro e os quartos também.</li>
+      <li>Toque em <b>Perto das escolas particulares</b>, escolha a escola e veja os imóveis em até 3 km dela, com a rota no mapa.</li>
+      <li>Gostou de algum? Toque no 🤍 dele. Pode marcar quantos quiser.</li>
+      <li>No final, toque em <b>Enviar no WhatsApp</b>. A sua lista chega direto pra mim e eu já organizo as visitas. 🔑</li></ol></details>`
     :`<p class="eyebrow">Aluguel</p><h1 class="titulo">Imóveis para alugar</h1>
     <p class="sub">Casas, apartamentos e salas para alugar em Sorocaba e região. Gostou de algum? Me chama no WhatsApp que eu agendo a visita.</p>`}
     ${alvo && (VIT.lista||[]).length ? `<div class="al-share"><p>📤 <b>Enviar esta vitrine de aluguel para o cliente</b></p>
@@ -1350,6 +1357,10 @@ async function mostrarAluguel(nome, abreEsc, alvo){
       <div class="fv-caixas"><div><small>Mínimo (R$)</small><div class="fv-linha"><button type="button" class="fv-pm" data-al="min" data-d="-1" aria-label="Diminuir mínimo">−</button><input id="al-vmin-t" readonly value="R$ 0" aria-label="Aluguel mínimo"><button type="button" class="fv-pm" data-al="min" data-d="1" aria-label="Aumentar mínimo">+</button></div></div>
         <div><small>Máximo (R$)</small><div class="fv-linha"><button type="button" class="fv-pm" data-al="max" data-d="-1" aria-label="Diminuir máximo">−</button><input id="al-vmax-t" readonly aria-label="Aluguel máximo"><button type="button" class="fv-pm" data-al="max" data-d="1" aria-label="Aumentar máximo">+</button></div></div></div>
       <div class="fv-trilho"><div class="fv-fill" id="al-fill"></div><input type="range" id="al-ra" min="0" max="${VMAX/PASSO}" value="0" aria-label="Aluguel mínimo"><input type="range" id="al-rb" min="0" max="${VMAX/PASSO}" value="${VMAX/PASSO}" aria-label="Aluguel máximo"></div>
+    <div class="faixa-valor al-valor al-area"><span class="fv-tit">Metragem (m²)</span>
+      <div class="fv-caixas"><div><small>Mínimo (m²)</small><div class="fv-linha"><button type="button" class="fv-pm" data-am="min" data-d="-1" aria-label="Diminuir metragem mínima">−</button><input id="al-amin-t" readonly value="0 m²" aria-label="Metragem mínima"><button type="button" class="fv-pm" data-am="min" data-d="1" aria-label="Aumentar metragem mínima">+</button></div></div>
+        <div><small>Máximo (m²)</small><div class="fv-linha"><button type="button" class="fv-pm" data-am="max" data-d="-1" aria-label="Diminuir metragem máxima">−</button><input id="al-amax-t" readonly aria-label="Metragem máxima"><button type="button" class="fv-pm" data-am="max" data-d="1" aria-label="Aumentar metragem máxima">+</button></div></div></div>
+      <div class="fv-trilho"><div class="fv-fill" id="al-afill"></div><input type="range" id="al-aa" min="0" max="${AMAX/APASSO}" value="0" aria-label="Metragem mínima"><input type="range" id="al-ab" min="0" max="${AMAX/APASSO}" value="${AMAX/APASSO}" aria-label="Metragem máxima"></div>
     </div>
     <div class="al-filtros">
       <label>Bairro<select id="al-b"><option value="">Todos</option>${bairros.map(b=>`<option>${esc(b)}</option>`).join("")}</select></label>
@@ -1374,7 +1385,7 @@ async function mostrarAluguel(nome, abreEsc, alvo){
       <div class="card-corpo">${extra}${vit?`<button type="button" class="al-like" data-l="${esc(i.c)}" aria-label="Gostei">${ESC.has(String(i.c))?"❤️":"🤍"}</button>`:""}<h3><a href="#/aluguel/${i.c}">${esc(i.nome)}</a></h3><p class="bairro">${esc(i.bairro)}${i.cidade?" · "+esc(i.cidade):""}</p>
       <p class="specs">${[i.area[0]?String(i.area[0]).replace(".",",")+" m²":"", i.suites?i.suites+(i.suites>1?" suítes":" suíte"):"", i.vagas?i.vagas+(i.vagas>1?" vagas":" vaga"):""].filter(Boolean).join(" · ")||"&nbsp;"}</p>
       <p class="preco"><b>${reaisP(i.preco)}</b><small>/mês</small></p><a class="btn btn-azul" target="_blank" rel="noopener" href="${zap(msg)}">Falar no WhatsApp</a></div></article>`; };
-  const filtra = () => { let r = L.filter(i=>(!F.t||alTipo(i.tipoOrig)===F.t) && (!F.b||i.bairro.trim()===F.b) && (!F.d||(i.dorm[0]||0)>=F.d) && (!F.vmin||i.preco>=F.vmin) && (!F.vmax||F.vmax>=VMAX||i.preco<=F.vmax));
+  const filtra = () => { let r = L.filter(i=>(!F.t||alTipo(i.tipoOrig)===F.t) && (!F.b||i.bairro.trim()===F.b) && (!F.d||(i.dorm[0]||0)>=F.d) && (!F.vmin||i.preco>=F.vmin) && (!F.vmax||F.vmax>=VMAX||i.preco<=F.vmax) && (!F.amin||(i.area[0]||0)>=F.amin) && (!F.amax||F.amax>=AMAX||((i.area[0]||0)>0&&i.area[0]<=F.amax)));
     if(F.ord==="menor") r.sort((a,b)=>a.preco-b.preco); else if(F.ord==="maior") r.sort((a,b)=>b.preco-a.preco); else r.sort((a,b)=>(b.dt||"").localeCompare(a.dt||"")); return r; };
   const ligaCards = () => { $("#al-grade").querySelectorAll(".al-like").forEach(b=>b.onclick=()=>{ const c=b.dataset.l; ESC.has(c)?ESC.delete(c):ESC.add(c); salvaEsc(); b.textContent=ESC.has(c)?"❤️":"🤍"; barra(); });
     $("#al-grade").querySelectorAll(".esc-vermapa").forEach(x=>x.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); foco=x.dataset.f; $("#al-chip").textContent="Calculando o caminho de carro..."; $("#al-todos").hidden=false; desenhaMapa(); $("#al-mapa-box").scrollIntoView({block:"start",behavior:"smooth"}); }); };
@@ -1423,6 +1434,16 @@ async function mostrarAluguel(nome, abreEsc, alvo){
     bt.onpointerdown=e=>{ e.preventDefault(); passo(); rep=setTimeout(function r(){ passo(); rep=setTimeout(r,70); },380); };
     ["pointerup","pointerleave","pointercancel"].forEach(ev=>bt.addEventListener(ev,()=>clearTimeout(rep))); });
   pinta();
+  // régua de metragem
+  const aa=$("#al-aa"), ab=$("#al-ab"), atxt=v=>v>=AMAX?AMAX+"+ m²":v+" m²";
+  const pintaA = () => { $("#al-amin-t").value=atxt(+aa.value*APASSO); $("#al-amax-t").value=atxt(+ab.value*APASSO);
+    $("#al-afill").style.left=(+aa.value/aa.max*100)+"%"; $("#al-afill").style.right=(100-+ab.value/ab.max*100)+"%"; };
+  let tma; const aplicaA = () => { F.amin=+aa.value*APASSO; F.amax=+ab.value*APASSO; pintaA(); clearTimeout(tma); tma=setTimeout(()=>{ lim=24; foco=""; desenha(); },150); };
+  aa.oninput=()=>{ if(+aa.value>+ab.value) aa.value=ab.value; aplicaA(); }; ab.oninput=()=>{ if(+ab.value<+aa.value) ab.value=aa.value; aplicaA(); };
+  document.querySelectorAll(".fv-pm[data-am]").forEach(bt=>{ let rep; const passo=()=>{ const el=bt.dataset.am==="min"?aa:ab; el.value=Math.min(+el.max,Math.max(0,+el.value+ +bt.dataset.d)); el.oninput(); };
+    bt.onpointerdown=e=>{ e.preventDefault(); passo(); rep=setTimeout(function r(){ passo(); rep=setTimeout(r,70); },380); };
+    ["pointerup","pointerleave","pointercancel"].forEach(ev=>bt.addEventListener(ev,()=>clearTimeout(rep))); });
+  pintaA();
   $("#al-modos").querySelectorAll("button").forEach(b=>b.onclick=()=>{ modo=b.dataset.m; foco=""; lim=24; desenha(); });
   $("#al-b").onchange=e=>{F.b=e.target.value; lim=24; foco=""; desenha();};
   $("#al-d").onchange=e=>{F.d=+e.target.value; lim=24; foco=""; desenha();};
