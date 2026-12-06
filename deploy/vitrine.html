@@ -1159,12 +1159,12 @@ async function escMapa(box, L0, abertaK, perto, foco, op={}){ const RAIO=op.raio
         const meio=r.pts[Math.floor(r.pts.length/2)]; L.tooltip({permanent:true,direction:"center",className:"esc-linha-tip"}).setLatLng(meio).setContent(`🚗 ${kmTxt(r.km)} de carro · ${r.min} min`).addTo(m);
         m.fitBounds(ln.getBounds(),{padding:[60,60],maxZoom:16});
         const ch=achaChip(); if(ch) ch.textContent=`${fcCat(i)} · 🚗 ${kmTxt(r.km)} · ${r.min} min do ${e[0]}`; });
-      const ic=L.divIcon({className:"",html:`<div class="pin" style="--pc:${corZona(i.regiao)}"><span>${i.preco?mil(i.preco):"Consulte"}</span></div>`,iconSize:[0,0]});
-      L.marker([i.lat,i.lng],{icon:ic,zIndexOffset:2000}).addTo(m).bindPopup(`<a class="esc-pop" href="${i.mh?"#/pronto/"+i.c:"#/imovel/"+i.id}"><b>${esc(i.nome)}</b><br>${esc(i.bairro||"")}<br>${i.preco?mil(i.preco):""}</a>`);
+      const ic=L.divIcon({className:"",html:`<div class="pin" style="--pc:${corZona(i.regiao)}"><span>${i.al?reaisP(i.preco):i.preco?mil(i.preco):"Consulte"}</span></div>`,iconSize:[0,0]});
+      L.marker([i.lat,i.lng],{icon:ic,zIndexOffset:2000}).addTo(m).bindPopup(`<a class="esc-pop" href="${i.al?"#/aluguel/"+i.c:i.mh?"#/pronto/"+i.c:"#/imovel/"+i.id}"><b>${esc(i.nome)}</b><br>${esc(i.bairro||"")}<br>${i.al?reaisP(i.preco)+"/mês":i.preco?mil(i.preco):""}</a>`);
       m.fitBounds(L.latLngBounds([[e[3],e[4]],[i.lat,i.lng]]),{padding:[70,70],maxZoom:16}); setTimeout(()=>m.invalidateSize(),80); return; } }
     const grp = L.markerClusterGroup ? L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:45,spiderfyOnMaxZoom:true,iconCreateFunction:c=>{ const ms=c.getAllChildMarkers(), n=ms.length, t=n<10?44:n<30?52:60, cont={}; ms.forEach(x=>{ cont[x.options.zona]=(cont[x.options.zona]||0)+1; }); let a=0; const f=Object.keys(COR_ZONA).filter(z=>cont[z]).map(z=>{ const e=a+cont[z]/n*360, r=`${COR_ZONA[z]} ${a}deg ${e}deg`; a=e; return r; }); return L.divIcon({className:"cluster",iconSize:[t,t],html:`<div style="width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:conic-gradient(${f.join(",")||"#0b1f4d 0deg 360deg"})"><b>${n}</b></div>`}); }}) : L.featureGroup(); grp.addTo(m);
     perto.forEach(([i])=>{ const ic=L.divIcon({className:"",html:`<div class="pin" style="--pc:${corZona(i.regiao)}"><span>${i.preco?mil(i.preco):"Consulte"}</span></div>`,iconSize:[0,0]});
-      L.marker([i.lat,i.lng],{icon:ic,zona:i.regiao}).addTo(grp).bindPopup(`<a class="esc-pop" href="${i.mh?"#/pronto/"+i.c:"#/imovel/"+i.id}"><b>${esc(i.nome)}</b><br>${esc(i.bairro||"")}<br>${i.preco?mil(i.preco):""}</a>`); });
+      L.marker([i.lat,i.lng],{icon:ic,zona:i.regiao}).addTo(grp).bindPopup(`<a class="esc-pop" href="${i.al?"#/aluguel/"+i.c:i.mh?"#/pronto/"+i.c:"#/imovel/"+i.id}"><b>${esc(i.nome)}</b><br>${esc(i.bairro||"")}<br>${i.al?reaisP(i.preco)+"/mês":i.preco?mil(i.preco):""}</a>`); });
     m.fitBounds(L.latLng(e[3],e[4]).toBounds(RAIO*2000),{padding:[10,10]}); }
   else if(pts.length) m.fitBounds(L.latLngBounds(pts),{padding:[40,40],maxZoom:14});
   setTimeout(()=>m.invalidateSize(),80);
