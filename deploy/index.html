@@ -961,7 +961,7 @@ async function copiarVit(v){ let cod=v.curto&&v.curto.sig===curtoSig(v)?v.curto.
 async function abrirCurto(cod){ const app=$("#app"); app.innerHTML=`<div class="wrap">${espera("Carregando sua seleção...","")}</div>`;
   const d=await curtoLer(cod);
   if(!d){ app.innerHTML=`<div class="wrap" style="padding:60px 0;text-align:center"><h2>Essa seleção expirou</h2><p style="margin:12px 0 24px">Me chama no WhatsApp que eu te mando uma nova rapidinho.</p><a class="btn btn-azul" href="https://wa.me/${WHATS}?text=${encodeURIComponent("Oi Jackson! Abri o link da seleção de imóveis e ele expirou. Pode me mandar de novo?")}">Chamar no WhatsApp</a></div>`; return; }
-  curtoRenova(cod); history.replaceState(null,"",`/v/${cod}#/c/${encodeURIComponent(d.n)}/${d.c}`); rota(); }
+  curtoRenova(cod); history.replaceState(null,"",`/v/${cod}${location.search.replace(/[?&]x=[^&]*/,"").replace(/^&/,"?")}#/c/${encodeURIComponent(d.n)}/${d.c}`); rota(); }
 async function copiar(t){ try{ await navigator.clipboard.writeText(t); }catch(e){ const x=document.createElement("textarea"); x.value=t; document.body.append(x); x.select(); document.execCommand("copy"); x.remove(); } vitAviso("Link copiado"); }
 /* modal Adicionar à vitrine */
 function abrirModal(id){
