@@ -2133,7 +2133,7 @@ async function prInfo(i){ const c=i.c, n=String(c).replace(/\D/g,""), sh=n.slice
     const d=(await INFO_CACHE[sh])[String(c)]; const fi=document.getElementById("pr-ficha"), ex=document.getElementById("pr-extra"); if(!d||!fi||!ex) return;
     const m2=v=>String(+(+v).toFixed(2)).replace(".",",")+" m²", tem=t=>[...fi.querySelectorAll("small")].some(s=>s.textContent===t);
     const add=[]; if(d.ap) add.push(["Área útil",m2(d.ap)]); if(d.at&&d.at!==d.ap) add.push(["Área total",m2(d.at)]);
-    if(d.bh&&!tem("Banheiros")) add.push(["Banheiros",d.bh]); if(d.cond) add.push(["Condomínio",reaisP(d.cond)+"/mês"]); if(d.iptu) add.push(["IPTU",reaisP(d.iptu)]);
+    if(d.bh&&!tem("Banheiros")) add.push(["Banheiros",d.bh]); if(d.cond) add.push(["Valor do condomínio",reaisP(d.cond)+"/mês"]); if(d.iptu) add.push(["IPTU",reaisP(d.iptu)]);
     if(d.constr) add.push(["Construtora",d.constr]);
     if(add.length){ fi.querySelectorAll("small").forEach(s=>{ if(s.textContent==="Área"&&d.ap) s.parentNode.remove(); }); fi.insertAdjacentHTML("beforeend", add.map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")); }
     const ch=[...(d.car||[]),...(d.inf||[])].filter(Boolean), lk=[...(d.vid||[]).map((u,k)=>["▶ Ver vídeo"+(d.vid.length>1?" "+(k+1):""),u]), ...(d.tour?[["🧭 Tour virtual",d.tour]]:[])].filter(([t,u])=>/^https?:\/\//.test(u));
