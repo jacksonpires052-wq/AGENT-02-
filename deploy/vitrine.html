@@ -201,6 +201,7 @@ body.fc-aberto .mapa-box{visibility:hidden}
 .al-valor{margin:6px 0 12px}.al-mapa{margin:6px 0 14px}
 .al-esc-tit{font-size:20px;margin:14px 0 2px}.al-esc-sub{color:#5a6680;margin:0 0 10px}
 .al-esc-lista{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px}.al-esc-lista button{flex:0 0 auto;max-width:230px;text-align:left;border:1px solid #d5dae3;background:#fff;border-radius:14px;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer;display:grid;gap:2px;color:#0b1430}.al-esc-lista button b{color:#16a34a}.al-esc-lista small{color:#5a6680;font-size:12px}.al-esc-lista button[aria-pressed="true"]{background:#0b1f4d;color:#fff;border-color:#0b1f4d}.al-esc-lista button[aria-pressed="true"] small{color:#cdd7f3}.al-esc-lista button[aria-pressed="true"] b{color:#7ee2a0}
+.al-abrir{display:inline-flex;align-items:center;gap:6px;background:#16a34a!important;color:#fff!important;border-color:#16a34a!important;text-decoration:none}
 .al-cont{color:#5a6680;font-weight:600;margin:6px 0 12px}.al-selo{background:#16a34a!important}.preco small{font-size:13px;color:#5a6680;margin-left:2px}
 
 .cacau .cx-hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#7a4a22 0%,#3b2314 45%,#1c0f07 100%);color:#fff;padding:46px 0 56px;text-align:center}
@@ -1114,6 +1115,7 @@ async function mostrarVitrine(nome, lista){
   const g=$("#vit-grade"), bm=$("#vit-mais");
   const mais = () => { g.insertAdjacentHTML("beforeend", atual.slice(mostra,mostra+24).map((i,n)=>cardImovel(i,mostra+n)).join("")); mostra+=24; bm.hidden = mostra>=atual.length; };
   const ctrl = vitModos(()=>atual, ["#vit-grade","#vit-mais","#vit-cont"]); juntaFiltro("#fc-vit"); escolasLiga(()=>atual); parqueLiga(()=>atual);
+  { const lin=document.querySelector(".vit-linha-modos"); if(lin){ const a=document.createElement("a"); a.className="fc-abrir al-abrir"; a.href=`#/alugar/${encodeURIComponent(generico?"":nome)}/esc`; a.innerHTML="🔑 Aluguel"; lin.append(a); } }
   likeBarra();
   let FV_C = null;
   const aplica = () => { atual = itens.filter(i=>fcPassa(i, FV_C)); mostra=0;
@@ -1302,7 +1304,7 @@ async function mostrarCacau(nome, premium){
 let ALUG = null;
 const carregarAlug = () => ALUG ? Promise.resolve(ALUG) : pegaJson("/aluguel.json").then(a=>(ALUG=(a||[]).filter(i=>i.l>0)));
 const alTipo = t => /apart|kitnet|studio|flat|loft|cobertura/i.test(t) ? "Apartamento" : /casa|sobrado/i.test(t) ? "Casa" : /sala|sal[aã]o|loja|galp|barrac|comercial|pr[eé]dio|ponto/i.test(t) ? "Comercial" : /terreno|lote|[aá]rea/i.test(t) ? "Terreno" : "Outros";
-async function mostrarAluguel(nome){
+async function mostrarAluguel(nome, abreEsc){
   nome=(nome||"").trim(); const vit = nome!=="" || document.body.classList.contains("vit");
   document.title = nome ? `Imóveis para alugar para ${nome} | Jackson Pires` : "Imóveis para alugar em Sorocaba | Jackson Pires";
   const ESC = new Set((()=>{ try{ return JSON.parse(localStorage.getItem("al_esc_"+nome)||"[]"); }catch(e){ return []; } })());
@@ -1320,6 +1322,7 @@ async function mostrarAluguel(nome){
   const ESCP = ESCOLAS.p;
   const vtxt = v => v>=VMAX ? reaisP(VMAX)+"+" : reaisP(v);
   app.innerHTML=`<section class="sec al-sec"><div class="wrap">
+    ${vit&&sessionStorage.getItem("vit_volta")?`<a class="voltar" href="${esc(sessionStorage.getItem("vit_volta"))}">← Voltar aos imóveis à venda</a>`:""}
     ${vit?`<p class="eyebrow">${nome?"Seleção para "+esc(nome):"Seleção de aluguel"}</p><h1 class="titulo">${nome?"Olá, "+esc(nome.split(" ")[0])+"! ":""}Imóveis para alugar</h1>
     <p class="sub">Separei os imóveis para alugar em Sorocaba e região. Toque no 🤍 dos que você gostar e, no final, em <b>Enviar</b>. A sua lista chega direto no meu WhatsApp.</p>`
     :`<p class="eyebrow">Aluguel</p><h1 class="titulo">Imóveis para alugar</h1>
@@ -1408,7 +1411,7 @@ async function mostrarAluguel(nome){
   const env=$("#al-env"); if(env) env.onclick=()=>{ const it=L.filter(i=>ESC.has(String(i.c)));
     const txt=`Olá, Jackson! ${nome?"Aqui é "+nome+". ":""}Escolhi estes imóveis para alugar:\n\n`+it.map((i,k)=>`${k+1}. ${i.tipoOrig} em ${i.bairro} · ${reaisP(i.preco)}/mês · Cód. ${i.c}\n${location.origin}/#/aluguel/${i.c}`).join("\n\n");
     window.open(zap(txt),"_blank"); };
-  if(/[?&]esc=1/.test(location.search) || sessionStorage.getItem("al_modo")==="esc"){ modo="esc"; sessionStorage.removeItem("al_modo"); }
+  if(abreEsc || /[?&]esc=1/.test(location.search)) modo="esc";
   desenha();
 }
 /* ===== CURTIR NA VITRINE ===== */
@@ -1951,7 +1954,7 @@ function rota(){
   else if(p==="v"){ const partes=h.split("/"); let nm=partes[1]||""; try{ nm=decodeURIComponent(nm); }catch(e){} mostrarVitrine(nm, partes.slice(2).join("/")); scrollTo(0,0); return; }
   else if(p==="cacau"){ let nm=arg||""; try{ nm=decodeURIComponent(nm); }catch(e){} mostrarCacau(nm, h.split("/")[2]==="premium"); scrollTo(0,0); return; }
   else if(p==="aluguel" && !arg){ mostrarAluguel(); }
-  else if(p==="alugar"){ let nm=arg||""; try{ nm=decodeURIComponent(nm); }catch(e){} document.body.classList.add("vit"); mostrarAluguel(nm); scrollTo(0,0); return; }
+  else if(p==="alugar"){ let nm=arg||""; try{ nm=decodeURIComponent(nm); }catch(e){} document.body.classList.add("vit"); mostrarAluguel(nm, h.split("/")[2]==="esc"); scrollTo(0,0); return; }
   else if(p==="aluguel"){ app.innerHTML = `<div class="wrap" id="pronto-det">${espera("Carregando...","")}</div>`; mostrarPronto(arg, true); }
   else if(p==="pronto"){ app.innerHTML = `<div class="wrap" id="pronto-det">${espera("Carregando...","")}</div>`; mostrarPronto(arg); }
   else if(PAGINAS[p] && p!=="inicio" && p!=="imovel"){ app.innerHTML = PAGINAS[p](); }
