@@ -61,6 +61,8 @@ with cf.ThreadPoolExecutor(12) as ex:
         if k % 300 == 0: print('mh', k, '/', len(mh), flush=True)
 # compara com o que ja tinha
 antes = sum(len(i.get('f') or []) for i in ae) + sum(len(i.get('f') or []) for i in mh.values())
+pasta = lambda f: f.rsplit('/', 1)[0]
+for c in list(out): out[c] = [f for f in out[c] if pasta(f) == pasta(out[c][0])]
 print('fotos antes:', antes, '| agora:', sum(len(v) for v in out.values()), '| imoveis:', len(out), flush=True)
 os.makedirs(PUB+'fotos', exist_ok=True)
 sh = {}
