@@ -28,6 +28,8 @@ jobs:
       - run: npm install --omit=dev --no-audit --no-fund
       - name: Montar sem postar
         id: montar
+        env:
+          AMOSTRA: "1"
         run: node agente02.js --teste --luxo 2>&1 | tee /tmp/log.txt
       - name: Guardar a amostra
         run: |

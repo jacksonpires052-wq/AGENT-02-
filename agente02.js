@@ -463,13 +463,16 @@ async function publicarPronto() {
   log('Imagens no ar no GitHub. Mandando pro Instagram...');
   await esperar(5000);
   const res = await publicar(urls, texto);
-  postados.push({ codigo, data: new Date().toISOString(), preco: dados.preco, titulo: dados.titulo, post: res.id, link: res.link });
+  postados.push({ codigo, ...(dados.luxo ? { luxo: true } : {}), data: new Date().toISOString(), preco: dados.preco, titulo: dados.titulo, post: res.id, link: res.link });
   salvarJson(POSTADOS, postados);
   log(`POSTADO em @${res.usuario || cfg.instagram.usuario}: ${res.link || res.id}`);
   resumo(`## ✅ Postado\n${res.link || res.id}`);
 }
 
 async function mainLuxo() {
+  // 1 por dia: se ja saiu post de luxo hoje (horario de Brasilia), nao posta outro
+  const hojeBR = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  if (!process.env.AMOSTRA && postados.some(p => p.luxo && new Date(new Date(p.data).getTime() - 3 * 3600e3).toISOString().slice(0, 10) === hojeBR)) { log('[LUXO] Ja saiu o post de luxo de hoje. Nada a fazer.'); return; }
   log(`[LUXO] Procurando a casa mais bonita acima de ${real(LUXO_MIN)} (de preferência em condomínio)${TESTE ? ' (TESTE, sem postar)' : ''}`);
   const montados = fs.readdirSync(POSTS).filter(d => fs.statSync(path.join(POSTS, d)).isDirectory());
   const ja = new Set([...postados.map(p => p.codigo), ...(NUVEM ? montados : [])]);
