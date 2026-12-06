@@ -200,7 +200,7 @@ body.fc-aberto .mapa-box{visibility:hidden}
 .al-valor{margin:6px 0 12px}.al-mapa{margin:6px 0 14px}
 .al-esc-tit{font-size:20px;margin:14px 0 2px}.al-esc-sub{color:#5a6680;margin:0 0 10px}
 .al-esc-lista{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px}.al-esc-lista button{flex:0 0 auto;max-width:230px;text-align:left;border:1px solid #d5dae3;background:#fff;border-radius:14px;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer;display:grid;gap:2px;color:#0b1430}.al-esc-lista button b{color:#16a34a}.al-esc-lista small{color:#5a6680;font-size:12px}.al-esc-lista button[aria-pressed="true"]{background:#0b1f4d;color:#fff;border-color:#0b1f4d}.al-esc-lista button[aria-pressed="true"] small{color:#cdd7f3}.al-esc-lista button[aria-pressed="true"] b{color:#7ee2a0}
-.al-abrir{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}.al-abrir.on{box-shadow:0 0 0 3px #86efac}.al-dentro{margin-top:8px}.al-v-tit{font-size:22px;margin:6px 0 4px}
+.al-troca{display:flex;gap:6px;background:#eef2fb;border-radius:999px;padding:5px;margin:6px 0 12px;width:max-content;max-width:100%}.al-troca button{border:0;background:transparent;border-radius:999px;padding:12px 22px;font:inherit;font-weight:800;font-size:16px;color:#0b1f4d;cursor:pointer}.al-troca .al-comprar.on{background:#0b1f4d;color:#fff}.al-troca .al-abrir.on{background:#16a34a;color:#fff}.al-dentro{margin-top:8px}.al-v-tit{font-size:22px;margin:6px 0 4px}
 .al-cont{color:#5a6680;font-weight:600;margin:6px 0 12px}.al-selo{background:#16a34a!important}.preco small{font-size:13px;color:#5a6680;margin-left:2px}
 
 .cacau .cx-hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#7a4a22 0%,#3b2314 45%,#1c0f07 100%);color:#fff;padding:46px 0 56px;text-align:center}
@@ -1114,13 +1114,14 @@ async function mostrarVitrine(nome, lista){
   const g=$("#vit-grade"), bm=$("#vit-mais");
   const mais = () => { g.insertAdjacentHTML("beforeend", atual.slice(mostra,mostra+24).map((i,n)=>cardImovel(i,mostra+n)).join("")); mostra+=24; bm.hidden = mostra>=atual.length; };
   const ctrl = vitModos(()=>atual, ["#vit-grade","#vit-mais","#vit-cont"]); juntaFiltro("#fc-vit"); escolasLiga(()=>atual); parqueLiga(()=>atual);
-  if(generico){ const lin=document.querySelector(".vit-linha-modos"); if(lin){ const b=document.createElement("button"); b.type="button"; b.className="fc-abrir esc-abrir al-abrir"; b.innerHTML="🔑 Aluguel"; lin.append(b);
+  if(generico){ const lin=document.querySelector(".vit-linha-modos"); if(lin){ const sw=document.createElement("div"); sw.className="al-troca"; sw.innerHTML=`<button type="button" class="al-comprar on">🏠 Comprar</button><button type="button" class="esc-abrir al-abrir">🔑 Alugar</button>`; lin.before(sw); const b=sw.querySelector(".al-abrir"), bc=sw.querySelector(".al-comprar");
     const box=document.createElement("div"); box.id="vit-alug"; box.hidden=true; document.querySelector("#vit-cont").before(box);
     const some=["#vit-grade","#vit-mais","#vit-cont"];
-    const fecha=()=>{ box.hidden=true; b.classList.remove("on"); const br=$("#al-barra"); if(br) br.remove(); some.forEach(s=>{ const el=$(s); if(el) el.style.display=""; }); };
+    const fecha=()=>{ box.hidden=true; b.classList.remove("on"); bc.classList.add("on"); lin.style.display=""; const br=$("#al-barra"); if(br) br.remove(); some.forEach(s=>{ const el=$(s); if(el) el.style.display=""; }); };
+    bc.onclick=fecha;
     document.querySelectorAll(".vit-modos button").forEach(x=>x.addEventListener("click",fecha));
     document.querySelectorAll(".esc-abrir:not(.al-abrir)").forEach(x=>x.addEventListener("click",()=>{ box.hidden=true; b.classList.remove("on"); const br=$("#al-barra"); if(br) br.remove(); }));
-    b.onclick=()=>{ if(!box.hidden){ fecha(); return; } ["#vit-esc","#vit-parque","#mapa-box"].forEach(s=>{ const el=$(s); if(el) el.hidden=true; }); document.querySelectorAll(".esc-abrir").forEach(x=>x.classList.remove("on"));
+    b.onclick=()=>{ if(!box.hidden) return; bc.classList.remove("on"); lin.style.display="none"; ["#vit-esc","#vit-parque","#mapa-box"].forEach(s=>{ const el=$(s); if(el) el.hidden=true; }); document.querySelectorAll(".esc-abrir").forEach(x=>x.classList.remove("on"));
       document.querySelectorAll(".vit-modos button").forEach(x=>x.setAttribute("aria-pressed","false"));
       some.forEach(s=>{ const el=$(s); if(el) el.style.display="none"; }); box.hidden=false; b.classList.add("on"); mostrarAluguel("", true, box); }; } }
   likeBarra();
