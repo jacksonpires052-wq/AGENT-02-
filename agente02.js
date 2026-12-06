@@ -455,7 +455,7 @@ async function mainLuxo() {
         if (ja.has(item.codigo) || candidatos.some(c => c.codigo === item.codigo)) continue;
         try {
           const im = await lerImovel(item);
-          if (!(im.preco >= LUXO_MIN) || !/casa|sobrado/i.test(im.tipo + ' ' + im.titulo) || im.fotos.length < 6 || !im.bairro) continue;
+          if (!(im.preco >= LUXO_MIN) || !/^(casa|sobrado)/i.test(im.tipo.trim()) /* so casas (pedido do Jackson 06/12): nada de apartamento, terreno ou sala */ || im.fotos.length < 6 || !im.bairro) continue;
           im.nota = notaBeleza(im); candidatos.push(im);
           if (candidatos.length >= 24) break;
         } catch (e) { log('Pulei', item.codigo, e.message); }
