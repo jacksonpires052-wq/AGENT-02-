@@ -200,7 +200,9 @@ body.fc-aberto .mapa-box{visibility:hidden}
 .al-valor{margin:6px 0 12px}.al-mapa{margin:6px 0 14px}
 .al-esc-tit{font-size:20px;margin:14px 0 2px}.al-esc-sub{color:#5a6680;margin:0 0 10px}
 .al-esc-lista{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px}.al-esc-lista button{flex:0 0 auto;max-width:230px;text-align:left;border:1px solid #d5dae3;background:#fff;border-radius:14px;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer;display:grid;gap:2px;color:#0b1430}.al-esc-lista button b{color:#16a34a}.al-esc-lista small{color:#5a6680;font-size:12px}.al-esc-lista button[aria-pressed="true"]{background:#0b1f4d;color:#fff;border-color:#0b1f4d}.al-esc-lista button[aria-pressed="true"] small{color:#cdd7f3}.al-esc-lista button[aria-pressed="true"] b{color:#7ee2a0}
-.al-troca{display:flex;gap:6px;background:#eef2fb;border-radius:999px;padding:5px;margin:6px 0 12px;width:max-content;max-width:100%}.al-troca button{border:0;background:transparent;border-radius:999px;padding:12px 22px;font:inherit;font-weight:800;font-size:16px;color:#0b1f4d;cursor:pointer}.al-troca .al-comprar.on{background:#0b1f4d;color:#fff}.al-troca .al-abrir.on{background:#16a34a;color:#fff}.al-dentro{margin-top:8px}.al-v-tit{font-size:22px;margin:6px 0 4px}
+.al-share{background:#f0fdf4;border:1px solid #86efac;border-radius:16px;padding:12px;margin:6px 0 14px;display:grid;gap:8px}.al-share p{margin:0;color:#14532d}.al-share input{width:100%;min-width:0;font:inherit;font-size:15px;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}.al-share-l{display:flex;gap:6px}.al-share-l button{border:0;background:#0b1f4d;color:#fff;border-radius:10px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}.al-share-zap{display:block;text-align:center;background:#25d366;color:#fff;font-weight:800;border-radius:10px;padding:12px;text-decoration:none}
+#vit-alug,.al-dentro,.al-dentro>div{max-width:100%;min-width:0;overflow-x:hidden}.al-dentro .al-esc-lista,.al-dentro .al-tipos{max-width:100%}.al-dentro .fv-caixas{grid-template-columns:1fr 1fr}.al-dentro .fv-caixas>div{min-width:0}
+.al-troca{display:flex;gap:6px;background:#eef2fb;border-radius:999px;padding:5px;margin:6px 0 12px;max-width:100%}.al-troca button{border:0;background:transparent;border-radius:999px;padding:12px 22px;font:inherit;font-weight:800;font-size:16px;color:#0b1f4d;cursor:pointer}.al-troca .al-comprar.on{background:#0b1f4d;color:#fff}.al-troca .al-abrir.on{background:#16a34a;color:#fff}.al-dentro{margin-top:8px}.al-v-tit{font-size:22px;margin:6px 0 4px}
 .al-cont{color:#5a6680;font-weight:600;margin:6px 0 12px}.al-selo{background:#16a34a!important}.preco small{font-size:13px;color:#5a6680;margin-left:2px}
 
 .cacau .cx-hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#7a4a22 0%,#3b2314 45%,#1c0f07 100%);color:#fff;padding:46px 0 56px;text-align:center}
@@ -1123,7 +1125,8 @@ async function mostrarVitrine(nome, lista){
     document.querySelectorAll(".esc-abrir:not(.al-abrir)").forEach(x=>x.addEventListener("click",()=>{ box.hidden=true; b.classList.remove("on"); const br=$("#al-barra"); if(br) br.remove(); }));
     b.onclick=()=>{ if(!box.hidden) return; bc.classList.remove("on"); lin.style.display="none"; ["#vit-esc","#vit-parque","#mapa-box"].forEach(s=>{ const el=$(s); if(el) el.hidden=true; }); document.querySelectorAll(".esc-abrir").forEach(x=>x.classList.remove("on"));
       document.querySelectorAll(".vit-modos button").forEach(x=>x.setAttribute("aria-pressed","false"));
-      some.forEach(s=>{ const el=$(s); if(el) el.style.display="none"; }); box.hidden=false; b.classList.add("on"); mostrarAluguel("", true, box); }; } }
+      some.forEach(s=>{ const el=$(s); if(el) el.style.display="none"; }); box.hidden=false; b.classList.add("on"); mostrarAluguel(new URLSearchParams(location.search).get("n")||"", true, box); };
+    if(/[?&]al=1/.test(location.search)) setTimeout(()=>b.click(),50); } }
   likeBarra();
   let FV_C = null;
   const aplica = () => { atual = itens.filter(i=>fcPassa(i, FV_C)); mostra=0;
@@ -1330,10 +1333,14 @@ async function mostrarAluguel(nome, abreEsc, alvo){
   const ESCP = ESCOLAS.p;
   const vtxt = v => v>=VMAX ? reaisP(VMAX)+"+" : reaisP(v);
   app.innerHTML=`<section class="${alvo?"al-sec al-dentro":"sec al-sec"}"><div class="${alvo?"":"wrap"}">
-    ${vit?`<h2 class="al-v-tit">🔑 Imóveis para alugar</h2>
+    ${vit?`<h2 class="al-v-tit">🔑 ${nome?"Olá, "+esc(nome.split(" ")[0])+"! ":""}Imóveis para alugar</h2>
     <p class="sub">Toque no 🤍 dos que você gostar e, no final, em <b>Enviar</b>. A sua lista chega direto no meu WhatsApp.</p>`
     :`<p class="eyebrow">Aluguel</p><h1 class="titulo">Imóveis para alugar</h1>
     <p class="sub">Casas, apartamentos e salas para alugar em Sorocaba e região. Gostou de algum? Me chama no WhatsApp que eu agendo a visita.</p>`}
+    ${alvo && (VIT.lista||[]).length ? `<div class="al-share"><p>📤 <b>Enviar esta vitrine de aluguel para o cliente</b></p>
+      <input id="al-nome" placeholder="Nome do cliente (opcional)" autocomplete="off">
+      <div class="al-share-l"><input id="al-link" readonly><button type="button" id="al-copiar">Copiar</button></div>
+      <a class="al-share-zap" id="al-zap" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>` : ""}
     <div class="al-modos" id="al-modos">
       <button type="button" data-m="lista">☰ Lista</button><button type="button" data-m="mapa">🗺️ Mapa</button><button type="button" data-m="esc" class="al-m-esc">🎓 Perto das escolas particulares</button>
     </div>
@@ -1355,6 +1362,11 @@ async function mostrarAluguel(nome, abreEsc, alvo){
     <p style="text-align:center;margin-top:22px"><button type="button" class="btn btn-linha" id="al-mais" hidden>Ver mais imóveis</button></p>
   </div></section>`;
   if(vit){ const ob=$("#al-barra"); if(ob) ob.remove(); document.body.insertAdjacentHTML("beforeend",`<div class="al-barra" id="al-barra" hidden><span id="al-qt"></span><button type="button" id="al-env">Enviar no WhatsApp</button></div>`); }
+  if($("#al-link")){ const base=location.href.split("#")[0].replace(/[?&](al|n)=[^&]*/g,"").replace(/\?&/,"?").replace(/[?&]$/,"");
+    const mk=()=>{ const n=$("#al-nome").value.trim(); const u=base+(base.includes("?")?"&":"?")+"al=1"+(n?"&n="+encodeURIComponent(n):"");
+      $("#al-link").value=u; $("#al-zap").href=zap(`${n?"Oi, "+n.split(" ")[0]+"! ":"Oi! "}Separei os imóveis para alugar perto das melhores escolas de Sorocaba. Dá pra filtrar por valor, ver no mapa e marcar no 🤍 os que gostar:\n${u}`); };
+    $("#al-nome").oninput=mk; mk();
+    $("#al-copiar").onclick=async()=>{ try{ await navigator.clipboard.writeText($("#al-link").value); }catch(e){ $("#al-link").select(); document.execCommand("copy"); } $("#al-copiar").textContent="Copiado ✓"; setTimeout(()=>$("#al-copiar").textContent="Copiar",1800); }; }
   const barra = () => { const b=$("#al-barra"); if(!b) return; b.hidden=!ESC.size; $("#al-qt").textContent = `🤍 ${ESC.size} ${ESC.size>1?"imóveis escolhidos":"imóvel escolhido"}`; };
   const card = (i,extra="") => { const msg=`Olá, Jackson! ${nome?"Aqui é "+nome+". ":""}Vi no seu site o imóvel para alugar cód. ${i.c} (${i.tipoOrig} em ${i.bairro}) e quero saber mais.`;
     return `<article class="card pr"><a class="capa" href="#/aluguel/${i.c}" style="background-image:url('${esc(i.foto)}')" aria-label="${esc(i.nome)}"><span class="tag">${esc(i.tipoOrig)}</span><span class="selo al-selo">Para alugar</span><span class="cod">Cód. ${esc(i.c)}</span></a>
