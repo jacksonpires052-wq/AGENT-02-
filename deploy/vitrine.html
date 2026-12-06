@@ -1253,7 +1253,7 @@ async function mostrarCacau(nome, premium){
     .map(i=>[i,kmEntre(PARQUE[3],PARQUE[4],i.lat,i.lng)]).filter(x=>x[1]<=PQ_RAIO).sort((a,c)=>a[1]-c[1]);
   const grupos = { t:["Todos",()=>true], c:["🏠 Casas 2+ quartos",i=>casa(i)&&!fcCond(i)], cc:["🏡 Casas em condomínio",i=>casa(i)&&!!fcCond(i)], a:["🏢 Apartamentos",apto], r:["🌳 Terrenos",terr] };
   let g="t", lim=24, foco="", cf="";
-  const cnorm = c => fcNorm(c).replace(/\b(condominio|residencial|res\.?)\b/g,"").replace(/[^a-z0-9]+/g," ").replace(/\b(ii|2)\b/g,"2").replace(/\b(i|1)\b/g,"1").trim();
+  const cnorm = c => fcNorm(c).replace(/\b(condominio|residencial|res\.?|itu)\b/g,"").replace(/[^a-z0-9]+/g," ").replace(/\b(ii|2)\b/g,"2").replace(/\b(i|1)\b/g,"1").trim();
   const CONDS = (()=>{ const m={}; todos.forEach(([i,d])=>{ const c=fcCond(i); if(!c || !i.mh) return; const k=cnorm(c); if(!k) return;
       const o=m[k]||(m[k]={k,n:c,b:i.bairro,ci:i.cidade,d:9,q:0,min:1e12}); o.q++; o.d=Math.min(o.d,d); if(i.preco) o.min=Math.min(o.min,i.preco);
       if(/[a-z]/.test(c) && !/[a-z]/.test(o.n)) o.n=c; }); return Object.values(m).sort((a,b)=>a.d-b.d); })();
