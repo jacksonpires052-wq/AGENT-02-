@@ -2,7 +2,7 @@ name: Post de luxo agora
 
 # Dispara o Agente 02 em formato luxo na hora (monta e posta).
 # Usado quando o Jackson pede "posta agora". Roda ao mudar este arquivo.
-# ultimo pedido: 06/12/2026 16h28
+# ultimo pedido: 06/12/2026 16h28 (v2)
 on:
   workflow_dispatch:
   push:
@@ -11,6 +11,7 @@ on:
 
 permissions:
   actions: write
+  contents: read
 
 jobs:
   disparar:
@@ -18,4 +19,7 @@ jobs:
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run agente02.yml -R ${{ github.repository }} -f formato=luxo
+        run: |
+          curl -sS -f -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/agente02.yml/dispatches" \
+            -d '{"ref":"main","inputs":{"formato":"luxo"}}' && echo disparado
