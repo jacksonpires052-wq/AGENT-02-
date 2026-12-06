@@ -283,6 +283,34 @@ function destaquesLuxo(im) {
   while (out.length < 3) out.push({ destaque: '', sub: '' });
   return out.slice(0, 3);
 }
+// Nota de cada foto (sem IA): cor, luz e contraste; e quanto tem de agua azul (piscina)
+async function notaFoto(buf) {
+  const { createCanvas, loadImage } = require('@napi-rs/canvas');
+  const img = await loadImage(buf); const w = 64, h = Math.max(1, Math.round(64 * img.height / img.width));
+  const c = createCanvas(w, h); const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h).data; let soma = 0, soma2 = 0, cor = 0, agua = 0, n = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i], g = d[i + 1], b = d[i + 2], l = (r + g + b) / 3, mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    soma += l; soma2 += l * l; cor += mx ? (mx - mn) / mx : 0; n++;
+    if (b > 120 && g > 100 && b > r + 40 && g > r + 20 && (mx - mn) / mx > 0.35) agua++;
+  }
+  const media = soma / n, desvio = Math.sqrt(Math.max(0, soma2 / n - media * media));
+  const luz = 1 - Math.abs(media - 140) / 140;
+  return { beleza: luz * 0.4 + (cor / n) * 0.8 + Math.min(desvio / 70, 1) * 0.4 + (agua / n) * 0.6, agua: agua / n };
+}
+// 5 fotos: a fachada primeiro e depois as 4 mais bonitas entre as 16 primeiras do site, na ordem do site.
+// Se o anuncio fala em piscina, a foto com mais agua azul entra (e vai pro slide do destaque "Piscina").
+async function escolherFotosLuxo(lista, baixar, temPiscina) {
+  const resto = lista.slice(1, 17); const notas = [];
+  for (const u of resto) { try { notas.push({ u, ...(await notaFoto(await baixar(u))) }); } catch {} }
+  let piscina = null;
+  if (temPiscina) { const p = [...notas].sort((a, b) => b.agua - a.agua)[0]; if (p && p.agua > 0.06) piscina = p.u; }
+  const melhores = [...notas].filter(n => n.u !== piscina).sort((a, b) => b.beleza - a.beleza).slice(0, piscina ? 3 : 4).map(n => n.u);
+  const sel = resto.filter(u => melhores.includes(u));
+  while (sel.length < (piscina ? 3 : 4) && resto.length > sel.length) { const f = resto.find(u => !sel.includes(u) && u !== piscina); if (!f) break; sel.push(f); }
+  return { fotos: [lista[0], ...sel], piscina };
+}
+
 function escolherFotos5(lista) {
   const resto = lista.slice(1);
   const pos = [0.12, 0.38, 0.62, 0.88].map(p => Math.min(resto.length - 1, Math.round(p * (resto.length - 1))));
@@ -472,7 +500,9 @@ async function mainLuxo() {
   const cache = new Map();
   const baixar = async u => { if (!cache.has(u)) cache.set(u, await pegar(u, 'buffer')); return cache.get(u); };
   const ordem = await fachadaPrimeiro(im.fotos, baixar);
-  const sel = escolherFotos5(ordem);
+  const temPiscina = /piscina/i.test(im.descricao || '');
+  const esc = await escolherFotosLuxo(ordem, baixar, temPiscina);
+  const sel = esc.fotos.slice(0, esc.piscina ? 4 : 5);
   const bufs = []; for (const u of sel) bufs.push(await baixar(u));
   const emCondo = /condom/i.test(im.tipo) || im.condominio > 0;
   const cidade = cidadeCerta(im.cidade);
@@ -481,8 +511,20 @@ async function mainLuxo() {
   const ficha = [im.suites ? plural(im.suites, 'suíte', 'suítes') : im.quartos ? plural(im.quartos, 'quarto', 'quartos') : '', im.area ? `${im.area} m²` : '', im.vagas ? plural(im.vagas, 'vaga', 'vagas') : ''].filter(Boolean).join(' · ');
   const imagens = [
     await capaLuxo({ foto: bufs[0], etiqueta: `${emCondo ? 'Casa em condomínio' : 'Casa'} · ${cidade}`, linha: `${im.bairro} · ${cidade}` }),
-    ...(await Promise.all(dest.map((x, i) => fotoLuxo({ foto: bufs[i + 1], n: i + 1, ...x })))),
-    await fechoLuxo({ foto: bufs[4], preco: precoCurto(im.preco).toUpperCase(), ficha, local: condoOk ? `${im.condo} · ${im.bairro}` : `${im.bairro} · ${cidade}`, codigo: im.codigo, corretor: cfg.corretor, creci: cfg.creci })
+    ...(await (async () => {
+      // slides 2 a 4: se tem foto de piscina, ela vai no slide do destaque "Piscina"; sem foto de piscina, nao usa esse destaque
+      let ds = esc.piscina ? dest : dest.filter(x => x.destaque !== 'Piscina');
+      while (ds.length < 3) ds.push({ destaque: '', sub: '' });
+      ds = ds.slice(0, 3);
+      const fotos = bufs.slice(1, 4); const bufPisc = esc.piscina ? await baixar(esc.piscina) : null;
+      const out = []; let k = 0;
+      for (let i = 0; i < 3; i++) {
+        const f = ds[i].destaque === 'Piscina' && bufPisc ? bufPisc : fotos[k++] || fotos[0];
+        out.push(await fotoLuxo({ foto: f, n: i + 1, ...ds[i] }));
+      }
+      return out;
+    })()),
+    await fechoLuxo({ foto: bufs[0], preco: real(im.preco), ficha, local: condoOk ? `${im.condo} · ${im.bairro}` : `${im.bairro} · ${cidade}`, codigo: im.codigo, corretor: cfg.corretor, creci: cfg.creci })
   ];
   const nomes = imagens.map((_, i) => `${im.codigo}-${i + 1}${i === 0 ? '-capa' : ''}.jpg`);
   imagens.forEach((b, i) => fs.writeFileSync(path.join(pasta, nomes[i]), b));
