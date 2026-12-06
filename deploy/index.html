@@ -197,7 +197,7 @@ body.fc-aberto .mapa-box{visibility:hidden}
 .al-like{position:absolute;top:10px;right:10px;border:0;background:#fff;border-radius:50%;width:40px;height:40px;font-size:19px;box-shadow:0 4px 12px rgba(0,0,0,.15);cursor:pointer;z-index:2}.al-sec .card-corpo{position:relative}
 .al-barra[hidden]{display:none!important}.al-barra{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;display:flex;align-items:center;gap:12px;background:#0b1f4d;color:#fff;border-radius:999px;padding:8px 8px 8px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:700;max-width:94vw}.al-barra button{border:0;background:#25d366;color:#fff;font:inherit;font-weight:800;border-radius:999px;padding:11px 16px;cursor:pointer;white-space:nowrap}
 .al-modos{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.al-modos button{border:1px solid #0b1f4d;background:#fff;color:#0b1f4d;border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}.al-modos button[aria-pressed="true"]{background:#0b1f4d;color:#fff}.al-modos .al-m-esc{border-color:#16a34a;color:#15803d}.al-modos .al-m-esc[aria-pressed="true"]{background:#16a34a;color:#fff}
-.al-valor{margin:6px 0 12px}.al-valor .fv-linha input{font-size:14px;letter-spacing:-.2px}.al-como{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px 14px;margin:0 0 14px}.al-como summary{font-weight:800;cursor:pointer;color:#0b1f4d}.al-como ol{margin:10px 0 2px;padding-left:20px;display:grid;gap:6px;line-height:1.45}.al-mapa{margin:6px 0 14px}
+.al-valor{margin:6px 0 12px}.al-valor .fv-linha input{font-size:14px;letter-spacing:-.2px}.pr-car-t{margin:16px 0 8px;font-size:15px}.pr-car{display:flex;flex-wrap:wrap;gap:6px}.pr-car span{background:#eef2ff;color:#0b1f4d;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}.pr-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.al-como{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px 14px;margin:0 0 14px}.al-como summary{font-weight:800;cursor:pointer;color:#0b1f4d}.al-como ol{margin:10px 0 2px;padding-left:20px;display:grid;gap:6px;line-height:1.45}.al-mapa{margin:6px 0 14px}
 .al-esc-tit{font-size:20px;margin:14px 0 2px}.al-esc-sub{color:#5a6680;margin:0 0 10px}
 .al-esc-lista{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px}.al-esc-lista button{flex:0 0 auto;max-width:230px;text-align:left;border:1px solid #d5dae3;background:#fff;border-radius:14px;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer;display:grid;gap:2px;color:#0b1430}.al-esc-lista button b{color:#16a34a}.al-esc-lista small{color:#5a6680;font-size:12px}.al-esc-lista button[aria-pressed="true"]{background:#0b1f4d;color:#fff;border-color:#0b1f4d}.al-esc-lista button[aria-pressed="true"] small{color:#cdd7f3}.al-esc-lista button[aria-pressed="true"] b{color:#7ee2a0}
 #vit-share [hidden],.al-sec [hidden],#vit-alug [hidden]{display:none!important}
@@ -2116,7 +2116,7 @@ async function mostrarPronto(cod, alug){
       <h1>${esc(prTitulo(i))}</h1><p>${esc(i.br)}${i.ci?" · "+esc(i.ci)+" - SP":""}</p></div></div>
     <div class="partilha"><button type="button" id="b-partilhar">${ICO_PARTILHA}Compartilhar</button><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Olha esse imóvel: "+prTitulo(i)+" em "+i.br+" "+location.origin+"/#/pronto/"+i.c)}">${ZAPICO}Mandar para alguém</a></div>
     <div class="imovel-grid"><div>
-      <div class="caixa"><p class="eyebrow">Detalhes do imóvel</p><h2>Ficha técnica</h2><div class="ficha">${ficha.map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div></div>
+      <div class="caixa"><p class="eyebrow">Detalhes do imóvel</p><h2>Ficha técnica</h2><div class="ficha" id="pr-ficha">${ficha.map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div><div id="pr-extra"></div></div>
       <div class="caixa pr-desc" id="pr-desc" hidden><h2>Descrição</h2><div class="pr-desc-txt"></div><button type="button" class="pr-desc-mais" hidden>Ler mais</button></div>
       <div class="caixa" id="pr-gal"${fotos.length>1?"":" hidden"}><h2>Fotos <small class="pr-gal-n">${fotos.length}</small></h2><div class="galeria">${prGal(fotos)}</div></div>
       <div class="caixa"><h2>Localização</h2><p><b>${esc(i.br)}</b><br>${esc(i.ci||"")} - SP</p><p class="sub" style="margin-top:8px">O endereço exato eu passo na hora de agendar a visita.</p></div>
@@ -2124,10 +2124,20 @@ async function mostrarPronto(cod, alug){
       <h2>Valores</h2><div class="pr-precos">${i.v?`<div><small>Venda</small><b>${reaisP(i.v)}</b></div>`:""}${i.l?`<div><small>Aluguel</small><b>${reaisP(i.l)}/mês</b></div>`:""}${!i.v&&!i.l?"<div><b>Consulte</b></div>":""}</div>
       <a class="btn btn-azul" style="margin-top:16px;width:100%" target="_blank" rel="noopener" href="${zap(msg)}">${ZAPICO}Agendar visita no WhatsApp</a>
     </div></aside></div>`;
-  prDescricao(i.c); prFotos(i.c, fotos.length);
+  prDescricao(i.c); prFotos(i.c, fotos.length); prInfo(i);
 }
 
-const DESC_CACHE = {}, FOTO_CACHE = {};
+const DESC_CACHE = {}, FOTO_CACHE = {}, INFO_CACHE = {};
+async function prInfo(i){ const c=i.c, n=String(c).replace(/\D/g,""), sh=n.slice(-2).padStart(2,"0");
+  try{ if(!INFO_CACHE[sh]) INFO_CACHE[sh]=fetch(`/info/${sh}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+    const d=(await INFO_CACHE[sh])[String(c)]; const fi=document.getElementById("pr-ficha"), ex=document.getElementById("pr-extra"); if(!d||!fi||!ex) return;
+    const m2=v=>String(+(+v).toFixed(2)).replace(".",",")+" m²", tem=t=>[...fi.querySelectorAll("small")].some(s=>s.textContent===t);
+    const add=[]; if(d.ap) add.push(["Área útil",m2(d.ap)]); if(d.at&&d.at!==d.ap) add.push(["Área total",m2(d.at)]);
+    if(d.bh&&!tem("Banheiros")) add.push(["Banheiros",d.bh]); if(d.cond) add.push(["Condomínio",reaisP(d.cond)+"/mês"]); if(d.iptu) add.push(["IPTU",reaisP(d.iptu)]);
+    if(d.constr) add.push(["Construtora",d.constr]);
+    if(add.length){ fi.querySelectorAll("small").forEach(s=>{ if(s.textContent==="Área"&&d.ap) s.parentNode.remove(); }); fi.insertAdjacentHTML("beforeend", add.map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")); }
+    const ch=[...(d.car||[]),...(d.inf||[])].filter(Boolean), lk=[...(d.vid||[]).map((u,k)=>["▶ Ver vídeo"+(d.vid.length>1?" "+(k+1):""),u]), ...(d.tour?[["🧭 Tour virtual",d.tour]]:[])].filter(([t,u])=>/^https?:\/\//.test(u));
+    ex.innerHTML = (ch.length?`<h3 class="pr-car-t">Características</h3><div class="pr-car">${ch.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:"") + (lk.length?`<div class="pr-links">${lk.map(([t,u])=>`<a class="btn btn-linha" target="_blank" rel="noopener" href="${esc(u)}">${t}</a>`).join("")}</div>`:""); }catch(e){} }
 const prGal = fotos => fotos.map((g,k)=>`<button type="button" data-zoom="${esc(pfoto(g))}" aria-label="Ampliar foto ${k+1}"><img loading="lazy" src="${esc(pfoto(g,k>0))}" alt="Foto ${k+1}"></button>`).join("");
 async function prFotos(c, tem){ const n=String(c).replace(/\D/g,""); const sh=n.slice(-2).padStart(2,"0");
   try{ if(!FOTO_CACHE[sh]) FOTO_CACHE[sh]=fetch(`/fotos/${sh}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));

@@ -41,7 +41,7 @@ cods = {str(i['c']) for i in mh if casa(i.get('t',''))}
 print('MH casas', len(cods), flush=True)
 slug = {}
 def pag(p):
-    return re.findall(r'/imovel/([a-z0-9-]+?-(\d+))(?=["/?])', get(f'https://mundohouse.com.br/busca?page={p}'))
+    return re.findall(r'/imovel/([a-z0-9.-]+?-(\d+))(?=["/?])', get(f'https://mundohouse.com.br/busca?page={p}'))
 with cf.ThreadPoolExecutor(12) as ex:
     for res in ex.map(pag, range(1, 200)):
         for s, c in res: slug.setdefault(c, s)

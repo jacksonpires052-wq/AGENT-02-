@@ -1,4 +1,5 @@
-# Puxa TODAS as fotos de cada imovel (Mundo House venda e aluguel, AE ultimos 12 meses) e grava public/fotos/NN.json {codigo: [fotos]}
+# Puxa TODAS as fotos e as informacoes extras de cada imovel (Mundo House venda e aluguel, AE ultimos 12 meses)
+# Grava public/fotos/NN.json {codigo: [fotos]} e public/info/NN.json {codigo: {...}}
 import re, json, os, time, urllib.request, concurrent.futures as cf
 UA = {'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124 Safari/537.36'}
 PUB = os.path.expanduser('~/site-jackson/public/')
@@ -12,61 +13,91 @@ def get(u, tent=3):
 def ler(n):
     try: return json.load(open(PUB+n))
     except Exception: return []
-out = {}
-# AE Patrimonio (so o que ja esta no site: ultimos 12 meses)
+def campo(h, k):
+    m = re.search(r'"%s":("((?:[^"\\]|\\.)*)"|-?[\d.]+|null|true|false|\[[^\]]*\])' % k, h)
+    if not m: return None
+    try: return json.loads(m.group(1))
+    except Exception: return None
+def num(v):
+    try: return float(v or 0)
+    except Exception: return 0
+def lista(v):
+    if isinstance(v, dict): v = [k for k, x in v.items() if str(x).lower() in ('sim', 'true', '1')]
+    if not isinstance(v, list): return []
+    return [str(x.get('Nome') or x.get('Descricao') or '') if isinstance(x, dict) else str(x) for x in v if x][:40]
+FOTOS, INFO = {}, {}
+def guarda_info(c, d):
+    d = {k: v for k, v in d.items() if v not in (None, '', 0, 0.0, [], {})}
+    if d: INFO[c] = d
+# ---------- AE Patrimonio ----------
 def ae1(i):
-    c = re.sub(r'\D','',str(i.get('c'))); h = get(f'https://aepatrimonio.com.br/imovel/{c}/x/'); L = []
+    c = re.sub(r'\D','',str(i.get('c'))); h = get(f'https://aepatrimonio.com.br/imovel/{c}/x/')
+    if '"Codigo"' not in h: return 'AE'+c, [], {}
+    L = []
     for f in re.findall(r'"Foto":"((?:[^"\\]|\\.)*)"', h):
         f = json.loads('"'+f+'"')
         if f.startswith('http'):
             f = '~'+f[len(AEP):] if f.startswith(AEP) else f
             if f not in L: L.append(f)
-    return 'AE'+c, L
+    inf = {'at': num(campo(h,'AreaTotal')), 'ap': num(campo(h,'AreaPrivativa')), 'bh': int(num(campo(h,'BanheiroSocialQtd'))),
+           'cond': num(campo(h,'ValorCondominio')), 'iptu': num(campo(h,'ValorIptu')), 'tour': campo(h,'TourVirtual') or '',
+           'car': lista(campo(h,'Caracteristicas')), 'inf': lista(campo(h,'InfraEstrutura'))}
+    return 'AE'+c, L, inf
 ae = ler('ae.json')
 with cf.ThreadPoolExecutor(12) as ex:
-    for k,(c,L) in enumerate(ex.map(ae1, ae)):
-        if L: out[c] = L
+    for k,(c,L,inf) in enumerate(ex.map(ae1, ae)):
+        if L: FOTOS[c] = L
+        guarda_info(c, inf)
         if k % 300 == 0: print('ae', k, '/', len(ae), flush=True)
-print('AE com fotos:', sum(1 for c in out if c.startswith('AE')), flush=True)
-# Mundo House (venda e aluguel)
+print('AE com fotos:', sum(1 for c in FOTOS if c.startswith('AE')), flush=True)
+# ---------- Mundo House ----------
 mh = {str(i['c']): i for i in ler('mundo.json') + ler('aluguel.json')}
-slug = {}
+import sys; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from mundo import extrair
+slug, DADOS = {}, {}
 def pag(a):
     fin, p = a
     u = f'https://mundohouse.com.br/busca?finalidade={fin}&page={p}' if fin else f'https://mundohouse.com.br/busca?page={p}'
-    return re.findall(r'/imovel/([a-z0-9-]+?-(\d+))(?=["/?\\])', get(u))
+    h = get(u)
+    try: arr, _ = extrair(h)
+    except Exception: arr = []
+    return re.findall(r'/imovel/([a-z0-9.-]+?-(\d+))(?=["/?\\])', h), arr
 with cf.ThreadPoolExecutor(12) as ex:
-    for res in ex.map(pag, [('',p) for p in range(1,260)] + [('Aluguel',p) for p in range(1,60)]):
+    for res, arr in ex.map(pag, [('',p) for p in range(1,260)] + [('Venda',p) for p in range(1,260)] + [('Aluguel',p) for p in range(1,60)]):
         for s, c in res: slug.setdefault(c, s)
-print('slugs', len(slug), 'de', len(mh), flush=True)
-RX = re.compile(re.escape(MB) + r'([^"\\\s?<>]+?\.(?:jpe?g|png|webp))', re.I)
+        for o in arr: DADOS.setdefault(str(o.get('Codigo')), o)
+print('slugs', len(slug), '| no site', len(mh), '| achados', sum(1 for c in mh if c in slug), flush=True)
 def mh1(c):
     s = slug.get(c)
-    if not s: return c, []
-    h = get(f'https://mundohouse.com.br/imovel/{s}').replace('\\/', '/').replace('\\"', '"')
-    ja = [re.sub(r'_p(\.\w+)$', r'\1', f) for f in (mh[c].get('f') or []) if not f.startswith('http')]
-    # 1) fotos da galeria do proprio imovel (campo "Foto"); 2) se nao achar, so as da mesma pasta das que ja temos
-    cand = re.findall(r'"Foto"\s*:\s*"' + re.escape(MB) + r'([^"]+)"', h)
-    if not cand:
-        pastas = {f.rsplit('/',1)[0] for f in ja if '/' in f}
-        cand = [f for f in RX.findall(h) if pastas and f.rsplit('/',1)[0] in pastas]
+    h = get(f'https://mundohouse.com.br/imovel/{s}') if s else ''
+    h = h and h.replace('\\"', '"').replace('\\/', '/')
+    F = []
+    for m in re.finditer(r'\{"Codigo":"%s","Foto":"([^"]+)"[^{}]*?"Ordem":"?(\d+)"?[^{}]*?"ExibirNoSite":"(\w+)"' % re.escape(c), h):
+        if m.group(3).lower().startswith('s'): F.append((int(m.group(2)), m.group(1)))
     L = []
-    for f in ja + cand:
-        f = re.sub(r'_p(\.\w+)$', r'\1', f)
+    for _, f in sorted(F):
+        f = f[len(MB):] if f.startswith(MB) else f
         if f not in L: L.append(f)
-    return c, L if len(L) > len(ja) else []
+    o = DADOS.get(c) or {}
+    vids = re.findall(r'"videos":\[(.*?)\]', h)
+    vid = [v for v in re.findall(r'https?://[^"\s]+', vids[0])] if vids else []
+    inf = {'at': num(o.get('AreaTotal')), 'ap': num(o.get('AreaPrivativa')), 'bh': int(num(o.get('TotalBanheiros'))),
+           'constr': o.get('Construtora') or '', 'vid': vid[:3]}
+    return c, L, inf
 with cf.ThreadPoolExecutor(12) as ex:
-    for k,(c,L) in enumerate(ex.map(mh1, list(mh))):
-        if L: out[c] = L
+    for k,(c,L,inf) in enumerate(ex.map(mh1, list(mh))):
+        if L: FOTOS[c] = L
+        guarda_info(c, inf)
         if k % 300 == 0: print('mh', k, '/', len(mh), flush=True)
-# compara com o que ja tinha
-antes = sum(len(i.get('f') or []) for i in ae) + sum(len(i.get('f') or []) for i in mh.values())
+# so as fotos da pasta da capa (protecao contra foto de outro imovel)
 pasta = lambda f: f.rsplit('/', 1)[0]
-for c in list(out): out[c] = [f for f in out[c] if pasta(f) == pasta(out[c][0])]
-print('fotos antes:', antes, '| agora:', sum(len(v) for v in out.values()), '| imoveis:', len(out), flush=True)
-os.makedirs(PUB+'fotos', exist_ok=True)
-sh = {}
-for c,L in out.items():
-    n = re.sub(r'\D','',c); sh.setdefault(n[-2:].zfill(2), {})[c] = L
-for k,v in sh.items(): json.dump(v, open(PUB+f'fotos/{k}.json','w'), ensure_ascii=False, separators=(',',':'))
-print('arquivos', len(sh)); print('FIM_FOTOS')
+for c in list(FOTOS): FOTOS[c] = [f for f in FOTOS[c] if pasta(f) == pasta(FOTOS[c][0])]
+antes = sum(len(i.get('f') or []) for i in ae) + sum(len(i.get('f') or []) for i in mh.values())
+print('fotos antes:', antes, '| agora:', sum(len(v) for v in FOTOS.values()), '| imoveis com fotos:', len(FOTOS), '| com info:', len(INFO), flush=True)
+def grava(pasta_, D):
+    os.makedirs(PUB+pasta_, exist_ok=True); sh = {}
+    for c,v in D.items():
+        n = re.sub(r'\D','',c); sh.setdefault(n[-2:].zfill(2), {})[c] = v
+    for k,v in sh.items(): json.dump(v, open(PUB+f'{pasta_}/{k}.json','w'), ensure_ascii=False, separators=(',',':'))
+grava('fotos', FOTOS); grava('info', INFO)
+print('FIM_FOTOS')

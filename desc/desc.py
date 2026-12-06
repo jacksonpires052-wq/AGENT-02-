@@ -43,7 +43,7 @@ with cf.ThreadPoolExecutor(12) as ex:
 # Mundo House
 mh = json.load(open(PUB+'mundo.json'))
 slug = {}
-def pag(p): return re.findall(r'/imovel/([a-z0-9-]+?-(\d+))(?=["/?])', get(f'https://mundohouse.com.br/busca?page={p}'))
+def pag(p): return re.findall(r'/imovel/([a-z0-9.-]+?-(\d+))(?=["/?])', get(f'https://mundohouse.com.br/busca?page={p}'))
 with cf.ThreadPoolExecutor(12) as ex:
     for res in ex.map(pag, range(1, 200)):
         for s, c in res: slug.setdefault(c, s)
