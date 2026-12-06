@@ -1,0 +1,43 @@
+name: Amostra do post de luxo
+
+# So monta (NAO posta) e guarda as 5 imagens em amostras/luxo/ pra o Jackson ver.
+# Dispara ao mudar este arquivo ou pelo Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/luxo-amostra.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  amostra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Arrumar pastas
+        run: |
+          mkdir -p fonts dados posts
+          for f in *.otf *.ttf LICENCA-*.txt; do [ -f "$f" ] && cp -n "$f" fonts/; done
+          [ -f postados.json ] && [ ! -f dados/postados.json ] && cp postados.json dados/postados.json || true
+      - run: npm install --omit=dev --no-audit --no-fund
+      - name: Montar sem postar
+        id: montar
+        run: node agente02.js --teste --luxo 2>&1 | tee /tmp/log.txt
+      - name: Guardar a amostra
+        run: |
+          cod="${{ steps.montar.outputs.codigo }}"
+          rm -rf amostras/luxo && mkdir -p amostras/luxo
+          cp /tmp/log.txt amostras/luxo/log.txt
+          [ -n "$cod" ] && cp posts/$cod/*.jpg posts/$cod/*-legenda.txt amostras/luxo/ || true
+          git config user.name "Agente 02"
+          git config user.email "agente02@users.noreply.github.com"
+          git add amostras/luxo
+          git commit -m "amostra do post de luxo $cod" || exit 0
+          git pull --rebase origin main
+          git push
