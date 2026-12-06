@@ -1316,7 +1316,7 @@ async function mostrarCacau(nome, premium){
 /* ===== ALUGUEL (Mundo House) ===== */
 let ALUG = null;
 const carregarAlug = () => ALUG ? Promise.resolve(ALUG) : pegaJson("/aluguel.json").then(a=>(ALUG=(a||[]).filter(i=>i.l>0)));
-const alTipo = t => /apart|kitnet|studio|flat|loft|cobertura/i.test(t) ? "Apartamento" : /casa|sobrado/i.test(t) ? "Casa" : /sala|sal[aã]o|loja|galp|barrac|comercial|pr[eé]dio|ponto/i.test(t) ? "Comercial" : /terreno|lote|[aá]rea/i.test(t) ? "Terreno" : "Outros";
+const alTipo = t => /apart|kitnet|studio|flat|loft|cobertura/i.test(t) ? "Apartamento" : /(casa|sobrado).*condom/i.test(t) ? "Casa em condomínio" : /casa|sobrado/i.test(t) ? "Casa" : /sala|sal[aã]o|loja|galp|barrac|comercial|pr[eé]dio|ponto/i.test(t) ? "Comercial" : /terreno|lote|[aá]rea/i.test(t) ? "Terreno" : "Outros";
 async function mostrarAluguel(nome, abreEsc, alvo){
   nome=(nome||"").trim(); const vit = !!alvo;
   if(!alvo) document.title = "Imóveis para alugar em Sorocaba | Jackson Pires";
@@ -1331,7 +1331,7 @@ async function mostrarAluguel(nome, abreEsc, alvo){
   const VMAX=10000, PASSO=100;
   const F = {t:"", b:"", d:0, vmin:0, vmax:0, ord:"rec"}; let lim=24, modo="lista", escK=0, foco="";
   const bairros=[...new Set(L.map(i=>i.bairro.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt"));
-  const tipos=["Casa","Apartamento","Comercial","Terreno","Outros"].filter(t=>L.some(i=>alTipo(i.tipoOrig)===t));
+  const tipos=["Casa","Casa em condomínio","Apartamento","Comercial","Terreno","Outros"].filter(t=>L.some(i=>alTipo(i.tipoOrig)===t));
   const ESCP = ESCOLAS.p;
   const vtxt = v => v>=VMAX ? reaisP(VMAX)+"+" : reaisP(v);
   app.innerHTML=`<section class="${alvo?"al-sec al-dentro":"sec al-sec"}"><div class="${alvo?"":"wrap"}">
