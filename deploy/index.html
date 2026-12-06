@@ -196,6 +196,10 @@ body.fc-aberto .mapa-box{visibility:hidden}
 .al-filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}.al-filtros label{display:grid;gap:4px;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#5a6680}.al-filtros select{font:inherit;font-size:15px;padding:11px 12px;border:1px solid #d5dae3;border-radius:12px;background:#fff;text-transform:none;letter-spacing:0;font-weight:600;color:#0b1430}
 .al-like{position:absolute;top:10px;right:10px;border:0;background:#fff;border-radius:50%;width:40px;height:40px;font-size:19px;box-shadow:0 4px 12px rgba(0,0,0,.15);cursor:pointer;z-index:2}.al-sec .card-corpo{position:relative}
 .al-barra{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;display:flex;align-items:center;gap:12px;background:#0b1f4d;color:#fff;border-radius:999px;padding:8px 8px 8px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:700;max-width:94vw}.al-barra button{border:0;background:#25d366;color:#fff;font:inherit;font-weight:800;border-radius:999px;padding:11px 16px;cursor:pointer;white-space:nowrap}
+.al-modos{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.al-modos button{border:1px solid #0b1f4d;background:#fff;color:#0b1f4d;border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}.al-modos button[aria-pressed="true"]{background:#0b1f4d;color:#fff}.al-modos .al-m-esc{border-color:#16a34a;color:#15803d}.al-modos .al-m-esc[aria-pressed="true"]{background:#16a34a;color:#fff}
+.al-valor{margin:6px 0 12px}.al-mapa{margin:6px 0 14px}
+.al-esc-tit{font-size:20px;margin:14px 0 2px}.al-esc-sub{color:#5a6680;margin:0 0 10px}
+.al-esc-lista{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px}.al-esc-lista button{flex:0 0 auto;max-width:230px;text-align:left;border:1px solid #d5dae3;background:#fff;border-radius:14px;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer;display:grid;gap:2px;color:#0b1430}.al-esc-lista button b{color:#16a34a}.al-esc-lista small{color:#5a6680;font-size:12px}.al-esc-lista button[aria-pressed="true"]{background:#0b1f4d;color:#fff;border-color:#0b1f4d}.al-esc-lista button[aria-pressed="true"] small{color:#cdd7f3}.al-esc-lista button[aria-pressed="true"] b{color:#7ee2a0}
 .al-cont{color:#5a6680;font-weight:600;margin:6px 0 12px}.al-selo{background:#16a34a!important}.preco small{font-size:13px;color:#5a6680;margin-left:2px}
 
 .cacau .cx-hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#7a4a22 0%,#3b2314 45%,#1c0f07 100%);color:#fff;padding:46px 0 56px;text-align:center}
@@ -1303,51 +1307,107 @@ async function mostrarAluguel(nome){
   const ESC = new Set((()=>{ try{ return JSON.parse(localStorage.getItem("al_esc_"+nome)||"[]"); }catch(e){ return []; } })());
   const salvaEsc = () => { try{ localStorage.setItem("al_esc_"+nome, JSON.stringify([...ESC])); }catch(e){} };
   const app=$("#app"); app.innerHTML=`<div class="wrap">${espera("Carregando imóveis para alugar...","")}</div>`;
-  const L = await carregarAlug();
-  const F = {t:"", b:"", d:0, max:0, ord:"rec"}; let lim=24;
-  const bairros=[...new Set(L.map(i=>(i.br||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt"));
-  const tipos=["Casa","Apartamento","Comercial","Terreno","Outros"].filter(t=>L.some(i=>alTipo(i.t)===t));
-  const faixas=[1000,1500,2000,2500,3000,4000,5000,8000];
+  const [L0, geo] = await Promise.all([carregarAlug(), fetch("/geo.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))]);
+  const perto = q => q && Math.abs(q[0]+23.5)<0.4 && Math.abs(q[1]+47.46)<0.5;
+  const L = L0.map(i=>{ const o={ al:true, mh:true, c:i.c, id:"al-"+i.c, nome:prTitulo(i), tipo:tipoBusca(i.t), tipoOrig:i.t, bairro:i.br||"", cidade:i.ci||"", preco:i.l, area:[i.a||0,i.a||0], dorm:i.d?[i.d]:[], suites:i.s||0, vagas:i.g||0, foto:pfoto(i.f&&i.f[0],1), dt:i.dt||"", regiao:"", raw:i };
+    let p=geo[gk(o.bairro)+"|"+gk(o.cidade)], raio=0.0032; if(!perto(p)){ p=geo["|"+gk(o.cidade)]; raio=0.012; }
+    if(perto(p)){ const [dy,dx]=espalha(o.c,raio); o.lat=p[0]+dy; o.lng=p[1]+dx; } return o; });
+  const VMAX=10000, PASSO=100;
+  const F = {t:"", b:"", d:0, vmin:0, vmax:0, ord:"rec"}; let lim=24, modo="lista", escK=0, foco="";
+  const bairros=[...new Set(L.map(i=>i.bairro.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt"));
+  const tipos=["Casa","Apartamento","Comercial","Terreno","Outros"].filter(t=>L.some(i=>alTipo(i.tipoOrig)===t));
+  const ESCP = ESCOLAS.p;
+  const vtxt = v => v>=VMAX ? reaisP(VMAX)+"+" : reaisP(v);
   app.innerHTML=`<section class="sec al-sec"><div class="wrap">
     ${vit?`<p class="eyebrow">${nome?"Seleção para "+esc(nome):"Seleção de aluguel"}</p><h1 class="titulo">${nome?"Olá, "+esc(nome.split(" ")[0])+"! ":""}Imóveis para alugar</h1>
     <p class="sub">Separei os imóveis para alugar em Sorocaba e região. Toque no 🤍 dos que você gostar e, no final, em <b>Enviar</b>. A sua lista chega direto no meu WhatsApp.</p>`
     :`<p class="eyebrow">Aluguel</p><h1 class="titulo">Imóveis para alugar</h1>
     <p class="sub">Casas, apartamentos e salas para alugar em Sorocaba e região. Gostou de algum? Me chama no WhatsApp que eu agendo a visita.</p>`}
+    <div class="al-modos" id="al-modos">
+      <button type="button" data-m="lista">☰ Lista</button><button type="button" data-m="mapa">🗺️ Mapa</button><button type="button" data-m="esc" class="al-m-esc">🎓 Perto das escolas particulares</button>
+    </div>
     <div class="al-tipos" id="al-tipos"></div>
+    <div class="faixa-valor al-valor"><span class="fv-tit">Aluguel por mês</span>
+      <div class="fv-caixas"><div><small>Mínimo (R$)</small><div class="fv-linha"><button type="button" class="fv-pm" data-al="min" data-d="-1" aria-label="Diminuir mínimo">−</button><input id="al-vmin-t" readonly value="R$ 0" aria-label="Aluguel mínimo"><button type="button" class="fv-pm" data-al="min" data-d="1" aria-label="Aumentar mínimo">+</button></div></div>
+        <div><small>Máximo (R$)</small><div class="fv-linha"><button type="button" class="fv-pm" data-al="max" data-d="-1" aria-label="Diminuir máximo">−</button><input id="al-vmax-t" readonly aria-label="Aluguel máximo"><button type="button" class="fv-pm" data-al="max" data-d="1" aria-label="Aumentar máximo">+</button></div></div></div>
+      <div class="fv-trilho"><div class="fv-fill" id="al-fill"></div><input type="range" id="al-ra" min="0" max="${VMAX/PASSO}" value="0" aria-label="Aluguel mínimo"><input type="range" id="al-rb" min="0" max="${VMAX/PASSO}" value="${VMAX/PASSO}" aria-label="Aluguel máximo"></div>
+    </div>
     <div class="al-filtros">
       <label>Bairro<select id="al-b"><option value="">Todos</option>${bairros.map(b=>`<option>${esc(b)}</option>`).join("")}</select></label>
       <label>Quartos<select id="al-d"><option value="0">Qualquer</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
-      <label>Aluguel até<select id="al-max"><option value="0">Qualquer valor</option>${faixas.map(v=>`<option value="${v}">${reaisP(v)}</option>`).join("")}</select></label>
       <label>Ordenar<select id="al-ord"><option value="rec">Mais recentes</option><option value="menor">Menor aluguel</option><option value="maior">Maior aluguel</option></select></label>
     </div>
+    <div id="al-esc" hidden></div>
+    <div class="esc-mapa-box al-mapa" id="al-mapa-box" hidden><div id="al-mapa" style="position:absolute;inset:0"></div><div class="esc-mapa-chip" id="al-chip"></div><button type="button" class="esc-todos" id="al-todos" hidden>Ver todos</button></div>
     <p class="al-cont" id="al-cont"></p>
     <div class="grade" id="al-grade"></div>
     <p style="text-align:center;margin-top:22px"><button type="button" class="btn btn-linha" id="al-mais" hidden>Ver mais imóveis</button></p>
   </div></section>${vit?`<div class="al-barra" id="al-barra" hidden><span id="al-qt"></span><button type="button" id="al-env">Enviar no WhatsApp</button></div>`:""}`;
   const barra = () => { const b=$("#al-barra"); if(!b) return; b.hidden=!ESC.size; $("#al-qt").textContent = `🤍 ${ESC.size} ${ESC.size>1?"imóveis escolhidos":"imóvel escolhido"}`; };
-  const card = i => { const msg=`Olá, Jackson! Vi no seu site o imóvel para alugar cód. ${i.c} (${i.t} em ${i.br}) e quero saber mais.`;
-    return `<article class="card pr"><a class="capa" href="#/aluguel/${i.c}" style="background-image:url('${esc(pfoto(i.f&&i.f[0],1))}')" aria-label="${esc(prTitulo(i))}"><span class="tag">${esc(i.t)}</span><span class="selo al-selo">Para alugar</span><span class="cod">Cód. ${esc(i.c)}</span></a>
-      <div class="card-corpo">${vit?`<button type="button" class="al-like" data-l="${esc(i.c)}" aria-pressed="${ESC.has(String(i.c))}" aria-label="Gostei">${ESC.has(String(i.c))?"❤️":"🤍"}</button>`:""}<h3><a href="#/aluguel/${i.c}">${esc(prTitulo(i))}</a></h3><p class="bairro">${esc(i.br||"")}${i.ci?" · "+esc(i.ci):""}</p>
-      <p class="specs">${[i.a?String(i.a).replace(".",",")+" m²":"", i.s?i.s+(i.s>1?" suítes":" suíte"):"", i.g?i.g+(i.g>1?" vagas":" vaga"):""].filter(Boolean).join(" · ")||"&nbsp;"}</p>
-      <p class="preco"><b>${reaisP(i.l)}</b><small>/mês</small></p><a class="btn btn-azul" target="_blank" rel="noopener" href="${zap(msg)}">Falar no WhatsApp</a></div></article>`; };
+  const card = (i,extra="") => { const msg=`Olá, Jackson! ${nome?"Aqui é "+nome+". ":""}Vi no seu site o imóvel para alugar cód. ${i.c} (${i.tipoOrig} em ${i.bairro}) e quero saber mais.`;
+    return `<article class="card pr"><a class="capa" href="#/aluguel/${i.c}" style="background-image:url('${esc(i.foto)}')" aria-label="${esc(i.nome)}"><span class="tag">${esc(i.tipoOrig)}</span><span class="selo al-selo">Para alugar</span><span class="cod">Cód. ${esc(i.c)}</span></a>
+      <div class="card-corpo">${extra}${vit?`<button type="button" class="al-like" data-l="${esc(i.c)}" aria-label="Gostei">${ESC.has(String(i.c))?"❤️":"🤍"}</button>`:""}<h3><a href="#/aluguel/${i.c}">${esc(i.nome)}</a></h3><p class="bairro">${esc(i.bairro)}${i.cidade?" · "+esc(i.cidade):""}</p>
+      <p class="specs">${[i.area[0]?String(i.area[0]).replace(".",",")+" m²":"", i.suites?i.suites+(i.suites>1?" suítes":" suíte"):"", i.vagas?i.vagas+(i.vagas>1?" vagas":" vaga"):""].filter(Boolean).join(" · ")||"&nbsp;"}</p>
+      <p class="preco"><b>${reaisP(i.preco)}</b><small>/mês</small></p><a class="btn btn-azul" target="_blank" rel="noopener" href="${zap(msg)}">Falar no WhatsApp</a></div></article>`; };
+  const filtra = () => { let r = L.filter(i=>(!F.t||alTipo(i.tipoOrig)===F.t) && (!F.b||i.bairro.trim()===F.b) && (!F.d||(i.dorm[0]||0)>=F.d) && (!F.vmin||i.preco>=F.vmin) && (!F.vmax||F.vmax>=VMAX||i.preco<=F.vmax));
+    if(F.ord==="menor") r.sort((a,b)=>a.preco-b.preco); else if(F.ord==="maior") r.sort((a,b)=>b.preco-a.preco); else r.sort((a,b)=>(b.dt||"").localeCompare(a.dt||"")); return r; };
+  const ligaCards = () => { $("#al-grade").querySelectorAll(".al-like").forEach(b=>b.onclick=()=>{ const c=b.dataset.l; ESC.has(c)?ESC.delete(c):ESC.add(c); salvaEsc(); b.textContent=ESC.has(c)?"❤️":"🤍"; barra(); });
+    $("#al-grade").querySelectorAll(".esc-vermapa").forEach(x=>x.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); foco=x.dataset.f; $("#al-chip").textContent="Calculando o caminho de carro..."; $("#al-todos").hidden=false; desenhaMapa(); $("#al-mapa-box").scrollIntoView({block:"start",behavior:"smooth"}); }); };
+  let pertoEsc=[];
+  const desenhaMapa = async () => { const box=$("#al-mapa");
+    if(modo==="esc"){ const e=ESCP[escK]; await escMapa(box, ESCP, escK, pertoEsc, foco, {raio:ESC_RAIO});
+      box.addEventListener("escola", ev=>{ escK=ev.detail; foco=""; lim=24; desenha(); }, {once:true});
+      if(!foco) $("#al-chip").textContent=`🎓 ${e[0]} · raio de ${ESC_RAIO} km`; return; }
+    try{ await carregarLeaflet(); }catch(e){ return; }
+    if(ESC_MAPA){ try{ ESC_MAPA.remove(); }catch(e){} }
+    const m=ESC_MAPA=L.map(box,{zoomControl:false,scrollWheelZoom:false}).setView([-23.5,-47.46],12); L.control.zoom({position:"topright"}).addTo(m);
+    const ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+    L.tileLayer(ESRI+"World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:16,attribution:'Mapa &copy; Esri, HERE, Garmin, &copy; OpenStreetMap'}).addTo(m);
+    L.tileLayer(ESRI+"World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:16}).addTo(m);
+    const grp = L.markerClusterGroup ? L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:45}) : L.layerGroup(); const pts=[];
+    filtra().filter(i=>i.lat).forEach(i=>{ pts.push([i.lat,i.lng]); L.marker([i.lat,i.lng],{icon:L.divIcon({className:"",html:`<div class="pin" style="--pc:#16a34a"><span>${reaisP(i.preco)}</span></div>`,iconSize:[0,0]})}).addTo(grp)
+      .bindPopup(`<a class="esc-pop" href="#/aluguel/${i.c}"><b>${esc(i.nome)}</b><br>${esc(i.bairro)}<br>${reaisP(i.preco)}/mês</a>`); });
+    grp.addTo(m); if(pts.length) m.fitBounds(L.latLngBounds(pts),{padding:[30,30],maxZoom:15}); $("#al-chip").textContent=`${pts.length} imóveis para alugar no mapa`; setTimeout(()=>m.invalidateSize(),80); };
   const desenha = () => {
-    $("#al-tipos").innerHTML = [["","Todos"],...tipos.map(t=>[t,t])].map(([v,t])=>`<button type="button" data-t="${v}" aria-pressed="${F.t===v}">${t} <small>${L.filter(i=>!v||alTipo(i.t)===v).length}</small></button>`).join("");
-    $("#al-tipos").querySelectorAll("button").forEach(b=>b.onclick=()=>{ F.t=b.dataset.t; lim=24; desenha(); });
-    let r = L.filter(i=>(!F.t||alTipo(i.t)===F.t) && (!F.b||(i.br||"").trim()===F.b) && (!F.d||(i.d||0)>=F.d) && (!F.max||i.l<=F.max));
-    if(F.ord==="menor") r.sort((a,b)=>a.l-b.l); else if(F.ord==="maior") r.sort((a,b)=>b.l-a.l); else r.sort((a,b)=>(b.dt||"").localeCompare(a.dt||""));
-    $("#al-cont").textContent = `${r.length} ${r.length===1?"imóvel":"imóveis"} para alugar`;
-    $("#al-grade").innerHTML = r.length ? r.slice(0,lim).map(card).join("") : "<p>Nenhum imóvel com esses filtros. Mude a busca ou me chama no WhatsApp que eu procuro pra você.</p>";
-    $("#al-mais").hidden = r.length<=lim; $("#al-mais").textContent=`Ver mais imóveis (${r.length-lim})`;
-    $("#al-grade").querySelectorAll(".al-like").forEach(b=>b.onclick=()=>{ const c=b.dataset.l; ESC.has(c)?ESC.delete(c):ESC.add(c); salvaEsc(); b.textContent=ESC.has(c)?"❤️":"🤍"; b.setAttribute("aria-pressed",ESC.has(c)); barra(); });
-    barra(); };
-  const env=$("#al-env"); if(env) env.onclick=()=>{ const it=L.filter(i=>ESC.has(String(i.c)));
-    const txt=`Olá, Jackson! ${nome?"Aqui é "+nome+". ":""}Escolhi estes imóveis para alugar:\n\n`+it.map((i,k)=>`${k+1}. ${i.t} em ${i.br} · ${reaisP(i.l)}/mês · Cód. ${i.c}\n${location.origin}/#/aluguel/${i.c}`).join("\n\n");
-    window.open(zap(txt),"_blank"); };
-  $("#al-b").onchange=e=>{F.b=e.target.value; lim=24; desenha();};
-  $("#al-d").onchange=e=>{F.d=+e.target.value; lim=24; desenha();};
-  $("#al-max").onchange=e=>{F.max=+e.target.value; lim=24; desenha();};
+    $("#al-modos").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.m===modo));
+    $("#al-tipos").innerHTML = [["","Todos"],...tipos.map(t=>[t,t])].map(([v,t])=>`<button type="button" data-t="${v}" aria-pressed="${F.t===v}">${t} <small>${L.filter(i=>!v||alTipo(i.tipoOrig)===v).length}</small></button>`).join("");
+    $("#al-tipos").querySelectorAll("button").forEach(b=>b.onclick=()=>{ F.t=b.dataset.t; lim=24; foco=""; desenha(); });
+    const r = filtra();
+    $("#al-mapa-box").hidden = modo==="lista"; $("#al-todos").hidden = !foco;
+    const ee=$("#al-esc"); ee.hidden = modo!=="esc";
+    if(modo==="esc"){ const e=ESCP[escK];
+      ee.innerHTML = `<h2 class="al-esc-tit">🎓 Perto das melhores escolas particulares</h2><p class="al-esc-sub">Ranking pela nota do Enem. Escolha a escola e veja os imóveis para alugar em até ${ESC_RAIO} km dela.</p>
+        <div class="al-esc-lista">${ESCP.map((x,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===escK}"><b>${k+1}º</b> ${esc(x[0])}<small>${esc(x[1])} · Enem ${String(x[2]).replace(".",",")}</small></button>`).join("")}</div>`;
+      ee.querySelectorAll("button").forEach(b=>b.onclick=()=>{ escK=+b.dataset.k; foco=""; lim=24; desenha(); });
+      pertoEsc = r.filter(i=>i.lat).map(i=>[i,kmEntre(e[3],e[4],i.lat,i.lng)]).filter(x=>x[1]<=ESC_RAIO).sort((a,b)=>a[1]-b[1]);
+      $("#al-cont").textContent = `${pertoEsc.length} ${pertoEsc.length===1?"imóvel":"imóveis"} para alugar em até ${ESC_RAIO} km do ${e[0]}`;
+      $("#al-grade").innerHTML = pertoEsc.length ? pertoEsc.slice(0,lim).map(([i,d])=>escCapa(card(i,`<div class="esc-dist-linha"><span class="esc-dist">📍 ${kmTxt(d)} da escola</span></div>`), i)).join("") : "<p>Nenhum imóvel para alugar perto dessa escola com esses filtros. Tente outra escola ou mude o valor.</p>";
+      $("#al-mais").hidden = pertoEsc.length<=lim; $("#al-mais").textContent=`Ver mais imóveis (${pertoEsc.length-lim})`;
+    } else {
+      $("#al-cont").textContent = `${r.length} ${r.length===1?"imóvel":"imóveis"} para alugar`;
+      $("#al-grade").innerHTML = modo==="mapa" ? "" : (r.length ? r.slice(0,lim).map(i=>card(i)).join("") : "<p>Nenhum imóvel com esses filtros. Mude a busca ou me chama no WhatsApp que eu procuro pra você.</p>");
+      $("#al-mais").hidden = modo==="mapa" || r.length<=lim; $("#al-mais").textContent=`Ver mais imóveis (${r.length-lim})`; }
+    ligaCards(); barra(); if(modo!=="lista") desenhaMapa(); };
+  // régua de valor
+  const ra=$("#al-ra"), rb=$("#al-rb");
+  const pinta = () => { $("#al-vmin-t").value=vtxt(+ra.value*PASSO); $("#al-vmax-t").value=vtxt(+rb.value*PASSO);
+    $("#al-fill").style.left=(+ra.value/ra.max*100)+"%"; $("#al-fill").style.right=(100-+rb.value/rb.max*100)+"%"; };
+  let tm; const aplica = () => { F.vmin=+ra.value*PASSO; F.vmax=+rb.value*PASSO; pinta(); clearTimeout(tm); tm=setTimeout(()=>{ lim=24; foco=""; desenha(); },150); };
+  ra.oninput=()=>{ if(+ra.value>+rb.value) ra.value=rb.value; aplica(); }; rb.oninput=()=>{ if(+rb.value<+ra.value) rb.value=ra.value; aplica(); };
+  document.querySelectorAll(".fv-pm[data-al]").forEach(bt=>{ let rep; const passo=()=>{ const el=bt.dataset.al==="min"?ra:rb; el.value=Math.min(+el.max,Math.max(0,+el.value+ +bt.dataset.d)); el.oninput(); };
+    bt.onpointerdown=e=>{ e.preventDefault(); passo(); rep=setTimeout(function r(){ passo(); rep=setTimeout(r,70); },380); };
+    ["pointerup","pointerleave","pointercancel"].forEach(ev=>bt.addEventListener(ev,()=>clearTimeout(rep))); });
+  pinta();
+  $("#al-modos").querySelectorAll("button").forEach(b=>b.onclick=()=>{ modo=b.dataset.m; foco=""; lim=24; desenha(); });
+  $("#al-b").onchange=e=>{F.b=e.target.value; lim=24; foco=""; desenha();};
+  $("#al-d").onchange=e=>{F.d=+e.target.value; lim=24; foco=""; desenha();};
   $("#al-ord").onchange=e=>{F.ord=e.target.value; desenha();};
   $("#al-mais").onclick=()=>{ lim+=24; desenha(); };
+  $("#al-todos").onclick=()=>{ foco=""; desenha(); };
+  const env=$("#al-env"); if(env) env.onclick=()=>{ const it=L.filter(i=>ESC.has(String(i.c)));
+    const txt=`Olá, Jackson! ${nome?"Aqui é "+nome+". ":""}Escolhi estes imóveis para alugar:\n\n`+it.map((i,k)=>`${k+1}. ${i.tipoOrig} em ${i.bairro} · ${reaisP(i.preco)}/mês · Cód. ${i.c}\n${location.origin}/#/aluguel/${i.c}`).join("\n\n");
+    window.open(zap(txt),"_blank"); };
+  if(/[?&]esc=1/.test(location.search) || sessionStorage.getItem("al_modo")==="esc"){ modo="esc"; sessionStorage.removeItem("al_modo"); }
   desenha();
 }
 /* ===== CURTIR NA VITRINE ===== */
