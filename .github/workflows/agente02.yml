@@ -12,7 +12,7 @@ on:
         required: false
         default: ''
       formato:
-        description: 'reel ou post. Deixe vazio pra seguir o rodizio'
+        description: 'reel, post ou luxo (casa acima de 700 mil, 5 imagens). Deixe vazio pra seguir o rodizio'
         required: false
         default: ''
       hora:

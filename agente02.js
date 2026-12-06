@@ -9,6 +9,7 @@ const path = require('path');
 const { capa, capaSeta, foto, quadroVertical } = require('./capa');
 const { montarReel } = require('./reel');
 const { fachadaPrimeiro } = require('./fachada');
+const { capaLuxo, fotoLuxo, fechoLuxo } = require('./luxo');
 
 const DIR = __dirname;
 const CONFIG = path.join(DIR, 'config.json');
@@ -24,7 +25,11 @@ const args = process.argv.slice(2);
 const TESTE_MANUAL = args.includes('--teste');
 let TESTE = TESTE_MANUAL;
 const CHECAR = args.includes('--checar');
-const formatoArg = args.includes('--formato') ? args[args.indexOf('--formato') + 1] : null;
+const formatoBruto = args.includes('--formato') ? args[args.indexOf('--formato') + 1] : null;
+// POST DE LUXO (06/12/2026): casa acima de R$ 700 mil, de preferencia em condominio, carrossel de 5 imagens, 1 por dia
+const LUXO = args.includes('--luxo') || formatoBruto === 'luxo';
+const formatoArg = LUXO ? 'post' : formatoBruto;
+const LUXO_MIN = 700000;
 const faixaArg = args.includes('--faixa') ? parseInt(args[args.indexOf('--faixa') + 1], 10) : null;
 
 fs.mkdirSync(path.join(DIR, 'dados'), { recursive: true });
@@ -95,6 +100,31 @@ async function buscar(faixa, pagina) {
   }
   const total = parseInt(((h.match(/Encontramos\s*([\d\.]+)/) || [])[1] || '0').replace(/\./g, ''), 10);
   return { lista, total };
+}
+
+// Casas de luxo: primeiro casa em condominio, depois casa comum (so se faltar)
+async function buscarLuxo(pagina, tipoUrl) {
+  const base = `${AE}/venda/${tipoUrl}/${cfg.cidade}/`;
+  const q = `?finalidade=venda&valorvenda=${LUXO_MIN},50000000&ordenar=${cfg.ordem || 'relevancia'}&pagina=${pagina}`;
+  let h = await pegar(base + q);
+  if (h.length < 2000) { const destino = (h.match(/location\.assign\('([^']+)'/) || [])[1] || base; h = await pegar(destino); }
+  const vistos = new Set(); const lista = [];
+  for (const m of h.matchAll(/\/imovel\/(\d+)\/[a-z0-9\-]+\//g)) if (!vistos.has(m[1])) { vistos.add(m[1]); lista.push({ codigo: m[1], url: AE + m[0] }); }
+  const total = parseInt(((h.match(/Encontramos\s*([\d\.]+)/) || [])[1] || '0').replace(/\./g, ''), 10);
+  return { lista, total };
+}
+// nota de "casa mais linda": lazer, suites, area, condominio e quantidade de fotos
+function notaBeleza(im) {
+  const d = (im.descricao || '').toLowerCase();
+  let n = 0;
+  if (/piscina/.test(d)) n += 3;
+  if (/gourmet|churrasqueira/.test(d)) n += 1;
+  if (/jardim|paisag|[áa]rea verde|bosque|lago/.test(d)) n += 1;
+  if (/condom[ií]nio/.test((im.tipo + ' ' + im.titulo).toLowerCase()) || im.condominio > 0) n += 3;
+  n += Math.min(im.suites || 0, 4);
+  n += Math.min((im.area || 0) / 100, 4);
+  n += im.fotos.length >= 15 ? 1 : 0;
+  return Math.round(n * 10) / 10;
 }
 
 const entidades = s => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'")
@@ -208,6 +238,57 @@ function legenda(im) {
     'Quer visitar ou simular o financiamento? Mande uma mensagem no direct, e eu ajudo você.', '',
     `${cfg.corretor} | Corretor | CRECI ${cfg.creci}`, '', tags.join(' ')
   ].join('\n');
+}
+
+// Legenda do post de luxo (norma culta, sem travessao, pergunta que puxa comentario)
+function legendaLuxo(im) {
+  const d = im.descricao.toLowerCase();
+  const lazer = LAZER.filter(([re]) => new RegExp(re).test(d)).map(([, n]) => n).slice(0, 4);
+  const cidade = cidadeCerta(im.cidade);
+  const emCondo = /condom/i.test(im.tipo) || im.condominio > 0;
+  const condoOk = im.condo && im.condo.toLowerCase() !== im.bairro.toLowerCase();
+  const onde = condoOk ? `${/^(condom|residencial)/i.test(im.condo) ? im.condo : 'Condomínio ' + im.condo}, bairro ${im.bairro}, ${cidade}.` : `Bairro ${im.bairro}, ${cidade}.`;
+  const itens = [];
+  if (im.area) itens.push(`✅ ${im.area} m² ${/priv/.test(im.areaTipo) ? 'privativos' : /terreno/.test(im.areaTipo) ? 'de terreno' : /constru/.test(im.areaTipo) ? 'construídos' : 'no total'}`);
+  const comodos = [];
+  if (im.quartos) comodos.push(plural(im.quartos, 'quarto', 'quartos'));
+  if (im.suites) comodos.push(plural(im.suites, 'suíte', 'suítes'));
+  if (im.vagas) comodos.push(plural(im.vagas, 'vaga', 'vagas'));
+  if (comodos.length) itens.push('✅ ' + lista(comodos));
+  if (lazer.length) itens.push('✅ ' + lista(lazer).replace(/^./, c => c.toUpperCase()));
+  if (im.condominio > 0) itens.push(`✅ Condomínio de ${real(im.condominio)}`);
+  const ganchos = ['Você moraria nesta casa? 👀', 'Diga a verdade: você moraria aqui? 👀', 'Esta casa em ' + cidade + ' é para morar o resto da vida 👀'];
+  const g = ganchos[postados.length % ganchos.length];
+  const tags = [emCondo ? '#casaemcondominio' : '#casadeluxo', '#imoveisdeluxo', '#sorocaba', hashtag(im.bairro), '#imoveissorocaba']
+    .filter((t, i, a) => t.length > 2 && a.indexOf(t) === i).slice(0, 5);
+  return [
+    g, '', `${emCondo ? 'Casa em condomínio' : 'Casa'} com ${lista(comodos) || 'acabamento de alto padrão'}. ${onde}`, '',
+    ...itens, '',
+    'Arraste até o fim para ver o preço.', '',
+    `💰 ${real(im.preco)}`, `📌 Código ${im.codigo}`, '',
+    'Qual foto você mais gostou? Comente de 1 a 5 👇', 'Quer visitar? Mande uma mensagem no direct, e eu ajudo você.', '',
+    `${cfg.corretor} | Corretor | CRECI ${cfg.creci}`, '', tags.join(' ')
+  ].join('\n');
+}
+// destaques curtos para os slides 2 a 4 (so dado que veio do anuncio)
+function destaquesLuxo(im) {
+  const d = im.descricao.toLowerCase(); const out = [];
+  if (im.suites) out.push({ destaque: plural(im.suites, 'suíte', 'suítes'), sub: im.quartos ? plural(im.quartos, 'quarto', 'quartos') + ' no total' : '' });
+  else if (im.quartos) out.push({ destaque: plural(im.quartos, 'quarto', 'quartos'), sub: '' });
+  if (im.area) out.push({ destaque: `${im.area} m²`, sub: /priv/.test(im.areaTipo) ? 'de área privativa' : /terreno/.test(im.areaTipo) ? 'de terreno' : /constru/.test(im.areaTipo) ? 'de área construída' : 'de área' });
+  if (/piscina/.test(d)) out.push({ destaque: 'Piscina', sub: /gourmet|churrasqueira/.test(d) ? 'e espaço gourmet' : 'para o fim de semana em casa' });
+  else if (/gourmet|churrasqueira/.test(d)) out.push({ destaque: 'Espaço gourmet', sub: 'para receber a família' });
+  if (im.vagas) out.push({ destaque: plural(im.vagas, 'vaga', 'vagas'), sub: 'na garagem' });
+  if (/portaria 24|seguran[çc]a 24/.test(d)) out.push({ destaque: 'Portaria 24h', sub: 'segurança para a família' });
+  while (out.length < 3) out.push({ destaque: '', sub: '' });
+  return out.slice(0, 3);
+}
+function escolherFotos5(lista) {
+  const resto = lista.slice(1);
+  const pos = [0.12, 0.38, 0.62, 0.88].map(p => Math.min(resto.length - 1, Math.round(p * (resto.length - 1))));
+  const sel = [...new Set(pos)].map(i => resto[i]);
+  for (const f of resto) { if (sel.length >= 4) break; if (!sel.includes(f)) sel.push(f); }
+  return [lista[0], ...sel.slice(0, 4)];
 }
 
 function escolherFotos(lista) {
@@ -360,10 +441,73 @@ async function publicarPronto() {
   resumo(`## ✅ Postado\n${res.link || res.id}`);
 }
 
+async function mainLuxo() {
+  log(`[LUXO] Procurando a casa mais bonita acima de ${real(LUXO_MIN)} (de preferência em condomínio)${TESTE ? ' (TESTE, sem postar)' : ''}`);
+  const montados = fs.readdirSync(POSTS).filter(d => fs.statSync(path.join(POSTS, d)).isDirectory());
+  const ja = new Set([...postados.map(p => p.codigo), ...(NUVEM ? montados : [])]);
+  const candidatos = [];
+  for (const tipoUrl of ['casa-em-condominio', 'casa']) {
+    for (let pagina = 1; pagina <= 4 && candidatos.length < 24; pagina++) {
+      let r; try { r = await buscarLuxo(pagina, tipoUrl); } catch (e) { log('Falha na busca', tipoUrl, e.message); break; }
+      if (pagina === 1) log(`Encontrados ${r.total} em ${tipoUrl}`);
+      if (!r.lista.length) break;
+      for (const item of r.lista) {
+        if (ja.has(item.codigo) || candidatos.some(c => c.codigo === item.codigo)) continue;
+        try {
+          const im = await lerImovel(item);
+          if (!(im.preco >= LUXO_MIN) || !/casa|sobrado/i.test(im.tipo + ' ' + im.titulo) || im.fotos.length < 6 || !im.bairro) continue;
+          im.nota = notaBeleza(im); candidatos.push(im);
+          if (candidatos.length >= 24) break;
+        } catch (e) { log('Pulei', item.codigo, e.message); }
+      }
+    }
+    if (candidatos.length >= 8) break; // achou casas em condominio suficientes, nao precisa das casas comuns
+  }
+  if (!candidatos.length) { log('Nenhuma casa nova acima de R$ 700 mil. Nada postado.'); return; }
+  candidatos.sort((a, b) => b.nota - a.nota);
+  const im = candidatos[0];
+  log(`Escolhida ${im.codigo} (nota ${im.nota}): ${im.titulo} | ${real(im.preco)} | ${im.fotos.length} fotos. Outras: ${candidatos.slice(1, 4).map(c => c.codigo + '=' + c.nota).join(', ')}`);
+
+  const pasta = path.join(POSTS, im.codigo); fs.mkdirSync(pasta, { recursive: true });
+  const cache = new Map();
+  const baixar = async u => { if (!cache.has(u)) cache.set(u, await pegar(u, 'buffer')); return cache.get(u); };
+  const ordem = await fachadaPrimeiro(im.fotos, baixar);
+  const sel = escolherFotos5(ordem);
+  const bufs = []; for (const u of sel) bufs.push(await baixar(u));
+  const emCondo = /condom/i.test(im.tipo) || im.condominio > 0;
+  const cidade = cidadeCerta(im.cidade);
+  const dest = destaquesLuxo(im);
+  const condoOk = im.condo && im.condo.toLowerCase() !== im.bairro.toLowerCase();
+  const ficha = [im.suites ? plural(im.suites, 'suíte', 'suítes') : im.quartos ? plural(im.quartos, 'quarto', 'quartos') : '', im.area ? `${im.area} m²` : '', im.vagas ? plural(im.vagas, 'vaga', 'vagas') : ''].filter(Boolean).join(' · ');
+  const imagens = [
+    await capaLuxo({ foto: bufs[0], etiqueta: `${emCondo ? 'Casa em condomínio' : 'Casa'} · ${cidade}`, linha: `${im.bairro} · ${cidade}` }),
+    ...(await Promise.all(dest.map((x, i) => fotoLuxo({ foto: bufs[i + 1], n: i + 1, ...x })))),
+    await fechoLuxo({ foto: bufs[4], preco: precoCurto(im.preco).toUpperCase(), ficha, local: condoOk ? `${im.condo} · ${im.bairro}` : `${im.bairro} · ${cidade}`, codigo: im.codigo, corretor: cfg.corretor, creci: cfg.creci })
+  ];
+  const nomes = imagens.map((_, i) => `${im.codigo}-${i + 1}${i === 0 ? '-capa' : ''}.jpg`);
+  imagens.forEach((b, i) => fs.writeFileSync(path.join(pasta, nomes[i]), b));
+  const texto = legendaLuxo(im);
+  fs.writeFileSync(path.join(pasta, `${im.codigo}-legenda.txt`), texto);
+  salvarJson(path.join(pasta, `${im.codigo}-dados.json`), { ...im, descricao: undefined, formato: 'post', luxo: true, fotosUsadas: sel });
+  log('Post de luxo montado em', pasta);
+  saida('codigo', im.codigo); saida('formato', 'post');
+  resumo([`## 💎 Post de luxo: ${im.titulo}`, `**${real(im.preco)}** · código ${im.codigo} · nota ${im.nota} · [ver no site da AE](${im.url})`, '',
+    nomes.map(nm => `<img src="${linkPublico(im.codigo, nm)}" width="200">`).join(' '), '', '### Legenda', '```', texto, '```'].join('\n'));
+  if (TESTE) { log(`Post de luxo ${im.codigo} MONTADO. Nada foi postado.`); return; }
+  const urls = [];
+  for (let i = 0; i < imagens.length; i++) urls.push(await subirGithub(`posts/${im.codigo}/${nomes[i]}`, imagens[i]));
+  await esperar(5000);
+  const res = await publicar(urls, texto);
+  postados.push({ codigo: im.codigo, luxo: true, data: new Date().toISOString(), preco: im.preco, titulo: im.titulo, post: res.id, link: res.link });
+  salvarJson(POSTADOS, postados);
+  log(`POSTADO em @${res.usuario}: ${res.link || res.id}`);
+}
+
 async function main() {
   if (CHECAR) return checar();
   if (args.includes('--publicar')) return publicarPronto();
   if (cfg.pedirAprovacao) TESTE = true; // monta e espera o ok do Jackson
+  if (LUXO) return mainLuxo();
   const agora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
   const hora = agora.getHours();
   if (!NUVEM && !TESTE_MANUAL && !faixaArg && (hora < cfg.horaInicio || hora > cfg.horaFim)) { log(`Fora do horário (${hora}h), nada a fazer.`); return; }

@@ -39,6 +39,7 @@ jobs:
           REPO = os.environ["REPO"]; TOKEN = os.environ["GH_TOKEN"]
           HORARIOS = []  # imoveis da AE SUSPENSOS em 11/11/2026 a pedido do Jackson (antes: 06:07 07:07 08:07 11:07 12:07 13:07 18:27 19:27 20:27 21:07)
           NOTICIAS = []  # Reels de noticia DESLIGADOS em 13/11/2026: as noticias agora saem so como story (STORIES)
+          LUXO = ["20:07"]  # POST DE LUXO desde 06/12/2026 (pedido do Jackson): 1 carrossel de 5 imagens por dia, casa acima de R$ 700 mil em condominio
           STORIES = "07:07 19:37".split()  # 2 stories por dia desde 28/11/2026 (pedido do Jackson): 1 boletim (07:07) e 1 imovel (19:37). Antes: 8 (27/11) e 10 por dia
           FISCAL_STORY = 10  # 10 min antes de cada story o fiscal confere se tem story pronto na fila
           EXTRAS = {"00:20": "metricas.yml"}  # Agente 06 fecha os numeros do dia
@@ -112,7 +113,8 @@ jobs:
               return [d for d in pastas if f"stories/{d}/story.jpg" in caminhos and f"stories/{d}/publicado.json" not in caminhos]
 
           def checar(hora, tipo):
-              log(f"FISCAL {hora} ({ {'I': 'imovel', 'N': 'noticia', 'S': 'story'}[tipo] })")
+              log(f"FISCAL {hora} ({ {'I': 'imovel', 'N': 'noticia', 'S': 'story', 'L': 'post de luxo'}[tipo] })")
+              ent = {"formato": "luxo"} if tipo == "L" else None
               if tipo == "S":
                   pend = stories_pendentes()
                   log("Stories na fila:", len(pend), pend[:3])
@@ -129,12 +131,12 @@ jobs:
               limite = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
               runs = [r for r in api("GET", "/actions/workflows/agente02.yml/runs?per_page=5")["workflow_runs"] if r["created_at"] >= limite]
               if not runs:
-                  disparar("agente02.yml"); alerta(f"imovel das {hora} nao tinha comecado", "Nenhuma execucao do Agente 02 nos ultimos 30 min. O fiscal disparou agora (publica assim que montar)."); return
+                  disparar("agente02.yml", ent); alerta(f"imovel das {hora} nao tinha comecado", "Nenhuma execucao do Agente 02 nos ultimos 30 min. O fiscal disparou agora (publica assim que montar)."); return
               r = runs[0]
               if r["status"] in ("queued", "pending", "waiting"):
                   alerta(f"GitHub lento no imovel das {hora}", f"A execucao {r['html_url']} ainda esta na fila do GitHub, 5 min antes. Ela sai assim que o GitHub liberar."); return
               if r["status"] == "completed" and r["conclusion"] != "success":
-                  disparar("agente02.yml"); alerta(f"imovel das {hora} falhou", f"{r['html_url']} terminou como {r['conclusion']}. O fiscal disparou de novo."); return
+                  disparar("agente02.yml", ent); alerta(f"imovel das {hora} falhou", f"{r['html_url']} terminou como {r['conclusion']}. O fiscal disparou de novo."); return
               jobs = api("GET", f"/actions/runs/{r['id']}/jobs")["jobs"]
               montar = next((j for j in jobs if j["name"] == "montar"), None)
               if montar and montar["status"] == "completed" and montar["conclusion"] == "success":
@@ -146,11 +148,13 @@ jobs:
                       minutos = (dt.datetime.now(dt.timezone.utc) - ini).total_seconds() / 60
                       log(f"Montando: passo '{passo['name']}' ha {minutos:.0f} min")
                       if minutos > 6:
-                          api("POST", f"/actions/runs/{r['id']}/cancel"); time.sleep(10); disparar("agente02.yml")
+                          api("POST", f"/actions/runs/{r['id']}/cancel"); time.sleep(10); disparar("agente02.yml", ent)
                           alerta(f"imovel das {hora} travou", f"O passo '{passo['name']}' estava parado ha {minutos:.0f} min em {r['html_url']}. O fiscal cancelou e disparou de novo.")
 
           # ---------------------------------------------------------------- agenda
           TODOS = [(menos(h, ANTES), "disparo", ("agente02.yml", {"hora": h})) for h in HORARIOS]
+          TODOS += [(menos(h, ANTES), "disparo", ("agente02.yml", {"hora": h, "formato": "luxo"})) for h in LUXO]
+          TODOS += [(menos(h, FISCAL), "checar", (h, "L")) for h in LUXO]
           TODOS += [(h, "disparo", ("reels-teste.yml", {})) for h in NOTICIAS]
           TODOS += [(h, "disparo", ("stories.yml", {})) for h in STORIES]
           TODOS += [(menos(h, FISCAL_STORY), "checar", (h, "S")) for h in STORIES]

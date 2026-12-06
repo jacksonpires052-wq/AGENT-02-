@@ -1,0 +1,135 @@
+// Agente 02 - POST DE LUXO (pedido do Jackson em 06/12/2026)
+// 1 por dia: casa acima de R$ 700 mil, de preferência em condomínio, carrossel de 5 imagens 1080x1350.
+// 1: capa com a pergunta "VOCÊ MORARIA AQUI?" | 2 a 4: fotos com um destaque cada | 5: o preço revelado + chamada.
+// O preço fica só no fim de propósito: a pessoa arrasta até o último slide (mais tempo no post = mais alcance).
+const path = require('path');
+const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
+
+const F = path.join(__dirname, 'fonts');
+GlobalFonts.registerFromPath(path.join(F, 'Lora-Medium.ttf'), 'LoraAG');
+GlobalFonts.registerFromPath(path.join(F, 'Inter-Medium.otf'), 'InterAG');
+GlobalFonts.registerFromPath(path.join(F, 'Inter-ExtraBold.otf'), 'InterAGX');
+
+const W = 1080, H = 1350;
+const OURO = '#f5c84c';
+
+function cover(x, img, X, Y, w, h) {
+  const s = Math.max(w / img.width, h / img.height);
+  const iw = img.width * s, ih = img.height * s;
+  x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip();
+  x.drawImage(img, X + (w - iw) / 2, Y + (h - ih) / 2, iw, ih);
+  x.restore();
+}
+function sombraBaixo(x, de, ate, forca) {
+  const g = x.createLinearGradient(0, de, 0, ate);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${forca})`);
+  x.fillStyle = g; x.fillRect(0, de, W, ate - de);
+}
+function sombraTopo(x) {
+  const g = x.createLinearGradient(0, 0, 0, 220);
+  g.addColorStop(0, 'rgba(0,0,0,0.45)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0, 0, W, 220);
+}
+// barrinhas de progresso no topo (cara de story: mostra que tem mais para arrastar)
+function progresso(x, n, total) {
+  const m = 40, gap = 10, w = (W - 2 * m - gap * (total - 1)) / total;
+  for (let i = 0; i < total; i++) {
+    x.fillStyle = i <= n ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.35)';
+    x.beginPath(); x.roundRect(m + i * (w + gap), 36, w, 7, 4); x.fill();
+  }
+}
+function espacado(x, t, px, cor, sp, X, Y, alinhar = 'left', fonte = 'InterAG') {
+  x.font = `${px}px ${fonte}`; x.fillStyle = cor; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  const letras = [...t];
+  const larg = letras.reduce((a, c) => a + x.measureText(c).width + sp, 0) - sp;
+  let cx = alinhar === 'right' ? X - larg : alinhar === 'center' ? X - larg / 2 : X;
+  for (const c of letras) { x.fillText(c, cx, Y); cx += x.measureText(c).width + sp; }
+  return larg;
+}
+function pilula(x, t, X, Y, { fundo = 'rgba(0,0,0,0.55)', cor = '#fff', px = 26, alinhar = 'left' } = {}) {
+  x.font = `${px}px InterAGX`;
+  const larg = [...t].reduce((a, c) => a + x.measureText(c).width + 3, 0) - 3;
+  const w = larg + 48, h = px + 30;
+  const bx = alinhar === 'center' ? X - w / 2 : X;
+  x.fillStyle = fundo; x.beginPath(); x.roundRect(bx, Y, w, h, h / 2); x.fill();
+  espacado(x, t, px, cor, 3, bx + 24, Y + h / 2 + px * 0.36, 'left', 'InterAGX');
+  return { w, h };
+}
+function caber(x, t, fonte, max, px, min) {
+  while (px > min) { x.font = `${px}px ${fonte}`; if (x.measureText(t).width <= max) break; px -= 2; }
+  return px;
+}
+function rodape(x, corretor, creci) {
+  espacado(x, `${corretor.toUpperCase()} · CORRETOR · CRECI ${creci}`, 18, 'rgba(255,255,255,0.85)', 4, W / 2, H - 38, 'center');
+}
+
+// 1) CAPA
+async function capaLuxo(d) {
+  const c = createCanvas(W, H); const x = c.getContext('2d');
+  cover(x, await loadImage(d.foto), 0, 0, W, H);
+  sombraTopo(x); sombraBaixo(x, H * 0.42, H, 0.86);
+  progresso(x, 0, 5);
+  pilula(x, d.etiqueta.toUpperCase(), 40, 74, { fundo: 'rgba(255,255,255,0.92)', cor: '#111', px: 22 });
+  // gancho
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  x.font = '112px InterAGX'; x.fillStyle = '#fff';
+  x.save(); x.shadowColor = 'rgba(0,0,0,0.5)'; x.shadowBlur = 18;
+  x.fillText('VOCÊ MORARIA', 56, H - 330);
+  // "AQUI?" com marca-texto dourado
+  x.font = '150px InterAGX';
+  const wq = x.measureText('AQUI?').width;
+  x.restore();
+  x.fillStyle = OURO; x.fillRect(48, H - 318, wq + 26, 150);
+  x.font = '150px InterAGX'; x.fillStyle = '#111'; x.fillText('AQUI?', 60, H - 190);
+  // linha de apoio
+  espacado(x, d.linha.toUpperCase(), 24, '#fff', 4, 58, H - 120);
+  espacado(x, 'ARRASTE E VEJA POR DENTRO  →', 22, OURO, 5, 58, H - 76, 'left', 'InterAGX');
+  return c.encode('jpeg', 92);
+}
+
+// 2 a 4) FOTO COM UM DESTAQUE
+async function fotoLuxo(d) {
+  const c = createCanvas(W, H); const x = c.getContext('2d');
+  cover(x, await loadImage(d.foto), 0, 0, W, H);
+  sombraTopo(x); sombraBaixo(x, H * 0.66, H, 0.7);
+  progresso(x, d.n, 5);
+  if (d.destaque) {
+    const px = caber(x, d.destaque.toUpperCase(), 'InterAGX', 940, 64, 40);
+    x.font = `${px}px InterAGX`; x.fillStyle = '#fff'; x.textAlign = 'left';
+    x.save(); x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 16;
+    x.fillText(d.destaque.toUpperCase(), 56, H - 150); x.restore();
+    x.fillStyle = OURO; x.fillRect(58, H - 128, 120, 8);
+  }
+  if (d.sub) espacado(x, d.sub.toUpperCase(), 22, 'rgba(255,255,255,0.92)', 4, 58, H - 82);
+  return c.encode('jpeg', 92);
+}
+
+// 5) PREÇO REVELADO + CHAMADA
+async function fechoLuxo(d) {
+  const c = createCanvas(W, H); const x = c.getContext('2d');
+  const img = await loadImage(d.foto);
+  x.save(); x.filter = 'blur(26px)'; cover(x, img, -50, -50, W + 100, H + 100); x.restore();
+  x.fillStyle = 'rgba(8,10,16,0.66)'; x.fillRect(0, 0, W, H);
+  progresso(x, 4, 5);
+  x.textAlign = 'center';
+  espacado(x, 'E AÍ, QUANTO VOCÊ ACHOU QUE CUSTAVA?', 30, 'rgba(255,255,255,0.9)', 3, W / 2, 300, 'center', 'InterAGX');
+  // preço
+  const px = caber(x, d.preco, 'InterAGX', 960, 150, 80);
+  x.font = `${px}px InterAGX`; x.fillStyle = OURO; x.textAlign = 'center';
+  x.save(); x.shadowColor = 'rgba(245,200,76,0.45)'; x.shadowBlur = 30; x.fillText(d.preco, W / 2, 470); x.restore();
+  // ficha em uma linha + local
+  espacado(x, d.ficha.toUpperCase(), 26, '#fff', 4, W / 2, 560, 'center');
+  x.font = caber(x, d.local, 'LoraAG', 940, 50, 30) + 'px LoraAG'; x.fillStyle = '#fff'; x.textAlign = 'center';
+  x.fillText(d.local, W / 2, 650);
+  // divisor
+  x.fillStyle = 'rgba(255,255,255,0.3)'; x.fillRect(W / 2 - 220, 720, 440, 2);
+  // chamadas
+  espacado(x, 'SALVE PARA MOSTRAR PARA QUEM', 30, '#fff', 3, W / 2, 820, 'center', 'InterAGX');
+  espacado(x, 'VAI MORAR COM VOCÊ', 30, '#fff', 3, W / 2, 866, 'center', 'InterAGX');
+  pilula(x, 'QUER VISITAR? ME CHAMA NO DIRECT', W / 2, 950, { fundo: OURO, cor: '#111', px: 30, alinhar: 'center' });
+  espacado(x, `CÓDIGO ${d.codigo}`, 20, 'rgba(255,255,255,0.7)', 5, W / 2, 1110, 'center');
+  rodape(x, d.corretor, d.creci);
+  return c.encode('jpeg', 92);
+}
+
+module.exports = { capaLuxo, fotoLuxo, fechoLuxo };
