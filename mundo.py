@@ -1,15 +1,17 @@
 """Baixa todos os imóveis da Mundo House (parceria) e gera mundo.json compacto, sem repetidos.
-uso: python3 mundo.py saida.json"""
+uso: python3 mundo.py saida.json            (venda)
+     python3 mundo.py aluguel.json Aluguel    (só aluguel)"""
 import re, json, sys, time, urllib.request, concurrent.futures as cf
 
 BASE = "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124 Safari/537.36"}
 
 
-def baixar(n, tent=3):
+def baixar(n, tent=3, fin=""):
     for t in range(tent):
         try:
-            req = urllib.request.Request(f"https://mundohouse.com.br/busca?page={n}", headers=UA)
+            url = f"https://mundohouse.com.br/busca?finalidade={fin}&page={n}" if fin else f"https://mundohouse.com.br/busca?page={n}"
+            req = urllib.request.Request(url, headers=UA)
             return urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace")
         except Exception:
             time.sleep(2 + 3 * t)
@@ -48,8 +50,8 @@ def compactar(p):
     return {k: v for k, v in o.items() if v not in ("", 0, None, [])} | {"c": o["c"], "t": o["t"]}
 
 
-def main(saida):
-    h1 = baixar(1)
+def main(saida, fin=""):
+    h1 = baixar(1, fin=fin)
     m = re.search(r"de\s*(?:<!-- -->)?\s*([\d.]+)", re.sub(r"<[^>]+>", " ", h1))
     _, s = extrair(h1)
     total = int(re.search(r'"total(?:Count|Properties|Items)?":\s*(\d+)', s).group(1)) if re.search(r'"total(?:Count|Properties|Items)?":\s*(\d+)', s) else None
@@ -57,7 +59,7 @@ def main(saida):
     paginas = (total // 12 + 2) if total else 260
     todos = {}
     with cf.ThreadPoolExecutor(6) as ex:
-        for n, h in zip(range(1, paginas + 1), ex.map(baixar, range(1, paginas + 1))):
+        for n, h in zip(range(1, paginas + 1), ex.map(lambda k: baixar(k, fin=fin), range(1, paginas + 1))):
             arr, _ = extrair(h)
             for p in arr:
                 todos[str(p.get("Codigo"))] = p
@@ -90,4 +92,4 @@ def slug(t):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "mundo.json")
+    main(sys.argv[1] if len(sys.argv) > 1 else "mundo.json", sys.argv[2] if len(sys.argv) > 2 else "")

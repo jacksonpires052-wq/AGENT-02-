@@ -192,6 +192,10 @@ body.fc-aberto .mapa-box{visibility:hidden}
 .card{position:relative}
 .esc-niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 12px}.esc-niveis button{min-width:0;line-height:1.25;border:1.5px solid #c9cfdb;background:#fff;color:#13204a;font:inherit;font-weight:700;font-size:12.5px;padding:8px 6px;border-radius:14px}.esc-niveis button small{display:block;font-weight:600;font-size:10px;color:#b45309}.esc-niveis button[aria-pressed="true"]{background:#13204a;border-color:#13204a;color:#fff}.esc-niveis button[aria-pressed="true"] small{color:#fcd34d}.esc-obra{background:#fff;border:1.5px dashed #c9cfdb;border-radius:18px;padding:28px 18px;text-align:center;font-size:34px}.esc-obra b{display:block;font-size:20px;margin-top:6px}.esc-obra p{font-size:14px;color:#5b6478;margin:8px 0 0}.esc-mapa-box{position:relative;height:340px;border-radius:18px;overflow:hidden;border:1px solid #e3e7ef;margin-bottom:14px;isolation:isolate;z-index:0}#esc-mapa{position:absolute;inset:0}.esc-mapa-chip{position:absolute;z-index:500;left:10px;top:10px;background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.15)}.esc-pin{transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;white-space:nowrap}.esc-pin b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f5b400;color:#3a2a00;border:2.5px solid #fff;font-size:13px;box-shadow:0 3px 10px rgba(0,0,0,.3)}.esc-pin.on b{background:#13204a;color:#fff;width:36px;height:36px}.esc-pin span{background:#13204a;color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}.esc-card.on{border-color:#13204a;box-shadow:0 0 0 2px #13204a inset}.esc-pop{color:#13204a;text-decoration:none;display:block;padding:10px 12px;font-size:13px}body.fc-aberto .esc-mapa-box{visibility:hidden}
 .esc-mapa-box{scroll-margin-top:96px}.selo.obra{background:#ea580c!important;color:#fff!important}.esc-fases{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:-4px 0 14px}.esc-fases button{min-width:0;white-space:nowrap;border:1.5px solid #c9cfdb;background:#fff;color:#13204a;font:inherit;font-weight:700;font-size:12.5px;padding:8px 4px;border-radius:999px}.esc-fases button[aria-pressed="true"]{background:#13204a;border-color:#13204a;color:#fff}.esc-capa-linha{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;align-items:center;z-index:2}.esc-capa-linha .selo{position:static!important}.esc-vm-capa{border:0!important;background:#dc2626!important;color:#fff!important;font-size:11px!important;padding:5px 11px!important;box-shadow:0 4px 10px rgba(0,0,0,.25)}.esc-grade .capa .cod{bottom:auto;top:52px;left:12px;right:auto}.esc-dist-linha{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}.esc-dist-linha .esc-dist{margin:0}.esc-vermapa{border:1.5px solid #13204a;background:#fff;color:#13204a;font:inherit;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;cursor:pointer}.esc-todos{position:absolute;z-index:500;left:10px;bottom:28px;border:0;background:#13204a;color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.2)}.esc-linha-tip{background:#16a34a!important;color:#fff!important;border:0!important;font-weight:700;border-radius:999px!important;padding:4px 10px!important;box-shadow:0 3px 10px rgba(0,0,0,.25)!important}.esc-linha-tip:before{display:none}.esc-abrir.on{background:var(--ink);color:#fff}#vit-esc,#vit-parque{margin-top:8px}
+.al-tipos{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px}.al-tipos button{border:1px solid #d5dae3;background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;color:#0b1f4d}.al-tipos button small{opacity:.6;margin-left:3px}.al-tipos button[aria-pressed="true"]{background:#0b1f4d;color:#fff;border-color:#0b1f4d}
+.al-filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}.al-filtros label{display:grid;gap:4px;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#5a6680}.al-filtros select{font:inherit;font-size:15px;padding:11px 12px;border:1px solid #d5dae3;border-radius:12px;background:#fff;text-transform:none;letter-spacing:0;font-weight:600;color:#0b1430}
+.al-cont{color:#5a6680;font-weight:600;margin:6px 0 12px}.al-selo{background:#16a34a!important}.preco small{font-size:13px;color:#5a6680;margin-left:2px}
+
 .cacau .cx-hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#7a4a22 0%,#3b2314 45%,#1c0f07 100%);color:#fff;padding:46px 0 56px;text-align:center}
 .cx-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,rgba(0,0,0,.35))}
 .cx-hero-in{position:relative;z-index:2}
@@ -576,6 +580,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:52px 0 96px;font
     <a href="#/" class="logo"><img class="marca" src="logo.webp" alt="" width="48" height="46"><span>JACKSON PIRES<small>Corretor de imóveis</small></span></a>
     <nav class="menu" id="menu">
       <a href="#/imoveis" data-p="imoveis">Imóveis</a>
+      <a href="#/aluguel" data-p="aluguel">Aluguel</a>
       <a href="#/sobre" data-p="sobre">Sobre</a>
       <a href="#/depoimentos" data-p="depoimentos">Depoimentos</a>
       <a href="#/parceiros" data-p="parceiros">Parceiros</a>
@@ -1240,6 +1245,53 @@ async function mostrarCacau(nome, premium){
   bt.onclick=()=>{ foco=""; bt.hidden=true; chip.textContent=`Cacau Park · raio de ${PQ_RAIO} km`; mapa(); };
   desenha(); mapa();
 }
+
+/* ===== ALUGUEL (Mundo House) ===== */
+let ALUG = null;
+const carregarAlug = () => ALUG ? Promise.resolve(ALUG) : pegaJson("/aluguel.json").then(a=>(ALUG=(a||[]).filter(i=>i.l>0)));
+const alTipo = t => /apart|kitnet|studio|flat|loft|cobertura/i.test(t) ? "Apartamento" : /casa|sobrado/i.test(t) ? "Casa" : /sala|sal[aã]o|loja|galp|barrac|comercial|pr[eé]dio|ponto/i.test(t) ? "Comercial" : /terreno|lote|[aá]rea/i.test(t) ? "Terreno" : "Outros";
+async function mostrarAluguel(){
+  document.title = "Imóveis para alugar em Sorocaba | Jackson Pires";
+  const app=$("#app"); app.innerHTML=`<div class="wrap">${espera("Carregando imóveis para alugar...","")}</div>`;
+  const L = await carregarAlug();
+  const F = {t:"", b:"", d:0, max:0, ord:"rec"}; let lim=24;
+  const bairros=[...new Set(L.map(i=>(i.br||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt"));
+  const tipos=["Casa","Apartamento","Comercial","Terreno","Outros"].filter(t=>L.some(i=>alTipo(i.t)===t));
+  const faixas=[1000,1500,2000,2500,3000,4000,5000,8000];
+  app.innerHTML=`<section class="sec al-sec"><div class="wrap">
+    <p class="eyebrow">Aluguel</p><h1 class="titulo">Imóveis para alugar</h1>
+    <p class="sub">Casas, apartamentos e salas para alugar em Sorocaba e região. Gostou de algum? Me chama no WhatsApp que eu agendo a visita.</p>
+    <div class="al-tipos" id="al-tipos"></div>
+    <div class="al-filtros">
+      <label>Bairro<select id="al-b"><option value="">Todos</option>${bairros.map(b=>`<option>${esc(b)}</option>`).join("")}</select></label>
+      <label>Quartos<select id="al-d"><option value="0">Qualquer</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
+      <label>Aluguel até<select id="al-max"><option value="0">Qualquer valor</option>${faixas.map(v=>`<option value="${v}">${reaisP(v)}</option>`).join("")}</select></label>
+      <label>Ordenar<select id="al-ord"><option value="rec">Mais recentes</option><option value="menor">Menor aluguel</option><option value="maior">Maior aluguel</option></select></label>
+    </div>
+    <p class="al-cont" id="al-cont"></p>
+    <div class="grade" id="al-grade"></div>
+    <p style="text-align:center;margin-top:22px"><button type="button" class="btn btn-linha" id="al-mais" hidden>Ver mais imóveis</button></p>
+  </div></section>`;
+  const card = i => { const msg=`Olá, Jackson! Vi no seu site o imóvel para alugar cód. ${i.c} (${i.t} em ${i.br}) e quero saber mais.`;
+    return `<article class="card pr"><a class="capa" href="#/aluguel/${i.c}" style="background-image:url('${esc(pfoto(i.f&&i.f[0],1))}')" aria-label="${esc(prTitulo(i))}"><span class="tag">${esc(i.t)}</span><span class="selo al-selo">Para alugar</span><span class="cod">Cód. ${esc(i.c)}</span></a>
+      <div class="card-corpo"><h3><a href="#/aluguel/${i.c}">${esc(prTitulo(i))}</a></h3><p class="bairro">${esc(i.br||"")}${i.ci?" · "+esc(i.ci):""}</p>
+      <p class="specs">${[i.a?String(i.a).replace(".",",")+" m²":"", i.s?i.s+(i.s>1?" suítes":" suíte"):"", i.g?i.g+(i.g>1?" vagas":" vaga"):""].filter(Boolean).join(" · ")||"&nbsp;"}</p>
+      <p class="preco"><b>${reaisP(i.l)}</b><small>/mês</small></p><a class="btn btn-azul" target="_blank" rel="noopener" href="${zap(msg)}">Falar no WhatsApp</a></div></article>`; };
+  const desenha = () => {
+    $("#al-tipos").innerHTML = [["","Todos"],...tipos.map(t=>[t,t])].map(([v,t])=>`<button type="button" data-t="${v}" aria-pressed="${F.t===v}">${t} <small>${L.filter(i=>!v||alTipo(i.t)===v).length}</small></button>`).join("");
+    $("#al-tipos").querySelectorAll("button").forEach(b=>b.onclick=()=>{ F.t=b.dataset.t; lim=24; desenha(); });
+    let r = L.filter(i=>(!F.t||alTipo(i.t)===F.t) && (!F.b||(i.br||"").trim()===F.b) && (!F.d||(i.d||0)>=F.d) && (!F.max||i.l<=F.max));
+    if(F.ord==="menor") r.sort((a,b)=>a.l-b.l); else if(F.ord==="maior") r.sort((a,b)=>b.l-a.l); else r.sort((a,b)=>(b.dt||"").localeCompare(a.dt||""));
+    $("#al-cont").textContent = `${r.length} ${r.length===1?"imóvel":"imóveis"} para alugar`;
+    $("#al-grade").innerHTML = r.length ? r.slice(0,lim).map(card).join("") : "<p>Nenhum imóvel com esses filtros. Mude a busca ou me chama no WhatsApp que eu procuro pra você.</p>";
+    $("#al-mais").hidden = r.length<=lim; $("#al-mais").textContent=`Ver mais imóveis (${r.length-lim})`; };
+  $("#al-b").onchange=e=>{F.b=e.target.value; lim=24; desenha();};
+  $("#al-d").onchange=e=>{F.d=+e.target.value; lim=24; desenha();};
+  $("#al-max").onchange=e=>{F.max=+e.target.value; lim=24; desenha();};
+  $("#al-ord").onchange=e=>{F.ord=e.target.value; desenha();};
+  $("#al-mais").onclick=()=>{ lim+=24; desenha(); };
+  desenha();
+}
 /* ===== CURTIR NA VITRINE ===== */
 const LIKE = { chave:"", nome:"", ids:[] };
 const naVitCli = () => document.body.classList.contains("vit") && !!LIKE.chave;
@@ -1779,6 +1831,8 @@ function rota(){
   else if(p==="c"){ const partes=h.split("/"); let nm=partes[1]||""; try{ nm=decodeURIComponent(nm); }catch(e){} let ids=[]; try{ ids=vitDec(partes[2]||""); }catch(e){} GEM_V=null; if(partes[3]){ try{ GEM_V={}; vitDec(partes[3]).forEach(x=>GEM_V[x]=1); }catch(e){ GEM_V=null; } } mostrarVitrine(nm, ids.map(vitCod).join(".")); scrollTo(0,0); return; }
   else if(p==="v"){ const partes=h.split("/"); let nm=partes[1]||""; try{ nm=decodeURIComponent(nm); }catch(e){} mostrarVitrine(nm, partes.slice(2).join("/")); scrollTo(0,0); return; }
   else if(p==="cacau"){ let nm=arg||""; try{ nm=decodeURIComponent(nm); }catch(e){} mostrarCacau(nm, h.split("/")[2]==="premium"); scrollTo(0,0); return; }
+  else if(p==="aluguel" && !arg){ mostrarAluguel(); }
+  else if(p==="aluguel"){ app.innerHTML = `<div class="wrap" id="pronto-det">${espera("Carregando...","")}</div>`; mostrarPronto(arg, true); }
   else if(p==="pronto"){ app.innerHTML = `<div class="wrap" id="pronto-det">${espera("Carregando...","")}</div>`; mostrarPronto(arg); }
   else if(PAGINAS[p] && p!=="inicio" && p!=="imovel"){ app.innerHTML = PAGINAS[p](); }
   else { app.innerHTML = PAGINAS.inicio(); ligarBusca(); }
@@ -1884,15 +1938,15 @@ async function ligarProntos(){
   let t; $("#pr-bairro").oninput=e=>{ clearTimeout(t); t=setTimeout(()=>{ PR.bairro=e.target.value; PR.pag=1; filtrar(); },250); };
   $("#pr-limpar").onclick=()=>{ PR={...PR, tipo:"", cidade:"", bairro:"", dorm:0, vmax:0, ordem:"", pag:1}; sinc(); filtrar(); };
 }
-async function mostrarPronto(cod){
-  const dados = await carregarProntos(); const box = $("#pronto-det"); if(!box) return;
+async function mostrarPronto(cod, alug){
+  const dados = alug ? await carregarAlug() : await carregarProntos(); const box = $("#pronto-det"); if(!box) return;
   const i = dados.find(x=>String(x.c)===String(cod));
   if(!i){ box.innerHTML = espera("Imóvel não encontrado", '<a class="btn btn-linha link-mais" href="#/imoveis">Ver os imóveis</a>'); return; }
   document.title = prTitulo(i) + " em " + i.br + " | Jackson Pires";
   const msg = `Olá, Jackson! Vi no seu site o imóvel cód. ${i.c} (${i.t} em ${i.br}) e quero agendar uma visita.`;
   const ficha = [["Código",i.c],["Tipo",i.t],["Dormitórios",i.d],["Suítes",i.s],["Banheiros",i.b],["Vagas",i.g],["Área",i.a?String(i.a).replace(".",",")+" m²":""],["Condomínio",i.e]].filter(([k,v])=>v);
   const fotos = i.f||[];
-  box.innerHTML = `<a class="voltar" href="#/imoveis">← Voltar aos imóveis</a>
+  box.innerHTML = `<a class="voltar" href="${alug?"#/aluguel":"#/imoveis"}">← Voltar aos imóveis${alug?" para alugar":""}</a>
     <div class="imovel-hero" style="background-image:url('${esc(pfoto(fotos[0]))}')"><div class="sombra"></div><div class="conteudo">
       <div class="etiquetas"><span>Pronto para morar</span><span>${esc(i.t)}</span><span>Cód. ${esc(i.c)}</span></div>
       <h1>${esc(prTitulo(i))}</h1><p>${esc(i.br)}${i.ci?" · "+esc(i.ci)+" - SP":""}</p></div></div>
@@ -1903,7 +1957,7 @@ async function mostrarPronto(cod){
       ${fotos.length>1?`<div class="caixa"><h2>Fotos</h2><div class="galeria">${fotos.map((g,k)=>`<button type="button" data-zoom="${esc(pfoto(g))}" aria-label="Ampliar foto ${k+1}"><img loading="lazy" src="${esc(pfoto(g,k>0))}" alt="Foto ${k+1}"></button>`).join("")}</div></div>`:""}
       <div class="caixa"><h2>Localização</h2><p><b>${esc(i.br)}</b><br>${esc(i.ci||"")} - SP</p><p class="sub" style="margin-top:8px">O endereço exato eu passo na hora de agendar a visita.</p></div>
     </div><aside><div class="caixa">
-      <h2>Valores</h2><div class="pr-precos">${i.v?`<div><small>Venda</small><b>${reaisP(i.v)}</b></div>`:""}${!i.v?"<div><b>Consulte</b></div>":""}</div>
+      <h2>Valores</h2><div class="pr-precos">${i.v?`<div><small>Venda</small><b>${reaisP(i.v)}</b></div>`:""}${i.l?`<div><small>Aluguel</small><b>${reaisP(i.l)}/mês</b></div>`:""}${!i.v&&!i.l?"<div><b>Consulte</b></div>":""}</div>
       <a class="btn btn-azul" style="margin-top:16px;width:100%" target="_blank" rel="noopener" href="${zap(msg)}">${ZAPICO}Agendar visita no WhatsApp</a>
     </div></aside></div>`;
   prDescricao(i.c);
