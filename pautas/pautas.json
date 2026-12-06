@@ -1313,7 +1313,7 @@
     "fonte": "CNN Portugal",
     "link": "https://cnnportugal.iol.pt/euribor-6-meses/euribor-12-meses/taxas-euribor-continuam-escalada-e-levam-a-novo-aumento-na-prestacao-da-casa-em-dezembro/20261130/6b0976050cf2c0fc744b7d5e",
     "data_noticia": "2026-11-30",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261202-fipezap-nov-032",
@@ -1369,7 +1369,7 @@
     "fonte": "Banco Central (Focus), via O Especialista Safra",
     "link": "https://oespecialista.safra.com.br/boletim-focus-inflacao-selic/",
     "data_noticia": "2026-11-30",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261202-pib-recua-04",
@@ -1411,6 +1411,48 @@
     "fonte": "Greater Vancouver Realtors",
     "link": "https://www.nwfdailynews.com/press-release/story/154863/november-home-sales-remain-below-historical-averages-in-metro-vancouver/",
     "data_noticia": "2026-12-02",
+    "usada": false
+  },
+  {
+    "id": "20261204-fgts-previdencia",
+    "coletada_em": "2026-12-06 04:50",
+    "categoria": "Brasil",
+    "titulo": "Proposta quer levar parte do FGTS para a aposentadoria",
+    "fato": "Estudo de reforma da Previdência do IMDS propõe mandar metade dos novos depósitos do FGTS para uma poupança de aposentadoria individual. A Abrainc reagiu: o FGTS banca mais da metade dos imóveis financiados no país.",
+    "numero": "mais de 50% dos imóveis financiados",
+    "detalhe": "É só uma proposta de estudo, não há projeto aprovado. A própria Abrainc diz que o debate da Previdência é importante, mas pede estudo técnico antes de mexer no fundo.",
+    "pra_voce": "O FGTS é o que segura o juro baixo do Minha Casa Minha Vida. Hoje as regras seguem iguais, então quem tem renda e FGTS pode usar as condições atuais sem esperar.",
+    "fonte": "Portas (posição da Abrainc)",
+    "link": "https://portas.com.br/noticias/abrainc-alerta-para-impacto-na-habitacao-de-proposta-de-uso-do-fgts-na-previdencia/",
+    "data_noticia": "2026-12-04",
+    "usada": false
+  },
+  {
+    "id": "20261204-curitiba-financ-719",
+    "coletada_em": "2026-12-06 04:50",
+    "categoria": "Crédito e juros",
+    "titulo": "Curitiba: 71,9% dos usados são comprados com financiamento",
+    "fato": "Em outubro, 71,9% das vendas de imóveis usados em Curitiba foram financiadas, a maior fatia desde julho de 2022 (73,7%), segundo a Secovi Inteligência.",
+    "numero": "71,9%",
+    "detalhe": "O preço médio do usado também saltou 15,1% no mês, para R$ 543 mil, e o próprio Secovi diz que vai esperar as próximas pesquisas para saber se é tendência.",
+    "pra_voce": "Mesmo com juro alto, a maioria ainda compra financiando. Simular antes e organizar a documentação faz diferença na hora de fechar.",
+    "fonte": "Secovi Inteligência, via Portas",
+    "link": "https://portas.com.br/noticias/financiamento-representa-719-das-vendas-de-imoveis-usados-em-curitiba/",
+    "data_noticia": "2026-12-04",
+    "usada": false
+  },
+  {
+    "id": "20261203-eua-fed-alta-915",
+    "coletada_em": "2026-12-06 04:50",
+    "categoria": "Mundo",
+    "titulo": "EUA: mercado vê 91,5% de chance de nova alta de juros",
+    "fato": "O mercado vê 91,5% de chance de o Fed subir os juros em 0,25 ponto na próxima reunião (CME FedWatch). Na semana, os pedidos de financiamento de casa caíram 3,6% e os de refinanciamento, 13% (MBA).",
+    "numero": "91,5%",
+    "detalhe": "O juro médio da casa ficou parado em 7,21% (Freddie Mac), mas há um ano era 6,19%, e o preço mediano de venda já cai 0,7% no ano (Redfin).",
+    "pra_voce": "Juro alto lá fora pressiona o dólar e os juros aqui. Para quem compra no Brasil, vale travar condição de financiamento quando aparecer uma boa.",
+    "fonte": "Real Estate News (dados CME, MBA, Freddie Mac e Redfin)",
+    "link": "https://www.realestatenews.com/2026/12/03/seasonal-downshift-continues-as-would-be-homebuyers-take-a-pass",
+    "data_noticia": "2026-12-03",
     "usada": false
   }
 ]
