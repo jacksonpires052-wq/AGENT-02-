@@ -2,7 +2,7 @@ name: Post de luxo agora
 
 # Monta e posta o post de luxo na hora (usado quando o Jackson pede "posta agora").
 # Roda ao mudar este arquivo. O agente02.js nao posta 2 de luxo no mesmo dia.
-# ultimo pedido: 06/12/2026 20h20 (post das 18h que nao saiu)
+# ultimo pedido: 07/12/2026 07h20 (post das 7h que nao saiu: disparo do relogio deu 422)
 on:
   workflow_dispatch:
   push:
