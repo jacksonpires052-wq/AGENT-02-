@@ -1271,7 +1271,7 @@
     "fonte": "InfoMoney",
     "link": "https://www.infomoney.com.br/onde-investir/fii-do-patria-compra-tres-imoveis-corporativos-em-sao-paulo-por-r-475-milhoes/",
     "data_noticia": "2026-12-01",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261201-australia-queda-17",
@@ -1285,7 +1285,7 @@
     "fonte": "Cotality",
     "link": "https://www.cotality.com/au/insights/articles/australian-home-values-post-largest-decline-in-at-least-40-years",
     "data_noticia": "2026-12-01",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261201-uk-nationwide-zero",
@@ -1299,7 +1299,7 @@
     "fonte": "Nationwide, via The Intermediary",
     "link": "https://theintermediary.co.uk/2026/12/annual-house-price-growth-stalls-in-november-nationwide/",
     "data_noticia": "2026-12-01",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261130-euribor-prestacao-sobe",
@@ -1355,7 +1355,7 @@
     "fonte": "Creci-SP, via g1",
     "link": "https://g1.globo.com/sp/santos-regiao/noticia/2026/12/01/vendas-e-locacoes-de-imoveis-usados-crescem-na-baixada-santista.ghtml",
     "data_noticia": "2026-12-01",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261130-focus-ipca-517",
@@ -1452,6 +1452,76 @@
     "pra_voce": "Juro alto lá fora pressiona o dólar e os juros aqui. Para quem compra no Brasil, vale travar condição de financiamento quando aparecer uma boa.",
     "fonte": "Real Estate News (dados CME, MBA, Freddie Mac e Redfin)",
     "link": "https://www.realestatenews.com/2026/12/03/seasonal-downshift-continues-as-would-be-homebuyers-take-a-pass",
+    "data_noticia": "2026-12-03",
+    "usada": false
+  },
+  {
+    "id": "20261207-copom-quarta-1375",
+    "coletada_em": "2026-12-07 04:55",
+    "categoria": "Crédito e juros",
+    "titulo": "Copom decide a Selic na quarta; mercado vê 13,75%",
+    "fato": "O Copom se reúne nos dias 8 e 9 de dezembro e anuncia a Selic na quarta (9). A mediana de 144 instituições no Focus é manter os juros em 13,75% ao ano.",
+    "numero": "13,75%",
+    "detalhe": "A inflação de 12 meses está em 4,63%, acima do teto de 4,5%, e há quem já veja Selic de até 14% na primeira reunião de 2027.",
+    "pra_voce": "Com a Selic parada no alto, o financiamento dos bancos privados segue caro. Quem depende de crédito deve comparar bancos e olhar MCMV e FGTS, que têm juros menores.",
+    "fonte": "Rankia, com dados do Focus/Banco Central e IBGE",
+    "link": "https://rankia.com.br/copom-9-dezembro-2026-selic-13-75-cenarios-renda-fixa/",
+    "data_noticia": "2026-12-04",
+    "usada": false
+  },
+  {
+    "id": "20261207-fgts-mcmv-2027-1405bi",
+    "coletada_em": "2026-12-07 04:55",
+    "categoria": "Brasil",
+    "titulo": "FGTS reserva R$ 140,5 bi para o MCMV em 2027",
+    "fato": "O Conselho Curador do FGTS autorizou R$ 144,5 bilhões para habitação em 2027, dos quais R$ 140,5 bilhões vão para o Minha Casa, Minha Vida. O governo diz que o ajuste fiscal não vai afetar o financiamento da casa própria.",
+    "numero": "R$ 140,5 bi",
+    "detalhe": "No Orçamento da União, depois das despesas obrigatórias, sobram só R$ 15,8 bilhões para habitação, e quem garante que não falta dinheiro são o próprio governo, a Caixa e o setor da construção.",
+    "pra_voce": "O dinheiro do MCMV para 2027 está reservado. Quem tem renda para o programa pode planejar a compra com mais segurança.",
+    "fonte": "Registro de Imóveis do Brasil, com informações da CBIC",
+    "link": "https://www.registrodeimoveis.org.br/governo-diz-que-ajuste-nao-afetara-financiamento-habitacional",
+    "data_noticia": "2026-12-03",
+    "usada": false
+  },
+  {
+    "id": "20261207-cbic-pib-construcao-12",
+    "coletada_em": "2026-12-07 04:55",
+    "categoria": "Brasil",
+    "titulo": "Construção deve crescer 1,2% em 2026, diz CBIC",
+    "fato": "A CBIC projeta alta de 1,2% no PIB da construção em 2026. De janeiro a setembro o setor cresceu 1% e abriu 193,5 mil vagas formais até outubro.",
+    "numero": "1,2%",
+    "detalhe": "As vagas na construção de prédios caíram 31,5% no ano; quem puxou o emprego foi a infraestrutura, com juros altos e custo da obra pesando nas incorporadoras.",
+    "pra_voce": "Menos obra de prédio hoje pode significar menos imóvel novo à venda daqui a dois ou três anos, o que tende a segurar preço alto.",
+    "fonte": "Registro de Imóveis do Brasil e Portas, com dados de CBIC, IBGE e Caged",
+    "link": "https://www.registrodeimoveis.org.br/cbic-projeta-alta-de-12-do-pib-da-construcao-em-2026",
+    "data_noticia": "2026-12-04",
+    "usada": false
+  },
+  {
+    "id": "20261207-eua-juros-2027-maior-2000",
+    "coletada_em": "2026-12-07 04:55",
+    "categoria": "Mundo",
+    "titulo": "EUA: juro da casa em 2027 pode ser o maior desde 2000",
+    "fato": "A Redfin prevê juro médio de 7,1% no financiamento de 30 anos em 2027, a maior média anual desde 2000. Hoje a taxa está em 7,21%, contra 6,19% um ano atrás (Freddie Mac).",
+    "numero": "7,1%",
+    "detalhe": "A Realtor.com discorda e vê média de 6,9% em 2027, com leve queda ao longo do ano.",
+    "pra_voce": "Juro alto lá fora também pesa aqui: com juros altos nos EUA, fica mais difícil o Brasil baixar a Selic, e o crédito para a casa demora mais a ficar barato.",
+    "fonte": "Deseret News, com previsões de Redfin e Realtor.com e dados da Freddie Mac",
+    "link": "https://deseret.com/u-s-world/2026/12/03/mortgage-rates-stuck-above-7-percent-as-new-forecast-warns-2027-average-could-be-the-highest-in-a-quarter-century/",
+    "data_noticia": "2026-12-03",
+    "usada": false
+  },
+  {
+    "id": "20261207-grul11-galpao-205mi",
+    "coletada_em": "2026-12-07 04:55",
+    "categoria": "Investimento/FII",
+    "titulo": "Fundo compra galpão no Aeroporto de Guarulhos por R$ 205 mi",
+    "fato": "O FII GRUL11 vai comprar por R$ 205,5 milhões o galpão logístico G400, dentro do Aeroporto de Guarulhos, com 30,6 mil m² e 100% alugado. O fundo estima alta de cerca de 15% no resultado mensal.",
+    "numero": "R$ 205,5 mi",
+    "detalhe": "A compra ainda depende de aprovações e será paga com emissão de CRI, uma dívida; a alta de 15% no resultado é estimativa, não resultado.",
+    "pra_voce": "Galpão logístico segue atraindo dinheiro. Para quem investe pouco, o FII é um jeito de ter renda de aluguel sem comprar um imóvel inteiro.",
+    "fonte": "Investidor10, com fato relevante do fundo",
+    "link": "https://investidor10.com.br/noticias/fii-adquire-galpao-logistico-dentro-do-aeroporto-de-guarulhos-saiba-o-preco-124264/",
     "data_noticia": "2026-12-03",
     "usada": false
   }
