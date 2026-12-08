@@ -29,7 +29,8 @@ const formatoBruto = args.includes('--formato') ? args[args.indexOf('--formato')
 // POST DE LUXO (06/12/2026): casa acima de R$ 700 mil, de preferencia em condominio, carrossel de 5 imagens, 1 por dia
 const LUXO = args.includes('--luxo') || formatoBruto === 'luxo';
 const formatoArg = LUXO ? 'post' : formatoBruto;
-const LUXO_MIN = 700000;
+const LUXO_MIN = 150000; // 08/12/2026: Jackson pediu imoveis de ATE R$ 600 mil, os mais bonitos
+const LUXO_MAX = 600000;
 const faixaArg = args.includes('--faixa') ? parseInt(args[args.indexOf('--faixa') + 1], 10) : null;
 
 fs.mkdirSync(path.join(DIR, 'dados'), { recursive: true });
@@ -105,7 +106,7 @@ async function buscar(faixa, pagina) {
 // Casas de luxo: primeiro casa em condominio, depois casa comum (so se faltar)
 async function buscarLuxo(pagina, tipoUrl) {
   const base = `${AE}/venda/${tipoUrl}/${cfg.cidade}/`;
-  const q = `?finalidade=venda&valorvenda=${LUXO_MIN},50000000&ordenar=${cfg.ordem || 'relevancia'}&pagina=${pagina}`;
+  const q = `?finalidade=venda&valorvenda=${LUXO_MIN},${LUXO_MAX}&ordenar=${cfg.ordem || 'relevancia'}&pagina=${pagina}`;
   let h = await pegar(base + q);
   if (h.length < 2000) { const destino = (h.match(/location\.assign\('([^']+)'/) || [])[1] || base; h = await pegar(destino); }
   const vistos = new Set(); const lista = [];
@@ -259,10 +260,10 @@ function legendaLuxo(im) {
   if (im.condominio > 0) itens.push(`✅ Condomínio de ${real(im.condominio)}`);
   const ganchos = ['Você moraria nesta casa? 👀', 'Diga a verdade: você moraria aqui? 👀', 'Esta casa em ' + cidade + ' é para morar o resto da vida 👀'];
   const g = ganchos[postados.length % ganchos.length];
-  const tags = [emCondo ? '#casaemcondominio' : '#casadeluxo', '#imoveisdeluxo', '#sorocaba', hashtag(im.bairro), '#imoveissorocaba']
+  const tags = [emCondo ? '#casaemcondominio' : '#casaavenda', '#casapropria', '#sorocaba', hashtag(im.bairro), '#imoveissorocaba']
     .filter((t, i, a) => t.length > 2 && a.indexOf(t) === i).slice(0, 5);
   return [
-    g, '', `${emCondo ? 'Casa em condomínio' : 'Casa'} com ${lista(comodos) || 'acabamento de alto padrão'}. ${onde}`, '',
+    g, '', `${emCondo ? 'Casa em condomínio' : 'Casa'} com ${lista(comodos) || 'acabamento caprichado'}. ${onde}`, '',
     ...itens, '',
     'Arraste até o fim para ver o preço.', '',
     `💰 ${real(im.preco)}`, `📌 Código ${im.codigo}`, '',
@@ -473,7 +474,7 @@ async function mainLuxo() {
   // 2 por dia (7h e 18h): se ja sairam 2 hoje (horario de Brasilia), nao posta outro
   const hojeBR = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
   if (!process.env.AMOSTRA && postados.filter(p => p.luxo && new Date(new Date(p.data).getTime() - 3 * 3600e3).toISOString().slice(0, 10) === hojeBR).length >= 2) { log('[LUXO] Ja sairam os 2 posts de luxo de hoje. Nada a fazer.'); return; }
-  log(`[LUXO] Procurando a casa mais bonita acima de ${real(LUXO_MIN)} (de preferência em condomínio)${TESTE ? ' (TESTE, sem postar)' : ''}`);
+  log(`[LUXO] Procurando a casa mais bonita de até ${real(LUXO_MAX)} (de preferência em condomínio)${TESTE ? ' (TESTE, sem postar)' : ''}`);
   const montados = fs.readdirSync(POSTS).filter(d => fs.statSync(path.join(POSTS, d)).isDirectory());
   const ja = new Set([...postados.map(p => p.codigo), ...(NUVEM ? montados : [])]);
   const candidatos = [];
@@ -486,7 +487,7 @@ async function mainLuxo() {
         if (ja.has(item.codigo) || candidatos.some(c => c.codigo === item.codigo)) continue;
         try {
           const im = await lerImovel(item);
-          if (!(im.preco >= LUXO_MIN) || !/^(casa|sobrado)/i.test(im.tipo.trim()) /* so casas (pedido do Jackson 06/12): nada de apartamento, terreno ou sala */ || im.fotos.length < 6 || !im.bairro) continue;
+          if (!(im.preco >= LUXO_MIN && im.preco <= LUXO_MAX) || !/^(casa|sobrado)/i.test(im.tipo.trim()) /* so casas (pedido do Jackson 06/12): nada de apartamento, terreno ou sala */ || im.fotos.length < 6 || !im.bairro) continue;
           im.nota = notaBeleza(im); candidatos.push(im);
           if (candidatos.length >= 24) break;
         } catch (e) { log('Pulei', item.codigo, e.message); }
@@ -494,7 +495,7 @@ async function mainLuxo() {
     }
     if (candidatos.length >= 8) break; // achou casas em condominio suficientes, nao precisa das casas comuns
   }
-  if (!candidatos.length) { log('Nenhuma casa nova acima de R$ 700 mil. Nada postado.'); return; }
+  if (!candidatos.length) { log('Nenhuma casa nova de até R$ 600 mil. Nada postado.'); return; }
   candidatos.sort((a, b) => b.nota - a.nota);
   const im = candidatos[0];
   log(`Escolhida ${im.codigo} (nota ${im.nota}): ${im.titulo} | ${real(im.preco)} | ${im.fotos.length} fotos. Outras: ${candidatos.slice(1, 4).map(c => c.codigo + '=' + c.nota).join(', ')}`);
