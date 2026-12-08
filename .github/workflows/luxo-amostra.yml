@@ -1,7 +1,7 @@
 name: Amostra do post de luxo
 
 # So monta (NAO posta) e guarda as 5 imagens em amostras/luxo/ pra o Jackson ver.
-# Dispara ao mudar este arquivo ou pelo Run workflow. (v5: piscina so com agua na metade de baixo)
+# Dispara ao mudar este arquivo ou pelo Run workflow. (v6: legenda do slide 4 sem buraco)
 on:
   workflow_dispatch:
   push:

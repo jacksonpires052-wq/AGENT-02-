@@ -282,8 +282,7 @@ function destaquesLuxo(im) {
   else if (/gourmet|churrasqueira/.test(d)) out.push({ destaque: 'Espaço gourmet', sub: 'para receber a família' });
   if (im.vagas) out.push({ destaque: plural(im.vagas, 'vaga', 'vagas'), sub: 'na garagem' });
   if (/portaria 24|seguran[çc]a 24/.test(d)) out.push({ destaque: 'Portaria 24h', sub: 'segurança para a família' });
-  while (out.length < 3) out.push({ destaque: '', sub: '' });
-  return out.slice(0, 3);
+  return out.slice(0, 5); // quem usa filtra (ex.: tira Piscina sem foto) e corta em 3
 }
 // Nota de cada foto (sem IA): cor, luz e contraste; e quanto tem de agua azul (piscina)
 async function notaFoto(buf) {
