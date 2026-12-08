@@ -1341,7 +1341,7 @@
     "fonte": "Abrainc, via Diário do Poder",
     "link": "https://diariodopoder.com.br/dinheiro/e12-dinheiro/distratos-atingem-218-das-vendas-de-imoveis-de-medio-e-alto-padrao",
     "data_noticia": "2026-12-02",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261201-baixada-usados-1141",
@@ -1383,7 +1383,7 @@
     "fonte": "IBGE, via O Globo e Portas",
     "link": "https://portas.com.br/noticias/pib-da-construcao-cresce-2-no-3-trimestre-e-indica-vigor-da-infraestrutura-e-resiliencia-do-setor-diz-ibge/",
     "data_noticia": "2026-12-02",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261202-eua-2027-menor-1995",
@@ -1397,7 +1397,7 @@
     "fonte": "Realtor.com, via USA Today",
     "link": "https://www.usatoday.com/story/money/personal-finance/real-estate/2026/12/02/2027-housing-market-forecast-mortgage-rates-home-sales/93037345007/",
     "data_noticia": "2026-12-02",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261202-vancouver-queda-57",
@@ -1411,7 +1411,7 @@
     "fonte": "Greater Vancouver Realtors",
     "link": "https://www.nwfdailynews.com/press-release/story/154863/november-home-sales-remain-below-historical-averages-in-metro-vancouver/",
     "data_noticia": "2026-12-02",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261204-fgts-previdencia",
@@ -1523,6 +1523,90 @@
     "fonte": "Investidor10, com fato relevante do fundo",
     "link": "https://investidor10.com.br/noticias/fii-adquire-galpao-logistico-dentro-do-aeroporto-de-guarulhos-saiba-o-preco-124264/",
     "data_noticia": "2026-12-03",
+    "usada": false
+  },
+  {
+    "id": "20261208-ivar-aluguel-057",
+    "coletada_em": "2026-12-08 04:50",
+    "categoria": "Brasil",
+    "titulo": "Aluguel volta a subir: alta de 0,57% em novembro",
+    "fato": "O índice de aluguéis da FGV (IVAR), feito com contratos reais, subiu 0,57% em novembro, depois de ficar parado em outubro. Em 12 meses a alta chega a 4,68%.",
+    "numero": "0,57%",
+    "detalhe": "Varia muito por cidade: em Belo Horizonte o aluguel subiu 7,10% em 12 meses, enquanto em São Paulo a alta foi de 4,01%.",
+    "pra_voce": "Quem paga aluguel está vendo a conta subir de novo todo mês; vale fazer a conta de quanto desse valor poderia virar parcela de um imóvel próprio.",
+    "fonte": "FGV (IVAR), via InfoMoney/Estadão Conteúdo",
+    "link": "https://www.infomoney.com.br/economia/aluguel-residencial-sobe-057-em-novembro-apos-estabilidade-em-outubro-diz-fgv/",
+    "data_noticia": "2026-12-07",
+    "usada": false
+  },
+  {
+    "id": "20261208-cimento-nov-44",
+    "coletada_em": "2026-12-08 04:50",
+    "categoria": "Brasil",
+    "titulo": "Venda de cimento cai 4,4% em novembro",
+    "fato": "O Brasil vendeu 5,3 milhões de toneladas de cimento em novembro, queda de 4,4% sobre novembro de 2025, segundo o SNIC. No ano, o volume está praticamente igual (62 milhões de toneladas, queda de 0,2%).",
+    "numero": "-4,4%",
+    "detalhe": "Parte da queda veio das chuvas longas no Sudeste e no Sul (queda de 6,2% nessas regiões), mas o setor também cita juros altos e crédito imobiliário mais restrito adiando lançamentos.",
+    "pra_voce": "Menos obra começando hoje significa menos imóvel novo pronto daqui a dois ou três anos, o que tende a segurar o preço dos que já existem.",
+    "fonte": "SNIC, via Agência iNFRA",
+    "link": "https://agenciainfra.com/blog/vendas-de-cimento-recuam-44-em-novembro-aponta-snic/",
+    "data_noticia": "2026-12-07",
+    "usada": false
+  },
+  {
+    "id": "20261208-goiania-vendas-503",
+    "coletada_em": "2026-12-08 04:50",
+    "categoria": "Brasil",
+    "titulo": "Goiânia vende 50% mais imóveis em 2026",
+    "fato": "A região de Goiânia e Aparecida vendeu 11.350 imóveis residenciais até setembro de 2026, alta de 50,3%, e já passou o total de 2025 inteiro (10.780). O valor das vendas chegou a R$ 6,07 bilhões.",
+    "numero": "50,3%",
+    "detalhe": "Quase metade das vendas (5.112 unidades, 45%) foi do Minha Casa Minha Vida, e o crescimento veio puxado por unidades compactas, como studios, mesmo com juros altos.",
+    "pra_voce": "Mostra que o MCMV está segurando o mercado no país inteiro mesmo com Selic alta; quem se encaixa no programa tem a melhor condição de financiamento hoje.",
+    "fonte": "Ademi-GO, via O Popular",
+    "link": "https://opopular.com.br/economia/goiania-e-aparecida-tem-alta-de-50-na-venda-de-imoveis-ate-setembro-1.3489196",
+    "data_noticia": "2026-12-07",
+    "usada": false
+  },
+  {
+    "id": "20261208-focus-ipca-2027-532",
+    "coletada_em": "2026-12-08 04:50",
+    "categoria": "Crédito e juros",
+    "titulo": "Mercado vê inflação de 5,32% em 2027",
+    "fato": "No boletim Focus de 7 de dezembro, o mercado subiu a previsão de inflação de 2027 de 5,12% para 5,32%, acima do teto da meta de 4,5%. A Selic segue prevista em 13,75%.",
+    "numero": "5,32%",
+    "detalhe": "Mesmo com a troca no Ministério da Fazenda, as projeções continuam piorando; a queda da Selic esperada ficou mais lenta, com 11% só em 2028.",
+    "pra_voce": "Inflação alta segura os juros lá em cima por mais tempo; quem espera o financiamento ficar barato em 2027 pode esperar demais.",
+    "fonte": "Banco Central (Focus), via UOL",
+    "link": "https://economia.uol.com.br/noticias/redacao/2026/12/07/relatorio-focus-7-de-dezembro.ghtm",
+    "data_noticia": "2026-12-07",
+    "usada": false
+  },
+  {
+    "id": "20261208-eua-pedido-cai-3",
+    "coletada_em": "2026-12-08 04:50",
+    "categoria": "Mundo",
+    "titulo": "EUA: preço pedido pela casa tem maior queda em 9 anos",
+    "fato": "O preço pedido pela casa nos EUA caiu 3% em um ano, para US$ 402.500 em novembro, a maior queda desde o início da série em 2017. São 13 meses seguidos de queda.",
+    "numero": "-3%",
+    "detalhe": "Mesmo com a casa mais barata, a parcela típica subiu US$ 154 em um ano (para US$ 2.341), porque os juros estão mais altos.",
+    "pra_voce": "Prova que o que pesa no bolso é o juro, não só o preço; no Brasil vale o mesmo raciocínio na hora de comparar financiamento.",
+    "fonte": "Realtor.com",
+    "link": "https://www.realtor.com/news/trends/home-prices-falling-november-2026-housing-report/",
+    "data_noticia": "2026-12-07",
+    "usada": false
+  },
+  {
+    "id": "20261208-uk-halifax-02",
+    "coletada_em": "2026-12-08 04:50",
+    "categoria": "Mundo",
+    "titulo": "Reino Unido: casa sobe 0,2%, primeira alta desde junho",
+    "fato": "O preço médio da casa no Reino Unido subiu 0,2% em novembro, para 297.055 libras, a primeira alta desde junho, segundo o índice do Lloyds (Halifax).",
+    "numero": "0,2%",
+    "detalhe": "Em 12 meses o preço ainda está 0,7% menor, e o juro fixo de dois anos está em 5,97%, com previsão de mercado fraco até o meio de 2027.",
+    "pra_voce": "Juro alto trava os preços também lá fora; mercado parado costuma ser hora de negociar melhor.",
+    "fonte": "Lloyds/Halifax, via The Guardian",
+    "link": "https://www.theguardian.com/money/2026/dec/07/uk-housing-market-returns-to-growth-but-house-prices-remain-subdued-says-lloyds",
+    "data_noticia": "2026-12-07",
     "usada": false
   }
 ]
