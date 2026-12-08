@@ -294,7 +294,8 @@ async function notaFoto(buf) {
   for (let i = 0; i < d.length; i += 4) {
     const r = d[i], g = d[i + 1], b = d[i + 2], l = (r + g + b) / 3, mx = Math.max(r, g, b), mn = Math.min(r, g, b);
     soma += l; soma2 += l * l; cor += mx ? (mx - mn) / mx : 0; n++;
-    if (b > 120 && g > 100 && b > r + 40 && g > r + 20 && (mx - mn) / mx > 0.35) agua++;
+    const lin = Math.floor(i / 4 / w);
+    if (lin > h * 0.5 && b > 120 && g > 100 && b > r + 40 && g > r + 20 && (mx - mn) / mx > 0.35) agua++; // agua so na metade de baixo (ceu azul nao conta)
   }
   const media = soma / n, desvio = Math.sqrt(Math.max(0, soma2 / n - media * media));
   const luz = 1 - Math.abs(media - 140) / 140;
@@ -306,7 +307,7 @@ async function escolherFotosLuxo(lista, baixar, temPiscina) {
   const resto = lista.slice(1, 17); const notas = [];
   for (const u of resto) { try { notas.push({ u, ...(await notaFoto(await baixar(u))) }); } catch {} }
   let piscina = null;
-  if (temPiscina) { const p = [...notas].sort((a, b) => b.agua - a.agua)[0]; if (p && p.agua > 0.06) piscina = p.u; }
+  if (temPiscina) { const p = [...notas].sort((a, b) => b.agua - a.agua)[0]; if (p && p.agua > 0.05) piscina = p.u; }
   const melhores = [...notas].filter(n => n.u !== piscina).sort((a, b) => b.beleza - a.beleza).slice(0, piscina ? 3 : 4).map(n => n.u);
   const sel = resto.filter(u => melhores.includes(u));
   while (sel.length < (piscina ? 3 : 4) && resto.length > sel.length) { const f = resto.find(u => !sel.includes(u) && u !== piscina); if (!f) break; sel.push(f); }
