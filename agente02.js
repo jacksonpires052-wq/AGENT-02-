@@ -29,7 +29,7 @@ const formatoBruto = args.includes('--formato') ? args[args.indexOf('--formato')
 // POST DE LUXO (06/12/2026): casa acima de R$ 700 mil, de preferencia em condominio, carrossel de 5 imagens, 1 por dia
 const LUXO = args.includes('--luxo') || formatoBruto === 'luxo';
 const formatoArg = LUXO ? 'post' : formatoBruto;
-const LUXO_MIN = 150000; // 08/12/2026: Jackson pediu imoveis de ATE R$ 600 mil, os mais bonitos
+const LUXO_MIN = 400000; // 08/12/2026: Jackson pediu imoveis de ATE R$ 600 mil, os mais bonitos
 const LUXO_MAX = 600000;
 const faixaArg = args.includes('--faixa') ? parseInt(args[args.indexOf('--faixa') + 1], 10) : null;
 
@@ -125,6 +125,7 @@ function notaBeleza(im) {
   n += Math.min(im.suites || 0, 4);
   n += Math.min((im.area || 0) / 100, 4);
   n += im.fotos.length >= 15 ? 1 : 0;
+  if (im.preco) n += Math.max(0, Math.min((im.preco - 400000) / 100000, 2)); // mais perto do teto costuma ser mais bonita
   return Math.round(n * 10) / 10;
 }
 
@@ -487,7 +488,7 @@ async function mainLuxo() {
         if (ja.has(item.codigo) || candidatos.some(c => c.codigo === item.codigo)) continue;
         try {
           const im = await lerImovel(item);
-          if (!(im.preco >= LUXO_MIN && im.preco <= LUXO_MAX) || !/^(casa|sobrado)/i.test(im.tipo.trim()) /* so casas (pedido do Jackson 06/12): nada de apartamento, terreno ou sala */ || im.fotos.length < 6 || !im.bairro) continue;
+          if (!(im.preco >= LUXO_MIN && im.preco <= LUXO_MAX) || !/^(casa|sobrado)/i.test(im.tipo.trim()) /* so casas (pedido do Jackson 06/12): nada de apartamento, terreno ou sala */ || im.fotos.length < 6 || !im.bairro || (im.area && im.area < 70)) continue;
           im.nota = notaBeleza(im); candidatos.push(im);
           if (candidatos.length >= 24) break;
         } catch (e) { log('Pulei', item.codigo, e.message); }

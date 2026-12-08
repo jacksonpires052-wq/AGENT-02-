@@ -1,7 +1,7 @@
 name: Amostra do post de luxo
 
 # So monta (NAO posta) e guarda as 5 imagens em amostras/luxo/ pra o Jackson ver.
-# Dispara ao mudar este arquivo ou pelo Run workflow. (v3: casas de ate R$ 600 mil)
+# Dispara ao mudar este arquivo ou pelo Run workflow. (v4: casas de 400 a 600 mil, 70 m2+)
 on:
   workflow_dispatch:
   push:
