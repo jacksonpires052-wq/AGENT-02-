@@ -1,5 +1,5 @@
-[06/12/2026, 16:29:06] [LUXO] Procurando a casa mais bonita acima de R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[06/12/2026, 16:29:08] Encontrados 3844 em casa-em-condominio
-[06/12/2026, 16:29:37] Escolhida 796674 (nota 15.4): Casa em Condomínio 5 Suítes Jardim Dacha Sorocaba 240m² | R$ 1.675.000 | 28 fotos. Outras: 743596=13.8, 797227=13.5, 795738=12.4
-[06/12/2026, 16:29:43] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/796674
-[06/12/2026, 16:29:43] Post de luxo 796674 MONTADO. Nada foi postado.
+[08/12/2026, 20:54:13] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[08/12/2026, 20:54:16] Encontrados 5285 em casa-em-condominio
+[08/12/2026, 20:54:48] Escolhida 761116 (nota 8.3): Casa em Condomínio 2 Quartos Recreio Marajoara 31m² | R$ 229.300 | 20 fotos. Outras: 797454=7.5, 796716=6.1, 798190=5.8
+[08/12/2026, 20:54:53] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/761116
+[08/12/2026, 20:54:53] Post de luxo 761116 MONTADO. Nada foi postado.
