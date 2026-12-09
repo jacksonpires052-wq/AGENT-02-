@@ -1,4 +1,4 @@
-# Puxa imoveis da AE Patrimonio cadastrados nos ultimos 12 meses (data = data da 1a foto). Saida: ~/ae.json
+# Puxa imoveis da AE Patrimonio cadastrados nos ultimos 14 meses (data = data da 1a foto). Saida: ~/ae.json
 import re, json, os, sys, time, datetime, html, urllib.request, concurrent.futures as cf
 UA = {'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) Chrome/124 Safari/537.36'}
 BASE = 'https://aepatrimonio.com.br'
@@ -12,7 +12,7 @@ pts = {}
 for m in re.finditer(r'\{"codigo":(\d+)[^{}]*?"lat":(-?[\d.]+),"lng":(-?[\d.]+)\}', lista):
     pts[int(m.group(1))] = (float(m.group(2)), float(m.group(3)))
 print('pontos no mapa:', len(pts), flush=True)
-corte = datetime.date.today() - datetime.timedelta(days=365)
+corte = datetime.date.today() - datetime.timedelta(days=426)
 def campo(h, k):
     m = re.search(r'"%s":("((?:[^"\\]|\\.)*)"|-?[\d.]+|null)' % k, h)
     if not m: return None

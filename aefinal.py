@@ -1,8 +1,8 @@
-# Filtra os imoveis da AE (ultimos 12 meses pelo codigo), tira repetidos (internos e com a Mundo House). Saida: ~/ae.json
+# Filtra os imoveis da AE (ultimos 14 meses pela data, ja filtrado no ae.py), tira repetidos (internos e com a Mundo House). Saida: ~/ae.json
 import json, os, unicodedata, re
 H = os.path.expanduser('~')
 def slug(s): return re.sub(r'[^a-z0-9]','', unicodedata.normalize('NFD', s or '').encode('ascii','ignore').decode().lower())
-CORTE = 789000
+CORTE = 0
 PRE = 'https://axvliw1bcpyx.objectstorage.sa-vinhedo-1.oci.customer-oci.com/n/axvliw1bcpyx/b/ksi/o/'
 ae = [i for i in json.load(open(H+'/ae_bruto.json')) if int(i['c']) >= CORTE and i['v'] > 0]
 mundo = json.load(open(H+'/mundo.json'))
@@ -21,4 +21,4 @@ for i in ae:
     if i.get('lat') and i.get('lng'): o['la'] = round(i['lat'],5); o['lo'] = round(i['lng'],5)
     saida.append(o)
 json.dump(saida, open(H+'/ae.json','w'), ensure_ascii=False, separators=(',',':'))
-print('AE ultimos 12 meses:', len(ae), '| salvos:', len(saida), '| iguais a Mundo House:', rep_m, '| repetidos na AE:', rep_i, '| bytes', os.path.getsize(H+'/ae.json'))
+print('AE ultimos 14 meses:', len(ae), '| salvos:', len(saida), '| iguais a Mundo House:', rep_m, '| repetidos na AE:', rep_i, '| bytes', os.path.getsize(H+'/ae.json'))
