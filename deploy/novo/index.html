@@ -321,6 +321,79 @@ body.det-on .zapf{display:none}
  body.det-on .bnav{display:none}
  body.det-on{padding-bottom:0}
 }
+
+/* ===== painel de filtros (modelo do portal) ===== */
+.fl-top{gap:10px}
+.fl-top .alca,.fl-top .volta{display:none}
+.fl-top .dk{color:var(--mut)}
+.fl-top .limpa{margin-left:auto;display:flex;align-items:center;gap:6px;color:#555;font-weight:600;font-size:13.5px;text-decoration:none}
+.fl .x{display:none!important}
+.fg h4{font-size:17px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fg .sub{display:block;color:var(--mut);margin:-8px 0 12px;font-size:13.5px}
+.fg .rot{display:block;color:var(--mut);font-weight:600;margin-bottom:10px;font-size:14px}
+.pill{font-size:12.5px;font-weight:500;color:#555;background:var(--fundo);border-radius:999px;padding:4px 10px}
+.loc-c{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--linha);border-radius:14px;padding:10px 14px 10px 10px;text-align:left}
+.loc-c i{width:46px;height:46px;border-radius:12px;background:#eceef1;display:grid;place-items:center;flex:none}
+.loc-c i .svg{width:22px;height:22px}
+.loc-c span{flex:1;min-width:0}.loc-c small{display:block;color:var(--mut);font-size:13px}.loc-c b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.perto-mim{display:flex;align-items:center;gap:6px;margin:12px 0 0 auto;font-weight:700;color:#2b2f35}
+.tp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tp-g button{border:1px solid var(--linha);border-radius:14px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;font-weight:600;font-size:13px;line-height:1.2;text-align:center}
+.tp-g button[aria-pressed=true]{border:2px solid #222;background:var(--fundo)}
+.ver-t{width:100%;margin-top:8px;height:48px;border:1.5px dashed #cfcfcf;border-radius:14px;font-weight:700}
+.histo{display:flex;align-items:flex-end;gap:2px;height:90px;margin:6px 4px 0}
+.histo i{flex:1;background:#d9dce1;border-radius:3px 3px 0 0;min-height:3px}
+.histo i.on{background:#2b2f35}
+.duplo{position:relative;height:34px;margin:0 4px 8px}
+.duplo .trilho{position:absolute;left:0;right:0;top:15px;height:3px;background:#e3e3e3;border-radius:3px}
+.duplo .trilho span{position:absolute;top:0;bottom:0;background:#222;border-radius:3px}
+.duplo input{position:absolute;left:-10px;right:-10px;width:calc(100% + 20px);top:0;height:34px;margin:0;background:none;-webkit-appearance:none;appearance:none;pointer-events:none}
+.duplo input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #cfcfcf;box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:pointer}
+.duplo input::-moz-range-thumb{pointer-events:auto;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #cfcfcf;box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:pointer}
+.duplo input::-webkit-slider-runnable-track{background:none}
+.cx{display:flex;flex-direction:column;gap:6px}
+.cx small{color:var(--mut);font-size:13px}
+.cx .in{height:48px;font-size:15px;font-weight:600}
+.suf{position:relative;display:block}.suf i{position:absolute;right:14px;top:14px;font-style:normal;font-weight:700}.suf .in{padding-right:40px}
+.dica{display:flex;gap:8px;align-items:flex-start}
+.car-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.car-g button{border:1px solid var(--linha);border-radius:14px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.car-g button[aria-pressed=true]{border:2px solid #222;background:var(--fundo)}
+.car-g .emo{font-size:34px;line-height:1}
+.car-g b{font-size:13.5px}
+em{font-style:normal}
+.car-g em,.lr em,.pt-c em,.sit em{background:var(--fundo);border-radius:999px;padding:2px 9px;font-size:12.5px;color:#555}
+.ch-t{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ch-t button{background:#eceef1;color:#2b2f35;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13.5px}
+.ch-t button[aria-pressed=true]{background:#2b2f35;color:#fff}
+.pt-c{display:flex;align-items:center;gap:12px;border:1px solid var(--linha);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.pt-c .emo{font-size:30px;line-height:1;width:40px;text-align:center}
+.pt-c .nm{font-weight:500}
+.pt-c input,.lr input{margin-left:auto;width:22px;height:22px;accent-color:#222;flex:none}
+.lr{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--linha);cursor:pointer}
+.lr:last-child{border-bottom:0}
+.sit{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.sit button{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--linha);border-radius:14px;padding:10px 16px;font-weight:600}
+.sit button[aria-pressed=true]{background:#222;color:#fff;border-color:#222}
+.sit button[aria-pressed=true] em{background:#444;color:#fff}
+.fl-pe{display:none}
+@media(max-width:1000px){
+ body.fl-on::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:940}
+ .fl{top:44px!important;border-radius:22px 22px 0 0!important;padding-bottom:96px!important;animation:sobe .25s ease-out}
+ @keyframes sobe{from{transform:translateY(40%);opacity:.4}}
+ .fl-top{display:grid!important;grid-template-columns:44px 1fr auto;padding:22px 16px 14px!important;position:sticky}
+ .fl-top>.svg{display:none}
+ .fl-top .alca{display:block;position:absolute;top:8px;left:50%;width:44px;height:5px;border-radius:3px;background:#d0d0d0;transform:translateX(-50%)}
+ .fl-top .volta{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--linha);font-size:22px}
+ .fl-top b{text-align:center;font-size:18px}
+ .fl-top .dk{display:none}
+ .fl-top .limpa{grid-column:3;margin:0}
+ .fl-top .limpa[hidden]{display:flex!important;visibility:hidden}
+ .fg{padding:20px 18px}
+ .fg h4{font-size:20px}
+ .fl-pe{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linha);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:3}
+ .fl-pe .bt{width:100%;height:54px;border-radius:14px;font-size:17px;font-weight:800}
+}
 </style>
 </head>
 <body>
@@ -391,6 +464,15 @@ body.det-on .zapf{display:none}
   <symbol id="i-lista" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
   <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></symbol>
   <symbol id="i-filtro" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-lixo" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/></symbol>
+  <symbol id="i-predio" viewBox="0 0 24 24"><path d="M4 21V5h9v16M13 9h7v12M7 8h3M7 12h3M7 16h3M16 13h1M16 17h1M2 21h20"/></symbol>
+  <symbol id="i-cond" viewBox="0 0 24 24"><path d="M2 12 8 7l6 5M4 11v9h8v-9M11 9l5-4 6 5M14 20h6v-9M7 20v-4h2v4"/></symbol>
+  <symbol id="i-terreno" viewBox="0 0 24 24"><path d="M3 9h18M3 15h18M9 3v18M15 3v18M3 3h18v18H3z"/></symbol>
+  <symbol id="i-loja" viewBox="0 0 24 24"><path d="M4 9 5 4h14l1 5M4 9h16v2a3 3 0 0 1-6 0 3 3 0 0 1-4 0 3 3 0 0 1-6 0zM5 13v7h14v-7M10 20v-4h4v4"/></symbol>
+  <symbol id="i-rural" viewBox="0 0 24 24"><path d="M3 21h18M5 21V11l5-4 5 4v10M15 13h4v8M18 6a2 2 0 1 0-4 0c0 1 2 3 2 3s2-2 2-3"/></symbol>
   <symbol id="i-foto" viewBox="0 0 24 24"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
 </svg>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
@@ -405,6 +487,14 @@ const ZONAS = {norte:"Norte",sul:"Sul",leste:"Leste",oeste:"Oeste",central:"Cent
 const ZONA_TXT = {Norte:"Zona Norte",Sul:"Zona Sul",Leste:"Zona Leste",Oeste:"Zona Oeste",Central:"Centro",Industrial:"Zona Industrial"};
 const TIPOS = ["Casa","Apartamento","Casa em condomínio","Terreno","Comercial","Rural","Outros"];
 const TIPOS_PL = {Casa:"Casas",Apartamento:"Apartamentos","Casa em condomínio":"Casas em condomínio",Terreno:"Terrenos",Comercial:"Imóveis comerciais",Rural:"Chácaras e sítios",Outros:"Outros"};
+const PERTO = [
+  {k:"tr", n:"Transporte público", e:"🚌", pts:[[-23.49595,-47.45926],[-23.50450,-47.45260],[-23.50082,-47.50802],[-23.43673,-47.47320],[-23.50658,-47.45645]]},
+  {k:"pq", n:"Praças e parques", e:"🌳", pts:[[-23.52447,-47.46729],[-23.51569,-47.45479],[-23.47643,-47.41281],[-23.52033,-47.48707],[-23.47145,-47.44688],[-23.46515,-47.43727],[-23.50696,-47.43805],[-23.49646,-47.50452]]},
+  {k:"sh", n:"Shopping", e:"🛍️", pts:[[-23.49642,-47.46087],[-23.49661,-47.46755],[-23.45676,-47.48323],[-23.53562,-47.46399],[-23.49183,-47.41159],[-23.52869,-47.45200],[-23.50468,-47.52013],[-23.51526,-47.49035]]},
+  {k:"es", n:"Escolas particulares", e:"🎓", pts:[[-23.51569,-47.46142],[-23.48498,-47.43912],[-23.52951,-47.47028],[-23.45306,-47.48393],[-23.49813,-47.45352],[-23.52189,-47.46371],[-23.51907,-47.49422],[-23.50999,-47.46928],[-23.49271,-47.46689],[-23.50001,-47.46012],[-23.52259,-47.49017]]}];
+const TIPO_IC = {Casa:"i-casa",Apartamento:"i-predio","Casa em condomínio":"i-cond",Terreno:"i-terreno",Comercial:"i-loja",Rural:"i-rural",Outros:"i-casa"};
+let NB=30, PMAX=1;
+const arred = v => { if(v<=0) return 0; const e=Math.pow(10,Math.floor(Math.log10(v))-1); return Math.round(v/e)*e; };
 const MESES = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -438,7 +528,7 @@ const LANC = RAW.map(r => {
     titulo:`${tipo==="casa"?"Casas":"Apartamentos"} ${dorm.length?`de ${Math.min(...dorm)}${dorm.length>1?" a "+Math.max(...dorm):""} quartos `:""}no ${nome}, ${bairro}`,
     bairro, cidade: zona==="votorantim"?"Votorantim":"Sorocaba", regiao: ZONAS[zona]||"", entrega: entrega?entrega.slice(0,7):null,
     preco, aPartir:true, dorm: dorm.length?Math.min(...dorm):0, dormMax: dorm.length?Math.max(...dorm):0, suites:suite, vagas: garagem?(vagaDupla?2:1):1, banh:0,
-    area: ms.length?Math.min(...ms):0, areaMax: ms.length?Math.max(...ms):0, construtora, destaque:!!destaque, lat, lng, cond:"", condV:0, iptu:0, bits:(varanda?4:0)|(quintal?16:0)|(ar?512:0),
+    area: ms.length?Math.min(...ms):0, areaMax: ms.length?Math.max(...ms):0, construtora, destaque:!!destaque, lat, lng, cond:"", condV:0, iptu:0, car:[], _feat:[varanda&&"Varanda",quintal&&"Quintal",ar&&"Ar-condicionado"].filter(Boolean),
     plantas: plantas.map(p=>({m:p[0], preco:p[1]})), fotos: fa ? fa[0].map(f=>imgApto(f,1200)) : [], plantasImg: fa ? fa[1].map(f=>imgApto(f,1200)) : [],
     capa: fa && fa[0][0] ? imgApto(fa[0][0],700) : "" };
 }).filter(i => i.capa);
@@ -447,13 +537,13 @@ function deParceiro(i, fin){
   return { id:(fin==="aluguel"?"al-":"")+i.c, ref:String(i.c), c:String(i.c), src:/^AE/.test(String(i.c))?"ae":"mh", fin, lanc:false,
     titulo:`${i.t}${i.d?` com ${i.d} ${i.d>1?"quartos":"quarto"}`:""} ${fin==="aluguel"?"para alugar":"à venda"}${i.br?` no ${i.br}`:""}${cid?`, ${cid}`:""}`,
     tipo:t, tipoOrig:i.t, bairro:i.br||"", cidade:cid, regiao: norm(cid)==="votorantim"?"Votorantim":"", preco: fin==="aluguel" ? i.l : i.v,
-    dorm:i.d||0, suites:i.s||0, vagas:i.g||0, banh:0, area:i.a||0, cond, condV:0, iptu:0, bits:0, la:i.la, lo:i.lo,
+    dorm:i.d||0, suites:i.s||0, vagas:i.g||0, banh:0, area:i.a||0, cond, condV:0, iptu:0, car:[], la:i.la, lo:i.lo,
     fotos:(i.f||[]).map(pfoto), capa: pfotoP((i.f||[])[0]), data:i.dt||"" };
 }
 async function carregarBase(){
   const [m,a,al,geo,cr] = await Promise.all(["/mundo.json","/ae.json","/aluguel.json","/geo.json","/carac.json"].map(pegaJson));
   TODOS = [...LANC, ...[...(a||[]),...(m||[])].filter(i=>i.v>0).map(i=>deParceiro(i,"venda")), ...(al||[]).filter(i=>i.l>0).map(i=>deParceiro(i,"aluguel"))].filter(i=>i.capa);
-  if(cr){ CAR_NOMES = cr.nomes||[]; const d=cr.d||{}; TODOS.forEach(i=>{ const v=i.c&&d[i.c]; if(v){ i.banh=v[0]; i.condV=v[1]; i.iptu=v[2]; i.bits|=v[3]; } }); }
+  if(cr){ CAR_NOMES = cr.nomes||[]; const d=cr.d||{}; TODOS.forEach(i=>{ const v=i.c&&d[i.c]; if(v){ i.banh=v[0]; i.condV=v[1]; i.iptu=v[2]; i.car=Array.isArray(v[3])?v[3]:[]; } }); TODOS.forEach(i=>{ if(i._feat) i.car=i._feat.map(n=>CAR_NOMES.indexOf(n)).filter(k=>k>=0); }); }
   const G = geo||{}, gk = t => (t||"").normalize("NFD").replace(/[^\x00-\x7f]/g,"").toLowerCase().trim();
   const perto = q => q && Math.abs(q[0]+23.5)<0.4 && Math.abs(q[1]+47.46)<0.5;
   const refs = LANC.filter(o=>o.lat&&o.regiao&&o.regiao!=="Votorantim");
@@ -468,6 +558,9 @@ async function carregarBase(){
   const cont={}; TODOS.forEach(i=>{ const k=norm(i.cidade); if(!k) return; cont[k]=cont[k]||{}; cont[k][i.cidade]=(cont[k][i.cidade]||0)+1; });
   const melhor={}; Object.entries(cont).forEach(([k,v])=>melhor[k]=Object.entries(v).sort((x,y)=>y[1]-x[1])[0][0]);
   TODOS.forEach(i=>{ if(i.cidade) i.cidade=melhor[norm(i.cidade)]; });
+  const km=(a,b,c,d)=>{ const R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
+  TODOS.forEach(i=>{ i.pt = i.lat ? PERTO.filter(p=>p.pts.some(q=>km(i.lat,i.lng,q[0],q[1])<=1)).map(p=>p.k) : []; });
+  window.KM = km;
   PRONTO = true;
 }
 const achar = id => TODOS.find(i=>i.id===id);
@@ -524,35 +617,38 @@ function home(){
     if($("#hb-t").value) p.set("tipo",$("#hb-t").value); if($("#hb-q").value.trim()) p.set("q",$("#hb-q").value.trim()); location.hash="#/busca?"+p; };
 }
 
-const FX = () => ({fin:"venda", lanc:0, tipos:[], zonas:[], cidade:"", locais:[], q:"", vmin:0, vmax:0, dorm:0, banh:0, vagas:0, amin:0, amax:0, car:[], ord:"rel", pag:1});
+const FX = () => ({fin:"venda", lanc:0, pronto:0, perto:[], geo:null, tipos:[], zonas:[], cidade:"", locais:[], q:"", vmin:0, vmax:0, dorm:0, banh:0, vagas:0, amin:0, amax:0, car:[], ord:"rel", pag:1});
 let F = FX(), MODO="lista", TODOS_TIPOS=false;
 const POR = 20;
 function lerQs(qs){ const p=new URLSearchParams(qs||""); F=FX(); F.fin=p.get("fin")==="aluguel"?"aluguel":"venda"; F.lanc=+p.get("lanc")||0;
-  F.tipos=p.getAll("tipo"); F.zonas=p.getAll("zona"); F.locais=p.getAll("local"); F.car=p.getAll("car").map(Number); F.cidade=p.get("cidade")||""; F.q=p.get("q")||"";
+  F.tipos=p.getAll("tipo"); F.zonas=p.getAll("zona"); F.locais=p.getAll("local"); F.car=p.getAll("car").map(Number); F.perto=p.getAll("perto"); F.pronto=+p.get("pronto")||0; F.cidade=p.get("cidade")||""; F.q=p.get("q")||"";
   ["vmin","vmax","dorm","banh","vagas","amin","amax","pag"].forEach(k=>F[k]=+p.get(k)||F[k]); F.ord=p.get("ord")||"rel"; }
 function qsDe(){ const p=new URLSearchParams(); p.set("fin",F.fin); if(F.lanc) p.set("lanc",1);
-  F.tipos.forEach(t=>p.append("tipo",t)); F.zonas.forEach(z=>p.append("zona",z)); F.locais.forEach(l=>p.append("local",l)); F.car.forEach(c=>p.append("car",c));
+  F.tipos.forEach(t=>p.append("tipo",t)); F.zonas.forEach(z=>p.append("zona",z)); F.locais.forEach(l=>p.append("local",l)); F.car.forEach(c=>p.append("car",c)); F.perto.forEach(c=>p.append("perto",c)); if(F.pronto) p.set("pronto",1);
   if(F.cidade) p.set("cidade",F.cidade); if(F.q) p.set("q",F.q);
   ["vmin","vmax","dorm","banh","vagas","amin","amax"].forEach(k=>{ if(F[k]) p.set(k,F[k]); }); if(F.ord!=="rel") p.set("ord",F.ord); if(F.pag>1) p.set("pag",F.pag); return p.toString(); }
 function passa(i, sem){
-  if(i.fin!==F.fin) return false; if(F.lanc && !i.lanc) return false;
+  if(i.fin!==F.fin) return false; if(sem!=="sit" && F.lanc && !i.lanc) return false; if(sem!=="sit" && F.pronto && i.lanc) return false;
+  if(F.geo && !(i.lat && KM(F.geo[0],F.geo[1],i.lat,i.lng)<=3)) return false;
+  if(sem!=="perto" && F.perto.length && !F.perto.every(k=>i.pt.includes(k))) return false;
   if(sem!=="tipo" && F.tipos.length && !F.tipos.includes(i.tipo)) return false;
   if(sem!=="zona" && F.zonas.length && !F.zonas.includes(i.regiao)) return false;
   if(sem!=="cidade" && F.cidade && norm(i.cidade)!==norm(F.cidade)) return false;
   if(F.locais.length && !F.locais.some(l=>norm(l)===norm(i.bairro)||norm(l)===norm(i.cond))) return false;
   if(F.q){ const t=norm([i.titulo,i.bairro,i.cidade,i.cond,i.nome,i.ref,i.construtora].join(" ")); if(!norm(F.q).split(/\s+/).every(w=>t.includes(w))) return false; }
-  if(F.vmin && i.preco<F.vmin) return false; if(F.vmax && i.preco>F.vmax) return false;
+  if(sem!=="preco" && F.vmin && i.preco<F.vmin) return false; if(sem!=="preco" && F.vmax && i.preco>F.vmax) return false;
   if(F.dorm && (i.dormMax||i.dorm)<F.dorm) return false; if(F.banh && i.banh<F.banh) return false; if(F.vagas && i.vagas<F.vagas) return false;
   if(F.amin && (i.areaMax||i.area)<F.amin) return false; if(F.amax && (!i.area || i.area>F.amax)) return false;
-  if(sem!=="car" && F.car.length && !F.car.every(k=>i.bits&(1<<k))) return false;
+  if(sem!=="car" && F.car.length && !F.car.every(k=>i.car.includes(k))) return false;
   return true; }
 function ordena(L){ const o=F.ord;
   if(o==="menor") return L.sort((a,b)=>(a.preco||9e12)-(b.preco||9e12));
   if(o==="maior") return L.sort((a,b)=>(b.preco||0)-(a.preco||0));
   if(o==="area") return L.sort((a,b)=>(b.areaMax||b.area)-(a.areaMax||a.area));
+  if(o==="perto" && F.geo) return L.sort((a,b)=>KM(F.geo[0],F.geo[1],a.lat,a.lng)-KM(F.geo[0],F.geo[1],b.lat,b.lng));
   if(o==="novo") return L.sort((a,b)=>(b.data||"0").localeCompare(a.data||"0"));
   return L.sort((a,b)=>(Math.min(b.fotos.length,8)-Math.min(a.fotos.length,8))||(b.data||"").localeCompare(a.data||"")); }
-const nAplic = () => F.tipos.length+F.zonas.length+F.locais.length+F.car.length+(F.cidade?1:0)+(F.vmin||F.vmax?1:0)+(F.dorm?1:0)+(F.banh?1:0)+(F.vagas?1:0)+(F.amin||F.amax?1:0)+(F.lanc?1:0)+(F.q?1:0);
+const nAplic = () => F.tipos.length+F.zonas.length+F.locais.length+F.car.length+(F.cidade?1:0)+(F.vmin||F.vmax?1:0)+(F.dorm?1:0)+(F.banh?1:0)+(F.vagas?1:0)+(F.amin||F.amax?1:0)+(F.lanc?1:0)+(F.pronto?1:0)+F.perto.length+(F.geo?1:0)+(F.q?1:0);
 function titulo(n){ const tp = F.tipos.length===1 ? TIPOS_PL[F.tipos[0]] : "Imóveis";
   const lugar = F.locais.length===1 ? `no ${F.locais[0]}` : F.zonas.length===1 ? `na ${ZONA_TXT[F.zonas[0]]}` : F.cidade ? `em ${F.cidade} - SP` : "em Sorocaba e região";
   return `${n.toLocaleString("pt-BR")} ${tp} ${F.lanc?"em lançamento":F.fin==="aluguel"?"para alugar":"à venda"} ${lugar}`; }
@@ -561,64 +657,93 @@ function busca(qs){ lerQs(qs);
   app.innerHTML = `<div class="wrap"><div class="lay"><aside class="fl" id="fl"></aside><div>
     <div class="mtop"><button class="mbusca" id="m-fl">${ic("i-filtro")}<span><b id="m-lugar"></b><small id="m-sub"></small></span></button><span class="msep"></span><button class="mmapa" id="m-mapa"></button></div>
     <div class="mtipos" id="m-tipos"></div>
-    <div class="mtit"><h2 id="m-tit"></h2><label class="msort" aria-label="Ordenar"><svg class="svg" viewBox="0 0 24 24"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg><select id="m-ord"><option value="rel">Mais relevantes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="area">Maior área</option><option value="novo">Mais recentes</option></select></label></div>
+    <div class="mtit"><h2 id="m-tit"></h2><label class="msort" aria-label="Ordenar"><svg class="svg" viewBox="0 0 24 24"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg><select id="m-ord"><option value="rel">Mais relevantes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="area">Maior área</option><option value="novo">Mais recentes</option><option value="perto">Mais perto de mim</option></select></label></div>
     <div class="cab"><div><div class="migalha" id="mig"></div><h1 id="tit"></h1></div>
       <div class="bts"><button class="bt bt-l" id="b-mapa"></button><a class="bt bt-s" id="b-alerta" target="_blank" rel="noopener">${ic("i-sino")}Criar alerta</a></div></div>
     <div class="ords"><button class="ap flb" id="b-fl">${ic("i-filtro")}Filtros <b id="b-n" hidden></b></button><span id="aps"></span>
-      <select id="ord"><option value="rel">Mais relevantes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="area">Maior área</option><option value="novo">Mais recentes</option></select></div>
-    <div id="res"></div><div id="relac"></div></div></div></div>
-    <div class="fl-rod" id="fl-rod" hidden><button class="bt bt-s" id="fl-limpa2">Limpar</button><button class="bt bt-p" id="fl-ver">Ver imóveis</button></div>`;
+      <select id="ord"><option value="rel">Mais relevantes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="area">Maior área</option><option value="novo">Mais recentes</option><option value="perto">Mais perto de mim</option></select></div>
+    <div id="res"></div><div id="relac"></div></div></div></div>`;
   $("#ord").value=F.ord; $("#ord").onchange=e=>{ F.ord=e.target.value; F.pag=1; aplica(); };
   $("#m-ord").value=F.ord; $("#m-ord").onchange=e=>{ F.ord=e.target.value; F.pag=1; aplica(); };
   $("#m-fl").onclick=()=>abreFl(true); $("#m-mapa").onclick=()=>{ MODO=MODO==="lista"?"mapa":"lista"; desenhaRes(); };
   $("#b-mapa").onclick=()=>{ MODO=MODO==="lista"?"mapa":"lista"; desenhaRes(); };
-  $("#b-fl").onclick=()=>abreFl(true); $("#fl-ver").onclick=()=>abreFl(false); $("#fl-limpa2").onclick=()=>{ const f=F.fin; F=FX(); F.fin=f; aplica(); };
+  $("#b-fl").onclick=()=>abreFl(true);
   MODO="lista"; tudo();
 }
-function abreFl(s){ $("#fl").classList.toggle("aberto",s); $("#fl-rod").hidden=!s; document.body.style.overflow=s?"hidden":""; if(s) $("#fl-ver").textContent=`Ver ${TODOS.filter(i=>passa(i)).length.toLocaleString("pt-BR")} imóveis`; }
-function aplica(){ history.replaceState(null,"","#/busca?"+qsDe()); tudo(); if($("#fl").classList.contains("aberto")) $("#fl-ver").textContent=`Ver ${TODOS.filter(i=>passa(i)).length.toLocaleString("pt-BR")} imóveis`; }
+function abreFl(s){ $("#fl").classList.toggle("aberto",s); document.body.classList.toggle("fl-on",s); document.body.style.overflow=s?"hidden":""; }
+function aplica(){ history.replaceState(null,"","#/busca?"+qsDe()); tudo(); }
 function tudo(){ const y=$("#fl")?$("#fl").scrollTop:0; filtros(); $("#fl").scrollTop=y; desenhaRes(); }
 function filtros(){
   const base=TODOS.filter(i=>i.fin===F.fin), conta=(fn,sem)=>{ const c={}; base.forEach(i=>{ if(passa(i,sem)){ const k=fn(i); if(k!=null&&k!=="") c[k]=(c[k]||0)+1; } }); return c; };
-  const ct=conta(i=>i.tipo,"tipo"), cz=conta(i=>i.regiao,"zona"), cc=conta(i=>i.cidade,"cidade");
-  const ccar={}; base.forEach(i=>{ if(passa(i,"car")) CAR_NOMES.forEach((_,k)=>{ if(i.bits&(1<<k)) ccar[k]=(ccar[k]||0)+1; }); });
-  const tipos = TIPOS.filter(t=>ct[t]||F.tipos.includes(t)), vis = TODOS_TIPOS?tipos:tipos.slice(0,6);
-  const fx = F.fin==="aluguel" ? "Valor do aluguel por mês" : "Valor do imóvel à venda";
-  const precos = base.filter(i=>passa(i)).map(i=>i.preco).filter(Boolean).sort((a,b)=>a-b);
-  const faixa = precos.length>4 ? `${reais(precos[Math.floor(precos.length*.1)])} – ${reais(precos[Math.floor(precos.length*.9)])}` : "";
+  const ct=conta(i=>i.tipo,"tipo"), cc=conta(i=>i.cidade,"cidade"), cz=conta(i=>i.regiao,"zona");
+  const ccar={}; base.forEach(i=>{ if(passa(i,"car")) i.car.forEach(k=>ccar[k]=(ccar[k]||0)+1); });
+  const cpt={}; base.forEach(i=>{ if(passa(i,"perto")) (i.pt||[]).forEach(k=>cpt[k]=(cpt[k]||0)+1); });
+  const csit={todos:0,pronto:0,lanc:0}; base.forEach(i=>{ if(passa(i,"sit")){ csit.todos++; csit[i.lanc?"lanc":"pronto"]++; } });
+  const fmt=n=>(n||0).toLocaleString("pt-BR"), n=nAplic();
+  const tipos=TIPOS.filter(t=>ct[t]||F.tipos.includes(t)), vis=TODOS_TIPOS?tipos:tipos.slice(0,6);
+  /* faixa de preço */
+  const precos=base.filter(i=>passa(i,"preco")).map(i=>i.preco).filter(Boolean).sort((a,b)=>a-b);
+  const teto = precos.length ? precos[Math.floor(precos.length*.97)] : 1; NB=30; PMAX = arred(teto);
+  const bins=Array(NB).fill(0); precos.forEach(p=>bins[Math.min(NB-1,Math.floor(p/PMAX*NB))]++); const bmax=Math.max(1,...bins);
+  const pi=v=>Math.round(Math.min(NB,(v||0)/PMAX*NB)), a0=pi(F.vmin), a1=F.vmax?pi(F.vmax):NB;
+  const sel=base.filter(i=>passa(i)).map(i=>i.preco).filter(Boolean).sort((a,b)=>a-b);
+  const faixa = sel.length>4 ? `${reais(sel[Math.floor(sel.length*.1)])} – ${reais(sel[Math.floor(sel.length*.9)])}` : "";
   const stp=(rot,k)=>`<div class="stp"><span>${rot}</span><div><button data-st="${k}" data-d="-1" ${F[k]?"":"disabled"} aria-label="Menos">−</button><i>${F[k]?F[k]+"+":"Qualquer"}</i><button data-st="${k}" data-d="1" ${F[k]>=5?"disabled":""} aria-label="Mais">+</button></div></div>`;
-  const n=nAplic();
-  $("#fl").innerHTML = `<div class="fl-top">${ic("i-filtro")}<b>Filtros</b>${n?`<small>${n} aplicado${n>1?"s":""}</small><button id="fl-limpa">Limpar</button>`:""}<button class="x" id="fl-x" aria-label="Fechar">✕</button></div>
+  const linhas=(tit,lista)=>{ const L=lista.map(nm=>[nm,CAR_NOMES.indexOf(nm)]).filter(([,k])=>k>=0&&(ccar[k]||F.car.includes(k))); return L.length?`<div class="fg"><h4>${tit}</h4>${L.map(([nm,k])=>`<label class="lr"><span>${esc(nm)}</span><em>${fmt(ccar[k])}</em><input type="checkbox" data-ca="${k}"${F.car.includes(k)?" checked":""}></label>`).join("")}</div>`:""; };
+  const destaq=[["Mobiliado","🛋️"],["Com piscina","🏊"],["Varanda","🌿"]].map(([nm,e])=>[nm,e,CAR_NOMES.indexOf(nm)]).filter(([,,k])=>k>=0);
+  const lugar = F.locais.length ? F.locais.join(", ") : F.cidade || (F.zonas.length?F.zonas.map(z=>ZONA_TXT[z]).join(", "):"Sorocaba e região");
+  $("#fl").innerHTML = `<div class="fl-top"><span class="alca"></span><button class="volta" id="fl-x" aria-label="Fechar">‹</button><b>Filtros</b>${n?`<small class="dk">${n} aplicado${n>1?"s":""}</small>`:""}<button id="fl-limpa" class="limpa"${n?"":" hidden"}>${ic("i-lixo","width:16px;height:16px")}Limpar tudo</button></div>
     <div class="fg"><div class="seg"><button data-fin="venda" aria-pressed="${F.fin==="venda"}">Comprar</button><button data-fin="aluguel" aria-pressed="${F.fin==="aluguel"}">Alugar</button></div></div>
-    <div class="fg"><b>Localização</b><input class="in" id="f-loc" placeholder="Bairro ou condomínio" autocomplete="off"><div class="sug" id="f-sug" hidden></div>
+    <div class="fg"><button class="loc-c" id="f-locbt"><i>${ic("i-pin")}</i><span><small>Localização</small><b>${esc(lugar)}</b></span>${ic("i-lupa")}</button>
+      <div id="f-locbox" ${F._loc?"":"hidden"}><input class="in" id="f-loc" placeholder="Digite bairro ou condomínio" autocomplete="off" style="margin-top:10px"><div class="sug" id="f-sug" hidden></div>
+      <select class="in" id="f-cid" style="margin-top:8px"><option value="">Todas as cidades</option>${Object.entries(cc).sort((a,b)=>b[1]-a[1]).map(([c,q])=>`<option value="${esc(c)}"${norm(c)===norm(F.cidade)?" selected":""}>${esc(c)} (${q})</option>`).join("")}</select>
+      <div class="ch-g" style="margin-top:10px">${Object.keys(ZONA_TXT).filter(z=>cz[z]||F.zonas.includes(z)).map(z=>`<button data-zn="${z}" aria-pressed="${F.zonas.includes(z)}">${ZONA_TXT[z]}</button>`).join("")}</div></div>
       <div class="tags-sel">${F.locais.map(l=>`<button data-tira="${esc(l)}">${esc(l)} ✕</button>`).join("")}</div>
-      <select class="in" id="f-cid" style="margin-top:8px"><option value="">Todas as cidades</option>${Object.entries(cc).sort((a,b)=>b[1]-a[1]).map(([c,q])=>`<option value="${esc(c)}"${norm(c)===norm(F.cidade)?" selected":""}>${esc(c)} (${q})</option>`).join("")}</select></div>
+      <button class="perto-mim" id="f-gps">${ic("i-alvo")}${F.geo?"Perto de mim (3 km) ✓":"Buscar perto de mim"}</button></div>
     ${F.fin==="venda"?`<div class="fg"><div class="tog"><span><b>Somente lançamentos</b><small>Na planta ou em obras, direto da construtora</small></span><button class="sw" id="f-lanc" aria-pressed="${!!F.lanc}" aria-label="Somente lançamentos"></button></div></div>`:""}
-    <div class="fg"><b>Tipo de imóvel</b><div class="ch-g">${vis.map(t=>`<button data-tp="${t}" aria-pressed="${F.tipos.includes(t)}">${TIPOS_PL[t]}</button>`).join("")}</div>${tipos.length>6?`<button class="mais-l" id="f-tt">${TODOS_TIPOS?"Ver menos":"Ver todos os tipos"}</button>`:""}</div>
-    <div class="fg"><b>Região</b><div class="ch-g">${Object.keys(ZONA_TXT).filter(z=>cz[z]||F.zonas.includes(z)).map(z=>`<button data-zn="${z}" aria-pressed="${F.zonas.includes(z)}">${ZONA_TXT[z]}</button>`).join("")}</div></div>
-    <div class="fg"><b>Faixa de preço</b><small>${fx}</small><div class="duo"><div class="in-r"><span>R$</span><input class="in" id="f-vmin" inputmode="numeric" placeholder="Mínimo" value="${F.vmin?F.vmin.toLocaleString("pt-BR"):""}"></div><div class="in-r"><span>R$</span><input class="in" id="f-vmax" inputmode="numeric" placeholder="Máximo" value="${F.vmax?F.vmax.toLocaleString("pt-BR"):""}"></div></div>
-      ${faixa?`<p class="dica">A maioria dos anúncios com esses filtros está na faixa de <b>${faixa}</b></p>`:""}</div>
-    <div class="fg"><b>Cômodos e vagas</b>${stp("Quartos","dorm")}${stp("Banheiros","banh")}${stp("Vagas de garagem","vagas")}</div>
-    ${CAR_NOMES.length?`<div class="fg"><b>Características</b>${CAR_NOMES.map((nm,k)=>[nm,k]).filter(([,k])=>ccar[k]||F.car.includes(k)).sort((a,b)=>(ccar[b[1]]||0)-(ccar[a[1]]||0)).map(([nm,k])=>`<label class="ck"><input type="checkbox" data-ca="${k}"${F.car.includes(k)?" checked":""}><span>${esc(nm)}</span><small>${(ccar[k]||0).toLocaleString("pt-BR")} imóveis</small></label>`).join("")}</div>`:""}
-    <div class="fg"><b>Área (m²)</b><div class="duo"><input class="in" id="f-amin" inputmode="numeric" placeholder="Mínima" value="${F.amin||""}"><input class="in" id="f-amax" inputmode="numeric" placeholder="Máxima" value="${F.amax||""}"></div>
-      <div class="ch-g" style="margin-top:10px">${[[0,100,"até 100 m²"],[100,200,"100 a 200 m²"],[200,300,"200 a 300 m²"],[300,400,"300 a 400 m²"],[400,0,"acima de 400 m²"]].map(([a,b,t])=>`<button data-ar="${a}-${b}" aria-pressed="${F.amin===a&&F.amax===b&&(a||b)}">${t}</button>`).join("")}</div></div>
-    <div class="fg"><b>Palavra-chave</b><input class="in" id="f-q" placeholder="Ex.: Campolim, referência, construtora" value="${esc(F.q)}"></div>`;
-  $$("#fl [data-fin]").forEach(b=>b.onclick=()=>{ F.fin=b.dataset.fin; F.vmin=F.vmax=0; F.lanc=0; F.pag=1; aplica(); });
-  const lf=$("#f-lanc"); if(lf) lf.onclick=()=>{ F.lanc=F.lanc?0:1; F.pag=1; aplica(); };
+    <div class="fg"><small class="rot">Tipo de imóvel</small><div class="tp-g">${vis.map(t=>`<button data-tp="${t}" aria-pressed="${F.tipos.includes(t)}">${ic(TIPO_IC[t]||"i-casa","width:26px;height:26px")}<span>${TIPOS_PL[t]}</span></button>`).join("")}</div>${tipos.length>6?`<button class="ver-t" id="f-tt">${TODOS_TIPOS?"Ver menos tipos":"Ver todos os tipos"}</button>`:""}</div>
+    <div class="fg"><h4>Faixa de preço</h4><small class="sub">${F.fin==="aluguel"?"Valor do aluguel por mês":"Valor do imóvel à venda"}</small>
+      <div class="histo">${bins.map((b,k)=>`<i style="height:${Math.max(3,b/bmax*100)}%"${k>=a0&&k<a1?' class="on"':""}></i>`).join("")}</div>
+      <div class="duplo"><div class="trilho"><span id="p-fill" style="left:${a0/NB*100}%;right:${100-a1/NB*100}%"></span></div><input type="range" id="p-a" min="0" max="${NB}" value="${a0}" aria-label="Preço mínimo"><input type="range" id="p-b" min="0" max="${NB}" value="${a1}" aria-label="Preço máximo"></div>
+      <div class="duo"><label class="cx"><small>Mínimo</small><input class="in" id="f-vmin" inputmode="numeric" placeholder="R$ 0" value="${F.vmin?reais(F.vmin):""}"></label><label class="cx"><small>Máximo</small><input class="in" id="f-vmax" inputmode="numeric" placeholder="Sem limite" value="${F.vmax?reais(F.vmax):""}"></label></div>
+      ${faixa?`<p class="dica">${ic("i-info","width:18px;height:18px;color:#2b6cb0")}<span>A maioria dos anúncios com esses filtros está na faixa de <b>${faixa}</b></span></p>`:""}</div>
+    <div class="fg"><h4>Cômodos e vagas</h4>${stp("Quartos","dorm")}${stp("Banheiros","banh")}${stp("Vagas de garagem","vagas")}</div>
+    ${destaq.length?`<div class="fg"><h4>Características</h4><div class="car-g">${destaq.map(([nm,e,k])=>`<button data-cb="${k}" aria-pressed="${F.car.includes(k)}"><span class="emo">${e}</span><b>${nm}</b><em>${fmt(ccar[k])}</em></button>`).join("")}</div></div>`:""}
+    <div class="fg"><h4>Área (m²)</h4><div class="duo"><label class="cx"><small>Mínima</small><span class="suf"><input class="in" id="f-amin" inputmode="numeric" placeholder="0" value="${F.amin||""}"><i>m²</i></span></label><label class="cx"><small>Máxima</small><span class="suf"><input class="in" id="f-amax" inputmode="numeric" placeholder="Sem limite" value="${F.amax||""}"><i>m²</i></span></label></div>
+      <div class="ch-t">${[[0,100,"até 100 m²"],[100,200,"100 a 200 m²"],[200,300,"200 a 300 m²"],[300,400,"300 a 400 m²"],[400,0,"acima de 400 m²"]].map(([a,b,t])=>`<button data-ar="${a}-${b}" aria-pressed="${F.amin===a&&F.amax===b&&!!(a||b)}">${t}</button>`).join("")}</div></div>
+    <div class="fg"><h4>Perto de <small class="pill">Distância de até 1 km</small></h4>${PERTO.map(p=>`<label class="pt-c"><span class="emo">${p.e}</span><span class="nm">${p.n}</span><em>${fmt(cpt[p.k])}</em><input type="checkbox" data-pt="${p.k}"${F.perto.includes(p.k)?" checked":""}></label>`).join("")}<small class="sub" style="margin-top:6px">Distância aproximada, pela região do imóvel.</small></div>
+    ${linhas("Área de lazer",["Academia","Brinquedoteca","Churrasqueira","Espaço gourmet","Playground","Quadra de esporte","Salão de festas","Salão de jogos"])}
+    ${linhas("Conveniências",["Ar-condicionado","Armários planejados","Elevador","Hidromassagem","Jardim","Lareira","Quintal","Sauna"])}
+    ${linhas("Funcional",["Área de serviço","Closet","Dependência de empregada","Edícula","Escritório","Lavabo","Lavanderia"])}
+    ${linhas("Segurança",["Circuito de segurança","Guarita","Interfone","Portaria","Vigilância/Ronda"])}
+    ${F.fin==="venda"?`<div class="fg"><h4>Situação do imóvel</h4><div class="sit">${[["todos","Todos"],["pronto","Pronto para morar"],["lanc","Lançamentos"]].map(([k,t])=>`<button data-sit="${k}" aria-pressed="${(k==="todos"&&!F.lanc&&!F.pronto)||(k==="lanc"&&F.lanc)||(k==="pronto"&&F.pronto)?"true":"false"}">${t}<em>${fmt(csit[k])}</em></button>`).join("")}</div></div>`:""}
+    <div class="fg"><h4>Palavra-chave</h4><input class="in" id="f-q" placeholder="Ex.: Campolim, referência, construtora" value="${esc(F.q)}"></div>
+    <div class="fl-pe"><button class="bt bt-p" id="fl-ver">Mostrar ${fmt(TODOS.filter(i=>passa(i)).length)} imóveis</button></div>`;
+  $$("#fl [data-fin]").forEach(b=>b.onclick=()=>{ F.fin=b.dataset.fin; F.vmin=F.vmax=0; F.lanc=F.pronto=0; F.pag=1; aplica(); });
+  const lf=$("#f-lanc"); if(lf) lf.onclick=()=>{ F.lanc=F.lanc?0:1; F.pronto=0; F.pag=1; aplica(); };
+  $$("#fl [data-sit]").forEach(b=>b.onclick=()=>{ const k=b.dataset.sit; F.lanc=k==="lanc"?1:0; F.pronto=k==="pronto"?1:0; F.pag=1; aplica(); });
   $$("#fl [data-tp]").forEach(b=>b.onclick=()=>{ const t=b.dataset.tp; F.tipos=F.tipos.includes(t)?F.tipos.filter(x=>x!==t):[...F.tipos,t]; F.pag=1; aplica(); });
   $$("#fl [data-zn]").forEach(b=>b.onclick=()=>{ const z=b.dataset.zn; F.zonas=F.zonas.includes(z)?F.zonas.filter(x=>x!==z):[...F.zonas,z]; F.pag=1; aplica(); });
   const tt=$("#f-tt"); if(tt) tt.onclick=()=>{ TODOS_TIPOS=!TODOS_TIPOS; tudo(); };
   $$("#fl [data-st]").forEach(b=>b.onclick=()=>{ const k=b.dataset.st; F[k]=Math.max(0,Math.min(5,F[k]+ +b.dataset.d)); F.pag=1; aplica(); });
   $$("#fl [data-ca]").forEach(c=>c.onchange=()=>{ const k=+c.dataset.ca; F.car=c.checked?[...F.car,k]:F.car.filter(x=>x!==k); F.pag=1; aplica(); });
+  $$("#fl [data-cb]").forEach(b=>b.onclick=()=>{ const k=+b.dataset.cb; F.car=F.car.includes(k)?F.car.filter(x=>x!==k):[...F.car,k]; F.pag=1; aplica(); });
+  $$("#fl [data-pt]").forEach(c=>c.onchange=()=>{ const k=c.dataset.pt; F.perto=c.checked?[...F.perto,k]:F.perto.filter(x=>x!==k); F.pag=1; aplica(); });
   $$("#fl [data-ar]").forEach(b=>b.onclick=()=>{ const [a,c]=b.dataset.ar.split("-").map(Number); if(F.amin===a&&F.amax===c){F.amin=F.amax=0;} else {F.amin=a;F.amax=c;} F.pag=1; aplica(); });
   $$("#fl [data-tira]").forEach(b=>b.onclick=()=>{ F.locais=F.locais.filter(x=>x!==b.dataset.tira); F.pag=1; aplica(); });
+  $("#f-locbt").onclick=()=>{ F._loc=!F._loc; $("#f-locbox").hidden=!F._loc; if(F._loc) $("#f-loc").focus(); };
   $("#f-cid").onchange=e=>{ F.cidade=e.target.value; F.pag=1; aplica(); };
+  $("#f-gps").onclick=()=>{ if(F.geo){ F.geo=null; F.pag=1; aplica(); return; } if(!navigator.geolocation) return alert("Seu aparelho não liberou a localização.");
+    $("#f-gps").textContent="Buscando sua localização..."; navigator.geolocation.getCurrentPosition(p=>{ F.geo=[p.coords.latitude,p.coords.longitude]; F.ord="perto"; F.pag=1; aplica(); }, ()=>{ $("#f-gps").textContent="Não deu pra pegar sua localização"; }, {timeout:12000}); };
   const num=v=>+String(v).replace(/\D/g,"")||0;
   $("#f-vmin").onchange=e=>{ F.vmin=num(e.target.value); F.pag=1; aplica(); }; $("#f-vmax").onchange=e=>{ F.vmax=num(e.target.value); F.pag=1; aplica(); };
   $("#f-amin").onchange=e=>{ F.amin=num(e.target.value); F.pag=1; aplica(); }; $("#f-amax").onchange=e=>{ F.amax=num(e.target.value); F.pag=1; aplica(); };
+  const pa=$("#p-a"), pb=$("#p-b"), pv=k=>k>=NB?0:arred(k/NB*PMAX), mexe=()=>{ if(+pa.value>+pb.value-1) pa.value=+pb.value-1; $("#p-fill").style.left=(pa.value/NB*100)+"%"; $("#p-fill").style.right=(100-pb.value/NB*100)+"%";
+    $("#f-vmin").value=+pa.value?reais(pv(+pa.value)):""; $("#f-vmax").value=+pb.value<NB?reais(pv(+pb.value)):""; $$("#fl .histo i").forEach((x,k)=>x.classList.toggle("on",k>=+pa.value&&k<+pb.value)); };
+  pa.oninput=pb.oninput=mexe; pa.onchange=pb.onchange=()=>{ F.vmin=+pa.value?pv(+pa.value):0; F.vmax=+pb.value<NB?pv(+pb.value):0; F.pag=1; aplica(); };
   let tq; $("#f-q").oninput=e=>{ clearTimeout(tq); tq=setTimeout(()=>{ F.q=e.target.value.trim(); F.pag=1; history.replaceState(null,"","#/busca?"+qsDe()); desenhaRes(); },600); };
-  const lp=$("#fl-limpa"); if(lp) lp.onclick=()=>{ const f=F.fin; F=FX(); F.fin=f; aplica(); };
-  $("#fl-x").onclick=()=>abreFl(false);
+  $("#fl-limpa").onclick=()=>{ const f=F.fin; F=FX(); F.fin=f; aplica(); };
+  $("#fl-x").onclick=()=>abreFl(false); $("#fl-ver").onclick=()=>{ abreFl(false); scrollTo({top:0,behavior:"smooth"}); };
   const locs={}; base.forEach(i=>{ [[i.bairro,"Bairro"],[i.cond,"Condomínio"]].forEach(([nm,t])=>{ if(!nm) return; const k=norm(nm); locs[k]=locs[k]||{nm,t,q:0}; locs[k].q++; }); });
   const L=Object.values(locs);
   $("#f-loc").oninput=e=>{ const q=norm(e.target.value), s=$("#f-sug"); if(q.length<2){ s.hidden=true; return; }
@@ -647,6 +772,8 @@ function desenhaRes(){
   if(F.dorm) chips.push([F.dorm+"+ quartos",()=>{F.dorm=0;}]); if(F.banh) chips.push([F.banh+"+ banheiros",()=>{F.banh=0;}]); if(F.vagas) chips.push([F.vagas+"+ vagas",()=>{F.vagas=0;}]);
   if(F.amin||F.amax) chips.push([`${F.amin||0}${F.amax?"–"+F.amax:"+"} m²`,()=>{F.amin=F.amax=0;}]);
   if(F.lanc) chips.push(["Lançamentos",()=>{F.lanc=0;}]); F.car.forEach(k=>chips.push([CAR_NOMES[k],()=>{F.car=F.car.filter(x=>x!==k);}])); if(F.q) chips.push([`"${F.q}"`,()=>{F.q="";}]);
+  if(F.pronto) chips.push(["Pronto para morar",()=>{F.pronto=0;}]); F.perto.forEach(k=>chips.push(["Perto de "+PERTO.find(p=>p.k===k).n.toLowerCase(),()=>{F.perto=F.perto.filter(x=>x!==k);}]));
+  if(F.geo) chips.push(["Perto de mim",()=>{F.geo=null; if(F.ord==="perto") F.ord="rel";}]);
   $("#aps").innerHTML = chips.map((c,k)=>`<button class="ap on" data-ch="${k}">${esc(c[0])} ✕</button>`).join("");
   $$("#aps [data-ch]").forEach(b=>b.onclick=()=>{ chips[+b.dataset.ch][1](); F.pag=1; aplica(); });
   const box=$("#res");
@@ -735,7 +862,7 @@ async function detalhe(id){
   if(i.lat){ const ir=()=>{ if(!window.L||!$("#mini")) return setTimeout(ir,150); const m=window.L.map("mini",{scrollWheelZoom:false}).setView([i.lat,i.lng],15);
     window.L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,attribution:"© OpenStreetMap © CARTO"}).addTo(m);
     window.L.circle([i.lat,i.lng],{radius:400,color:"#222",weight:2,fillOpacity:.1}).addTo(m); }; ir(); }
-  const L0=CAR_NOMES.filter((_,k)=>i.bits&(1<<k)); if(i.suites) L0.unshift(i.suites+" suíte"+(i.suites>1?"s":""));
+  const L0=i.car.map(k=>CAR_NOMES[k]).filter(Boolean); if(i.suites) L0.unshift(i.suites+" suíte"+(i.suites>1?"s":""));
   if(L0.length){ $("#d-car").innerHTML=L0.map(x=>`<li>${esc(x)}</li>`).join(""); $("#d-carb").hidden=false; }
   if(i.lanc){ $("#d-desc").textContent=`${i.nome} fica no ${i.bairro}, em ${i.cidade}.${i.construtora?` Construtora ${i.construtora}.`:""} Entrega prevista para ${entregaTxt(i.entrega)}. Me chama que eu te mando o book completo, a tabela atualizada e as condições de pagamento direto com a construtora.`; $("#d-desc").classList.remove("corta"); $("#d-descb").hidden=false; return; }
   const [fl,inf,ds]=await Promise.all([shard("fotos",i.c),shard("info",i.c),shard("desc",i.c)]);
