@@ -658,7 +658,7 @@ const slug = s => norm(s).replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
 const reais = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
 const reaisC = v => v>=1e6 ? (v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi" : v>=1e3 ? Math.round(v/1e3)+" mil" : reais(v);
 const zap = (t=MSG) => "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(t);
-const imgApto = (p,w=900) => /^(https?:|img\/|data:)/.test(p) ? p : "https://api.apto.vc/images/realties/"+p+".webp?w="+w;
+const imgApto = (p,w=900) => /^img\//.test(p) ? "/"+p : /^(https?:|\/|data:)/.test(p) ? p : "https://api.apto.vc/images/realties/"+p+".webp?w="+w;
 const pfoto = f => !f ? "" : f[0]==="~" ? AE_BASE + f.slice(1) : /^https?:/.test(f) ? f : MH_BASE + f;
 const pfotoP = f => !f ? "" : f[0]==="~" ? AE_BASE + f.slice(1) : /^https?:/.test(f) ? f : MH_BASE + f.replace(/(\.\w+)$/,"_p$1");
 const pegaJson = u => fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
