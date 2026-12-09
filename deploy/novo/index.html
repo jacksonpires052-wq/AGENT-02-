@@ -77,7 +77,7 @@ img{display:block;max-width:100%}
 .capa h1{font-size:clamp(28px,4.4vw,46px);letter-spacing:-.03em;line-height:1.1}
 .capa p{color:#4b4f56;font-size:16px;margin:12px 0 28px}
 .cx-busca{max-width:820px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.14);padding:16px;text-align:left}
-.abas{display:flex;gap:4px;margin-bottom:12px}
+.abas{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
 .abas button{padding:8px 14px;border-radius:999px;font-weight:600;color:var(--mut)}
 .abas button[aria-pressed=true]{background:var(--tx);color:#fff}
 .cx-busca .ln{display:grid;grid-template-columns:200px 1fr auto;gap:8px}
@@ -616,6 +616,13 @@ body.prime,body.diam{overflow-x:clip}
 @keyframes luxIn{from{opacity:0;background-size:115%}to{opacity:1}}
 @keyframes luxUp{from{opacity:0;transform:translateY(18px);letter-spacing:.3em}}
 body.prime .lay,body.diam .lay{animation:luxUp 1s .3s both}
+
+.lux{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.lux a{display:flex;flex-direction:column;align-items:center;justify-content:center;height:58px;border-radius:12px;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;letter-spacing:.12em;line-height:1.05;transition:transform .15s,box-shadow .2s}
+.lux a small{font-family:Inter,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.lux .lx-pr{background:linear-gradient(135deg,#fbf3e1,#efdcb2 55%,#f7e9c9);color:#7a5a26;border:1px solid #d9bb7a}
+.lux .lx-dm{background:linear-gradient(135deg,#0f1720,#24323f 55%,#0f1720);color:#e6eef4;border:1px solid #3a4a58}
+.lux a:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
 </style>
 </head>
 <body>
@@ -828,7 +835,7 @@ function home(){
   app.innerHTML = `<section class="capa"><div class="wrap">
     <h1>Encontre seu imóvel em Sorocaba e região</h1>
     <p>${venda.length.toLocaleString("pt-BR")} imóveis à venda e ${TODOS.filter(i=>i.fin==="aluguel").length} para alugar. Você escolhe, eu cuido do resto.</p>
-    <form class="cx-busca" id="hb"><div class="abas"><button type="button" data-f="venda" aria-pressed="true">Comprar</button><button type="button" data-f="aluguel" aria-pressed="false">Alugar</button><button type="button" data-f="lanc" aria-pressed="false">Lançamentos</button><button type="button" data-f="prime" aria-pressed="false" class="ab-pr">Prime</button><button type="button" data-f="diamante" aria-pressed="false" class="ab-dm">Diamante</button></div>
+    <form class="cx-busca" id="hb"><div class="abas"><button type="button" data-f="venda" aria-pressed="true">Comprar</button><button type="button" data-f="aluguel" aria-pressed="false">Alugar</button><button type="button" data-f="lanc" aria-pressed="false">Lançamentos</button></div><div class="lux"><a class="lx-pr" href="#/busca?fin=venda&prime=1"><small>Acima de R$ 1 milhão</small>Prime</a><a class="lx-dm" href="#/busca?fin=venda&diamante=1"><small>Acima de R$ 2 milhões</small>Diamante</a></div>
       <div class="ln"><select id="hb-t"><option value="">Todos os tipos</option>${TIPOS.slice(0,6).map(t=>`<option value="${t}">${TIPOS_PL[t]}</option>`).join("")}</select>
       <input id="hb-q" placeholder="Digite bairro, condomínio, cidade ou referência" autocomplete="off"><button class="bt bt-p" type="submit">Buscar</button></div></form>
   </div></section>
