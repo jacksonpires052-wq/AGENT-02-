@@ -568,7 +568,6 @@ div.wz-in input:disabled{color:#bbb}
       <a href="#/busca?fin=aluguel"><b style="padding:0">Ver todos</b></a></div></div>
     <a href="#/busca?fin=venda&lanc=1">Lançamentos</a>
     <a href="/v/#/vitrines">Vitrines</a>
-    <a href="#/anuncie">Anuncie seu imóvel</a>
   </nav>
   <div class="dir">
     <a href="#/favoritos"><svg class="svg" viewBox="0 0 24 24"><use href="#i-cora"/></svg><span class="fav-t">Favoritos</span><span class="bolha" id="fav-n" hidden></span></a>
@@ -598,7 +597,7 @@ div.wz-in input:disabled{color:#bbb}
   <div><b>Jackson Pires · Corretor de imóveis</b><p>Casas, apartamentos, terrenos e lançamentos em Sorocaba e região, com imóveis da minha carteira e de imobiliárias parceiras.</p><p style="margin-top:8px">CRECI-SP 323400 · Parceiro QuintoAndar</p></div>
   <div><b>Venda</b><a href="#/busca?fin=venda&tipo=Apartamento">Apartamentos</a><a href="#/busca?fin=venda&tipo=Casa">Casas</a><a href="#/busca?fin=venda&tipo=Terreno">Terrenos</a><a href="#/busca?fin=venda&lanc=1">Lançamentos</a></div>
   <div><b>Aluguel</b><a href="#/busca?fin=aluguel&tipo=Apartamento">Apartamentos</a><a href="#/busca?fin=aluguel&tipo=Casa">Casas</a><a href="#/busca?fin=aluguel">Ver todos</a></div>
-  <div><b>Contato</b><a id="rod-zap" target="_blank" rel="noopener">WhatsApp (15) 98843-2387</a><a href="https://instagram.com/corretor.jacksonpires" target="_blank" rel="noopener">Instagram</a><a href="https://tiktok.com/@jackson.pires.imoveis1" target="_blank" rel="noopener">TikTok</a><a href="#/anuncie">Anuncie seu imóvel</a></div>
+  <div><b>Contato</b><a id="rod-zap" target="_blank" rel="noopener">WhatsApp (15) 98843-2387</a><a href="https://instagram.com/corretor.jacksonpires" target="_blank" rel="noopener">Instagram</a><a href="https://tiktok.com/@jackson.pires.imoveis1" target="_blank" rel="noopener">TikTok</a></div>
   <div class="cp">© <span id="ano"></span> Jackson Pires. Valores e disponibilidade sujeitos a alteração. Nunca faça pagamento antecipado sem visitar o imóvel.</div>
 </div></footer>
 <nav class="bnav" id="bnav">
@@ -767,7 +766,6 @@ function home(){
   <div class="wrap">
     <section class="home-sec"><h2>Comprar por tipo</h2><div class="tiles">${TIPOS.slice(0,6).map(t=>`<a href="#/busca?fin=venda&tipo=${encodeURIComponent(t)}"><b>${TIPOS_PL[t]}</b><span>${venda.filter(i=>i.tipo===t).length.toLocaleString("pt-BR")} anúncios</span></a>`).join("")}</div></section>
     <section class="home-sec"><h2>Por região</h2><div class="links-g">${Object.keys(ZONA_TXT).map(z=>`<a href="#/busca?fin=venda&zona=${z}">Imóveis à venda na ${ZONA_TXT[z]}</a>`).join("")}${Object.entries(cids).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>`<a href="#/busca?fin=venda&cidade=${encodeURIComponent(c)}">Imóveis à venda em ${esc(c)} <small>${n}</small></a>`).join("")}</div></section>
-    <section class="an-faixa"><div><b>Quer vender ou alugar seu imóvel?</b><p>Cadastre em poucos minutos e eu te chamo no WhatsApp.</p></div><a class="bt" href="#/anuncie">Anuncie seu imóvel</a></section>
   </div>`;
   let f="venda"; $$("#hb [data-f]").forEach(b=>b.onclick=()=>{ f=b.dataset.f; $$("#hb [data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b)); });
   $("#hb").onsubmit = e => { e.preventDefault(); const p=new URLSearchParams(); p.set("fin",f==="aluguel"?"aluguel":"venda"); if(f==="lanc") p.set("lanc","1");
