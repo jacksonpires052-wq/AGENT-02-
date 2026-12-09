@@ -670,6 +670,13 @@ body.prime,body.diam{overflow-x:clip}
 .fixo .fx-tel{width:48px;height:48px;border:1px solid #222;border-radius:50%;display:grid;place-items:center;flex:none}.fixo .fx-tel .svg{width:22px;height:22px}
 .fixo .fx-msg{border:1px solid #222;background:#fff;color:#222;height:48px;border-radius:999px;flex:1}.fixo .bt-z{height:48px;border-radius:999px;flex:1.2}
 @media(max-width:1000px){.fixo>div:first-child{display:none}}
+.cf-h{font-size:18px;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--linha)}
+.cf-l{display:block;font-size:14px;color:#555;margin:14px 0 6px}
+.cf-op{display:flex;gap:8px}.cf-op button{flex:1;height:46px;border:1px solid #d9d9d9;border-radius:12px;font-size:15px;background:#fff}.cf-op button.on{border-color:#222;background:#222;color:#fff}
+.cf-st{grid-column:1/-1;margin:4px 0 0;font-size:14px;font-weight:600}.cf-st.ok{color:#1a7f37}.cf-st.no{color:#9a6700}
+.ct-c .ct-2{align-items:end}
+.cf-av{color:#c62828;font-size:14px;margin-top:10px}
+.ct-2 input[type=date]{appearance:none;-webkit-appearance:none}
 </style>
 </head>
 <body>
@@ -873,16 +880,26 @@ document.addEventListener("click", e => { const b=e.target.closest("[data-car]")
 document.addEventListener("scroll", e => { const r=e.target; if(!r.classList||!r.classList.contains("car")) return; const k=Math.round(r.scrollLeft/r.clientWidth); r.parentNode.querySelectorAll(".pts i").forEach((x,n)=>x.classList.toggle("on",n===k)); }, true);
 function mini(i){ return `<a class="mc" href="#/imovel/${esc(i.id)}"><img loading="lazy" src="${esc(i.capa)}" alt=""><div><b>${precoH(i)}</b>${[i.area?i.area+" m²":"",i.dorm?i.dorm+" quartos":"",i.vagas?i.vagas+" vagas":""].filter(Boolean).join(" · ")}<br>${esc(onde(i))}</div></a>`; }
 
-function vitrineMix(){ const FX=[[0,350000],[350001,600000],[600001,2000000],[2000001,1e12]], ok=i=>i.fin==="venda"&&!i.lanc&&i.preco&&i.capa&&/^Casa/.test(i.tipo)&&(i.fotos||[]).length>=3;
+function vitrineMix(f){ f=f||"venda";
+  const FX=f==="aluguel"?[[0,1500],[1501,3000],[3001,6000],[6001,1e9]]:[[0,350000],[350001,600000],[600001,2000000],[2000001,1e12]];
+  const ok=i=>f==="aluguel"?(i.fin==="aluguel"&&i.preco&&i.capa):f==="lanc"?(i.fin==="venda"&&i.lanc&&i.capa):(i.fin==="venda"&&!i.lanc&&i.preco&&i.capa&&/^Casa/.test(i.tipo)&&(i.fotos||[]).length>=3);
   const mist=L=>{ L=L.slice(); for(let k=L.length-1;k>0;k--){ const r=Math.floor(Math.random()*(k+1)); [L[k],L[r]]=[L[r],L[k]]; } return L; };
-  const G=FX.map(([a,b])=>mist(TODOS.filter(i=>ok(i)&&i.preco>=a&&i.preco<=b)).slice(0,4)), out=[];
-  for(let k=0;k<4;k++) G.forEach(g=>{ if(g[k]) out.push(g[k]); }); return out; }
+  const G=FX.map(([a,b])=>mist(TODOS.filter(i=>ok(i)&&(i.preco||0)>=a&&(i.preco||0)<=b)).slice(0,4)), out=[];
+  for(let k=0;k<4;k++) G.forEach(g=>{ if(g[k]) out.push(g[k]); });
+  if(out.length<8) mist(TODOS.filter(i=>ok(i)&&!out.includes(i))).slice(0,16-out.length).forEach(i=>out.push(i));
+  return out; }
+function homeSecs(f){
+  const base=f==="aluguel"?"fin=aluguel":f==="lanc"?"fin=venda&lanc=1":"fin=venda", L=TODOS.filter(i=>f==="aluguel"?i.fin==="aluguel":f==="lanc"?i.fin==="venda"&&i.lanc:i.fin==="venda");
+  const verbo=f==="aluguel"?"para alugar":f==="lanc"?"em lançamento":"à venda";
+  const cids={}; L.forEach(i=>{ if(i.cidade) cids[i.cidade]=(cids[i.cidade]||0)+1; });
+  const tipos=TIPOS.filter(t=>L.some(i=>i.tipo===t)).slice(0,6);
+  const vt=vitrineMix(f);
+  return `${vt.length?`<section class="home-sec"><h2>${f==="aluguel"?"Para alugar":f==="lanc"?"Lançamentos para você":"Casas para você"}</h2><div class="vt">${vt.map(i=>`<a class="vc" href="#/imovel/${esc(i.id)}"><img loading="lazy" src="${esc(i.capa)}" alt=""><div><b>${precoH(i)}</b><span>${[i.area?i.area+" m²":"",i.dorm?i.dorm+(i.dorm>1?" quartos":" quarto"):"",i.vagas?i.vagas+(i.vagas>1?" vagas":" vaga"):""].filter(Boolean).join(" · ")}</span><small>${esc(onde(i))}</small></div></a>`).join("")}</div></section>`:""}
+    ${tipos.length?`<section class="home-sec"><h2>${f==="aluguel"?"Alugar":f==="lanc"?"Lançamentos":"Comprar"} por tipo</h2><div class="tiles">${tipos.map(t=>`<a href="#/busca?${base}&tipo=${encodeURIComponent(t)}"><b>${TIPOS_PL[t]}</b><span>${L.filter(i=>i.tipo===t).length.toLocaleString("pt-BR")} anúncios</span></a>`).join("")}</div></section>`:""}
+    <section class="home-sec"><h2>Por região</h2><div class="links-g">${Object.keys(ZONA_TXT).map(z=>`<a href="#/busca?${base}&zona=${z}">Imóveis ${verbo} na ${ZONA_TXT[z]}</a>`).join("")}${Object.entries(cids).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>`<a href="#/busca?${base}&cidade=${encodeURIComponent(c)}">Imóveis ${verbo} em ${esc(c)} <small>${n}</small></a>`).join("")}</div></section>`; }
 function home(){
   document.title = "Imóveis em Sorocaba e região | Jackson Pires";
   const venda = TODOS.filter(i=>i.fin==="venda");
-  const bairros = {}; venda.forEach(i=>{ if(i.bairro && norm(i.cidade)==="sorocaba") bairros[i.bairro]=(bairros[i.bairro]||0)+1; });
-  const top = Object.entries(bairros).sort((a,b)=>b[1]-a[1]).slice(0,24);
-  const cids = {}; venda.forEach(i=>{ if(i.cidade) cids[i.cidade]=(cids[i.cidade]||0)+1; });
   app.innerHTML = `<section class="capa"><div class="wrap">
     <h1>${esc(CFG.titulo||"Encontre seu imóvel em Sorocaba e região")}</h1>
     <p>${venda.length.toLocaleString("pt-BR")} imóveis à venda e ${TODOS.filter(i=>i.fin==="aluguel").length} para alugar. Você escolhe, eu cuido do resto.</p>
@@ -892,11 +909,9 @@ function home(){
   </div></section>
   <div class="wrap">
     
-    <section class="home-sec"><h2>Casas para você</h2><div class="vt">${vitrineMix().map(i=>`<a class="vc" href="#/imovel/${esc(i.id)}"><img loading="lazy" src="${esc(i.capa)}" alt=""><div><b>${precoH(i)}</b><span>${[i.area?i.area+" m²":"",i.dorm?i.dorm+(i.dorm>1?" quartos":" quarto"):"",i.vagas?i.vagas+(i.vagas>1?" vagas":" vaga"):""].filter(Boolean).join(" · ")}</span><small>${esc(onde(i))}</small></div></a>`).join("")}</div></section>
-    <section class="home-sec"><h2>Comprar por tipo</h2><div class="tiles">${TIPOS.slice(0,6).map(t=>`<a href="#/busca?fin=venda&tipo=${encodeURIComponent(t)}"><b>${TIPOS_PL[t]}</b><span>${venda.filter(i=>i.tipo===t).length.toLocaleString("pt-BR")} anúncios</span></a>`).join("")}</div></section>
-    <section class="home-sec"><h2>Por região</h2><div class="links-g">${Object.keys(ZONA_TXT).map(z=>`<a href="#/busca?fin=venda&zona=${z}">Imóveis à venda na ${ZONA_TXT[z]}</a>`).join("")}${Object.entries(cids).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>`<a href="#/busca?fin=venda&cidade=${encodeURIComponent(c)}">Imóveis à venda em ${esc(c)} <small>${n}</small></a>`).join("")}</div></section>
+    <div id="hsec">${homeSecs("venda")}</div>
   </div>`;
-  let f="venda"; $$("#hb [data-f]").forEach(b=>b.onclick=()=>{ f=b.dataset.f; if(f==="prime"||f==="diamante"){ location.hash="#/busca?fin=venda&"+f+"=1"; return; } $$("#hb [data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b)); $("#hb").classList.toggle("pr",f==="prime"); $("#hb").classList.toggle("dm",f==="diamante"); $("#hb-t").hidden=f==="prime"||f==="diamante"; });
+  let f="venda"; $$("#hb [data-f]").forEach(b=>b.onclick=()=>{ f=b.dataset.f; if(f==="prime"||f==="diamante"){ location.hash="#/busca?fin=venda&"+f+"=1"; return; } $$("#hb [data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b)); $("#hb").classList.toggle("pr",f==="prime"); $("#hb").classList.toggle("dm",f==="diamante"); $("#hb-t").hidden=f==="prime"||f==="diamante"; $("#hsec").innerHTML=homeSecs(f); });
   $("#hb").onsubmit = e => { e.preventDefault(); const p=new URLSearchParams(); p.set("fin",f==="aluguel"?"aluguel":"venda"); if(f==="lanc") p.set("lanc","1"); if(f==="prime") p.set("prime","1"); if(f==="diamante") p.set("diamante","1");
     if(f!=="prime"&&f!=="diamante"&&$("#hb-t").value) p.set("tipo",$("#hb-t").value); if($("#hb-q").value.trim()) p.set("q",$("#hb-q").value.trim()); location.hash="#/busca?"+p; };
 }
@@ -1126,7 +1141,7 @@ async function detalhe(id){
         <label>Entrada (R$)<input class="in" id="s-ent" inputmode="numeric" value="${Math.round(i.preco*.2).toLocaleString("pt-BR")}"></label>
         <label>Prazo<select class="in" id="s-pz"><option value="420">35 anos</option><option value="360" selected>30 anos</option><option value="240">20 anos</option><option value="120">10 anos</option></select></label>
         <label>Juros ao ano<select class="in" id="s-jr"><option value="0.0816">8,16%</option><option value="0.1049">10,49%</option><option value="0.1199" selected>11,99%</option><option value="0.1299">12,99%</option></select></label></div>
-        <div class="simu-r" id="s-res"></div><a class="bt bt-p" id="s-env" target="_blank" rel="noopener" style="width:100%;height:48px;margin-top:12px">Enviar esta simulação para o Jackson</a><p class="ref" style="margin-top:8px">Simulação aproximada pela tabela Price, sem seguros e taxas. O valor final depende do banco e da sua renda.</p></section>`:""}
+        <div class="simu-r" id="s-res"></div><button class="bt bt-p" id="s-env" style="width:100%;height:48px;margin-top:12px">Continuar e enviar para o Jackson</button><p class="ref" style="margin-top:8px">Simulação aproximada pela tabela Price, sem seguros e taxas. O valor final depende do banco e da sua renda.</p></section>`:""}
       <section class="bloco"><h2>Sobre o corretor</h2><div class="anun"><img src="/jackson.avif" alt="" onerror="this.src='/jackson.webp'"><div><b>Jackson Pires</b><small>Corretor · CRECI-SP 323400 · ${TODOS.length.toLocaleString("pt-BR")} imóveis no site</small><br><span class="selo-p">Parceiro QuintoAndar</span></div></div>
         <div class="aviso"><b>Cuidados a serem tomados:</b> nunca faça nenhum pagamento antecipado sem visitar o imóvel e conferir a documentação.</div></section>
       ${parec.length?`<section class="bloco"><h2>${tpl} ${i.fin==="aluguel"?"para alugar":"à venda"} parecidos</h2><div class="parec">${parec.map(mini).join("")}</div></section>`:""}
@@ -1148,7 +1163,7 @@ async function detalhe(id){
   const pl=$("#d-pl"); if(pl) pl.onclick=()=>visor(i.plantasImg,0);
   if($("#s-res")){ const calc=()=>{ const ent=+String($("#s-ent").value).replace(/\D/g,"")||0, n=+$("#s-pz").value, ja=+$("#s-jr").value, j=Math.pow(1+ja,1/12)-1, pv=Math.max(0,i.preco-ent);
       const parc = pv*j/(1-Math.pow(1+j,-n)); $("#s-res").innerHTML=`<span>Valor financiado</span><b>${reais(pv)}</b><span>Parcela estimada</span><b>${reais(parc)}</b><span>Renda sugerida</span><b>${reais(parc/0.3)}</b>`;
-      $("#s-env").href=zap(`Olá, Jackson! Simulei no seu site o financiamento do imóvel Ref. ${i.ref} (${i.titulo}): entrada de ${reais(ent)}, ${n} meses, juros de ${(ja*100).toFixed(2).replace(".",",")}% ao ano, parcela estimada de ${reais(parc)}. Pode me ajudar?\n\n${linkDe(i)}`); };
+      $("#s-env").onclick=()=>{ CF_PRE={ent,n}; contatar(i,"fin"); }; };
     ["#s-ent","#s-pz","#s-jr"].forEach(s=>{ $(s).oninput=calc; $(s).onchange=calc; }); calc(); }
   if(i.lat){ const ir=()=>{ if(!window.L||!$("#mini")) return setTimeout(ir,150); const m=window.L.map("mini",{scrollWheelZoom:false}).setView([i.lat,i.lng],15);
     window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);
@@ -1515,6 +1530,8 @@ document.addEventListener("click",e=>{ const a=e.target.closest('a[href*="wa.me"
 const CT_ICO={zap:'<svg class="svg" viewBox="0 0 24 24" style="fill:#25d366;stroke:none;width:26px;height:26px"><use href="#i-zap"/></svg>',cal:icx('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),fin:icx('<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M9 12h.01M12 12h.01M15 12h.01"/>'),msg:icx('<path d="M4 5h16v11H9l-5 4z"/>')};
 const ctLe=()=>{ try{ return JSON.parse(localStorage.getItem("jp_ct")||"{}"); }catch(e){ return {}; } };
 const ctGrava=o=>{ try{ localStorage.setItem("jp_ct",JSON.stringify({...ctLe(),...o})); }catch(e){} };
+let CF_PRE=null;
+const RENDAS=["Carteira assinada","Autônomo","Empresário (pró-labore)","Servidor público","Aposentado ou pensionista","MEI","Renda informal"].map(x=>`<option>${x}</option>`).join("");
 function ctEnvia(t){ conta("ct"); window.open(zap(t),"_blank","noopener"); ctFecha(); }
 function ctFecha(){ const f=$("#ctf"); if(f) f.remove(); document.body.style.overflow=""; }
 function contatar(i,tela="ini"){ ctFecha(); const d=ctLe(), el=document.createElement("div"); el.id="ctf"; el.className="ctf";
@@ -1531,6 +1548,17 @@ function contatar(i,tela="ini"){ ctFecha(); const d=ctLe(), el=document.createEl
       <button class="bt bt-p ct-go" id="ct-ok">Pedir visita em ${hj.getDate()}/${M[hj.getMonth()]}</button></div>`; }
   else if(tela==="fin") h=cab("Simular financiamento",1)+`<div class="ct-c"><div class="ct-2"><div><label>Entrada</label><input id="cf-e" inputmode="numeric" value="${reais(Math.round(i.preco*.2))}"></div><div><label>Prazo</label><select id="cf-p">${[420,360,300,240,180,120].map(n=>`<option value="${n}">${n} meses</option>`).join("")}</select></div></div>
       <div class="ct-res" id="cf-r"></div><p class="ct-obs">Estimativa com juros de 11,5% ao ano (tabela Price). O valor real depende do banco e da sua renda.</p>
+      <h4 class="cf-h">Seus dados para o financiamento</h4><p class="ct-obs" style="margin-top:2px">Com isso eu já consigo ver com o banco quanto você aprova. Não peço CPF nem documento aqui.</p>
+      ${dados}
+      <div class="ct-2"><div><label>Data de nascimento</label><input id="cf-nasc" type="date"></div><div><label>Estado civil</label><select id="cf-ec"><option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select></div></div>
+      <div class="ct-2"><div><label>Sua renda bruta</label><input id="cf-r1" inputmode="numeric" placeholder="R$ 0"></div><div><label>Tipo de renda</label><select id="cf-t1">${RENDAS}</select></div></div>
+      <label class="cf-l">Vai somar renda com alguém?</label><div class="cf-op" id="cf-comp"><button type="button" data-v="Não, só eu" class="on">Só eu</button><button type="button" data-v="Sim, com cônjuge">Cônjuge</button><button type="button" data-v="Sim, com outra pessoa">Outra pessoa</button></div>
+      <div id="cf-2p" hidden><div class="ct-2"><div><label>Renda bruta da outra pessoa</label><input id="cf-r2" inputmode="numeric" placeholder="R$ 0"></div><div><label>Tipo de renda</label><select id="cf-t2">${RENDAS}</select></div></div>
+        <div class="ct-2"><div><label>Nascimento da outra pessoa</label><input id="cf-nasc2" type="date"></div><div><label>Parentesco</label><select id="cf-par"><option>Cônjuge</option><option>Pai ou mãe</option><option>Filho(a)</option><option>Irmão(ã)</option><option>Outro</option></select></div></div></div>
+      <div class="ct-2"><div><label>Dependentes</label><select id="cf-dep"><option>0</option><option>1</option><option>2</option><option>3</option><option>4 ou mais</option></select></div><div><label>Saldo de FGTS</label><input id="cf-fgts" inputmode="numeric" placeholder="R$ 0"></div></div>
+      <div class="ct-2"><div><label>Já tem 3 anos de carteira (somando)?</label><select id="cf-3a"><option>Sim</option><option>Não</option><option>Não sei</option></select></div><div><label>Tem imóvel no seu nome?</label><select id="cf-im"><option>Não</option><option>Sim</option></select></div></div>
+      <div class="ct-2"><div><label>Paga outras parcelas por mês?</label><input id="cf-out" inputmode="numeric" placeholder="Carro, empréstimo..."></div><div><label>Tem restrição no CPF?</label><select id="cf-cpf"><option>Não</option><option>Sim</option><option>Não sei</option></select></div></div>
+      <div class="ct-res" id="cf-cap" hidden></div><p class="cf-av" id="cf-av" hidden>Preencha pelo menos seu nome e sua renda.</p>
       <button class="bt bt-p ct-go" id="ct-ok">Enviar simulação para o Jackson</button></div>`;
   else h=cab("Enviar mensagem",1)+`<div class="ct-c"><div class="perg" id="ct-pg">${["Quando posso visitar?","Tenho interesse, está disponível?",i.fin==="venda"?"Aceita financiamento?":"Quais garantias aceita?",i.fin==="venda"?"Aceita troca?":"Aceita pet?",i.tipo==="Apartamento"?"Qual o andar?":"Qual o tamanho do terreno?"].map(p=>`<button data-p="${esc(p)}">${esc(p)} +</button>`).join("")}</div>
       <textarea id="ct-m" class="ct-ta">Olá, gostaria de mais informações sobre este imóvel.</textarea>${dados}<button class="bt bt-p ct-go" id="ct-ok">Enviar ›</button></div>`;
@@ -1544,10 +1572,27 @@ function contatar(i,tela="ini"){ ctFecha(); const d=ctLe(), el=document.createEl
     el.querySelectorAll("[data-dia]").forEach(b=>b.onclick=()=>{ el.querySelectorAll("[data-dia]").forEach(x=>x.classList.toggle("on",x===b)); dia=b.dataset.dia; $("#ct-ok").textContent="Pedir visita em "+dia; });
     el.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{ el.querySelectorAll("[data-per]").forEach(x=>x.classList.toggle("on",x===b)); per=b.dataset.per; });
     $("#ct-ok").onclick=()=>ctEnvia(`Olá, Jackson! Quero visitar o imóvel ${ref} no dia ${dia}, período da ${per.toLowerCase()}. Pode confirmar?${nt()}\n\n${linkDe(i)}`); }
-  if(tela==="fin"){ const calc=()=>{ const ent=+$("#cf-e").value.replace(/\D/g,"")||0, n=+$("#cf-p").value, j=Math.pow(1.115,1/12)-1, pv=Math.max(0,i.preco-ent), pc=pv*j/(1-Math.pow(1+j,-n));
-      $("#cf-r").innerHTML=`<span>Valor do imóvel</span><b>${reais(i.preco)}</b><span>Valor financiado</span><b>${reais(pv)}</b><span>Primeira parcela estimada</span><b>${reais(pc)}</b><span>Renda familiar sugerida</span><b>${reais(pc/0.3)}</b>`; return {ent,n,pv,pc}; };
-    $("#cf-e").oninput=()=>{ const v=$("#cf-e").value.replace(/\D/g,""); $("#cf-e").value=v?reais(+v):""; calc(); }; $("#cf-p").onchange=calc; calc();
-    $("#ct-ok").onclick=()=>{ const r=calc(); ctEnvia(`Olá, Jackson! Fiz uma simulação no seu site para o imóvel ${ref}: entrada de ${reais(r.ent)}, ${r.n} meses, parcela estimada de ${reais(r.pc)}. Pode me ajudar com o financiamento?\n\n${linkDe(i)}`); }; }
+  if(tela==="fin"){ const din=id=>+($(id).value||"").replace(/\D/g,"")||0, idade=v=>{ if(!v) return 0; const d=new Date(v+"T12:00"), h=new Date(); let a=h.getFullYear()-d.getFullYear(); if(h<new Date(h.getFullYear(),d.getMonth(),d.getDate())) a--; return a>0&&a<110?a:0; };
+    let comp="Não, só eu";
+    if(CF_PRE){ $("#cf-e").value=reais(CF_PRE.ent); const o=[...$("#cf-p").options].find(x=>+x.value===CF_PRE.n); if(o) $("#cf-p").value=o.value; CF_PRE=null; }
+    const calc=()=>{ const ent=din("#cf-e"), n=+$("#cf-p").value, j=Math.pow(1.115,1/12)-1, pv=Math.max(0,i.preco-ent), pc=pv*j/(1-Math.pow(1+j,-n));
+      $("#cf-r").innerHTML=`<span>Valor do imóvel</span><b>${reais(i.preco)}</b><span>Valor financiado</span><b>${reais(pv)}</b><span>Primeira parcela estimada</span><b>${reais(pc)}</b><span>Renda familiar sugerida</span><b>${reais(pc/0.3)}</b>`;
+      const r1=din("#cf-r1"), r2=comp.startsWith("Sim")?din("#cf-r2"):0, rt=r1+r2, out=din("#cf-out"), cap=Math.max(0,rt*0.3-out);
+      const ids=[idade($("#cf-nasc").value), comp.startsWith("Sim")?idade($("#cf-nasc2").value):0].filter(Boolean), velho=ids.length?Math.max(...ids):0, maxM=velho?Math.max(0,Math.min(420,Math.floor((80.5-velho)*12))):420;
+      const c=$("#cf-cap"); if($("#ct-n").value.trim()&&r1) $("#cf-av").hidden=true;
+      if(rt){ c.hidden=false; c.innerHTML=`<span>Renda familiar</span><b>${reais(rt)}</b><span>Parcela que cabe na renda</span><b>${reais(cap)}</b>${velho?`<span>Prazo máximo pela idade</span><b>${maxM} meses</b>`:""}<p class="cf-st ${cap>=pc&&n<=maxM?"ok":"no"}">${cap>=pc&&n<=maxM?"Pela conta, a parcela cabe na sua renda. Bora pedir a aprovação!":n>maxM?`Pela idade o banco libera até ${maxM} meses. Mande assim mesmo que eu ajusto com você.`:`A parcela passou um pouco da renda. Dá pra aumentar a entrada, usar FGTS ou somar renda. Mande que eu vejo o melhor caminho.`}</p>`; } else c.hidden=true;
+      return {ent,n,pv,pc,r1,r2,rt,out,cap,maxM}; };
+    const moeda=id=>{ const e=$(id); e.oninput=()=>{ const v=e.value.replace(/\D/g,""); e.value=v?reais(+v):""; calc(); }; };
+    ["#cf-e","#cf-r1","#cf-r2","#cf-fgts","#cf-out"].forEach(moeda); ["#cf-p","#cf-nasc","#cf-nasc2"].forEach(x=>$(x).onchange=calc); $("#ct-n").addEventListener("input",calc);
+    el.querySelectorAll("#cf-comp button").forEach(b=>b.onclick=()=>{ comp=b.dataset.v; el.querySelectorAll("#cf-comp button").forEach(x=>x.classList.toggle("on",x===b)); $("#cf-2p").hidden=!comp.startsWith("Sim"); if(comp==="Sim, com cônjuge") $("#cf-par").value="Cônjuge"; calc(); });
+    calc();
+    $("#ct-ok").onclick=()=>{ const r=calc(), v=id=>$(id).value, dt=x=>x?x.split("-").reverse().join("/"):"não informado";
+      const nome=$("#ct-n").value.trim(), tel=$("#ct-t").value.trim(); if(!nome||!r.r1){ (!nome?$("#ct-n"):$("#cf-r1")).focus(); $("#cf-av").hidden=false; return; }
+      ctGrava({n:nome,t:tel});
+      const linhas=[`Olá, Jackson! Quero ver o financiamento do imóvel ${ref}.`,``,`*Simulação*`,`Valor do imóvel: ${reais(i.preco)}`,`Entrada: ${reais(r.ent)}`,`Prazo: ${r.n} meses`,`Parcela estimada: ${reais(r.pc)}`,``,`*Meus dados*`,`Nome: ${nome}`,`Telefone: ${tel||"este WhatsApp"}`,`Nascimento: ${dt(v("#cf-nasc"))}`,`Estado civil: ${v("#cf-ec")}`,`Renda bruta: ${reais(r.r1)} (${v("#cf-t1")})`,`Soma renda: ${comp}`];
+      if(comp.startsWith("Sim")) linhas.push(`Renda da outra pessoa: ${reais(r.r2)} (${v("#cf-t2")}), ${v("#cf-par")}, nascimento ${dt(v("#cf-nasc2"))}`);
+      linhas.push(`Renda familiar total: ${reais(r.rt)}`,`Dependentes: ${v("#cf-dep")}`,`FGTS: ${din("#cf-fgts")?reais(din("#cf-fgts")):"não informado"}`,`3 anos de carteira: ${v("#cf-3a")}`,`Imóvel no nome: ${v("#cf-im")}`,`Outras parcelas por mês: ${r.out?reais(r.out):"nenhuma"}`,`Restrição no CPF: ${v("#cf-cpf")}`,``,linkDe(i));
+      ctEnvia(linhas.join("\n")); }; }
   if(tela==="msg"){ el.querySelectorAll("#ct-pg [data-p]").forEach(b=>b.onclick=()=>{ const m=$("#ct-m"); m.value=(m.value.trim()+" "+b.dataset.p).trim(); b.disabled=true; });
     $("#ct-ok").onclick=()=>ctEnvia(`Olá, Jackson! ${$("#ct-m").value.trim()}\nImóvel ${ref}${nt()}\n\n${linkDe(i)}`); }
 }
