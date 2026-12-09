@@ -95,7 +95,7 @@ img{display:block;max-width:100%}
 .tiles a:hover{border-color:#bbb}
 .tiles b{font-size:16px}.tiles span{color:var(--mut)}
 .lay{display:grid;grid-template-columns:300px 1fr;gap:24px;padding:20px 0 60px;align-items:start}
-@media(max-width:1000px){.lay{grid-template-columns:1fr}}
+@media(max-width:1000px){.lay{grid-template-columns:minmax(0,1fr)}}.lay>div{min-width:0}
 .fl{border:1px solid var(--linha);border-radius:16px;position:sticky;top:80px;max-height:calc(100vh - 96px);overflow:auto;background:#fff;scrollbar-width:thin}
 @media(max-width:1000px){.fl{display:none;position:fixed;inset:0;max-height:none;border-radius:0;z-index:950;padding-bottom:84px}.fl.aberto{display:block}}
 .fl-top{display:flex;align-items:center;gap:8px;padding:16px 18px;border-bottom:1px solid var(--linha);position:sticky;top:0;background:#fff;z-index:2}
@@ -609,7 +609,6 @@ function home(){
   </div></section>
   <div class="wrap">
     <section class="home-sec"><h2>Comprar por tipo</h2><div class="tiles">${TIPOS.slice(0,6).map(t=>`<a href="#/busca?fin=venda&tipo=${encodeURIComponent(t)}"><b>${TIPOS_PL[t]}</b><span>${venda.filter(i=>i.tipo===t).length.toLocaleString("pt-BR")} anúncios</span></a>`).join("")}</div></section>
-    <section class="home-sec"><h2>Mais buscados em Sorocaba</h2><div class="links-g">${top.map(([b,n])=>`<a href="#/busca?fin=venda&local=${encodeURIComponent(b)}">Imóveis à venda no ${esc(b)} <small>${n}</small></a>`).join("")}</div></section>
     <section class="home-sec"><h2>Por região</h2><div class="links-g">${Object.keys(ZONA_TXT).map(z=>`<a href="#/busca?fin=venda&zona=${z}">Imóveis à venda na ${ZONA_TXT[z]}</a>`).join("")}${Object.entries(cids).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>`<a href="#/busca?fin=venda&cidade=${encodeURIComponent(c)}">Imóveis à venda em ${esc(c)} <small>${n}</small></a>`).join("")}</div></section>
   </div>`;
   let f="venda"; $$("#hb [data-f]").forEach(b=>b.onclick=()=>{ f=b.dataset.f; $$("#hb [data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b)); });
@@ -782,8 +781,7 @@ function desenhaRes(){
   const pags=Math.ceil(L.length/POR); F.pag=Math.min(F.pag,pags);
   box.innerHTML = `<div class="cards">${L.slice((F.pag-1)*POR,F.pag*POR).map(card).join("")}</div>${pags>1?`<nav class="pag">${paginas(pags).map(p=>p==="…"?`<span style="padding:8px">…</span>`:`<button data-pg="${p}" aria-current="${p===F.pag}">${p}</button>`).join("")}</nav>`:""}`;
   $$("#res [data-pg]").forEach(b=>b.onclick=()=>{ F.pag=+b.dataset.pg; history.replaceState(null,"","#/busca?"+qsDe()); desenhaRes(); scrollTo({top:0,behavior:"smooth"}); });
-  const bz={}; L.forEach(i=>{ if(i.bairro) bz[i.bairro]=(bz[i.bairro]||0)+1; });
-  $("#relac").innerHTML = `<div class="relac"><h2>Mais buscados com esses filtros</h2><div class="links-g">${Object.entries(bz).sort((a,b)=>b[1]-a[1]).slice(0,15).map(([b,q])=>`<a href="#/busca?fin=${F.fin}${F.tipos.map(t=>"&tipo="+encodeURIComponent(t)).join("")}&local=${encodeURIComponent(b)}">${F.tipos.length===1?TIPOS_PL[F.tipos[0]]:"Imóveis"} ${F.fin==="aluguel"?"para alugar":"à venda"} no ${esc(b)} <small>${q}</small></a>`).join("")}</div></div>`;
+  $("#relac").innerHTML = "";
 }
 function paginas(n){ const p=F.pag, s=new Set([1,n,p-1,p,p+1].filter(x=>x>=1&&x<=n)); const a=[...s].sort((x,y)=>x-y), r=[]; a.forEach((x,k)=>{ if(k&&x-a[k-1]>1) r.push("…"); r.push(x); }); return r; }
 function mapa(L){ const ir=()=>{ if(!window.L) return setTimeout(ir,150);
