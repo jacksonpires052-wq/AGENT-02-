@@ -1416,7 +1416,7 @@ function anFim(){ const n=AN_FOTOS.length+(AN_VIDEO?1:0);
 const app=$("#app");
 async function rota(){
   const h=location.hash.slice(1)||"/", [cam,qs]=h.split("?"), p=cam.split("/").filter(Boolean);
-  document.body.classList.remove("det-on","wz-on","prime","diam"); document.body.style.overflow=""; $("#gaveta").hidden=true;
+  document.body.classList.remove("det-on","wz-on","prime","diam"); if(/[?&]diamante=1/.test(h)) document.body.classList.add("diam"); else if(/[?&]prime=1/.test(h)) document.body.classList.add("prime"); document.body.style.overflow=""; $("#gaveta").hidden=true;
   if(p[0]==="anuncie"){ anuncie(); scrollTo(0,0); return; }
   if(p[0]==="anunciar"){ anunciar(p[1]==="aluguel"?"aluguel":"venda"); scrollTo(0,0); return; }
   if(["vitrines","c","cacau","escolas","v","alugar"].includes(p[0])){ location.replace("/v/#"+h); return; }
