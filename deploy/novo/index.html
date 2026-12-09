@@ -627,6 +627,49 @@ body.prime,body.diam{overflow-x:clip}
 .dg>*{min-width:0}
 #app{overflow-x:clip}
 .clu{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(43,47,53,.92);color:#fff;font:700 13px Inter;transform:translate(-50%,-50%);box-shadow:0 0 0 6px rgba(43,47,53,.18)}
+
+.ctf{position:fixed;inset:0;z-index:1200}
+.ct-fundo{position:absolute;inset:0;background:rgba(0,0,0,.45);animation:ctF .2s}
+.ct-sh{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom));animation:ctS .25s ease-out}
+@media(min-width:701px){.ct-sh{left:50%;right:auto;bottom:50%;transform:translate(-50%,50%);width:min(520px,94vw);border-radius:20px;animation:none}}
+@keyframes ctS{from{transform:translateY(100%)}}@keyframes ctF{from{opacity:0}}
+.ct-cab{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--linha);position:sticky;top:0;background:#fff;z-index:2}
+.ct-cab h3{flex:1;text-align:center;font-size:18px;margin-right:48px}
+.ct-x{width:46px;height:46px;border:1px solid var(--linha);border-radius:50%;font-size:20px;flex:none}
+.ct-c{padding:16px 18px}
+.ct-q{display:block;font-size:17px;margin-bottom:12px}
+.ct-im{display:flex;gap:14px;align-items:center;border:1px solid var(--linha);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.ct-im img{width:120px;height:84px;object-fit:cover;flex:none;background:var(--fundo)}
+.ct-im div{padding:8px 12px 8px 0;min-width:0}.ct-im span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}.ct-im b{display:block;font-size:18px;margin-top:4px}
+.ct-op{border:1px solid var(--linha);border-radius:16px;overflow:hidden}
+.ct-op button{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:16px 18px;border-bottom:1px solid var(--linha)}
+.ct-op button:last-child{border-bottom:0}.ct-op button:hover{background:var(--fundo)}
+.ct-op .svg{width:26px;height:26px}.ct-op span{flex:1}.ct-op b{display:block;font-size:16.5px}.ct-op small{color:var(--mut);font-size:14px}.ct-op i{font-style:normal;font-size:22px;color:#888}
+.ct-dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.ct-dias button{flex:0 0 68px;border:1px solid var(--linha);border-radius:14px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ct-dias b{font-size:22px}.ct-dias small{font-size:13px;color:var(--mut)}
+.ct-dias button.on{border:2px solid #222;background:var(--fundo)}
+.ct-per{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.ct-per button{height:44px;border:1px solid var(--linha);border-radius:12px;font-weight:600}.ct-per button.on{background:#222;color:#fff;border-color:#222}
+.ct-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ct-2 label{display:block;font-size:14px;color:#555;margin-bottom:6px}
+.ct-2 input,.ct-2 select,.ct-ta{width:100%;height:50px;border:1px solid #d9d9d9;border-radius:12px;padding:0 14px;font-size:16px;background:#fff;outline:0}
+.ct-ta{height:110px;padding:12px 14px;resize:vertical;font-family:inherit;margin-top:6px}
+.ct-2 input:focus,.ct-ta:focus{border-color:#222}
+.ct-go{width:100%;height:54px;border-radius:999px;font-size:17px;margin-top:16px}
+.ct-res{display:grid;grid-template-columns:1fr auto;gap:8px 12px;background:var(--fundo);border-radius:14px;padding:14px;margin-top:14px;font-size:14.5px}.ct-res span{color:#555}.ct-res b{text-align:right}
+.ct-obs{color:var(--mut);font-size:12.5px;margin-top:8px}
+#ct-pg button:disabled{opacity:.45}
+.etqs{position:absolute;left:10px;top:10px;display:flex;gap:6px;z-index:2}.etqs .etq{position:static}
+.visto{display:inline-flex;align-items:center;gap:5px;background:rgba(30,32,36,.72);color:#fff;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px 4px 8px;backdrop-filter:blur(4px)}.visto .svg{width:15px;height:15px}
+.rdb{display:flex;gap:8px;align-items:center}.zr{width:40px;height:40px;border-radius:50%;border:1px solid var(--linha);display:grid;place-items:center;flex:none}.zr svg{width:20px;height:20px;fill:#25d366}
+.vparc{height:42px;margin:6px 0 10px}
+.fca{margin:14px 0 6px}.fca>b{display:block;font-size:17px;margin-bottom:10px}.fca>div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fca a,.fca button{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--fundo);border-radius:14px;padding:14px 4px;font-size:13.5px;font-weight:600}.fca .svg{width:24px;height:24px}
+@media(min-width:1001px){.fca{display:none}}
+.fixo .fx-tel{width:48px;height:48px;border:1px solid #222;border-radius:50%;display:grid;place-items:center;flex:none}.fixo .fx-tel .svg{width:22px;height:22px}
+.fixo .fx-msg{border:1px solid #222;background:#fff;color:#222;height:48px;border-radius:999px;flex:1}.fixo .bt-z{height:48px;border-radius:999px;flex:1.2}
+@media(max-width:1000px){.fixo>div:first-child{display:none}}
 </style>
 </head>
 <body>
@@ -820,12 +863,12 @@ const corBt = i => `<button class="cor" data-fav="${esc(i.id)}" aria-pressed="${
 function card(i){ const fs=(i.fotos.length?i.fotos:[i.capa]).slice(0,6);
   return `<article class="card"><a class="ft" href="#/imovel/${esc(i.id)}"><div class="car">${fs.map((f,k)=>`<img ${k?'loading="lazy"':""} src="${esc(k?f:i.capa)}" alt="">`).join("")}</div>
     ${fs.length>1?`<button class="car-n a" data-car="-1" aria-label="Anterior">‹</button><button class="car-n p" data-car="1" aria-label="Próxima">›</button><div class="pts">${fs.map((_,k)=>`<i${k?"":' class="on"'}></i>`).join("")}</div>`:""}
-    ${i.lanc?`<span class="etq">Lançamento</span>`:""}</a>
+    ${i.lanc||VISTOS.has(i.id)?`<span class="etqs">${VISTOS.has(i.id)?`<span class="visto">${icx('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}Visto</span>`:""}${i.lanc?`<span class="etq">Lançamento</span>`:""}</span>`:""}</a>
     <div class="cp">${corBt(i)}<a class="tt" href="#/imovel/${esc(i.id)}">${esc(i.titulo)}</a>
       <div class="lc">${esc(onde(i))}</div><div class="ap2">${ic("i-info","width:14px;height:14px")}Localização aproximada</div>
       <div class="ics">${icones(i)}</div>
       <div class="preco">${precoH(i)}</div>${i.condV?`<div class="cond">Condomínio ${reais(i.condV)}</div>`:i.lanc?`<div class="cond">Entrega ${entregaTxt(i.entrega)}</div>`:""}
-      <div class="rd"><span class="ref">Ref: ${esc(i.ref)}</span><a class="bt bt-l" target="_blank" rel="noopener" href="${zap(msgImovel(i))}">Contatar</a></div></div></article>`; }
+      <div class="rd"><span class="ref">Ref: ${esc(i.ref)}</span><span class="rdb"><a class="bt bt-l" data-ct="${esc(i.id)}" target="_blank" rel="noopener" href="${zap(msgImovel(i))}">Contatar</a><a class="zr" target="_blank" rel="noopener" href="${zap(msgImovel(i))}" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-zap"/></svg></a></span></div></div></article>`; }
 document.addEventListener("click", e => { const b=e.target.closest("[data-car]"); if(!b) return; e.preventDefault(); e.stopPropagation(); const r=b.parentNode.querySelector(".car"); r.scrollBy({left:+b.dataset.car*r.clientWidth,behavior:"smooth"}); });
 document.addEventListener("scroll", e => { const r=e.target; if(!r.classList||!r.classList.contains("car")) return; const k=Math.round(r.scrollLeft/r.clientWidth); r.parentNode.querySelectorAll(".pts i").forEach((x,n)=>x.classList.toggle("on",n===k)); }, true);
 function mini(i){ return `<a class="mc" href="#/imovel/${esc(i.id)}"><img loading="lazy" src="${esc(i.capa)}" alt=""><div><b>${precoH(i)}</b>${[i.area?i.area+" m²":"",i.dorm?i.dorm+" quartos":"",i.vagas?i.vagas+" vagas":""].filter(Boolean).join(" · ")}<br>${esc(onde(i))}</div></a>`; }
@@ -1038,11 +1081,12 @@ function mapa(L){ const ir=()=>{ if(!window.L||!window.L.markerClusterGroup&&(ir
   if(g.length) m.fitBounds(g,{padding:[30,30],maxZoom:15}); }; ir(); }
 
 const SH={}; const shard=(p,c)=>{ const n=String(c).replace(/\D/g,"").slice(-2).padStart(2,"0"), k=p+n; if(!SH[k]) SH[k]=pegaJson(`/${p}/${n}.json`).then(j=>j||{}); return SH[k].then(j=>j[String(c)]); };
-let GAL=[];
+let GAL=[]; let VISTOS=new Set(); try{ VISTOS=new Set(JSON.parse(localStorage.getItem("jp_vistos")||"[]")); }catch(e){}
+const marcaVisto=id=>{ VISTOS.delete(id); VISTOS.add(id); try{ localStorage.setItem("jp_vistos",JSON.stringify([...VISTOS].slice(-300))); }catch(e){} };
 async function detalhe(id){
   const i=achar(id) || achar(id.replace(/^mh-/,""));
   if(!i){ app.innerHTML=`<div class="wrap det"><div class="vazio"><h3>Esse imóvel não está mais disponível</h3><p>Ele pode ter sido vendido ou alugado. Veja outros parecidos.</p><p style="margin-top:14px"><a class="bt bt-p" href="#/busca?fin=venda">Ver imóveis</a></p></div></div>`; return; }
-  document.body.classList.add("det-on"); document.title=`${i.titulo} | Jackson Pires`;
+  document.body.classList.add("det-on"); document.title=`${i.titulo} | Jackson Pires`; marcaVisto(i.id);
   GAL=i.fotos.length?i.fotos.slice():[i.capa];
   const pm2 = i.area && i.preco && i.fin==="venda" && !i.aPartir ? reais(i.preco/i.area) : "";
   const parec=TODOS.filter(o=>o!==i&&o.fin===i.fin&&o.tipo===i.tipo&&(o.bairro===i.bairro||o.regiao===i.regiao)&&Math.abs(o.preco-i.preco)<i.preco*.35).slice(0,10);
@@ -1055,7 +1099,8 @@ async function detalhe(id){
     <div class="dg"><div id="d-an">
       <div class="pv">${precoH(i)}</div>
       <div id="d-cond" style="color:var(--mut)">${i.condV?`Condomínio ${reais(i.condV)}`:""}</div>
-      ${i.fin==="venda"&&i.preco?`<a class="lnk" href="#d-simu" data-sc>Ver parcelas</a>`:""}
+      ${i.fin==="venda"&&i.preco?`<a class="bt bt-p vparc" href="#d-simu" data-sc>Ver parcelas</a>`:""}
+      <div class="fca"><b>Falar com o corretor</b><div><a href="tel:+${WHATS}">${icx('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}Ligar</a><a target="_blank" rel="noopener" href="${zap(msgImovel(i))}"><svg class="svg" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><use href="#i-zap"/></svg>WhatsApp</a><button data-cto="msg">${icx('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>')}Mensagem</button><button data-cto="cal">${icx('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>')}Visita</button></div></div>
       <div class="loc">${ic("i-pin")}<b>${esc([i.bairro,i.cidade].filter(Boolean).join(", "))} – SP</b><small>Localização aproximada</small>${i.lat?`<a class="lnk" href="#d-loc" data-sc>Ver no mapa</a>`:""}</div>
       <ul class="feat" id="d-feat">${[
         i.dorm?`<li>${ic("i-cama")}<b>${i.dorm}${i.dormMax&&i.dormMax!==i.dorm?"–"+i.dormMax:""}</b> quartos${i.suites?` (${i.suites} suíte${i.suites>1?"s":""})`:""}</li>`:"",
@@ -1081,7 +1126,7 @@ async function detalhe(id){
         <label>Entrada (R$)<input class="in" id="s-ent" inputmode="numeric" value="${Math.round(i.preco*.2).toLocaleString("pt-BR")}"></label>
         <label>Prazo<select class="in" id="s-pz"><option value="420">35 anos</option><option value="360" selected>30 anos</option><option value="240">20 anos</option><option value="120">10 anos</option></select></label>
         <label>Juros ao ano<select class="in" id="s-jr"><option value="0.0816">8,16%</option><option value="0.1049">10,49%</option><option value="0.1199" selected>11,99%</option><option value="0.1299">12,99%</option></select></label></div>
-        <div class="simu-r" id="s-res"></div><p class="ref" style="margin-top:8px">Simulação aproximada pela tabela Price, sem seguros e taxas. O valor final depende do banco e da sua renda.</p></section>`:""}
+        <div class="simu-r" id="s-res"></div><a class="bt bt-p" id="s-env" target="_blank" rel="noopener" style="width:100%;height:48px;margin-top:12px">Enviar esta simulação para o Jackson</a><p class="ref" style="margin-top:8px">Simulação aproximada pela tabela Price, sem seguros e taxas. O valor final depende do banco e da sua renda.</p></section>`:""}
       <section class="bloco"><h2>Sobre o corretor</h2><div class="anun"><img src="/jackson.avif" alt="" onerror="this.src='/jackson.webp'"><div><b>Jackson Pires</b><small>Corretor · CRECI-SP 323400 · ${TODOS.length.toLocaleString("pt-BR")} imóveis no site</small><br><span class="selo-p">Parceiro QuintoAndar</span></div></div>
         <div class="aviso"><b>Cuidados a serem tomados:</b> nunca faça nenhum pagamento antecipado sem visitar o imóvel e conferir a documentação.</div></section>
       ${parec.length?`<section class="bloco"><h2>${tpl} ${i.fin==="aluguel"?"para alugar":"à venda"} parecidos</h2><div class="parec">${parec.map(mini).join("")}</div></section>`:""}
@@ -1093,15 +1138,17 @@ async function detalhe(id){
       <a class="bt bt-s" href="tel:+${WHATS}">Ligar · (15) 98843-2387</a>
       <button class="bt bt-s" data-fav="${esc(i.id)}" aria-pressed="${FAV.includes(i.id)}">♡ Salvar nos favoritos</button>
       <p class="term">Você fala direto comigo no WhatsApp. Respondo rápido.</p></aside></div></div>
-  <div class="fixo"><div><b>${i.preco?reais(i.preco):"Consulte"}${i.fin==="aluguel"?"<small>/mês</small>":""}</b><small>Ref: ${esc(i.ref)}</small></div><a class="bt bt-z" target="_blank" rel="noopener" href="${zap(msgImovel(i))}">Contatar</a></div>`;
+  <div class="fixo"><div><b>${i.preco?reais(i.preco):"Consulte"}${i.fin==="aluguel"?"<small>/mês</small>":""}</b><small>Ref: ${esc(i.ref)}</small></div><a class="fx-tel" href="tel:+${WHATS}" aria-label="Ligar">${icx('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}</a><a class="bt fx-msg" data-ct="${esc(i.id)}" href="${zap(msgImovel(i))}">Mensagem</a><a class="bt bt-z" target="_blank" rel="noopener" href="${zap(msgImovel(i))}"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#fff"><use href="#i-zap"/></svg>WhatsApp</a></div>`;
   galeria();
   $$("[data-sc]").forEach(a=>a.onclick=e=>{ e.preventDefault(); const t=document.getElementById(a.getAttribute("href").slice(1)); if(t) scrollTo({top:t.getBoundingClientRect().top+scrollY-80,behavior:"smooth"}); });
   const atualizaMsg=()=>{ $("#env").href=zap($("#msg").value+"\n"+linkDe(i)); };
   $$("#perg [data-p]").forEach(b=>b.onclick=()=>{ $$("#perg [data-p]").forEach(x=>x.setAttribute("aria-pressed",x===b)); $("#msg").value=`Olá, Jackson! ${b.dataset.p} Ref. ${i.ref}`; atualizaMsg(); });
   $("#msg").oninput=atualizaMsg; atualizaMsg();
+  $$("[data-cto]").forEach(b=>b.onclick=()=>contatar(i,b.dataset.cto));
   const pl=$("#d-pl"); if(pl) pl.onclick=()=>visor(i.plantasImg,0);
   if($("#s-res")){ const calc=()=>{ const ent=+String($("#s-ent").value).replace(/\D/g,"")||0, n=+$("#s-pz").value, ja=+$("#s-jr").value, j=Math.pow(1+ja,1/12)-1, pv=Math.max(0,i.preco-ent);
-      const parc = pv*j/(1-Math.pow(1+j,-n)); $("#s-res").innerHTML=`<span>Valor financiado</span><b>${reais(pv)}</b><span>Parcela estimada</span><b>${reais(parc)}</b><span>Renda sugerida</span><b>${reais(parc/0.3)}</b>`; };
+      const parc = pv*j/(1-Math.pow(1+j,-n)); $("#s-res").innerHTML=`<span>Valor financiado</span><b>${reais(pv)}</b><span>Parcela estimada</span><b>${reais(parc)}</b><span>Renda sugerida</span><b>${reais(parc/0.3)}</b>`;
+      $("#s-env").href=zap(`Olá, Jackson! Simulei no seu site o financiamento do imóvel Ref. ${i.ref} (${i.titulo}): entrada de ${reais(ent)}, ${n} meses, juros de ${(ja*100).toFixed(2).replace(".",",")}% ao ano, parcela estimada de ${reais(parc)}. Pode me ajudar?\n\n${linkDe(i)}`); };
     ["#s-ent","#s-pz","#s-jr"].forEach(s=>{ $(s).oninput=calc; $(s).onchange=calc; }); calc(); }
   if(i.lat){ const ir=()=>{ if(!window.L||!$("#mini")) return setTimeout(ir,150); const m=window.L.map("mini",{scrollWheelZoom:false}).setView([i.lat,i.lng],15);
     window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);
@@ -1463,6 +1510,48 @@ async function carregaExtras(){ if(FBC.apiKey.startsWith("__")) return; try{ con
   TODOS=[...meus.filter(i=>i.capa), ...TODOS];
 }catch(e){} }
 document.addEventListener("click",e=>{ const a=e.target.closest('a[href*="wa.me"]'); if(a) conta("ct"); },true);
+
+/* ===== Contatar (folha com opcoes) ===== */
+const CT_ICO={zap:'<svg class="svg" viewBox="0 0 24 24" style="fill:#25d366;stroke:none;width:26px;height:26px"><use href="#i-zap"/></svg>',cal:icx('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),fin:icx('<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M9 12h.01M12 12h.01M15 12h.01"/>'),msg:icx('<path d="M4 5h16v11H9l-5 4z"/>')};
+const ctLe=()=>{ try{ return JSON.parse(localStorage.getItem("jp_ct")||"{}"); }catch(e){ return {}; } };
+const ctGrava=o=>{ try{ localStorage.setItem("jp_ct",JSON.stringify({...ctLe(),...o})); }catch(e){} };
+function ctEnvia(t){ conta("ct"); window.open(zap(t),"_blank","noopener"); ctFecha(); }
+function ctFecha(){ const f=$("#ctf"); if(f) f.remove(); document.body.style.overflow=""; }
+function contatar(i,tela="ini"){ ctFecha(); const d=ctLe(), el=document.createElement("div"); el.id="ctf"; el.className="ctf";
+  const cab=(t,volta)=>`<div class="ct-cab"><button class="ct-x" data-v="${volta?"ini":"x"}" aria-label="${volta?"Voltar":"Fechar"}">${volta?"‹":"✕"}</button><h3>${t}</h3></div>`;
+  const dados=`<div class="ct-2"><div><label>Nome</label><input id="ct-n" value="${esc(d.n||"")}" autocomplete="name" placeholder="Seu nome"></div><div><label>Telefone</label><input id="ct-t" value="${esc(d.t||"")}" inputmode="tel" autocomplete="tel" placeholder="(15) 99999-9999"></div></div>`;
+  const ref=`Ref. ${i.lanc?i.nome:i.ref} (${i.titulo})`;
+  let h="";
+  if(tela==="ini") h=cab("Contatar")+`<div class="ct-c"><b class="ct-q">Falar com Jackson Pires</b>
+    <div class="ct-im"><img src="${esc(i.capa)}" alt=""><div><span>${esc(i.titulo)}</span><b>${precoH(i)}</b></div></div>
+    <div class="ct-op">${[["zap","Falar pelo WhatsApp","Resposta costuma sair em minutos"],["cal","Solicitar visita","Escolha o dia e o período"],["fin","Simular financiamento","Veja as parcelas estimadas agora"],["msg","Enviar mensagem","Tire dúvidas com perguntas prontas"]].filter(o=>o[0]!=="fin"||i.fin==="venda").map(([k,t,sub])=>`<button data-o="${k}">${CT_ICO[k]}<span><b>${t}</b><small>${sub}</small></span><i>›</i></button>`).join("")}</div></div>`;
+  else if(tela==="cal"){ const D=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"], M=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"], hj=new Date();
+    h=cab("Solicitar visita",1)+`<div class="ct-c"><div class="ct-dias">${[...Array(14).keys()].map(k=>{ const x=new Date(hj.getTime()+k*864e5); return `<button data-dia="${x.getDate()}/${M[x.getMonth()]}"${k?"":' class="on"'}><small>${k?D[x.getDay()]:"hoje"}</small><b>${x.getDate()}</b><small>${M[x.getMonth()]}</small></button>`; }).join("")}</div>
+      <div class="ct-per">${["Manhã","Tarde","Noite"].map((p,k)=>`<button data-per="${p}"${k?"":' class="on"'}>${p}</button>`).join("")}</div>${dados}
+      <button class="bt bt-p ct-go" id="ct-ok">Pedir visita em ${hj.getDate()}/${M[hj.getMonth()]}</button></div>`; }
+  else if(tela==="fin") h=cab("Simular financiamento",1)+`<div class="ct-c"><div class="ct-2"><div><label>Entrada</label><input id="cf-e" inputmode="numeric" value="${reais(Math.round(i.preco*.2))}"></div><div><label>Prazo</label><select id="cf-p">${[420,360,300,240,180,120].map(n=>`<option value="${n}">${n} meses</option>`).join("")}</select></div></div>
+      <div class="ct-res" id="cf-r"></div><p class="ct-obs">Estimativa com juros de 11,5% ao ano (tabela Price). O valor real depende do banco e da sua renda.</p>
+      <button class="bt bt-p ct-go" id="ct-ok">Enviar simulação para o Jackson</button></div>`;
+  else h=cab("Enviar mensagem",1)+`<div class="ct-c"><div class="perg" id="ct-pg">${["Quando posso visitar?","Tenho interesse, está disponível?",i.fin==="venda"?"Aceita financiamento?":"Quais garantias aceita?",i.fin==="venda"?"Aceita troca?":"Aceita pet?",i.tipo==="Apartamento"?"Qual o andar?":"Qual o tamanho do terreno?"].map(p=>`<button data-p="${esc(p)}">${esc(p)} +</button>`).join("")}</div>
+      <textarea id="ct-m" class="ct-ta">Olá, gostaria de mais informações sobre este imóvel.</textarea>${dados}<button class="bt bt-p ct-go" id="ct-ok">Enviar ›</button></div>`;
+  el.innerHTML=`<div class="ct-fundo"></div><div class="ct-sh">${h}</div>`; document.body.appendChild(el); document.body.style.overflow="hidden";
+  el.querySelector(".ct-fundo").onclick=ctFecha;
+  el.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>b.dataset.v==="x"?ctFecha():contatar(i,"ini"));
+  el.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>b.dataset.o==="zap"?ctEnvia(msgImovel(i)):contatar(i,b.dataset.o));
+  const nt=()=>{ const n=($("#ct-n")||{}).value||"", t=($("#ct-t")||{}).value||""; ctGrava({n,t}); return (n||t)?`\n\nNome: ${n}\nTelefone: ${t}`:""; };
+  const tl=$("#ct-t"); if(tl) tl.oninput=()=>{ const v=tl.value.replace(/\D/g,"").slice(0,11); tl.value=v.length>10?`(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`:v.length>6?`(${v.slice(0,2)}) ${v.slice(2,6)}-${v.slice(6)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v; };
+  if(tela==="cal"){ let dia=el.querySelector("[data-dia]").dataset.dia, per="Manhã";
+    el.querySelectorAll("[data-dia]").forEach(b=>b.onclick=()=>{ el.querySelectorAll("[data-dia]").forEach(x=>x.classList.toggle("on",x===b)); dia=b.dataset.dia; $("#ct-ok").textContent="Pedir visita em "+dia; });
+    el.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{ el.querySelectorAll("[data-per]").forEach(x=>x.classList.toggle("on",x===b)); per=b.dataset.per; });
+    $("#ct-ok").onclick=()=>ctEnvia(`Olá, Jackson! Quero visitar o imóvel ${ref} no dia ${dia}, período da ${per.toLowerCase()}. Pode confirmar?${nt()}\n\n${linkDe(i)}`); }
+  if(tela==="fin"){ const calc=()=>{ const ent=+$("#cf-e").value.replace(/\D/g,"")||0, n=+$("#cf-p").value, j=Math.pow(1.115,1/12)-1, pv=Math.max(0,i.preco-ent), pc=pv*j/(1-Math.pow(1+j,-n));
+      $("#cf-r").innerHTML=`<span>Valor do imóvel</span><b>${reais(i.preco)}</b><span>Valor financiado</span><b>${reais(pv)}</b><span>Primeira parcela estimada</span><b>${reais(pc)}</b><span>Renda familiar sugerida</span><b>${reais(pc/0.3)}</b>`; return {ent,n,pv,pc}; };
+    $("#cf-e").oninput=()=>{ const v=$("#cf-e").value.replace(/\D/g,""); $("#cf-e").value=v?reais(+v):""; calc(); }; $("#cf-p").onchange=calc; calc();
+    $("#ct-ok").onclick=()=>{ const r=calc(); ctEnvia(`Olá, Jackson! Fiz uma simulação no seu site para o imóvel ${ref}: entrada de ${reais(r.ent)}, ${r.n} meses, parcela estimada de ${reais(r.pc)}. Pode me ajudar com o financiamento?\n\n${linkDe(i)}`); }; }
+  if(tela==="msg"){ el.querySelectorAll("#ct-pg [data-p]").forEach(b=>b.onclick=()=>{ const m=$("#ct-m"); m.value=(m.value.trim()+" "+b.dataset.p).trim(); b.disabled=true; });
+    $("#ct-ok").onclick=()=>ctEnvia(`Olá, Jackson! ${$("#ct-m").value.trim()}\nImóvel ${ref}${nt()}\n\n${linkDe(i)}`); }
+}
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-ct]"); if(!a) return; const i=achar(a.dataset.ct); if(!i) return; e.preventDefault(); e.stopPropagation(); contatar(i); },true);
 
 const app=$("#app");
 async function rota(){
