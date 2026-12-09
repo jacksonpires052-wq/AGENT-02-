@@ -624,6 +624,8 @@ body.prime,body.diam{overflow-x:clip}
 .lux .lx-dm{background:linear-gradient(135deg,#0f1720,#24323f 55%,#0f1720);color:#e6eef4;border:1px solid #3a4a58}
 .lux a:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
 @media(max-width:420px){.cx-busca .abas{gap:0}.cx-busca .abas button{padding:7px 10px;font-size:14px}.cx-busca .abas .ab-pr{font-size:18px;letter-spacing:.05em;padding:7px 8px}}
+.dg>*{min-width:0}
+#app{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -1427,7 +1429,7 @@ const app=$("#app");
 async function rota(){
   const h=location.hash.slice(1)||"/", [cam,qs]=h.split("?"), p=cam.split("/").filter(Boolean);
   marcaOrig(h);
-  document.body.classList.remove("det-on","wz-on","prime","diam"); if(/[?&]diamante=1/.test(h)) document.body.classList.add("diam"); else if(/[?&]prime=1/.test(h)) document.body.classList.add("prime"); document.body.style.overflow=""; $("#gaveta").hidden=true;
+  document.body.classList.remove("det-on","wz-on","prime","diam","fl-on"); if(/[?&]diamante=1/.test(h)) document.body.classList.add("diam"); else if(/[?&]prime=1/.test(h)) document.body.classList.add("prime"); document.body.style.overflow=""; $("#gaveta").hidden=true;
   if(p[0]==="anuncie"){ anuncie(); scrollTo(0,0); return; }
   if(p[0]==="anunciar"){ anunciar(p[1]==="aluguel"?"aluguel":"venda"); scrollTo(0,0); return; }
   if(["vitrines","c","cacau","escolas","v","alugar"].includes(p[0])){ location.replace("/v/#"+h); return; }
