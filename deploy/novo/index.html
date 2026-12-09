@@ -888,7 +888,8 @@ const icones = i => [
   i.dorm ? `<span title="Quartos">${ic("i-cama")}${i.dorm}${i.dormMax&&i.dormMax!==i.dorm?"–"+i.dormMax:""}</span>` : "",
   i.banh ? `<span title="Banheiros">${ic("i-banho")}${i.banh}</span>` : "",
   i.vagas ? `<span title="Vagas">${ic("i-carro")}${i.vagas}</span>` : ""].join("");
-const linkDe = i => `${location.origin}${location.pathname}#/imovel/${i.id}`;
+const RAIZ = location.pathname.startsWith("/novo")?"/novo/":"/";
+const linkDe = i => `${location.origin}${RAIZ}#/imovel/${i.id}`;
 const msgImovel = i => `Olá, Jackson! Tenho interesse no imóvel ${i.lanc?i.nome:"Ref. "+i.ref} (${i.titulo}) que vi no seu site: ${linkDe(i)}`;
 const corBt = i => `<button class="cor" data-fav="${esc(i.id)}" aria-pressed="${FAV.includes(i.id)}" aria-label="Favoritar"><svg viewBox="0 0 24 24"><use href="#i-cora"/></svg></button>`;
 function card(i){ const fs=(i.fotos.length?i.fotos:[i.capa]).slice(0,6);
@@ -906,13 +907,13 @@ function mini(i){ return `<a class="mc" href="#/imovel/${esc(i.id)}"><img loadin
 
 const BONITAS=new Set(["AE761104", "AE761020", "AE797717", "AE737292", "AE798761", "AE795808", "AE541320", "AE796824", "AE796452", "AE797797", "AE796759", "AE798612", "AE796696", "AE797095", "AE796578", "AE796087", "AE530620", "AE797582", "AE798121", "AE795765", "AE798443", "AE797076", "AE757324", "AE758924", "AE797334", "AE672200", "AE754240", "AE749252", "AE798727", "AE798501", "AE796948", "AE797220", "AE796080", "AE797409", "AE796373", "AE797287", "AE797387"]);
 function vitrineMix(f){ f=f||"venda";
-  const FX=f==="aluguel"?[[0,1500],[1501,3000],[3001,6000],[6001,1e9]]:[[0,350000],[350001,600000],[600001,2000000],[2000001,1e12]];
+  const FX=f==="aluguel"?[[0,1500],[1501,3000],[3001,6000],[6001,1e9]]:f==="venda"?[[0,350000],[350001,600000]]:[[0,350000],[350001,600000],[600001,2000000],[2000001,1e12]], POR_F=f==="venda"?8:4;
   const ok=i=>f==="aluguel"?(i.fin==="aluguel"&&i.preco&&i.capa):f==="lanc"?(i.fin==="venda"&&i.lanc&&i.capa):(i.fin==="venda"&&!i.lanc&&i.preco&&i.capa&&/^Casa/.test(i.tipo)&&(i.fotos||[]).length>=3);
   const mist=L=>{ L=L.slice(); for(let k=L.length-1;k>0;k--){ const r=Math.floor(Math.random()*(k+1)); [L[k],L[r]]=[L[r],L[k]]; } return L; };
   const bon=f==="venda"?TODOS.filter(i=>BONITAS.has(i.id)&&i.capa):null;
-  const G=FX.map(([a,b])=>mist((bon&&bon.length>=8?bon:TODOS.filter(ok)).filter(i=>(i.preco||0)>=a&&(i.preco||0)<=b)).slice(0,4)), out=[];
-  for(let k=0;k<4;k++) G.forEach(g=>{ if(g[k]) out.push(g[k]); });
-  if(out.length<8) mist(TODOS.filter(i=>ok(i)&&!out.includes(i))).slice(0,16-out.length).forEach(i=>out.push(i));
+  const G=FX.map(([a,b])=>mist((bon&&bon.length>=8?bon:TODOS.filter(ok)).filter(i=>(i.preco||0)>=a&&(i.preco||0)<=b)).slice(0,POR_F)), out=[];
+  for(let k=0;k<POR_F;k++) G.forEach(g=>{ if(g[k]) out.push(g[k]); });
+  if(out.length<8) mist(TODOS.filter(i=>ok(i)&&!out.includes(i)&&(f!=="venda"||i.preco<=600000))).slice(0,16-out.length).forEach(i=>out.push(i));
   return out; }
 function homeSecs(f){
   const base=f==="aluguel"?"fin=aluguel":f==="lanc"?"fin=venda&lanc=1":"fin=venda", L=TODOS.filter(i=>f==="aluguel"?i.fin==="aluguel":f==="lanc"?i.fin==="venda"&&i.lanc:i.fin==="venda");
@@ -1628,6 +1629,7 @@ const app=$("#app");
 async function rota(){
   const h=location.hash.slice(1)||"/", [cam,qs]=h.split("?"), p=cam.split("/").filter(Boolean);
   marcaOrig(h);
+  try{ const pr=/[?&]prime=1/.test(h)&&!/[?&]diamante=1/.test(h), alvo=pr?"/prime/":RAIZ; if(location.pathname!==alvo) history.replaceState(history.state,"",alvo+location.hash); }catch(e){}
   try{ if(!sessionStorage.getItem("jp_v")){ sessionStorage.setItem("jp_v","1"); conta("v"); } }catch(e){}
   conta("pg"); if(/[?&]prime=1/.test(h)) conta("pr"); if(/[?&]diamante=1/.test(h)) conta("dm");
   document.body.classList.remove("det-on","wz-on","prime","diam","fl-on"); if(/[?&]diamante=1/.test(h)) document.body.classList.add("diam"); else if(/[?&]prime=1/.test(h)) document.body.classList.add("prime"); document.body.style.overflow=""; $("#gaveta").hidden=true;
