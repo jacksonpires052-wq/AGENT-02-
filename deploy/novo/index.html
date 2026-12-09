@@ -686,6 +686,14 @@ body.prime,body.diam{overflow-x:clip}
  .capa.cv .wrap{text-align:center;padding:0 16px 40px;margin-top:-34px}.capa.cv h1,.capa.cv p{max-width:none}.capa.cv .cx-busca{margin:0 auto}}
 .marca .lg-pr{display:none}body.prime .marca .lg-pr{display:block}body.prime .marca .lg-n{display:none}
 .pr-logo{width:clamp(96px,22vw,150px);height:auto;margin-bottom:10px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45));animation:luxUp 1.2s ease-out}
+.bnav .zo{display:none}
+body.prime .bnav .eu{display:none}
+body.prime .bnav .zo{display:grid;place-items:center;width:34px;height:34px;margin-top:-6px;background:url(/novo/zap-ouro.png) center/cover;border-radius:50%;filter:drop-shadow(0 2px 5px rgba(120,85,25,.45));animation:zoBrilho 3.2s ease-in-out infinite}
+body.prime .bnav .zo svg{width:16px;height:16px;fill:#fff;filter:drop-shadow(0 1px 1.5px rgba(90,60,15,.8))}
+body.prime #bnav-zap{color:#a8834a;font-weight:600}
+@keyframes zoBrilho{0%,100%{filter:drop-shadow(0 2px 5px rgba(120,85,25,.45)) brightness(1)}50%{filter:drop-shadow(0 2px 9px rgba(230,190,100,.8)) brightness(1.12)}}
+body.prime .zapf{background:url(/novo/zap-ouro.png) center/cover;box-shadow:0 6px 18px rgba(120,85,25,.45)}
+body.prime .zapf svg{fill:#fff;filter:drop-shadow(0 1px 2px rgba(90,60,15,.8))}
 </style>
 </head>
 <body>
@@ -739,7 +747,7 @@ body.prime,body.diam{overflow-x:clip}
   <a href="#/" data-b="home"><svg class="svg" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg>Home</a>
   <a href="#/busca?fin=venda" data-b="busca"><svg class="svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar</a>
   <a href="#/favoritos" data-b="fav"><svg class="svg" viewBox="0 0 24 24"><use href="#i-cora"/></svg>Favoritos</a>
-  <a id="bnav-zap" target="_blank" rel="noopener"><img class="eu" src="/jackson.avif" alt="" onerror="this.src='/jackson.webp'">Fale comigo</a>
+  <a id="bnav-zap" target="_blank" rel="noopener"><img class="eu" src="/jackson.avif" alt="" onerror="this.src='/jackson.webp'"><span class="zo" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-zap"/></svg></span>Fale comigo</a>
 </nav>
 <a class="zapf" id="zapf" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-zap"/></svg></a>
 <svg width="0" height="0" style="position:absolute">
