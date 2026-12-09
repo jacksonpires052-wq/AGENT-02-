@@ -91,6 +91,7 @@ img{display:block;max-width:100%}
 .links-g a:hover{text-decoration:underline}
 .links-g small{color:var(--cl)}
 .faixas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:700px){.faixas{grid-template-columns:1fr 1fr}}.faixas a{border:1px solid var(--linha);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:3px}.faixas a:hover{border-color:#bbb}.faixas b{font-size:16px;line-height:1.3}.faixas small{color:#444;font-size:13px}.faixas span{color:var(--mut);margin-top:6px}
+.vt{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}.vt::-webkit-scrollbar{height:6px}.vt::-webkit-scrollbar-thumb{background:#ddd;border-radius:9px}.vc{flex:0 0 min(270px,78vw);scroll-snap-align:start;border:1px solid var(--linha);border-radius:var(--r);overflow:hidden;background:#fff}.vc:hover{box-shadow:0 6px 20px rgba(0,0,0,.08)}.vc img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--fundo)}.vc div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px}.vc b{font-size:18px}.vc span{color:#444;font-size:13.5px}.vc small{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .tiles a{border:1px solid var(--linha);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:2px}
 .tiles a:hover{border-color:#bbb}
@@ -749,6 +750,10 @@ document.addEventListener("click", e => { const b=e.target.closest("[data-car]")
 document.addEventListener("scroll", e => { const r=e.target; if(!r.classList||!r.classList.contains("car")) return; const k=Math.round(r.scrollLeft/r.clientWidth); r.parentNode.querySelectorAll(".pts i").forEach((x,n)=>x.classList.toggle("on",n===k)); }, true);
 function mini(i){ return `<a class="mc" href="#/imovel/${esc(i.id)}"><img loading="lazy" src="${esc(i.capa)}" alt=""><div><b>${precoH(i)}</b>${[i.area?i.area+" m²":"",i.dorm?i.dorm+" quartos":"",i.vagas?i.vagas+" vagas":""].filter(Boolean).join(" · ")}<br>${esc(onde(i))}</div></a>`; }
 
+function vitrineMix(){ const FX=[[0,350000],[350001,600000],[600001,2000000],[2000001,1e12]], ok=i=>i.fin==="venda"&&!i.lanc&&i.preco&&i.capa&&/^Casa/.test(i.tipo)&&(i.fotos||[]).length>=3;
+  const mist=L=>{ L=L.slice(); for(let k=L.length-1;k>0;k--){ const r=Math.floor(Math.random()*(k+1)); [L[k],L[r]]=[L[r],L[k]]; } return L; };
+  const G=FX.map(([a,b])=>mist(TODOS.filter(i=>ok(i)&&i.preco>=a&&i.preco<=b)).slice(0,4)), out=[];
+  for(let k=0;k<4;k++) G.forEach(g=>{ if(g[k]) out.push(g[k]); }); return out; }
 function home(){
   document.title = "Imóveis em Sorocaba e região | Jackson Pires";
   const venda = TODOS.filter(i=>i.fin==="venda");
@@ -764,6 +769,7 @@ function home(){
   </div></section>
   <div class="wrap">
     
+    <section class="home-sec"><h2>Casas para você</h2><div class="vt">${vitrineMix().map(i=>`<a class="vc" href="#/imovel/${esc(i.id)}"><img loading="lazy" src="${esc(i.capa)}" alt=""><div><b>${precoH(i)}</b><span>${[i.area?i.area+" m²":"",i.dorm?i.dorm+(i.dorm>1?" quartos":" quarto"):"",i.vagas?i.vagas+(i.vagas>1?" vagas":" vaga"):""].filter(Boolean).join(" · ")}</span><small>${esc(onde(i))}</small></div></a>`).join("")}</div></section>
     <section class="home-sec"><h2>Comprar por tipo</h2><div class="tiles">${TIPOS.slice(0,6).map(t=>`<a href="#/busca?fin=venda&tipo=${encodeURIComponent(t)}"><b>${TIPOS_PL[t]}</b><span>${venda.filter(i=>i.tipo===t).length.toLocaleString("pt-BR")} anúncios</span></a>`).join("")}</div></section>
     <section class="home-sec"><h2>Por região</h2><div class="links-g">${Object.keys(ZONA_TXT).map(z=>`<a href="#/busca?fin=venda&zona=${z}">Imóveis à venda na ${ZONA_TXT[z]}</a>`).join("")}${Object.entries(cids).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>`<a href="#/busca?fin=venda&cidade=${encodeURIComponent(c)}">Imóveis à venda em ${esc(c)} <small>${n}</small></a>`).join("")}</div></section>
   </div>`;
