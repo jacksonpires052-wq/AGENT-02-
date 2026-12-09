@@ -626,6 +626,7 @@ body.prime,body.diam{overflow-x:clip}
 @media(max-width:420px){.cx-busca .abas{gap:0}.cx-busca .abas button{padding:7px 10px;font-size:14px}.cx-busca .abas .ab-pr{font-size:18px;letter-spacing:.05em;padding:7px 8px}}
 .dg>*{min-width:0}
 #app{overflow-x:clip}
+.clu{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(43,47,53,.92);color:#fff;font:700 13px Inter;transform:translate(-50%,-50%);box-shadow:0 0 0 6px rgba(43,47,53,.18)}
 </style>
 </head>
 <body>
@@ -707,6 +708,7 @@ body.prime,body.diam{overflow-x:clip}
   <symbol id="i-foto" viewBox="0 0 24 24"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
 </svg>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
 <script>
 const WHATS = "5515988432387";
 const MSG = "Olá, Jackson! Vi o seu site e quero conversar sobre imóveis.";
@@ -794,6 +796,7 @@ async function carregarBase(){
   const km=(a,b,c,d)=>{ const R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
   TODOS.forEach(i=>{ i.pt = i.lat ? PERTO.filter(p=>p.pts.some(q=>km(i.lat,i.lng,q[0],q[1])<=1)).map(p=>p.k) : []; });
   window.KM = km;
+  await Promise.race([carregaExtras(), new Promise(r=>setTimeout(r,3000))]);
   PRONTO = true;
 }
 const achar = id => TODOS.find(i=>i.id===id);
@@ -838,7 +841,7 @@ function home(){
   const top = Object.entries(bairros).sort((a,b)=>b[1]-a[1]).slice(0,24);
   const cids = {}; venda.forEach(i=>{ if(i.cidade) cids[i.cidade]=(cids[i.cidade]||0)+1; });
   app.innerHTML = `<section class="capa"><div class="wrap">
-    <h1>Encontre seu imóvel em Sorocaba e região</h1>
+    <h1>${esc(CFG.titulo||"Encontre seu imóvel em Sorocaba e região")}</h1>
     <p>${venda.length.toLocaleString("pt-BR")} imóveis à venda e ${TODOS.filter(i=>i.fin==="aluguel").length} para alugar. Você escolhe, eu cuido do resto.</p>
     <form class="cx-busca" id="hb"><div class="abas"><button type="button" data-f="venda" aria-pressed="true">Comprar</button><button type="button" data-f="aluguel" aria-pressed="false">Alugar</button><button type="button" data-f="lanc" aria-pressed="false">Lançamentos</button><button type="button" data-f="prime" aria-pressed="false" class="ab-pr">Prime</button></div>
       <div class="ln"><select id="hb-t"><option value="">Todos os tipos</option>${TIPOS.slice(0,6).map(t=>`<option value="${t}">${TIPOS_PL[t]}</option>`).join("")}</select>
@@ -1025,11 +1028,13 @@ function desenhaRes(){
   $("#relac").innerHTML = "";
 }
 function paginas(n){ const p=F.pag, s=new Set([1,n,p-1,p,p+1].filter(x=>x>=1&&x<=n)); const a=[...s].sort((x,y)=>x-y), r=[]; a.forEach((x,k)=>{ if(k&&x-a[k-1]>1) r.push("…"); r.push(x); }); return r; }
-function mapa(L){ const ir=()=>{ if(!window.L) return setTimeout(ir,150);
+function mapa(L){ const ir=()=>{ if(!window.L||!window.L.markerClusterGroup&&(ir.n=(ir.n||0)+1)<20) return setTimeout(ir,150);
   const m=window.L.map("mapa").setView([-23.5015,-47.4526],12);
-  window.L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,attribution:"© OpenStreetMap © CARTO"}).addTo(m);
-  const g=[]; L.filter(i=>i.lat&&i.lng).slice(0,1500).forEach(i=>{ const k=window.L.marker([i.lat,i.lng],{icon:window.L.divIcon({className:"",html:`<span class="wz-pinc">${reaisC(i.preco)}</span>`,iconSize:[0,0]})});
-    k.bindPopup(`<a class="pop" href="#/imovel/${esc(i.id)}"><img src="${esc(i.capa)}" alt=""><div><b>${precoH(i)}</b>${esc(i.titulo)}</div></a>`); k.addTo(m); g.push([i.lat,i.lng]); });
+  window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);
+  const cl=window.L.markerClusterGroup?window.L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:48,iconCreateFunction:c=>window.L.divIcon({className:"",html:`<span class="clu">${c.getChildCount()}</span>`,iconSize:[0,0]})}):null;
+  const g=[]; L.filter(i=>i.lat&&i.lng).slice(0,6000).forEach(i=>{ const k=window.L.marker([i.lat,i.lng],{icon:window.L.divIcon({className:"",html:`<span class="pin">${reaisC(i.preco)}</span>`,iconSize:[0,0]})});
+    k.bindPopup(`<a class="pop" href="#/imovel/${esc(i.id)}"><img src="${esc(i.capa)}" alt=""><div><b>${precoH(i)}</b>${esc(i.titulo)}</div></a>`); (cl||m).addLayer?(cl?cl.addLayer(k):k.addTo(m)):k.addTo(m); g.push([i.lat,i.lng]); });
+  if(cl) m.addLayer(cl);
   if(g.length) m.fitBounds(g,{padding:[30,30],maxZoom:15}); }; ir(); }
 
 const SH={}; const shard=(p,c)=>{ const n=String(c).replace(/\D/g,"").slice(-2).padStart(2,"0"), k=p+n; if(!SH[k]) SH[k]=pegaJson(`/${p}/${n}.json`).then(j=>j||{}); return SH[k].then(j=>j[String(c)]); };
@@ -1099,11 +1104,15 @@ async function detalhe(id){
       const parc = pv*j/(1-Math.pow(1+j,-n)); $("#s-res").innerHTML=`<span>Valor financiado</span><b>${reais(pv)}</b><span>Parcela estimada</span><b>${reais(parc)}</b><span>Renda sugerida</span><b>${reais(parc/0.3)}</b>`; };
     ["#s-ent","#s-pz","#s-jr"].forEach(s=>{ $(s).oninput=calc; $(s).onchange=calc; }); calc(); }
   if(i.lat){ const ir=()=>{ if(!window.L||!$("#mini")) return setTimeout(ir,150); const m=window.L.map("mini",{scrollWheelZoom:false}).setView([i.lat,i.lng],15);
-    window.L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,attribution:"© OpenStreetMap © CARTO"}).addTo(m);
+    window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);
     window.L.circle([i.lat,i.lng],{radius:400,color:"#222",weight:2,fillOpacity:.1}).addTo(m); }; ir(); }
   const L0=i.car.map(k=>CAR_NOMES[k]).filter(Boolean); if(i.suites) L0.unshift(i.suites+" suíte"+(i.suites>1?"s":""));
   if(L0.length){ $("#d-car").innerHTML=L0.map(x=>`<li>${esc(x)}</li>`).join(""); $("#d-carb").hidden=false; }
   if(i.lanc){ $("#d-desc").textContent=`${i.nome} fica no ${i.bairro}, em ${i.cidade}.${i.construtora?` Construtora ${i.construtora}.`:""} Entrega prevista para ${entregaTxt(i.entrega)}. Me chama que eu te mando o book completo, a tabela atualizada e as condições de pagamento direto com a construtora.`; $("#d-desc").classList.remove("corta"); $("#d-descb").hidden=false; return; }
+  if(i.src==="jp"){ if(i.desc){ $("#d-desc").textContent=i.desc; $("#d-descb").hidden=false; $("#d-desc").classList.remove("corta"); }
+    if(i.nf){ try{ const {d,fs}=await fdb(); const ds=await Promise.all([...Array(i.nf).keys()].map(k=>fs.getDoc(fs.doc(d,"sites",SITE,"fotosjp",i.id.slice(3)+"_"+k))));
+      const L=ds.filter(x=>x.exists()).map(x=>x.data().d); if(L.length&&location.hash.includes(i.id)){ GAL=L; galeria(); } }catch(e){} }
+    return; }
   const [fl,inf,ds]=await Promise.all([shard("fotos",i.c),shard("info",i.c),shard("desc",i.c)]);
   if(!location.hash.includes(i.id)) return;
   if(fl&&fl.length>GAL.length){ GAL=fl.map(pfoto); galeria(); }
@@ -1181,7 +1190,7 @@ function anuncie(){
     <div class="an-ilu">${ilu}</div>
     <span class="an-pill">✓ Cadastrar seu imóvel não custa nada</span>
     <h1>Venda ou alugue seu imóvel de forma <em>rápida e descomplicada</em></h1>
-    <p>Cadastre seu imóvel em minutos. Eu te chamo direto no WhatsApp.</p>
+    <p>Cadastre seu imóvel em minutos. Eu confiro e coloco no ar.</p>
     <div class="an-bts"><a class="bt bt-p" href="#/anunciar/venda">Vou vender</a><a class="bt bt-p" href="#/anunciar/aluguel">Vou alugar</a></div>
     ${r?`<a class="an-cont" href="#/anunciar/${r.fin==="aluguel"?"aluguel":"venda"}">Continuar o cadastro que você salvou →</a>`:""}
   </div></section>
@@ -1192,7 +1201,7 @@ function anuncie(){
     <div class="an-cd"><span>${IC_AN.chat}</span><b>Atendimento direto comigo, sem robô</b></div>
   </section>
   <section class="an-faq"><div class="wrap"><h2>Perguntas frequentes</h2>
-    <details><summary>Como vou receber os contatos?</summary><p>Quando você termina o cadastro, as informações chegam no meu WhatsApp. Eu te chamo para conhecer o imóvel e combinar os próximos passos.</p></details>
+    <details><summary>Como funciona depois do cadastro?</summary><p>O cadastro chega para mim. Eu confiro as informações e as fotos, aprovo e o anúncio entra no site. Eu te chamo para combinar os próximos passos.</p></details>
     <details><summary>Quanto custa cadastrar?</summary><p>Nada. O valor da intermediação a gente combina antes, conversando, sem surpresa.</p></details>
     <details><summary>Meu endereço vai aparecer no site?</summary><p>Só se você quiser. Por padrão aparece apenas a região aproximada do imóvel.</p></details>
     <details><summary>Preciso ter fotos agora?</summary><p>Não. Você pode cadastrar sem fotos e mandar depois. Se tiver, melhor: imóvel com boas fotos recebe muito mais procura.</p></details>
@@ -1311,7 +1320,7 @@ async function anMapa(){ const box=$("#an-mapa"); if(!box) return; if(!window.L)
   if(!$("#an-mapa")) return;
   if(AN_MAP){ try{ AN_MAP.remove(); }catch(e){} }
   const m=AN_MAP=L.map("an-mapa",{scrollWheelZoom:false}).setView([A.lat,A.lng],16);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,attribution:"© OpenStreetMap © CARTO"}).addTo(m);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);
   const mk=L.marker([A.lat,A.lng],{draggable:true,icon:L.divIcon({className:"an-pin",html:`<div>${icx('<path d="M5 12 12 6l7 6M7 11v7h10v-7"/>')}</div>`,iconSize:[40,48],iconAnchor:[20,46]})}).addTo(m);
   mk.on("dragend",()=>{ const p=mk.getLatLng(); A.lat=p.lat; A.lng=p.lng; anSalva(); }); }
 
@@ -1352,14 +1361,13 @@ function anGera(){ const A=AN, al=A.fin==="aluguel", sq=AN_SEMQ.has(A.tipo), tip
 function anP4(){ const n=AN_FOTOS.length, vid=AN_ABA==="video";
   const abas=`<div class="wz-abas"><button data-aba="fotos"${vid?"":' class="on"'}>Fotos <span>${n}/30</span></button><button data-aba="video"${vid?' class="on"':""}>Vídeo</button></div>`;
   if(vid) return abas+`<label class="wz-lb" style="margin-top:4px">Link do vídeo</label><input class="wz-in" data-k="video" placeholder="YouTube, Instagram ou Google Drive" value="${esc(AN.video)}">
-    <p class="wz-aj">Ou escolha um vídeo do celular. Ele vai junto com as fotos no final.</p>
-    <label class="wz-btl"><input type="file" accept="video/*" id="an-vid" hidden>${IC_AN.img}${AN_VIDEO?esc(AN_VIDEO.name):"Escolher vídeo da galeria"}</label>`;
+    <p class="wz-aj">Coloque o vídeo no YouTube ou no Google Drive e cole o link aqui.</p>`;
   return abas+`<label class="wz-btl"><input type="file" accept="image/*" capture="environment" id="an-cam" hidden>${IC_AN.cam}Tirar foto com a câmera</label>
     <label class="wz-btl"><input type="file" accept="image/*" multiple id="an-gal" hidden>${IC_AN.img}Carregar da galeria</label>
     ${n?`<div class="wz-fotos">${AN_FOTOS.map((f,i)=>`<div><img src="${f.url}" alt="">${i?`<button class="cp" data-cp="${i}">Capa</button>`:"<em>Capa</em>"}<button class="rm" data-rm="${i}" aria-label="Tirar foto">✕</button></div>`).join("")}</div>`
        :`<label class="wz-drop" id="an-drop"><input type="file" accept="image/*" multiple hidden id="an-gal2">${IC_AN.sobe}<span>Arraste aqui ou carregue da galeria.</span></label>`}
     <div class="wz-boas"><b>✓ Boas práticas</b><ul><li>Celular deitado, foto na horizontal</li><li>De dia, com janelas abertas e luzes acesas</li><li>A primeira foto vira a capa: use a fachada ou a sala</li><li>Mostre todos os cômodos, a área externa e a vista</li></ul>
-    <p>As fotos não ficam guardadas no site. No final você manda direto para o meu WhatsApp.</p></div>`; }
+    <p>As fotos vão junto com o cadastro, direto para mim. Elas só aparecem no site depois que eu aprovar.</p></div>`; }
 function anB4(){
   $$("[data-aba]").forEach(b=>b.onclick=()=>{ AN_ABA=b.dataset.aba; anDesenha(); });
   const add=fs=>{ [...fs].filter(f=>/^image\//.test(f.type)).forEach(f=>{ if(AN_FOTOS.length<30) AN_FOTOS.push({f,url:URL.createObjectURL(f)}); }); anDesenha(); };
@@ -1379,7 +1387,7 @@ function anP5(){ const A=AN;
     <label class="wz-canal">${anZapIc}<b>WhatsApp</b><em data-tag="czap"${A.czap?' class="on"':""}>${A.czap?"Ativado":"Desativado"}</em><input type="checkbox" data-k="czap"${A.czap?" checked":""}><i></i></label>
     <label class="wz-canal">${IC_AN.tel}<b>Ligação</b><em data-tag="cliga"${A.cliga?' class="on"':""}>${A.cliga?"Ativado":"Desativado"}</em><input type="checkbox" data-k="cliga"${A.cliga?" checked":""}><i></i></label>
     <div class="wz-canal">${IC_AN.mail}<b>E-mail</b><em class="priv">Privado</em>${IC_AN.cad}</div>
-    <div class="wz-info">${IC_AN.info}<span>Suas informações vão direto para o meu WhatsApp. Elas não ficam públicas em lugar nenhum.</span></div>`; }
+    <div class="wz-info">${IC_AN.info}<span>Seus dados vêm só para mim. Eles não aparecem no anúncio.</span></div>`; }
 
 /* passo 7: revisão */
 function anP6(){ const A=AN, al=A.fin==="aluguel", sq=AN_SEMQ.has(A.tipo), r=v=>v?"R$ "+v:"--";
@@ -1394,7 +1402,7 @@ function anP6(){ const A=AN, al=A.fin==="aluguel", sq=AN_SEMQ.has(A.tipo), r=v=>
    +sec("Título e descrição",3,anOk(3), `<p class="wz-rv-t">${esc(A.tit)||"--"}</p><p class="wz-rv-d" id="rv-d">${esc(A.desc)}</p>${A.desc.length>90?`<button class="lk" id="rv-mais">Ver completo</button>`:""}`)
    +sec("Fotos e vídeo",4,true, ln("Fotos",AN_FOTOS.length?anPl(AN_FOTOS.length,"foto","fotos"):"Nenhuma ainda")+(AN_FOTOS.length?`<div class="wz-mini">${AN_FOTOS.slice(0,6).map(f=>`<img src="${f.url}" alt="">`).join("")}</div>`:"")+(A.video||AN_VIDEO?ln("Vídeo",AN_VIDEO?esc(AN_VIDEO.name):"Link enviado"):""))
    +sec("Contato do anunciante",5,anOk(5), ln("Nome",esc(A.nome)||"--")+ln("Telefone",esc(A.tel)||"--")+(A.email?ln("E-mail",esc(A.email)):"")+`<div class="wz-chips">${A.czap?'<span class="ok">✓ WhatsApp</span>':""}${A.cliga?'<span class="ok">✓ Ligação</span>':""}</div>`)
-   +`<p class="wz-aj" style="margin-top:16px">Ao tocar em enviar, o WhatsApp abre com tudo preenchido. É só mandar.</p>`; }
+   +`<p class="wz-aj" style="margin-top:16px">Ao tocar em enviar, o cadastro vem para mim. Eu confiro e, quando aprovar, o anúncio entra no site.</p>`; }
 function anB6(){ const tudoOk=[0,1,2,3,5].every(anOk); const b=$("#wz-seg"); if(b) b.disabled=!tudoOk;
   $$("[data-ed]").forEach(x=>x.onclick=()=>{ AN.p=+x.dataset.ed; AN_REV=true; anDesenha(); scrollTo(0,0); });
   const m=$("#rv-mais"); if(m) m.onclick=()=>{ $("#rv-d").classList.toggle("full"); m.textContent=$("#rv-d").classList.contains("full")?"Ver menos":"Ver completo"; }; }
@@ -1413,22 +1421,55 @@ function anTexto(){ const A=AN, al=A.fin==="aluguel", sq=AN_SEMQ.has(A.tipo), L=
   L.push("",`📷 ${AN_FOTOS.length?anPl(AN_FOTOS.length,"foto","fotos")+" para mandar em seguida":"Fotos: mando depois"}${AN_VIDEO?" + 1 vídeo":""}`);
   L.push("",`Contato: ${A.nome} · ${A.tel}${A.email?" · "+A.email:""}`,`Prefiro: ${[A.czap&&"WhatsApp",A.cliga&&"ligação"].filter(Boolean).join(" ou ")||"WhatsApp"}`);
   return L.join("\n"); }
-function anEnvia(){ const txt=anTexto(); window.open(zap(txt),"_blank","noopener"); AN_FIM=txt; anApaga(); anDesenha(); scrollTo(0,0); }
-function anFim(){ const n=AN_FOTOS.length+(AN_VIDEO?1:0);
+async function anComprime(f){ const img=await new Promise((ok,er)=>{ const u=URL.createObjectURL(f), im=new Image(); im.onload=()=>ok(im); im.onerror=er; im.src=u; });
+  let w=img.naturalWidth,h=img.naturalHeight,m=1600; if(w>m||h>m){ const r=Math.min(m/w,m/h); w=Math.round(w*r); h=Math.round(h*r); }
+  const c=document.createElement("canvas"); c.width=w; c.height=h; c.getContext("2d").drawImage(img,0,0,w,h);
+  let q=.78, d=c.toDataURL("image/jpeg",q); while(d.length>900000&&q>.35){ q-=.12; d=c.toDataURL("image/jpeg",q); } return d; }
+async function anEnvia(){ const b=$("#wz-seg"); if(b){ b.disabled=true; b.textContent="Enviando..."; }
+  const msg=t=>{ if(b) b.textContent=t; };
+  try{ if(FBC.apiKey.startsWith("__")) throw new Error("teste");
+    const {d,fs}=await fdb(), A={...AN}; delete A.p;
+    const ref=await fs.addDoc(fs.collection(d,"privado",SITE,"pendentes"),{...A,nf:AN_FOTOS.length,st:"novo",criado:fs.serverTimestamp()});
+    for(let k=0;k<AN_FOTOS.length;k++){ msg(`Enviando fotos ${k+1}/${AN_FOTOS.length}...`); await fs.setDoc(fs.doc(d,"privado",SITE,"pendentes",ref.id,"fotos",String(k)),{d:await anComprime(AN_FOTOS[k].f),i:k}); }
+    conta("an"); AN_FIM=ref.id.slice(0,6).toUpperCase(); anApaga(); anDesenha(); scrollTo(0,0);
+  }catch(e){ if(b){ b.disabled=false; b.textContent="Tentar enviar de novo →"; }
+    const p=$(".wz-corpo"); if(p&&!$("#an-erro")) p.insertAdjacentHTML("beforeend",`<p class="wz-aj" id="an-erro" style="color:#c2410c">Não consegui enviar agora. Confira a internet e tente de novo.</p>`); } }
+function anFim(){
   app.innerHTML=`<div class="wz"><div class="wz-ok"><div class="wz-ok-ic">✓</div>
-    <h1>Pronto! Agora é só mandar</h1><p>Abri o WhatsApp com todas as informações do seu imóvel. Confira e toque em enviar.</p>
-    <a class="bt bt-z wz-big" href="${zap(AN_FIM)}" target="_blank" rel="noopener">${anZapIc.replace("#25d366","#fff")}Abrir o WhatsApp de novo</a>
-    ${n?`<div class="wz-ok-f"><b>Falta mandar ${n>1?`as ${n} fotos e vídeos`:"a foto"}</b><p>Toque abaixo, escolha o WhatsApp e mande na nossa conversa.</p><button class="bt bt-p wz-big" id="an-share">Enviar ${anPl(n,"arquivo","arquivos")}</button><p class="wz-aj" id="an-share-msg"></p></div>`:""}
-    <p style="margin-top:22px"><a class="lk" href="#/">Voltar para o site</a></p></div></div>`;
-  const sh=$("#an-share"); if(sh) sh.onclick=async()=>{ const files=[...AN_FOTOS.map(x=>x.f),...(AN_VIDEO?[AN_VIDEO]:[])], msg=$("#an-share-msg");
-    try{ if(navigator.canShare&&navigator.canShare({files})){ await navigator.share({files,title:"Fotos do imóvel"}); msg.textContent="Enviado? Se precisar, toque de novo."; return; } }catch(e){ if(e&&e.name==="AbortError") return; }
-    msg.innerHTML="Por aqui o navegador não deixa enviar direto. Abra a nossa conversa no WhatsApp, toque no clipe 📎 e escolha as fotos da galeria."; };
-}
+    <h1>Recebi o seu imóvel!</h1><p>Vou conferir as informações e as fotos. Assim que eu aprovar, o anúncio entra no site e eu te chamo pelo contato que você deixou.</p>
+    <p class="wz-aj">Código do pedido: <b>${esc(AN_FIM)}</b></p>
+    <p style="margin-top:22px"><a class="bt bt-p wz-big" href="#/">Voltar para o site</a></p></div></div>`; }
+
+
+/* ===== Firebase: contador, anuncios aprovados, configuracao ===== */
+const FBC={apiKey:"__FBKEY__",authDomain:"fernandabrandao-ab276.firebaseapp.com",projectId:"fernandabrandao-ab276",appId:"__APPID__"}, SITE="jacksonpires", GS="https://www.gstatic.com/firebasejs/10.12.2/";
+let _db=null, CFG={};
+async function fdb(){ if(_db) return _db; const [{initializeApp},fs]=await Promise.all([import(GS+"firebase-app.js"),import(GS+"firebase-firestore.js")]); _db={d:fs.getFirestore(initializeApp(FBC)),fs}; return _db; }
+const hojeBR=()=>new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
+const ehAdmin=()=>{ try{ return localStorage.getItem("jp_admin")==="1"; }catch(e){ return false; } };
+async function conta(k){ if(/^(localhost|127\.)/.test(location.hostname)||FBC.apiKey.startsWith("__")||ehAdmin()) return; try{ const {d,fs}=await fdb(); await fs.setDoc(fs.doc(d,"sites",SITE,"acessos",hojeBR()),{[k]:fs.increment(1)},{merge:true}); }catch(e){} }
+const TIPO_AN={"Apartamento":"Apartamento","Kitnet / Studio":"Apartamento","Cobertura":"Apartamento","Casa":"Casa","Sobrado":"Casa","Casa em condomínio":"Casa em condomínio","Terreno":"Terreno","Terreno em condomínio":"Terreno","Chácara":"Rural","Sítio":"Rural"};
+async function carregaExtras(){ if(FBC.apiKey.startsWith("__")) return; try{ const {d,fs}=await fdb();
+  const [cf,an]=await Promise.all([fs.getDoc(fs.doc(d,"sites",SITE,"config","site")),fs.getDocs(fs.collection(d,"sites",SITE,"anuncios"))]);
+  CFG=cf.exists()?cf.data():{};
+  const oc=new Set((CFG.ocultos||[]).map(x=>String(x).trim().toUpperCase()));
+  if(oc.size) TODOS=TODOS.filter(i=>!oc.has(String(i.ref).toUpperCase()));
+  const meus=[]; an.forEach(x=>{ const a=x.data(); if(a.ativo===false) return; const fin=a.fin==="aluguel"?"aluguel":"venda", t=TIPO_AN[a.tipo]||"Comercial", v=+String(a.valor||"").replace(/\D/g,"");
+    if(!v) return;
+    meus.push({id:"jp-"+x.id, ref:a.ref||x.id, c:"jp-"+x.id, src:"jp", fin, lanc:false, titulo:a.tit||`${a.tipo} ${fin==="aluguel"?"para alugar":"à venda"}`, tipo:t, tipoOrig:a.tipo,
+      bairro:a.bairro||"", cidade:a.cidade||"Sorocaba", regiao:"", preco:v, dorm:+a.q||0, suites:+a.s||0, vagas:+a.v||0, banh:+a.b||0, area:+a.au||0, cond:"", condV:+String(a.cond||"").replace(/\D/g,"")||0, iptu:+String(a.iptu||"").replace(/\D/g,"")||0,
+      car:[...(a.priv||[]),...(a.comum||[])].map(n=>CAR_NOMES.indexOf(n)).filter(k=>k>=0), lat:a.lat?+a.lat+(a.mostra?0:espalha(x.id,0.003)[0]):null, lng:a.lng?+a.lng+(a.mostra?0:espalha(x.id,0.003)[1]):null,
+      fotos:[], capa:a.capa||"", nf:+a.nf||0, desc:a.desc||"", data:a.data||"", destaque:true, pt:[] }); });
+  TODOS=[...meus.filter(i=>i.capa), ...TODOS];
+}catch(e){} }
+document.addEventListener("click",e=>{ const a=e.target.closest('a[href*="wa.me"]'); if(a) conta("ct"); },true);
 
 const app=$("#app");
 async function rota(){
   const h=location.hash.slice(1)||"/", [cam,qs]=h.split("?"), p=cam.split("/").filter(Boolean);
   marcaOrig(h);
+  try{ if(!sessionStorage.getItem("jp_v")){ sessionStorage.setItem("jp_v","1"); conta("v"); } }catch(e){}
+  conta("pg"); if(/[?&]prime=1/.test(h)) conta("pr"); if(/[?&]diamante=1/.test(h)) conta("dm");
   document.body.classList.remove("det-on","wz-on","prime","diam","fl-on"); if(/[?&]diamante=1/.test(h)) document.body.classList.add("diam"); else if(/[?&]prime=1/.test(h)) document.body.classList.add("prime"); document.body.style.overflow=""; $("#gaveta").hidden=true;
   if(p[0]==="anuncie"){ anuncie(); scrollTo(0,0); return; }
   if(p[0]==="anunciar"){ anunciar(p[1]==="aluguel"?"aluguel":"venda"); scrollTo(0,0); return; }

@@ -10,9 +10,33 @@ service cloud.firestore {
       allow read: if true;
       allow write: if dono(site);
     }
+    // contador de acessos: qualquer visitante soma, so o dono apaga
+    match /sites/{site}/acessos/{dia} {
+      allow create: if request.resource.data.keys().hasOnly(['v','pg','pr','dm','an','ct'])
+                    && request.resource.data.values().hasOnly([1]);
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['v','pg','pr','dm','an','ct'])
+                    && request.resource.data.keys().hasOnly(['v','pg','pr','dm','an','ct']);
+    }
+    // pedidos de anuncio: o proprietario envia, so o dono do site le
+    match /privado/{site}/pendentes/{id} {
+      allow create: if request.resource.data.keys().size() < 60;
+      allow read, update, delete: if dono(site);
+      match /fotos/{n} {
+        allow create: if request.resource.data.keys().hasOnly(['d','i']);
+        allow read, delete: if dono(site);
+      }
+    }
+    // primeiro acesso: quem tem o codigo de convite vira dono do site
     match /admins/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
-      allow write: if false;
+      allow create: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.keys().hasOnly(['site','convite'])
+                    && exists(/databases/$(db)/documents/convites/$(request.resource.data.convite))
+                    && get(/databases/$(db)/documents/convites/$(request.resource.data.convite)).data.site == request.resource.data.site;
+      allow update, delete: if false;
+    }
+    match /convites/{cod} {
+      allow delete: if dono(resource.data.site);
     }
   }
 }

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel · Jackson Pires</title>
+<link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--tx:#1f2328;--mut:#6b7280;--linha:#e5e7eb;--fundo:#f6f7f9;--ac:#2b2f35;--ok:#16a34a;--no:#dc2626;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.45 Inter,system-ui,sans-serif;color:var(--tx);background:var(--fundo);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+[hidden]{display:none!important}
+.topo{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--linha)}
+.topo .in{max-width:1100px;margin:0 auto;padding:0 16px;height:60px;display:flex;align-items:center;gap:12px}
+.topo img{width:32px;height:32px;object-fit:contain}.topo b{font-size:16px}.topo b span{color:#8a9099}
+.topo .sair{margin-left:auto;color:var(--mut);font-size:14px}
+.abas{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.abas button{padding:12px 14px;font-weight:600;color:var(--mut);border-bottom:2px solid transparent;white-space:nowrap}
+.abas button.on{color:var(--tx);border-color:var(--tx)}
+.abas em{font-style:normal;background:var(--no);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;margin-left:4px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h2{font-size:20px;margin:6px 0 14px}
+.cx{background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:18px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:760px){.nums{grid-template-columns:1fr 1fr}}
+.num{background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:16px}
+.num small{color:var(--mut);font-size:13px;display:block}.num b{font-size:28px;letter-spacing:-.02em}.num i{font-style:normal;font-size:12px;color:var(--mut)}
+.seg{display:inline-flex;background:#eef0f2;border-radius:999px;padding:4px;margin-bottom:14px}
+.seg button{padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px;color:var(--mut)}.seg button.on{background:#fff;color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.graf{display:flex;align-items:flex-end;gap:3px;height:180px;padding-top:10px}
+.graf div{flex:1;background:var(--ac);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.graf div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#111;color:#fff;font-size:11px;padding:3px 6px;border-radius:6px;white-space:nowrap;margin-bottom:4px}
+.eixo{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:6px}
+.tab{width:100%;border-collapse:collapse;font-size:14px}.tab th,.tab td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--linha)}.tab th{color:var(--mut);font-weight:600;font-size:12.5px}.tab td:not(:first-child),.tab th:not(:first-child){text-align:right}
+.ped{background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.ped .tp{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ped h3{font-size:17px}.ped .sub{color:var(--mut);font-size:13.5px;margin-top:2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#fef3c7;color:#92400e}
+.tag.ap{background:#dcfce7;color:#166534}.tag.rc{background:#fee2e2;color:#991b1b}.tag.pa{background:#e5e7eb;color:#374151}
+.fts{display:flex;gap:6px;overflow-x:auto;margin:12px 0}.fts img{height:110px;border-radius:10px;cursor:zoom-in;flex:none;background:#eee}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 18px;font-size:14px;margin:8px 0}.dl span{color:var(--mut)}
+.desc{white-space:pre-line;font-size:14px;color:#374151;background:var(--fundo);border-radius:10px;padding:12px;margin:8px 0;max-height:160px;overflow:auto}
+.bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 16px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--linha);background:#fff}
+.bt.p{background:var(--ac);color:#fff;border-color:var(--ac)}.bt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.bt.no{color:var(--no)}.bt.z{background:#25d366;color:#fff;border-color:#25d366}
+.bt:disabled{opacity:.5}
+label.f{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px}
+input.in,textarea.in,select.in{width:100%;height:46px;border:1px solid #d6d9de;border-radius:10px;padding:0 12px;background:#fff;outline:0}
+textarea.in{height:auto;min-height:110px;padding:10px 12px;resize:vertical}
+.in:focus{border-color:#222}
+.vazio{text-align:center;color:var(--mut);padding:40px 10px}
+.login{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--linha);border-radius:18px;padding:26px}
+.login img{width:46px;height:46px;object-fit:contain}.login h1{font-size:22px;margin:10px 0 4px}.login p{color:var(--mut);font-size:14px}
+.msg{font-size:13.5px;margin-top:10px}.msg.e{color:var(--no)}.msg.s{color:var(--ok)}
+.lnk{color:var(--mut);text-decoration:underline;font-size:13.5px;margin-top:12px;display:inline-block}
+.visor{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:50;display:grid;place-items:center}.visor img{max-width:94vw;max-height:88vh;border-radius:8px}.visor button{position:absolute;top:14px;right:16px;color:#fff;font-size:28px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:60}
+</style>
+</head>
+<body>
+<div id="raiz"><div class="vazio">Carregando...</div></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"__FBKEY__",authDomain:"fernandabrandao-ab276.firebaseapp.com",projectId:"fernandabrandao-ab276",appId:"__APPID__"});
+const auth=getAuth(app), db=getFirestore(app), SITE="jacksonpires", WHATS="5515988432387";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], R=$("#raiz");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>(+n||0).toLocaleString("pt-BR"), soN=s=>String(s||"").replace(/\D/g,"");
+const toast=t=>{ const e=document.createElement("div"); e.className="toast"; e.textContent=t; document.body.appendChild(e); setTimeout(()=>e.remove(),2600); };
+const dia=d=>new Date(d.getTime()-3*3600e3).toISOString().slice(0,10);
+try{ localStorage.setItem("jp_admin","1"); }catch(e){}
+let ABA="resumo", PEND=[], ANUN=[], PRIMEIRO="";
+
+function telaLogin(m=""){
+  R.innerHTML=`<div class="login"><img src="/logo.webp" alt=""><h1>Painel do site</h1><p>Entre com seu e-mail e senha.</p>
+    <label class="f">E-mail</label><input class="in" id="l-e" type="email" autocomplete="username">
+    <label class="f">Senha</label><input class="in" id="l-s" type="password" autocomplete="current-password">
+    <button class="bt p" id="l-b" style="width:100%;margin-top:16px">Entrar</button>
+    <div class="msg ${m?"e":""}" id="l-m">${esc(m)}</div><a href="#" class="lnk" id="l-r">Esqueci a senha</a><br><a href="#" class="lnk" id="l-p">Primeiro acesso (tenho um código)</a>
+    <div id="l-pa" hidden><label class="f">Código de acesso</label><input class="in" id="l-c" autocomplete="off"><button class="bt" id="l-cb" style="width:100%;margin-top:12px">Criar meu acesso</button>
+    <p style="font-size:12.5px;margin-top:8px">Use o e-mail e a senha que você quiser. O código só vale uma vez.</p></div></div>`;
+  $("#l-p").onclick=e=>{ e.preventDefault(); $("#l-pa").hidden=false; $("#l-b").hidden=true; };
+  $("#l-cb").onclick=async()=>{ const em=$("#l-e").value.trim(), pw=$("#l-s").value, cod=$("#l-c").value.trim(), mm=$("#l-m");
+    if(!em||pw.length<6||!cod){ mm.className="msg e"; mm.textContent="Preencha e-mail, uma senha com 6 ou mais caracteres e o código."; return; }
+    mm.className="msg"; mm.textContent="Criando acesso..."; PRIMEIRO=cod;
+    try{ await createUserWithEmailAndPassword(auth,em,pw); }catch(e){ PRIMEIRO=""; mm.className="msg e"; mm.textContent=e.code==="auth/email-already-in-use"?"Esse e-mail já tem acesso. Entre com a senha ou use Esqueci a senha.":"Não consegui criar. Confira o e-mail."; } };
+  const ent=async()=>{ $("#l-m").className="msg"; $("#l-m").textContent="Entrando...";
+    try{ await signInWithEmailAndPassword(auth,$("#l-e").value.trim(),$("#l-s").value); }catch(e){ $("#l-m").className="msg e"; $("#l-m").textContent="E-mail ou senha não conferem."; } };
+  $("#l-b").onclick=ent; $("#l-s").onkeydown=e=>{ if(e.key==="Enter") ent(); };
+  $("#l-r").onclick=async e=>{ e.preventDefault(); const em=$("#l-e").value.trim(); if(!em){ $("#l-m").className="msg e"; $("#l-m").textContent="Digite seu e-mail acima."; return; }
+    try{ await sendPasswordResetEmail(auth,em); $("#l-m").className="msg s"; $("#l-m").textContent="Enviei um link para o seu e-mail. Abra e crie a senha."; }catch(e){ $("#l-m").className="msg e"; $("#l-m").textContent="Não consegui enviar. Confira o e-mail."; } };
+}
+
+function casca(){
+  const np=PEND.filter(p=>p.st==="novo").length;
+  R.innerHTML=`<header class="topo"><div class="in"><img src="/logo.webp" alt=""><b>Jackson <span>Pires</span> · Painel</b><a class="sair" href="/novo/" target="_blank">Ver site</a><button class="sair" id="sair">Sair</button></div>
+    <nav class="abas">${[["resumo","Acessos"],["pedidos","Pedidos de anúncio"+(np?`<em>${np}</em>`:"")],["anuncios","Meus anúncios"],["site","Site"]].map(([k,t])=>`<button data-a="${k}" class="${ABA===k?"on":""}">${t}</button>`).join("")}</nav></header><main id="m"></main>`;
+  $("#sair").onclick=()=>signOut(auth);
+  $$("[data-a]").forEach(b=>b.onclick=()=>{ ABA=b.dataset.a; casca(); });
+  ({resumo,pedidos,anuncios,site})[ABA]();
+}
+
+/* ---------- ACESSOS ---------- */
+let PER=30;
+async function resumo(){ const m=$("#m"); m.innerHTML=`<div class="vazio">Carregando os números...</div>`;
+  const snap=await getDocs(query(collection(db,"sites",SITE,"acessos"),orderBy("__name__","desc"),limit(400)));
+  const D={}; snap.forEach(x=>D[x.id]=x.data());
+  const hoje=new Date(), dias=n=>[...Array(n).keys()].map(k=>dia(new Date(hoje.getTime()-k*864e5))).reverse();
+  const soma=(L,k)=>L.reduce((t,d)=>t+(+(D[d]||{})[k]||0),0);
+  const L=dias(PER), Lant=dias(PER*2).slice(0,PER);
+  const c=(k)=>{ const a=soma(L,k), b=soma(Lant,k); const p=b?Math.round((a-b)/b*100):null; return `<b>${fmt(a)}</b><i>${p===null?"":(p>=0?"▲ ":"▼ ")+Math.abs(p)+"% vs período anterior"}</i>`; };
+  const hj=D[dia(hoje)]||{};
+  const mx=Math.max(1,...L.map(d=>+(D[d]||{}).v||0));
+  m.innerHTML=`<div class="seg">${[[1,"Hoje"],[7,"7 dias"],[30,"30 dias"],[90,"90 dias"]].map(([n,t])=>`<button data-p="${n}" class="${PER===n?"on":""}">${t}</button>`).join("")}</div>
+    <div class="nums">
+      <div class="num"><small>Visitantes</small>${c("v")}</div>
+      <div class="num"><small>Páginas vistas</small>${c("pg")}</div>
+      <div class="num"><small>Cliques no WhatsApp</small>${c("ct")}</div>
+      <div class="num"><small>Pedidos de anúncio</small>${c("an")}</div>
+      <div class="num"><small>Visitas no Prime</small>${c("pr")}</div>
+      <div class="num"><small>Visitas no Diamante</small>${c("dm")}</div>
+      <div class="num"><small>Hoje até agora</small><b>${fmt(hj.v)}</b><i>${fmt(hj.pg)} páginas · ${fmt(hj.ct)} WhatsApp</i></div>
+      <div class="num"><small>Conversão</small><b>${soma(L,"v")?(soma(L,"ct")/soma(L,"v")*100).toFixed(1).replace(".",","):"0"}%</b><i>visitantes que chamaram</i></div>
+    </div>
+    ${PER>1?`<div class="cx"><h2 style="margin-top:0">Visitantes por dia</h2><div class="graf">${L.map(d=>{ const v=+(D[d]||{}).v||0; return `<div style="height:${v/mx*100}%" data-t="${d.slice(8)}/${d.slice(5,7)}: ${v}"></div>`; }).join("")}</div>
+      <div class="eixo"><span>${L[0].slice(8)}/${L[0].slice(5,7)}</span><span>${L.at(-1).slice(8)}/${L.at(-1).slice(5,7)}</span></div></div>`:""}
+    <div class="cx" style="margin-top:16px"><h2 style="margin-top:0">Semanas</h2><table class="tab"><tr><th>Semana (segunda a domingo)</th><th>Visitantes</th><th>Páginas</th><th>WhatsApp</th></tr>${semanas(D).map(s=>`<tr><td>${s.t}</td><td>${fmt(s.v)}</td><td>${fmt(s.pg)}</td><td>${fmt(s.ct)}</td></tr>`).join("")}</table>
+    <p style="color:var(--mut);font-size:12.5px;margin-top:10px">Seus próprios acessos, com este painel aberto no aparelho, não entram na conta.</p></div>`;
+  $$("[data-p]").forEach(b=>b.onclick=()=>{ PER=+b.dataset.p; resumo(); });
+}
+function semanas(D){ const out=[], h=new Date(Date.now()-3*3600e3); const seg=new Date(h); seg.setUTCDate(h.getUTCDate()-((h.getUTCDay()+6)%7));
+  for(let w=0;w<8;w++){ const ini=new Date(seg.getTime()-w*7*864e5); const ds=[...Array(7).keys()].map(k=>new Date(ini.getTime()+k*864e5).toISOString().slice(0,10));
+    const s={v:0,pg:0,ct:0}; ds.forEach(d=>{ const x=D[d]||{}; s.v+=+x.v||0; s.pg+=+x.pg||0; s.ct+=+x.ct||0; }); s.t=`${ds[0].slice(8)}/${ds[0].slice(5,7)} a ${ds[6].slice(8)}/${ds[6].slice(5,7)}${w===0?" (esta)":""}`; out.push(s); } return out; }
+
+/* ---------- PEDIDOS ---------- */
+async function carregaPend(){ const s=await getDocs(collection(db,"privado",SITE,"pendentes")); PEND=[]; s.forEach(x=>PEND.push({id:x.id,...x.data()})); PEND.sort((a,b)=>(b.criado?.seconds||0)-(a.criado?.seconds||0)); }
+const stTag=s=>({novo:'<span class="tag">Aguardando você</span>',aprovado:'<span class="tag ap">No site</span>',recusado:'<span class="tag rc">Recusado</span>'})[s]||"";
+async function pedidos(){ const m=$("#m"); await carregaPend();
+  if(!PEND.length){ m.innerHTML=`<div class="vazio">Nenhum pedido ainda. Quando um proprietário cadastrar pelo "Anuncie seu imóvel", aparece aqui.</div>`; return; }
+  m.innerHTML=`<h2>Pedidos de anúncio</h2>`+PEND.map(p=>{ const dt=p.criado?new Date(p.criado.seconds*1000).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):"";
+    const tel=soN(p.tel); return `<div class="ped" data-id="${p.id}"><div class="tp"><div><h3>${esc(p.tit||p.tipo)}</h3><div class="sub">${esc(p.tipo)} · ${p.fin==="aluguel"?"Aluguel":"Venda"} · R$ ${esc(p.valor)}${p.fin==="aluguel"?"/mês":""} · ${dt} · código ${p.id.slice(0,6).toUpperCase()}</div></div>${stTag(p.st)}</div>
+    <div class="fts" id="f-${p.id}">${p.nf?`<span style="color:var(--mut);font-size:13px">Carregando ${p.nf} fotos...</span>`:'<span style="color:var(--mut);font-size:13px">Sem fotos</span>'}</div>
+    <div class="dl"><div><span>Endereço:</span> ${esc(p.rua)}, ${esc(p.num)} ${esc(p.comp)}</div><div><span>Bairro:</span> ${esc(p.bairro)} · ${esc(p.cidade)}/${esc(p.uf)}</div><div><span>Área:</span> ${esc(p.au)} m²${p.at?` (total ${esc(p.at)})`:""}</div><div><span>Quartos/banh./vagas:</span> ${p.q}/${p.b}/${p.v} (${p.s} suíte)</div><div><span>Condomínio:</span> ${p.semCond?"não tem":esc(p.cond||"--")}</div><div><span>IPTU:</span> ${p.semIptu?"não tem":esc(p.iptu||"--")}</div><div><span>Endereço no anúncio:</span> ${p.mostra?"completo":"só a região"}</div>${p.video?`<div><span>Vídeo:</span> <a href="${esc(p.video)}" target="_blank">abrir</a></div>`:""}</div>
+    ${(p.priv||[]).length||(p.comum||[]).length?`<div class="sub">Itens: ${esc([...(p.priv||[]),...(p.comum||[])].join(", "))}</div>`:""}
+    <div class="desc">${esc(p.desc)}</div>
+    <div class="dl"><div><span>Proprietário:</span> <b>${esc(p.nome)}</b></div><div><span>Telefone:</span> ${esc(p.tel)}</div>${p.email?`<div><span>E-mail:</span> ${esc(p.email)}</div>`:""}</div>
+    <div class="bts">${p.st!=="aprovado"?`<button class="bt ok" data-ap="${p.id}">Aprovar e colocar no site</button>`:""}${p.st==="novo"?`<button class="bt no" data-rc="${p.id}">Recusar</button>`:""}
+      ${tel?`<a class="bt z" target="_blank" href="https://wa.me/55${tel.replace(/^55/,"")}?text=${encodeURIComponent(`Olá, ${p.nome}! Aqui é o Jackson Pires, corretor. Recebi o cadastro do seu imóvel (${p.tit}) pelo meu site.`)}">Chamar no WhatsApp</a>`:""}
+      <button class="bt no" data-del="${p.id}">Apagar pedido</button></div></div>`; }).join("");
+  PEND.forEach(async p=>{ if(!p.nf) return; const s=await getDocs(collection(db,"privado",SITE,"pendentes",p.id,"fotos")); const L=[]; s.forEach(x=>L.push(x.data())); L.sort((a,b)=>a.i-b.i); p._f=L.map(x=>x.d);
+    const box=$("#f-"+p.id); if(box) box.innerHTML=p._f.map((d,k)=>`<img src="${d}" data-v="${p.id}|${k}" alt="">`).join("");
+    $$(`#f-${p.id} img`).forEach(im=>im.onclick=()=>{ const v=document.createElement("div"); v.className="visor"; v.innerHTML=`<img src="${im.src}"><button>✕</button>`; v.onclick=()=>v.remove(); document.body.appendChild(v); }); });
+  $$("[data-ap]").forEach(b=>b.onclick=()=>aprovar(PEND.find(p=>p.id===b.dataset.ap),b));
+  $$("[data-rc]").forEach(b=>b.onclick=async()=>{ if(!confirm("Recusar este pedido? Ele não vai para o site.")) return; await updateDoc(doc(db,"privado",SITE,"pendentes",b.dataset.rc),{st:"recusado"}); toast("Pedido recusado"); casca(); });
+  $$("[data-del]").forEach(b=>b.onclick=async()=>{ if(!confirm("Apagar este pedido e as fotos dele? Não dá para desfazer.")) return; const id=b.dataset.del, p=PEND.find(x=>x.id===id);
+    for(let k=0;k<(p.nf||0);k++) await deleteDoc(doc(db,"privado",SITE,"pendentes",id,"fotos",String(k))).catch(()=>{}); await deleteDoc(doc(db,"privado",SITE,"pendentes",id)); toast("Pedido apagado"); casca(); });
+}
+function miniatura(src){ return new Promise(ok=>{ const im=new Image(); im.onload=()=>{ const w=640, h=Math.round(im.naturalHeight*w/im.naturalWidth), c=document.createElement("canvas"); c.width=w; c.height=h; c.getContext("2d").drawImage(im,0,0,w,h); ok(c.toDataURL("image/jpeg",.7)); }; im.onerror=()=>ok(""); im.src=src; }); }
+async function aprovar(p,b){ if(!p) return;
+  if(p.nf && !p._f){ toast("Espere as fotos carregarem"); return; }
+  if(!confirm(`Colocar no site "${p.tit}" por R$ ${p.valor}?`)) return;
+  b.disabled=true; b.textContent="Publicando...";
+  const id=p.id, ref="JP"+id.slice(0,5).toUpperCase(), F=p._f||[];
+  for(let k=0;k<F.length;k++) await setDoc(doc(db,"sites",SITE,"fotosjp",id+"_"+k),{d:F[k]});
+  const capa=F.length?await miniatura(F[0]):"";
+  const campos=["fin","tipo","tit","desc","valor","cond","iptu","q","b","s","v","au","at","bairro","cidade","uf","lat","lng","mostra","priv","comum","video","permuta"];
+  const a={ref,capa,nf:F.length,ativo:true,data:new Date().toISOString().slice(0,10),aprovado:serverTimestamp()}; campos.forEach(k=>{ if(p[k]!==undefined) a[k]=p[k]; });
+  if(p.semCond) a.cond=""; if(p.semIptu) a.iptu="";
+  await setDoc(doc(db,"sites",SITE,"anuncios",id),a);
+  await updateDoc(doc(db,"privado",SITE,"pendentes",id),{st:"aprovado",ref});
+  toast("Anúncio no ar! Ref. "+ref); casca(); }
+
+/* ---------- MEUS ANUNCIOS ---------- */
+async function anuncios(){ const m=$("#m"); const s=await getDocs(collection(db,"sites",SITE,"anuncios")); ANUN=[]; s.forEach(x=>ANUN.push({id:x.id,...x.data()}));
+  if(!ANUN.length){ m.innerHTML=`<div class="vazio">Você ainda não aprovou nenhum anúncio de proprietário.</div>`; return; }
+  m.innerHTML=`<h2>Meus anúncios</h2>`+ANUN.map(a=>`<div class="ped"><div class="tp"><div style="display:flex;gap:12px">${a.capa?`<img src="${a.capa}" style="width:110px;height:80px;object-fit:cover;border-radius:10px">`:""}<div><h3>${esc(a.tit)}</h3><div class="sub">Ref. ${esc(a.ref)} · ${esc(a.bairro)}, ${esc(a.cidade)} · ${a.nf||0} fotos</div></div></div>${a.ativo===false?'<span class="tag pa">Pausado</span>':'<span class="tag ap">No site</span>'}</div>
+    <label class="f">Título</label><input class="in" data-k="tit" data-id="${a.id}" value="${esc(a.tit)}">
+    <label class="f">Valor (R$)</label><input class="in" data-k="valor" data-id="${a.id}" value="${esc(a.valor)}" inputmode="numeric">
+    <label class="f">Descrição</label><textarea class="in" data-k="desc" data-id="${a.id}">${esc(a.desc)}</textarea>
+    <div class="bts"><button class="bt p" data-sv="${a.id}">Salvar mudanças</button><button class="bt" data-pa="${a.id}">${a.ativo===false?"Voltar para o site":"Pausar (tirar do site)"}</button><a class="bt" target="_blank" href="/novo/#/imovel/jp-${a.id}">Ver no site</a><button class="bt no" data-rm="${a.id}">Excluir</button></div></div>`).join("");
+  $$("[data-sv]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.sv, up={}; $$(`[data-id="${id}"]`).forEach(i=>up[i.dataset.k]=i.value); await updateDoc(doc(db,"sites",SITE,"anuncios",id),up); toast("Salvo"); });
+  $$("[data-pa]").forEach(b=>b.onclick=async()=>{ const a=ANUN.find(x=>x.id===b.dataset.pa); await updateDoc(doc(db,"sites",SITE,"anuncios",a.id),{ativo:a.ativo===false}); toast(a.ativo===false?"Voltou para o site":"Pausado"); anuncios(); });
+  $$("[data-rm]").forEach(b=>b.onclick=async()=>{ if(!confirm("Excluir este anúncio do site? Não dá para desfazer.")) return; const a=ANUN.find(x=>x.id===b.dataset.rm);
+    for(let k=0;k<(a.nf||0);k++) await deleteDoc(doc(db,"sites",SITE,"fotosjp",a.id+"_"+k)).catch(()=>{}); await deleteDoc(doc(db,"sites",SITE,"anuncios",a.id)); toast("Excluído"); anuncios(); });
+}
+
+/* ---------- SITE ---------- */
+async function site(){ const m=$("#m"); const s=await getDoc(doc(db,"sites",SITE,"config","site")); const c=s.exists()?s.data():{};
+  m.innerHTML=`<h2>Ajustes do site</h2><div class="cx">
+    <label class="f" style="margin-top:0">Título da página inicial</label><input class="in" id="c-t" placeholder="Encontre seu imóvel em Sorocaba e região" value="${esc(c.titulo||"")}">
+    <p class="sub" style="color:var(--mut);font-size:13px;margin-top:4px">Deixe em branco para usar o padrão.</p>
+    <label class="f">Esconder imóveis do site</label><textarea class="in" id="c-o" placeholder="Uma referência por linha. Ex.: 12345">${esc((c.ocultos||[]).join("\n"))}</textarea>
+    <p class="sub" style="color:var(--mut);font-size:13px;margin-top:4px">Coloque a referência (Ref.) que aparece no anúncio. Útil para imóvel vendido ou que você não quer mostrar.</p>
+    <div class="bts"><button class="bt p" id="c-s">Salvar</button></div></div>`;
+  $("#c-s").onclick=async()=>{ const o=$("#c-o").value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean); await setDoc(doc(db,"sites",SITE,"config","site"),{titulo:$("#c-t").value.trim(),ocultos:o},{merge:true}); toast("Salvo. Já vale no site."); };
+}
+
+onAuthStateChanged(auth, async u=>{ if(!u) return telaLogin();
+  if(PRIMEIRO){ try{ await setDoc(doc(db,"admins",u.uid),{site:SITE,convite:PRIMEIRO}); await deleteDoc(doc(db,"convites",PRIMEIRO)).catch(()=>{}); }catch(e){ PRIMEIRO=""; await u.delete().catch(()=>{}); await signOut(auth); return telaLogin("Código inválido ou já usado."); } PRIMEIRO=""; }
+  const a=await getDoc(doc(db,"admins",u.uid)).catch(()=>null);
+  if(!a||!a.exists()||a.data().site!==SITE){ await signOut(auth); return telaLogin("Este e-mail não tem acesso a este painel."); }
+  try{ await carregaPend(); }catch(e){}
+  casca(); });
+</script>
+</body>
+</html>
