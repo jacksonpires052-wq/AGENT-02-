@@ -1453,7 +1453,7 @@
     "fonte": "Real Estate News (dados CME, MBA, Freddie Mac e Redfin)",
     "link": "https://www.realestatenews.com/2026/12/03/seasonal-downshift-continues-as-would-be-homebuyers-take-a-pass",
     "data_noticia": "2026-12-03",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261207-copom-quarta-1375",
@@ -1481,7 +1481,7 @@
     "fonte": "Registro de Imóveis do Brasil, com informações da CBIC",
     "link": "https://www.registrodeimoveis.org.br/governo-diz-que-ajuste-nao-afetara-financiamento-habitacional",
     "data_noticia": "2026-12-03",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261207-cbic-pib-construcao-12",
@@ -1509,7 +1509,7 @@
     "fonte": "Deseret News, com previsões de Redfin e Realtor.com e dados da Freddie Mac",
     "link": "https://deseret.com/u-s-world/2026/12/03/mortgage-rates-stuck-above-7-percent-as-new-forecast-warns-2027-average-could-be-the-highest-in-a-quarter-century/",
     "data_noticia": "2026-12-03",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261207-grul11-galpao-205mi",
@@ -1523,7 +1523,7 @@
     "fonte": "Investidor10, com fato relevante do fundo",
     "link": "https://investidor10.com.br/noticias/fii-adquire-galpao-logistico-dentro-do-aeroporto-de-guarulhos-saiba-o-preco-124264/",
     "data_noticia": "2026-12-03",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261208-ivar-aluguel-057",
