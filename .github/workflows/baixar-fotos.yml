@@ -1,0 +1,25 @@
+name: Baixar fotos originais de um imovel
+# Baixa as fotos usadas de posts/<codigo> para amostras/fotos/<codigo>/ (para montar capa e Reels).
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/baixar-fotos.yml']
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    env:
+      CODIGO: "795798"
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p amostras/fotos/$CODIGO
+          python3 - <<'P'
+          import json,os,urllib.request
+          c=os.environ['CODIGO']; d=json.load(open(f'posts/{c}/{c}-dados.json'))
+          for i,u in enumerate(d.get('fotos', d['fotosUsadas'])[:20]):
+              urllib.request.urlretrieve(u, f'amostras/fotos/{c}/{i:02d}.webp')
+          P
+          git config user.name agente; git config user.email agente@users.noreply.github.com
+          git add amostras/fotos && git commit -m "fotos $CODIGO" && git push
