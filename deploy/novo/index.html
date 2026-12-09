@@ -684,11 +684,13 @@ body.prime,body.diam{overflow-x:clip}
 .capa.cv .cx-busca{max-width:640px;margin:0}
 @media(max-width:900px){.cv-v{position:relative;width:100%;height:auto;aspect-ratio:16/10;display:block;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
  .capa.cv .wrap{text-align:center;padding:0 16px 40px;margin-top:-34px}.capa.cv h1,.capa.cv p{max-width:none}.capa.cv .cx-busca{margin:0 auto}}
+.marca .lg-pr{display:none}body.prime .marca .lg-pr{display:block}body.prime .marca .lg-n{display:none}
+.pr-logo{width:clamp(96px,22vw,150px);height:auto;margin-bottom:10px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45));animation:luxUp 1.2s ease-out}
 </style>
 </head>
 <body>
 <header class="topo"><div class="wrap">
-  <a class="marca" href="#/"><img src="/novo/logo-n.webp" alt=""><b>Jackson <span>Pires</span></b></a>
+  <a class="marca" href="#/"><img class="lg-n" src="/novo/logo-n.webp" alt=""><img class="lg-pr" src="/novo/logo-prime.webp" alt=""><b>Jackson <span>Pires</span></b></a>
   <nav class="menu">
     <div><button>Comprar <svg class="svg" viewBox="0 0 24 24" style="width:14px"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd">
       <b>Venda</b><b>&nbsp;</b>
@@ -972,7 +974,7 @@ function busca(qs){ lerQs(qs); document.body.classList.toggle("prime",!!F.prime&
       <select id="ord"><option value="rel">Mais relevantes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="area">Maior área</option><option value="novo">Mais recentes</option><option value="perto">Mais perto de mim</option></select></div>
     <div id="res"></div><div id="relac"></div></div></div></div>`;
   if(F.diam) $("#app .lay").insertAdjacentHTML("beforebegin",`<div class="dm-top"><span>Jackson Pires</span><h1>Diamante</h1><p>Casas exclusivas acima de R$ 2 milhões em Sorocaba e região</p></div>`);
-  else if(F.prime) $("#app .lay").insertAdjacentHTML("beforebegin",`<div class="pr-top"><span>Jackson Pires</span><h1>Prime</h1><p>Casas selecionadas acima de R$ 1 milhão em Sorocaba e região</p></div>`);
+  else if(F.prime) $("#app .lay").insertAdjacentHTML("beforebegin",`<div class="pr-top"><img class="pr-logo" src="/novo/logo-prime.webp" alt=""><span>Jackson Pires</span><h1>Prime</h1><p>Casas selecionadas acima de R$ 1 milhão em Sorocaba e região</p></div>`);
   $("#ord").value=F.ord; $("#ord").onchange=e=>{ F.ord=e.target.value; F.pag=1; aplica(); };
   $("#m-ord").value=F.ord; $("#m-ord").onchange=e=>{ F.ord=e.target.value; F.pag=1; aplica(); };
   $("#m-fl").onclick=()=>abreFl(true); $("#m-mapa").onclick=()=>{ MODO=MODO==="lista"?"mapa":"lista"; desenhaRes(); };
