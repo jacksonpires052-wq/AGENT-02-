@@ -6,5 +6,6 @@ echo "== Mundo House aluguel"; python3 ${U}mundo.py public/aluguel.json Aluguel 
 echo "== AE"; python3 ${U}ae.py 2>&1 | tail -2 && python3 ${U}aefinal.py && cp ~/ae.json public/ae.json
 echo "== Fotos e informacoes"; python3 ${U}fotos/fotos.py 2>&1 | grep -E "slugs|fotos antes|FIM"
 echo "== Descricoes"; python3 ${U}desc/desc.py 2>&1 | tail -1
+echo "== Caracteristicas"; python3 ${U}fotos/carac.py
 echo "== Publicando"; firebase deploy --only hosting --project fernandabrandao-ab276 2>&1 | tail -1
 echo FIM_ATUALIZA
