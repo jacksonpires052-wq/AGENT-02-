@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 env:
-  PASTA: manuais/2026-12-08-copom-2027
+  PASTA: manuais/2026-12-09-copom-mantem
 
 jobs:
   postar:
