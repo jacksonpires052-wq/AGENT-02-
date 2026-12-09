@@ -763,7 +763,7 @@ function home(){
       <input id="hb-q" placeholder="Digite bairro, condomínio, cidade ou referência" autocomplete="off"><button class="bt bt-p" type="submit">Buscar</button></div></form>
   </div></section>
   <div class="wrap">
-    <section class="home-sec"><h2>Comprar por faixa de valor</h2><div class="faixas">${[["Bronze",0,350000,"Até R$ 350 mil","#a97142"],["Prata",350001,600000,"De R$ 350 mil a R$ 600 mil","#9aa1aa"],["Ouro",600001,2000000,"De R$ 600 mil a R$ 2 milhões","#c9a24a"],["Diamante",2000001,0,"Acima de R$ 2 milhões","#5f8fb0"]].map(([n,a,b,t,c])=>`<a href="#/busca?fin=venda${a?"&vmin="+a:""}${b?"&vmax="+b:""}" style="--c:${c}"><b>${t}</b><span>${venda.filter(i=>i.preco&&i.preco>=a&&(!b||i.preco<=b)).length.toLocaleString("pt-BR")} imóveis</span></a>`).join("")}</div></section>
+    
     <section class="home-sec"><h2>Comprar por tipo</h2><div class="tiles">${TIPOS.slice(0,6).map(t=>`<a href="#/busca?fin=venda&tipo=${encodeURIComponent(t)}"><b>${TIPOS_PL[t]}</b><span>${venda.filter(i=>i.tipo===t).length.toLocaleString("pt-BR")} anúncios</span></a>`).join("")}</div></section>
     <section class="home-sec"><h2>Por região</h2><div class="links-g">${Object.keys(ZONA_TXT).map(z=>`<a href="#/busca?fin=venda&zona=${z}">Imóveis à venda na ${ZONA_TXT[z]}</a>`).join("")}${Object.entries(cids).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>`<a href="#/busca?fin=venda&cidade=${encodeURIComponent(c)}">Imóveis à venda em ${esc(c)} <small>${n}</small></a>`).join("")}</div></section>
   </div>`;
