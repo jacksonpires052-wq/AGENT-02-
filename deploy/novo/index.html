@@ -6,8 +6,8 @@
 <title>Imóveis em Sorocaba e região | Jackson Pires</title>
 <meta name="description" content="Casas, apartamentos, terrenos e lançamentos à venda e para alugar em Sorocaba e região. Jackson Pires, corretor de imóveis, CRECI-SP 323400.">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/novo/icone.png">
+<link rel="apple-touch-icon" href="/novo/icone.png">
 <meta property="og:title" content="Imóveis em Sorocaba | Jackson Pires">
 <meta property="og:description" content="Encontre seu imóvel em Sorocaba e região. Compra, aluguel e lançamentos.">
 <meta property="og:image" content="https://jacksonpires.com/og.jpg">
@@ -677,11 +677,18 @@ body.prime,body.diam{overflow-x:clip}
 .ct-c .ct-2{align-items:end}
 .cf-av{color:#c62828;font-size:14px;margin-top:10px}
 .ct-2 input[type=date]{appearance:none;-webkit-appearance:none}
+.capa.cv{position:relative;overflow:hidden;background:#090c10;border-bottom:0}
+.cv-v{position:absolute;top:0;right:0;height:100%;width:64%;object-fit:cover;object-position:50% 45%;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
+.capa.cv .wrap{position:relative;z-index:1;text-align:left;padding:90px 16px 90px}
+.capa.cv h1{color:#fff;max-width:560px;text-shadow:0 2px 18px rgba(0,0,0,.5)}.capa.cv p{color:#c9d1d9;max-width:520px}
+.capa.cv .cx-busca{max-width:640px;margin:0}
+@media(max-width:900px){.cv-v{position:relative;width:100%;height:auto;aspect-ratio:16/10;display:block;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+ .capa.cv .wrap{text-align:center;padding:0 16px 40px;margin-top:-34px}.capa.cv h1,.capa.cv p{max-width:none}.capa.cv .cx-busca{margin:0 auto}}
 </style>
 </head>
 <body>
 <header class="topo"><div class="wrap">
-  <a class="marca" href="#/"><img src="/logo.webp" alt=""><b>Jackson <span>Pires</span></b></a>
+  <a class="marca" href="#/"><img src="/novo/logo-n.webp" alt=""><b>Jackson <span>Pires</span></b></a>
   <nav class="menu">
     <div><button>Comprar <svg class="svg" viewBox="0 0 24 24" style="width:14px"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd">
       <b>Venda</b><b>&nbsp;</b>
@@ -704,7 +711,7 @@ body.prime,body.diam{overflow-x:clip}
   <button class="ham" id="ham" aria-label="Menu"><svg class="svg" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 <div class="gaveta" id="gaveta" hidden><nav>
-  <div class="gv-top"><img src="/logo.webp" alt=""><button id="gv-x" aria-label="Fechar">✕</button></div>
+  <div class="gv-top"><img src="/novo/logo-n.webp" alt=""><button id="gv-x" aria-label="Fechar">✕</button></div>
   <a class="gv-bt" id="gv-zap" target="_blank" rel="noopener"><svg class="svg" viewBox="0 0 24 24" style="fill:#25d366;stroke:none;width:22px;height:22px"><use href="#i-zap"/></svg>Fale comigo</a>
   <div class="gv-sec">Imóveis</div>
   <a class="gv-it" href="#/busca?fin=venda"><svg class="svg" viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16M4 21h16M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg><span>Imóveis à venda</span><i>›</i></a>
@@ -880,11 +887,13 @@ document.addEventListener("click", e => { const b=e.target.closest("[data-car]")
 document.addEventListener("scroll", e => { const r=e.target; if(!r.classList||!r.classList.contains("car")) return; const k=Math.round(r.scrollLeft/r.clientWidth); r.parentNode.querySelectorAll(".pts i").forEach((x,n)=>x.classList.toggle("on",n===k)); }, true);
 function mini(i){ return `<a class="mc" href="#/imovel/${esc(i.id)}"><img loading="lazy" src="${esc(i.capa)}" alt=""><div><b>${precoH(i)}</b>${[i.area?i.area+" m²":"",i.dorm?i.dorm+" quartos":"",i.vagas?i.vagas+" vagas":""].filter(Boolean).join(" · ")}<br>${esc(onde(i))}</div></a>`; }
 
+const BONITAS=new Set(["AE761104", "AE761020", "AE797717", "AE737292", "AE798761", "AE795808", "AE541320", "AE796824", "AE796452", "AE797797", "AE796759", "AE798612", "AE796696", "AE797095", "AE796578", "AE796087", "AE530620", "AE797582", "AE798121", "AE795765", "AE798443", "AE797076", "AE757324", "AE758924", "AE797334", "AE672200", "AE754240", "AE749252", "AE798727", "AE798501", "AE796948", "AE797220", "AE796080", "AE797409", "AE796373", "AE797287", "AE797387"]);
 function vitrineMix(f){ f=f||"venda";
   const FX=f==="aluguel"?[[0,1500],[1501,3000],[3001,6000],[6001,1e9]]:[[0,350000],[350001,600000],[600001,2000000],[2000001,1e12]];
   const ok=i=>f==="aluguel"?(i.fin==="aluguel"&&i.preco&&i.capa):f==="lanc"?(i.fin==="venda"&&i.lanc&&i.capa):(i.fin==="venda"&&!i.lanc&&i.preco&&i.capa&&/^Casa/.test(i.tipo)&&(i.fotos||[]).length>=3);
   const mist=L=>{ L=L.slice(); for(let k=L.length-1;k>0;k--){ const r=Math.floor(Math.random()*(k+1)); [L[k],L[r]]=[L[r],L[k]]; } return L; };
-  const G=FX.map(([a,b])=>mist(TODOS.filter(i=>ok(i)&&(i.preco||0)>=a&&(i.preco||0)<=b)).slice(0,4)), out=[];
+  const bon=f==="venda"?TODOS.filter(i=>BONITAS.has(i.id)&&i.capa):null;
+  const G=FX.map(([a,b])=>mist((bon&&bon.length>=8?bon:TODOS.filter(ok)).filter(i=>(i.preco||0)>=a&&(i.preco||0)<=b)).slice(0,4)), out=[];
   for(let k=0;k<4;k++) G.forEach(g=>{ if(g[k]) out.push(g[k]); });
   if(out.length<8) mist(TODOS.filter(i=>ok(i)&&!out.includes(i))).slice(0,16-out.length).forEach(i=>out.push(i));
   return out; }
@@ -900,7 +909,7 @@ function homeSecs(f){
 function home(){
   document.title = "Imóveis em Sorocaba e região | Jackson Pires";
   const venda = TODOS.filter(i=>i.fin==="venda");
-  app.innerHTML = `<section class="capa"><div class="wrap">
+  app.innerHTML = `<section class="capa cv"><video class="cv-v" src="/novo/fundo.mp4" poster="/novo/fundo.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="wrap">
     <h1>${esc(CFG.titulo||"Encontre seu imóvel em Sorocaba e região")}</h1>
     <p>${venda.length.toLocaleString("pt-BR")} imóveis à venda e ${TODOS.filter(i=>i.fin==="aluguel").length} para alugar. Você escolhe, eu cuido do resto.</p>
     <form class="cx-busca" id="hb"><div class="abas"><button type="button" data-f="venda" aria-pressed="true">Comprar</button><button type="button" data-f="aluguel" aria-pressed="false">Alugar</button><button type="button" data-f="lanc" aria-pressed="false">Lançamentos</button><button type="button" data-f="prime" aria-pressed="false" class="ab-pr">Prime</button></div>
