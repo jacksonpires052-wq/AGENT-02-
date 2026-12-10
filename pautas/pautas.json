@@ -1425,7 +1425,7 @@
     "fonte": "Portas (posição da Abrainc)",
     "link": "https://portas.com.br/noticias/abrainc-alerta-para-impacto-na-habitacao-de-proposta-de-uso-do-fgts-na-previdencia/",
     "data_noticia": "2026-12-04",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261204-curitiba-financ-719",
@@ -1439,7 +1439,7 @@
     "fonte": "Secovi Inteligência, via Portas",
     "link": "https://portas.com.br/noticias/financiamento-representa-719-das-vendas-de-imoveis-usados-em-curitiba/",
     "data_noticia": "2026-12-04",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261203-eua-fed-alta-915",
@@ -1467,7 +1467,7 @@
     "fonte": "Rankia, com dados do Focus/Banco Central e IBGE",
     "link": "https://rankia.com.br/copom-9-dezembro-2026-selic-13-75-cenarios-renda-fixa/",
     "data_noticia": "2026-12-04",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261207-fgts-mcmv-2027-1405bi",
@@ -1495,7 +1495,7 @@
     "fonte": "Registro de Imóveis do Brasil e Portas, com dados de CBIC, IBGE e Caged",
     "link": "https://www.registrodeimoveis.org.br/cbic-projeta-alta-de-12-do-pib-da-construcao-em-2026",
     "data_noticia": "2026-12-04",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261207-eua-juros-2027-maior-2000",
@@ -1606,6 +1606,160 @@
     "pra_voce": "Juro alto trava os preços também lá fora; mercado parado costuma ser hora de negociar melhor.",
     "fonte": "Lloyds/Halifax, via The Guardian",
     "link": "https://www.theguardian.com/money/2026/dec/07/uk-housing-market-returns-to-growth-but-house-prices-remain-subdued-says-lloyds",
+    "data_noticia": "2026-12-07",
+    "usada": false
+  },
+  {
+    "id": "20261210-copom-mantem-1375",
+    "coletada_em": "2026-12-10 04:49",
+    "categoria": "Crédito e juros",
+    "titulo": "Copom mantém a Selic em 13,75% e não promete corte",
+    "fato": "O Banco Central manteve a Selic em 13,75% ao ano na última reunião de 2026, na quarta (9). A decisão foi unânime e é a segunda vez seguida sem mudança.",
+    "numero": "13,75%",
+    "detalhe": "No Minha Casa Minha Vida o efeito é baixo, porque os juros são subsidiados. Nos imóveis mais caros, a Selic pode levar até 12 meses para aparecer nas taxas.",
+    "pra_voce": "O financiamento comum deve seguir caro por mais tempo. Quem tem renda para o Minha Casa Minha Vida continua com os juros menores do programa e pode simular agora.",
+    "fonte": "Portas e Diário do Grande ABC, com decisão do Banco Central",
+    "link": "https://portas.com.br/noticias/bc-mantem-taxa-basica-de-juros-em-1375-ao-ano-pela-2a-vez-construcao-pede-ajuste-fiscal-mais-rigido/",
+    "data_noticia": "2026-12-09",
+    "usada": false
+  },
+  {
+    "id": "20261210-poupanca-pior-novembro",
+    "coletada_em": "2026-12-10 04:49",
+    "categoria": "Crédito e juros",
+    "titulo": "Poupança tem o pior novembro desde 1995",
+    "fato": "Os brasileiros tiraram R$ 14,74 bilhões a mais do que depositaram na poupança em novembro, a maior retirada para o mês desde 1995. Só na parte que financia imóveis saíram R$ 10,9 bilhões.",
+    "numero": "R$ 14,74 bilhões",
+    "detalhe": "Mesmo com a saída, o crédito imobiliário da poupança cresceu 27% de janeiro a outubro e somou R$ 161,3 bilhões, porque os bancos usam cada vez mais outras fontes, como a LCI.",
+    "pra_voce": "A poupança é uma das fontes do financiamento da casa própria. Com menos dinheiro barato, o banco tende a cobrar mais, então vale comparar as taxas antes de assinar.",
+    "fonte": "Banco Central, via Portas e Região News",
+    "link": "https://portas.com.br/noticias/poupanca-imobiliaria-retirada-recorde-novembro-2026/",
+    "data_noticia": "2026-12-09",
+    "usada": false
+  },
+  {
+    "id": "20261210-iof-lci-financiamento",
+    "coletada_em": "2026-12-10 04:49",
+    "categoria": "Crédito e juros",
+    "titulo": "IOF na LCI pode encarecer o financiamento da casa",
+    "fato": "O governo anunciou na segunda (7) que vai cobrar IOF em novas aplicações de LCI e CRI, hoje isentas, com peso equivalente a 5% de Imposto de Renda. A Abrainc calcula alta de 0,7 ponto nas taxas do financiamento.",
+    "numero": "0,7 ponto",
+    "detalhe": "O decreto ainda não saiu e quem já tem LCI não paga. O 0,7 ponto é estimativa das incorporadoras; o governo diz que boa parte da isenção fica com os intermediários financeiros.",
+    "pra_voce": "LCI e LIG já são 58% do dinheiro do crédito imobiliário da poupança, segundo a Abrainc. Se a medida sair, o financiamento fora do Minha Casa Minha Vida pode ficar mais caro.",
+    "fonte": "Portas (estimativa da Abrainc), Agência Brasil e InfoMoney",
+    "link": "https://portas.com.br/noticias/iof-sobre-lci-pode-encarecer-credito-e-reduzir-acesso-a-moradia-avalia-entidade/",
+    "data_noticia": "2026-12-08",
+    "usada": false
+  },
+  {
+    "id": "20261210-fipezap-capitais-aracaju",
+    "coletada_em": "2026-12-10 04:49",
+    "categoria": "Brasil",
+    "titulo": "Imóvel sobe 13% em Aracaju e cai em Curitiba",
+    "fato": "De janeiro a novembro de 2026, o preço do imóvel subiu 13,07% em Aracaju, a maior alta entre as capitais. Em Curitiba caiu 0,45% e em Campo Grande, 1,65%.",
+    "numero": "13,07%",
+    "detalhe": "Na média do país a alta foi de 4,87%, pouco acima da inflação de 4,33%. O índice mede o preço dos anúncios, não o valor fechado na venda.",
+    "pra_voce": "O Brasil não tem um mercado só. Antes de comprar, olhe o preço da sua cidade e do seu bairro, porque a média nacional pode enganar.",
+    "fonte": "FipeZap, em entrevista ao Portas",
+    "link": "https://portas.com.br/noticias/exclusivo-momento-e-de-moderacao-da-valorizacao-de-imoveis-residenciais-mas-ha-mercados-aquecidos-diz-fipezap/",
+    "data_noticia": "2026-12-09",
+    "usada": false
+  },
+  {
+    "id": "20261210-aluguel-imposto-4-imoveis",
+    "coletada_em": "2026-12-10 04:49",
+    "categoria": "Brasil",
+    "titulo": "Até 3 imóveis alugados ficam fora do novo imposto",
+    "fato": "Na reforma tributária, a pessoa física que só aluga imóveis entra nos novos impostos (IBS e CBS) em 2027 se tiver 4 ou mais imóveis alugados e também passar do limite de receita, que estava em cerca de R$ 260,5 mil por ano em outubro.",
+    "numero": "4 ou mais imóveis",
+    "detalhe": "O Imposto de Renda sobre o aluguel continua valendo para todos. E o aluguel de até 90 dias segue as regras de hotelaria, com desconto menor no imposto.",
+    "pra_voce": "Quem tem um ou dois imóveis alugados não entra na nova cobrança. Quem vive de vários aluguéis deve fazer a conta com um contador antes de 2027.",
+    "fonte": "Portas, com cartilha da Receita Federal e Estadão",
+    "link": "https://portas.com.br/noticias/reforma-tributaria-pequenos-locadores-ficam-fora-do-ibs-e-da-cbs/",
+    "data_noticia": "2026-12-08",
+    "usada": false
+  },
+  {
+    "id": "20261210-rio-orla-45-milhoes",
+    "coletada_em": "2026-12-10 04:49",
+    "categoria": "Brasil",
+    "titulo": "Rio tem 5 apartamentos vendidos acima de R$ 45 mi",
+    "fato": "A orla do Rio teve cinco vendas de apartamentos antigos acima de R$ 45 milhões até outubro de 2026, o maior número desde 2011. Juntas, somam R$ 282,5 milhões, e a mais cara foi uma cobertura de R$ 82 milhões na Vieira Souto.",
+    "numero": "R$ 282,5 milhões",
+    "detalhe": "Na faixa logo abaixo, de R$ 20 milhões a R$ 30 milhões, o ritmo caiu: foram 7 vendas até outubro, contra 17 em todo o ano passado.",
+    "pra_voce": "O altíssimo luxo depende pouco de financiamento. Para quem compra a casa própria, o que decide é a parcela, então a simulação vem primeiro.",
+    "fonte": "RioM², com registros de ITBI, via Portas e Metro Quadrado",
+    "link": "https://portas.com.br/noticias/orla-do-rio-registra-cinco-vendas-acima-de-r-45-milhoes/",
+    "data_noticia": "2026-12-09",
+    "usada": false
+  },
+  {
+    "id": "20261210-eua-usadas-349mi",
+    "coletada_em": "2026-12-10 04:49",
+    "categoria": "Mundo",
+    "titulo": "EUA: venda de casas usadas é a menor em 16 anos",
+    "fato": "A venda de casas usadas nos EUA caiu 6,2% em novembro, para um ritmo de 3,49 milhões por ano, o menor desde julho de 2010. Em 12 meses, a queda é de 14,7%.",
+    "numero": "3,49 milhões",
+    "detalhe": "Mesmo com tão pouca venda, o preço quase não mexeu: a mediana ficou em US$ 409.400, só 0,1% abaixo de um ano antes.",
+    "pra_voce": "Venda fraca nem sempre derruba o preço. Esperar o imóvel ficar barato pode não funcionar, nem lá nem aqui.",
+    "fonte": "National Association of Realtors (NAR)",
+    "link": "https://www.globenewswire.com/news-release/2026/12/09/3418390/0/en/existing-home-sales-decreased-6-2-month-over-month-in-november-according-to-nar-report.html",
+    "data_noticia": "2026-12-09",
+    "usada": false
+  },
+  {
+    "id": "20261210-fed-sobe-425",
+    "coletada_em": "2026-12-10 04:49",
+    "categoria": "Mundo",
+    "titulo": "EUA sobem os juros para até 4,25% ao ano",
+    "fato": "O banco central dos EUA subiu os juros em 0,25 ponto na quarta (9), para a faixa de 4% a 4,25% ao ano. A decisão teve 12 votos a 0 e é a segunda alta desde setembro.",
+    "numero": "4,25%",
+    "detalhe": "A alta já era esperada, e o financiamento da casa lá segue os juros de longo prazo, que mudaram pouco desde setembro. Mesmo assim, o Fed projeta mais altas em 2027.",
+    "pra_voce": "Juros altos nos EUA atraem dinheiro para lá e dificultam a queda da Selic aqui. É mais um motivo para não contar com financiamento barato logo.",
+    "fonte": "Federal Reserve, via Inman",
+    "link": "https://www.inman.com/2026/12/09/fed-rate-hike-housing-market/",
+    "data_noticia": "2026-12-09",
+    "usada": false
+  },
+  {
+    "id": "20261210-espanha-sobe-119",
+    "coletada_em": "2026-12-10 04:49",
+    "categoria": "Mundo",
+    "titulo": "Espanha: casa sobe 11,9% e completa 12 anos de alta",
+    "fato": "O preço da casa na Espanha subiu 11,9% no terceiro trimestre de 2026 em relação a um ano antes. Já são 50 trimestres seguidos de alta, ou 12 anos e meio.",
+    "numero": "11,9%",
+    "detalhe": "O ritmo está perdendo força: foi a menor alta anual em quase dois anos, e o BBVA Research prevê 6,2% em 2027.",
+    "pra_voce": "No Brasil a alta é bem menor, de 4,87% no ano até novembro pelo FipeZap. Quem pensa em comprar aqui ainda encontra um mercado mais calmo para negociar.",
+    "fonte": "INE (instituto de estatística da Espanha), via The Spanish Eye",
+    "link": "https://www.thespanisheye.com/2026/12/08/property-prices-in-spain-have-been-rising-for-12-and-a-half-years-straight-new-figures-show/",
+    "data_noticia": "2026-12-08",
+    "usada": false
+  },
+  {
+    "id": "20261210-ifix-cai-071",
+    "coletada_em": "2026-12-10 04:49",
+    "categoria": "Investimento/FII",
+    "titulo": "Fundos imobiliários caem 0,71% no dia do Copom",
+    "fato": "O IFIX, índice dos fundos imobiliários, caiu 0,71% na quarta (9) e fechou em 3.544,28 pontos.",
+    "numero": "-0,71%",
+    "detalhe": "O pregão fechou antes da decisão do Copom, que manteve a Selic em 13,75%. A maior queda citada foi a do BTAL11, de 3,90%.",
+    "pra_voce": "Cota de fundo sobe e desce todo dia. Quem investe em imóvel, por fundo ou direto, precisa pensar em prazo longo e na renda do aluguel.",
+    "fonte": "Funds Explorer",
+    "link": "https://www.fundsexplorer.com.br/noticias/ifix-recua-fecha-abaixo-3550-pontos",
+    "data_noticia": "2026-12-09",
+    "usada": false
+  },
+  {
+    "id": "20261210-sorocaba-ponte-xv-agosto",
+    "coletada_em": "2026-12-10 04:49",
+    "categoria": "Sorocaba e região",
+    "titulo": "Sorocaba: nova ponte está na fase final de projeto",
+    "fato": "A Prefeitura de Sorocaba diz que está na fase final o projeto da ponte sobre o Rio Sorocaba que vai ligar as avenidas Arthur Bernardes e XV de Agosto. O plano também prevê elevar 1,2 km da XV de Agosto, que alaga quando o rio sobe.",
+    "numero": "1,2 km",
+    "detalhe": "A ponte tinha previsão de ficar pronta em 2025. Agora não há nova data para a licitação nem valor divulgado.",
+    "pra_voce": "Obra viária pode mudar o acesso e a procura por imóveis na região. Mas não compre contando com a ponte: avalie o imóvel pelo que existe hoje.",
+    "fonte": "Jornal Cruzeiro do Sul",
+    "link": "https://www.jornalcruzeiro.com.br/sorocaba/noticias/2026/12/769293-ponte-entre-avenidas-esta-em-fase-final-de-projeto-em-sorocaba.html",
     "data_noticia": "2026-12-07",
     "usada": false
   }
