@@ -59,7 +59,7 @@ img{display:block;max-width:100%}
     <div class="oi">Isabelle, separei este lançamento para você</div>
     <h1>Mirage Clube de Campo</h1>
     <p>Não é só um apartamento com lazer. É um clube de campo inteiro dentro do Minha Casa Minha Vida, ao lado do Clube de Campo de Sorocaba.</p>
-    <div class="selos"><b class="ri">✓ RI registrado</b><b>2 dorms com suíte</b><b>46,51 m² com varanda e vaga</b><b>Além Ponte · Zona Leste</b></div>
+    <div class="selos"><b class="ri">✓ RI registrado</b><b class="ri">✓ Lazer entregue equipado e decorado</b><b>2 dorms com suíte</b><b>46,51 m² com varanda e vaga</b><b>Além Ponte · Zona Leste</b></div>
     <div class="acoes"><a class="bt bt-o" href="#lazer">Ver o lazer</a><button class="bt bt-l" data-comp>Ver comparativo</button><a class="bt bt-z" data-zap="Olá, Jackson! Vi a página do Mirage e quero saber mais." href="#">WhatsApp</a></div>
   </div>
 </header>
@@ -74,7 +74,7 @@ img{display:block;max-width:100%}
 <section class="num"><div class="in">
   <div><b>30+</b><span>itens de lazer</span></div>
   <div><b>3</b><span>rooftops, um em cada torre</span></div>
-  <div><b>1</b><span>Casa de Campo reservável, só sua no dia</span></div>
+  <div><b>100%</b><span>do lazer entregue equipado e decorado</span></div>
   <div><b>2 min</b><span>do Clube de Campo de Sorocaba</span></div>
 </div></section>
 
@@ -92,7 +92,7 @@ img{display:block;max-width:100%}
   <div>
     <span class="tag">Único MCMV com Casa de Campo</span>
     <h2>Uma casa de campo para os seus encontros</h2>
-    <p class="lead">Um espaço reservável, com total privacidade, para receber família e amigos sem sair de casa. É o tipo de lazer que ninguém espera encontrar num Minha Casa Minha Vida.</p>
+    <p class="lead">Entregue equipada e decorada. Um espaço reservável, com total privacidade, para receber família e amigos sem sair de casa. É o tipo de lazer que ninguém espera encontrar num Minha Casa Minha Vida.</p>
     <ul class="lista"><li>Área reservável</li><li>Total privacidade</li><li>Espaço gourmet</li><li>Churrasqueira</li><li>Piscina própria</li><li>Solarium</li></ul>
   </div>
 </div></section>
@@ -140,7 +140,7 @@ img{display:block;max-width:100%}
 </style>
 <section class="band tudo"><div class="in">
   <h2>A lista completa do lazer</h2>
-  <p class="lead">Tudo o que o book do empreendimento mostra, entregue decorado conforme memorial descritivo.</p>
+  <p class="lead">Todo o lazer do Mirage é entregue equipado e decorado, conforme memorial descritivo. É só chegar e usar.</p>
   <div class="chips" id="chips"></div>
 </div></section>
 
@@ -295,7 +295,7 @@ document.getElementById("perto").innerHTML=P.map(([g,it])=>`<div><h3>${g}</h3><u
 
 const OK='<span class="ok">✓</span>',NO='<span class="no">—</span>';
 const cel=v=>v===0?NO:OK+(v?`<span class="nt">${v}</span>`:"");
-const T=[["Piscina adulto","","climatizada",["piscina","casa-campo-aerea"],["z-piscina","z-lazer"]],["Piscina infantil","","",["casa-campo-aerea","piscina"],["z-piscina"]],["Deck molhado","","",["piscina"],["z-piscina"]],["Academia","","com equipamentos",["academia"],["z-academia"]],["Beach tennis","","",["beach"],["z-beach"]],["Playground","","",["playground"],["z-playground"]],["Pet place","","",["pet"],["z-redario-pet"]],["Salão de festas","com gourmet grill","",["salao"],["z-salao"]],["Churrasqueira","na Casa de Campo","quiosques",["casa-campo"],["z-quiosque"]],["Coworking","","",["coworking"],["z-coworking"]],["Redário e piquenique","","",["boulevard"],["z-redario-pet"]],["Casa de Campo reservável (piscina, gourmet e solarium)","",0,["casa-campo","casa-campo-aerea"],[]],["Rooftop com sauna, jacuzzi e yoga","",0,["sauna"],[]],["Rooftop com cinema, lareira e mirante","",0,["fireplace"],[]],["Rooftop gourmet com horta e espelho d'água","",0,["espelho"],[]],["Brinquedoteca","",0,["brinquedoteca"],[]],["Lavanderia","",0,["coworking"],[]],["Biribol e pomar","",0,["casa-campo-aerea"],[]],["Car wash",0,"",[],["z-carwash"]],["Espaço para mini market",0,"",[],["z-minimarket"]],["Vestiários",0,"",[],[]]];
+const T=[["Lazer entregue equipado e decorado","todo o lazer","conforme memorial",["salao","academia","brinquedoteca","coworking"],["z-salao","z-academia"]],["Piscina adulto","","climatizada",["piscina","casa-campo-aerea"],["z-piscina","z-lazer"]],["Piscina infantil","","",["casa-campo-aerea","piscina"],["z-piscina"]],["Deck molhado","","",["piscina"],["z-piscina"]],["Academia","","com equipamentos",["academia"],["z-academia"]],["Beach tennis","","",["beach"],["z-beach"]],["Playground","","",["playground"],["z-playground"]],["Pet place","","",["pet"],["z-redario-pet"]],["Salão de festas","com gourmet grill","",["salao"],["z-salao"]],["Churrasqueira","na Casa de Campo","quiosques",["casa-campo"],["z-quiosque"]],["Coworking","","",["coworking"],["z-coworking"]],["Redário e piquenique","","",["boulevard"],["z-redario-pet"]],["Casa de Campo reservável (piscina, gourmet e solarium)","",0,["casa-campo","casa-campo-aerea"],[]],["Rooftop com sauna, jacuzzi e yoga","",0,["sauna"],[]],["Rooftop com cinema, lareira e mirante","",0,["fireplace"],[]],["Rooftop gourmet com horta e espelho d'água","",0,["espelho"],[]],["Brinquedoteca","",0,["brinquedoteca"],[]],["Lavanderia","",0,["coworking"],[]],["Biribol e pomar","",0,["casa-campo-aerea"],[]],["Car wash",0,"",[],["z-carwash"]],["Espaço para mini market",0,"",[],["z-minimarket"]],["Vestiários",0,"",[],[]]];
 document.getElementById("tl").innerHTML=T.map((r,i)=>`<tr><td><button data-it="${i}">${r[0]}</button></td><td>${cel(r[1])}</td><td>${cel(r[2])}</td></tr>`).join("");
 const PL=[["Metragem","46,51 m²","45,84 m²"],["Dormitórios","2, sendo 1 suíte","2, sendo 1 suíte"],["Banheiros","2 (suíte + social)","2 (suíte + social)"],["Varanda","sim · varanda gourmet","sim"],["Vaga de garagem","1","1"],["Sala flex (TV, escritório ou quarto)","sim","—"],["Cozinha integrada","sim · living integrado","sim · conceito aberto"],["Lavanderia separada da cozinha","não informado no book","sim"],["Ar-condicionado","previsão","2 pontos"],["Banheiro com luz e ventilação natural","sim","sim"],["Bancadas em mármore","não informado no book","sim"]];
 document.getElementById("tp").innerHTML=PL.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
