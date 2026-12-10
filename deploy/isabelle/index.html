@@ -42,7 +42,13 @@ img{display:block;max-width:100%}
 .prem{padding-top:clamp(28px,5vw,64px)}
 .prem .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px);align-items:center}
 .prem .selo{width:min(220px,50vw);filter:drop-shadow(0 10px 30px rgba(201,163,92,.35))}
-.prem h2{color:#f3dfb0}.assin{font-size:13px;font-weight:700;color:#c9b88f;margin:0 0 10px}.selos2{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.selos2 b{font-size:13.5px;padding:7px 13px;border-radius:999px;background:#1f8a4c;color:#fff}.prem .lead{color:#d9d2bf}
+.prem h2{color:#f3dfb0}
+.casal{display:flex;flex-wrap:wrap;align-items:center;gap:.25em .4em;font-size:clamp(34px,6vw,58px)!important}
+.cor{width:.95em;height:.9em;flex:none;overflow:visible}
+.cor path{fill:#c9a35c;fill-opacity:0;stroke:#e8c87e;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:traco 2.2s ease-out .4s forwards,enche .9s ease-out 2.4s forwards,bate 1.6s ease-in-out 3.4s infinite;transform-origin:16px 16px}
+@keyframes traco{to{stroke-dashoffset:0}}@keyframes enche{to{fill-opacity:1}}@keyframes bate{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.sub2{font-size:clamp(24px,3.6vw,36px)!important;margin-top:6px!important;color:#e9dcb9!important}
+@media (prefers-reduced-motion:reduce){.cor path{stroke-dashoffset:0;fill-opacity:1}}.assin{font-size:13px;font-weight:700;color:#c9b88f;margin:0 0 10px}.selos2{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.selos2 b{font-size:13.5px;padding:7px 13px;border-radius:999px;background:#1f8a4c;color:#fff}.prem .lead{color:#d9d2bf}
 .pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
 .pg div{border:1px solid rgba(201,163,92,.45);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.03)}
 .pg b{display:block;color:#e8c87e;font-size:16px;margin-bottom:4px}.pg span{font-size:14.5px;color:#d9d2bf}
@@ -53,7 +59,8 @@ img{display:block;max-width:100%}
   <img class="selo" src="img/selo.webp" alt="Selo de atendimento Premium">
   <div>
     <p class="assin">Jackson Pires · Corretor · CRECI 323400</p>
-    <h2>Isabelle e Gustavo Henrique, o atendimento de vocês é Premium</h2>
+    <h2 class="casal"><span>Isabelle</span><svg class="cor" viewBox="0 0 32 30" aria-label="coração"><path pathLength="1" d="M16 28C16 28 2 19.5 2 10.2 2 5.7 5.5 2 9.8 2c2.6 0 4.9 1.4 6.2 3.6C17.3 3.4 19.6 2 22.2 2 26.5 2 30 5.7 30 10.2 30 19.5 16 28 16 28z"/></svg><span>Gustavo Henrique</span></h2>
+    <h2 class="sub2">o atendimento de vocês é Premium</h2>
     <p class="lead">Vocês não vão ficar na fila. Eu cuido de cada etapa da compra pessoalmente, com prioridade.</p>
     <div class="selos2"><b>✓ RI registrado</b><b>✓ Lazer entregue equipado e decorado</b></div>
   </div>
