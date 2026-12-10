@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mirage Clube de Campo · para Isabelle</title>
+<title>Mirage Clube de Campo · para Isabelle e Gustavo</title>
 <meta name="claude:search" content="Página de apresentação do Mirage Clube de Campo, lançamento Minha Casa Minha Vida em Sorocaba, feita para uma cliente. Mostra a área de lazer completa com fotos, os rooftops, a Casa de Campo, vídeos do decorado e da maquete, a planta de 2 dormitórios com suíte, o mapa com tudo que fica perto e um comparativo com o Zafira Residencial.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Isabelle, seu atendimento Premium · Mirage Clube de Campo">
+<meta property="og:title" content="Isabelle e Gustavo, o atendimento de vocês é Premium · Mirage Clube de Campo">
 <meta property="og:description" content="Um clube de campo dentro do seu Minha Casa Minha Vida. Lazer completo, rooftops e Casa de Campo, ao lado do Clube de Campo de Sorocaba.">
 <meta property="og:image" content="https://jacksonpires.com/isabelle/thumb.jpg">
 <meta property="og:type" content="website">
@@ -53,8 +53,8 @@ img{display:block;max-width:100%}
   <img class="selo" src="img/selo.webp" alt="Selo de atendimento Premium">
   <div>
     <p class="assin">Jackson Pires · Corretor · CRECI 323400</p>
-    <h2>Isabelle, seu atendimento é Premium</h2>
-    <p class="lead">Você não vai ficar na fila. Eu cuido de cada etapa da sua compra pessoalmente, com prioridade.</p>
+    <h2>Isabelle e Gustavo Henrique, o atendimento de vocês é Premium</h2>
+    <p class="lead">Vocês não vão ficar na fila. Eu cuido de cada etapa da compra pessoalmente, com prioridade.</p>
     <div class="selos2"><b>✓ RI registrado</b><b>✓ Lazer entregue equipado e decorado</b></div>
   </div>
 </div></section>
@@ -141,7 +141,7 @@ img{display:block;max-width:100%}
   <div class="fotos"><img src="img/casa-campo.webp" alt="Casa de Campo do Mirage" data-zoom><img src="img/casa-campo-aerea.webp" alt="Piscina e Casa de Campo vistas de cima" data-zoom></div>
   <div>
     <span class="tag">Único MCMV com Casa de Campo</span>
-    <h2>Isabelle, uma casa de campo para os seus encontros</h2>
+    <h2>Isabelle e Gustavo, uma casa de campo para os seus encontros</h2>
     <p class="lead">Entregue equipada e decorada. Um espaço reservável, com total privacidade, para receber família e amigos sem sair de casa. É o tipo de lazer que ninguém espera encontrar num Minha Casa Minha Vida.</p>
     <ul class="lista"><li>Área reservável</li><li>Total privacidade</li><li>Espaço gourmet</li><li>Churrasqueira</li><li>Piscina própria</li><li>Solarium</li></ul>
   </div>
@@ -265,8 +265,8 @@ img{display:block;max-width:100%}
 .fz svg{width:30px;height:30px;fill:#fff}
 </style>
 <section class="band fim"><div class="in">
-  <h2>Isabelle, vamos marcar a sua visita Premium?</h2>
-  <p class="lead">Eu te acompanho na visita, simulo o financiamento com você e vejo as unidades com melhor vista para o Clube de Campo.</p>
+  <h2>Isabelle e Gustavo, vamos marcar a visita Premium de vocês?</h2>
+  <p class="lead">Eu acompanho vocês na visita, simulo o financiamento junto e vejo as unidades com melhor vista para o Clube de Campo.</p>
   <a class="bt bt-z" data-zap="Olá, Jackson! Vi a página do Mirage e quero agendar uma visita ao decorado." href="#">Agendar visita pelo WhatsApp</a>
 </div></section>
 <footer class="rod">Jackson Pires · Corretor de imóveis · CRECI-SP 323400 · jacksonpires.com<br>Imagens do book do empreendimento (Construlike), meramente ilustrativas. Áreas comuns entregues decoradas conforme memorial descritivo. Registro de Incorporação (RI) ok.</footer>
@@ -317,6 +317,21 @@ document.addEventListener("click",e=>{const im=e.target.closest("[data-zoom]");i
 z.onclick=e=>{if(e.target!==zi||!z.classList.contains("alta"))z.classList.remove("on");};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(z.classList.contains("on"))z.classList.remove("on");else gl.classList.remove("on");}});
 }
+</script>
+<script type="module">
+try{
+  const u=new URLSearchParams(location.search);
+  if(u.get("eu")==="1") localStorage.setItem("jp_eu","1");
+  const eu=localStorage.getItem("jp_eu")==="1"||localStorage.getItem("jp_admin")==="1";
+  if(!eu && !/localhost|claudeusercontent|claude\.ai/.test(location.hostname) && !sessionStorage.getItem("jp_vis")){
+    sessionStorage.setItem("jp_vis","1");
+    const {initializeApp}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+    const {getFirestore,doc,setDoc,increment,serverTimestamp,arrayUnion}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+    const app=initializeApp({apiKey:"__FBKEY__",authDomain:"fernandabrandao-ab276.firebaseapp.com",projectId:"fernandabrandao-ab276",appId:"__APPID__"},"vis");
+    const d=new Date(), quando=d.toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"}), apar=/iPhone|iPad/.test(navigator.userAgent)?"iPhone":/Android/.test(navigator.userAgent)?"Android":"Computador";
+    await setDoc(doc(getFirestore(app),"sites","jacksonpires","paginas","isabelle"),{n:increment(1),ult:serverTimestamp(),log:arrayUnion(quando+" · "+apar)},{merge:true});
+  }
+}catch(e){}
 </script>
 </body>
 </html>

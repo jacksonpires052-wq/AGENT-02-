@@ -17,6 +17,10 @@ service cloud.firestore {
       allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['v','pg','pr','dm','an','ct'])
                     && request.resource.data.keys().hasOnly(['v','pg','pr','dm','an','ct']);
     }
+    // visitas das paginas de clientes: o visitante so soma, todos podem ler
+    match /sites/{site}/paginas/{pag} {
+      allow create, update: if request.resource.data.keys().hasOnly(['n','ult','log']);
+    }
     // pedidos de anuncio: o proprietario envia, so o dono do site le
     match /privado/{site}/pendentes/{id} {
       allow create: if request.resource.data.keys().size() < 60;
