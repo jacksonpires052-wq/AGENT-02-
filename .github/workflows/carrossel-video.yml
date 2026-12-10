@@ -34,3 +34,4 @@ jobs:
           git add "$PASTA/publicado.json" 2>/dev/null || true
           git commit -m "carrossel manual publicado: $PASTA" || exit 0
           git pull --rebase origin main; git push
+# nova tentativa 15:03
