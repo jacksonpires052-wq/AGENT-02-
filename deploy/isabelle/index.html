@@ -38,38 +38,11 @@ img{display:block;max-width:100%}
 <body>
 
 <style>
-.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;color:#fff;background:var(--mata)}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,14,.7) 0%,rgba(8,20,14,.45) 40%,rgba(8,20,14,.92) 100%)}
-.hero .in{position:relative;z-index:1;width:100%;padding:96px max(5vw,16px) clamp(36px,6vw,70px)}
-.top{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,16px);font-weight:700;font-size:14px}
-.top span{opacity:.92}.top .mk{display:flex;align-items:center;gap:10px}.top .mk img{width:34px;height:34px}
-.oi{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;letter-spacing:.12em;color:#1a1405;background:linear-gradient(90deg,#e8c87e,#c9a35c);padding:7px 14px;border-radius:999px;margin-bottom:16px}
-.hero h1{font-size:clamp(40px,7vw,78px);max-width:860px}
-.hero p{font-size:clamp(17px,2vw,20px);max-width:640px;margin:14px 0 22px;color:#f1f4ef;text-shadow:0 1px 10px rgba(0,0,0,.45)}
-.hero h1 small{display:block;font-size:.5em;color:#f3dfb0;margin-top:8px}
-.selos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.selos b{font-size:13.5px;font-weight:700;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px)}
-.selos b.ri{background:#1f8a4c;border-color:#36b56c}
-.acoes{display:flex;flex-wrap:wrap;gap:10px}
-</style>
-<header class="hero">
-  <img src="img/piscina.webp" alt="Piscina do Mirage Clube de Campo" fetchpriority="high">
-  <div class="top"><span class="mk"><img src="img/selo.webp" alt="">Jackson Pires · Corretor</span><span>CRECI 323400</span></div>
-  <div class="in">
-    <div class="oi">★ ATENDIMENTO PREMIUM</div>
-    <h1>Isabelle Fungeri,<small>separei o Mirage Clube de Campo para você</small></h1>
-    <p>Um clube de campo inteiro dentro do Minha Casa Minha Vida, ao lado do Clube de Campo de Sorocaba. E você tem atendimento Premium comigo do primeiro contato até a entrega das chaves.</p>
-    <div class="selos"><b class="ri">✓ RI registrado</b><b class="ri">✓ Lazer entregue equipado e decorado</b><b>2 dorms com suíte</b><b>46,51 m² com varanda e vaga</b><b>Além Ponte · Zona Leste</b></div>
-    <div class="acoes"><a class="bt bt-o" href="#lazer">Ver o lazer</a><button class="bt bt-l" data-comp>Ver comparativo</button><a class="bt bt-z" data-zap="Olá, Jackson! Aqui é a Isabelle. Vi a minha página do Mirage e quero conversar." href="#">Falar com o Jackson</a></div>
-  </div>
-</header>
-
-<style>
 .prem{background:linear-gradient(180deg,#14120c,#1d1a10);color:#fff}
+.prem{padding-top:clamp(28px,5vw,64px)}
 .prem .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px);align-items:center}
 .prem .selo{width:min(220px,50vw);filter:drop-shadow(0 10px 30px rgba(201,163,92,.35))}
-.prem h2{color:#f3dfb0}.prem .lead{color:#d9d2bf}
+.prem h2{color:#f3dfb0}.assin{font-size:13px;font-weight:700;color:#c9b88f;margin:0 0 10px}.selos2{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.selos2 b{font-size:13.5px;padding:7px 13px;border-radius:999px;background:#1f8a4c;color:#fff}.prem .lead{color:#d9d2bf}
 .pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
 .pg div{border:1px solid rgba(201,163,92,.45);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.03)}
 .pg b{display:block;color:#e8c87e;font-size:16px;margin-bottom:4px}.pg span{font-size:14.5px;color:#d9d2bf}
@@ -79,10 +52,15 @@ img{display:block;max-width:100%}
 <section class="band prem" id="premium"><div class="in">
   <img class="selo" src="img/selo.webp" alt="Selo de atendimento Premium">
   <div>
+    <p class="assin">Jackson Pires · Corretor · CRECI 323400</p>
     <h2>Isabelle, seu atendimento é Premium</h2>
     <p class="lead">Você não vai ficar na fila. Eu cuido de cada etapa da sua compra pessoalmente, com prioridade.</p>
+    <div class="selos2"><b>✓ RI registrado</b><b>✓ Lazer entregue equipado e decorado</b></div>
   </div>
 </div></section>
+
+
+
 <style>
 .comp{background:#f2ede3;color:#13213a}
 :root[data-theme=dark] .comp{background:#f2ede3}
