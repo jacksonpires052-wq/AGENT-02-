@@ -335,7 +335,13 @@ try{
     const {initializeApp}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
     const {getFirestore,doc,setDoc,increment,serverTimestamp,arrayUnion}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
     const app=initializeApp({apiKey:"__FBKEY__",authDomain:"fernandabrandao-ab276.firebaseapp.com",projectId:"fernandabrandao-ab276",appId:"__APPID__"},"vis");
-    const d=new Date(), quando=d.toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"}), apar=/iPhone|iPad/.test(navigator.userAgent)?"iPhone":/Android/.test(navigator.userAgent)?"Android":"Computador";
+    const d=new Date(), quando=d.toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"}), ua=navigator.userAgent;
+    let apar=/iPhone/.test(ua)?"iPhone":/iPad/.test(ua)?"iPad":/Android/.test(ua)?"Android":/Windows/.test(ua)?"Computador Windows":/Mac/.test(ua)?"Mac":"Computador";
+    let modelo=""; try{ if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){ const h=await navigator.userAgentData.getHighEntropyValues(["model","platformVersion"]); if(h.model) modelo=h.model; if(h.platformVersion&&/Android/.test(apar)) apar+=" "+h.platformVersion.split(".")[0]; } }catch(e){}
+    if(!modelo){ const m=ua.match(/Android [\d.]+; ([^;)]+)/); if(m&&m[1]!=="K") modelo=m[1].trim(); }
+    if(/iPhone/.test(apar)){ const v=ua.match(/OS (\d+)_/); if(v) apar+=" iOS "+v[1]; }
+    const nav=/Instagram/.test(ua)?"Instagram":/FBAN|FBAV/.test(ua)?"Facebook":/WhatsApp/.test(ua)?"WhatsApp":/SamsungBrowser/.test(ua)?"Samsung Internet":/EdgA?\//.test(ua)?"Edge":/CriOS|Chrome/.test(ua)?"Chrome":/Safari/.test(ua)?"Safari":"navegador";
+    apar=[apar,modelo,nav].filter(Boolean).join(" · ");
     await setDoc(doc(getFirestore(app),"sites","jacksonpires","paginas","isabelle"),{n:increment(1),ult:serverTimestamp(),log:arrayUnion(quando+" · "+apar)},{merge:true});
   }
 }catch(e){}
