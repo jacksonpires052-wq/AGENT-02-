@@ -66,21 +66,6 @@ img{display:block;max-width:100%}
 </header>
 
 <style>
-.num{background:var(--mata);color:#fff;padding:28px max(5vw,16px)}
-.num .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.num b{display:block;font:400 clamp(30px,4vw,44px)/1 "DM Serif Display",serif;color:var(--ouro)}
-.num span{font-size:14px;color:#cfdad2}
-@media(max-width:700px){.num .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="num"><div class="in">
-  <div><b>30+</b><span>itens de lazer</span></div>
-  <div><b>3</b><span>rooftops, um em cada torre</span></div>
-  <div><b>100%</b><span>do lazer entregue equipado e decorado</span></div>
-  <div><b>2 min</b><span>do Clube de Campo de Sorocaba</span></div>
-</div></section>
-
-
-<style>
 .prem{background:linear-gradient(180deg,#14120c,#1d1a10);color:#fff}
 .prem .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px);align-items:center}
 .prem .selo{width:min(220px,50vw);filter:drop-shadow(0 10px 30px rgba(201,163,92,.35))}
@@ -98,6 +83,73 @@ img{display:block;max-width:100%}
     <p class="lead">Você não vai ficar na fila. Eu cuido de cada etapa da sua compra pessoalmente, com prioridade.</p>
   </div>
 </div></section>
+<style>
+.comp{background:#f2ede3;color:#13213a}
+:root[data-theme=dark] .comp{background:#f2ede3}
+.comp .k{font:800 14px Manrope,sans-serif;letter-spacing:.18em;color:#b07d1f;text-transform:uppercase;margin:0 0 10px}
+.comp h2{font:800 clamp(32px,5vw,54px)/1.02 Manrope,sans-serif;letter-spacing:-.02em;color:#13213a}
+.comp .sub{color:#4a5160;font-size:17px;margin:12px 0 22px;max-width:760px}
+.pls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.pl2{background:#fff;border:2px solid #c99a3d;border-radius:16px;padding:18px 18px 20px;text-align:left;color:#13213a;font:inherit;cursor:pointer}
+.pl2 img{width:100%;aspect-ratio:1/1;object-fit:contain;margin-bottom:12px}
+.pl2 small{display:block;font:800 13px Manrope,sans-serif;letter-spacing:.14em;color:#b07d1f}
+.pl2 b{display:block;font:800 clamp(28px,4vw,40px)/1.1 Manrope,sans-serif;margin:4px 0}
+.pl2 span{color:#4a5160;font-size:15px}
+.tb{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:8px}
+.tb th{background:#13213a;color:#fff;text-align:left;padding:14px 14px;font:800 17px Manrope,sans-serif;vertical-align:bottom}
+.tb th button{all:unset;cursor:pointer;display:block}.tb th button em{display:block;font-style:normal;font-size:12.5px;color:#e0b25a;font-weight:700}
+.tb th button:after{content:" ›";color:#e0b25a}
+.tb td{padding:12px 14px;border-bottom:1px solid #e2dccd;vertical-align:middle}
+.tb tr:nth-child(even) td{background:#ece5d8}
+.tb td:first-child{font-weight:800;width:44%}
+.tb td:first-child button{all:unset;cursor:pointer;border-bottom:1.5px dotted #b07d1f}
+.tb td:first-child button:focus-visible,.tb th button:focus-visible{outline:3px solid #c99a3d}
+.ok{color:#1f8a4c;font-weight:900;margin-right:6px}.nt{color:#4a5160;font-size:14.5px}.no{color:#b9b3a6}
+.dica{font-size:14px;color:#6b6555;margin:6px 0 26px}
+.tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0 10px}
+.tot div{background:#13213a;color:#fff;border-radius:16px;padding:20px 22px}.tot b{display:block;font:800 40px/1 Manrope,sans-serif;color:#e0b25a;margin-bottom:8px}
+.fonte{font-size:13px;color:#6b6555}
+.gl{position:fixed;inset:0;z-index:45;background:rgba(10,16,28,.9);display:none;overflow:auto;padding:16px}
+.gl.on{display:block}.gl .cx{max-width:1100px;margin:40px auto;background:#f2ede3;border-radius:20px;padding:22px;color:#13213a}
+.gl h3{font:800 26px Manrope,sans-serif;margin:0 0 16px;padding-right:50px}
+.gl .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer;z-index:46}
+.gl .lados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.gl h4{font:800 13px Manrope,sans-serif;letter-spacing:.14em;color:#b07d1f;margin:0 0 8px}
+.gl .fs{display:grid;gap:10px}.gl .fs img{width:100%;border-radius:12px;cursor:zoom-in;background:#fff}
+.gl .sem{background:#fff;border-radius:12px;padding:18px;color:#6b6555}
+@media(max-width:700px){.pls,.tot{gap:10px}.tb{font-size:14px}.tb th,.tb td{padding:10px 8px}.tb th{font-size:15px}.gl .lados{grid-template-columns:1fr}.pl2{padding:12px}.pl2 span{font-size:13px}}
+</style>
+<section class="band comp" id="comparativo"><div class="in">
+  <p class="k">Comparativo · plantas e lazer</p>
+  <h2>Mirage Clube de Campo<br>× Zafira Residencial</h2>
+  <p class="sub">As duas plantas com suíte, lado a lado, e tudo o que cada condomínio entrega. Toque no nome de cada item para ver as imagens do book.</p>
+  <div class="pls">
+    <button class="pl2" data-prod="m"><img src="img/planta-46.webp" alt="Planta Mirage tipo 01"><small>MIRAGE · TIPO 01</small><b>46,51 m²</b><span>2 dormitórios com suíte<br>Varanda · 1 vaga · sala flex</span></button>
+    <button class="pl2" data-prod="z"><img src="img/z-planta-d.webp" alt="Planta Zafira tipo D"><small>ZAFIRA · TIPO D</small><b>45,84 m²</b><span>2 dormitórios com suíte<br>Varanda · 1 vaga · finais 01, 02 e 03</span></button>
+  </div>
+  <table class="tb"><thead><tr><th>Item de lazer</th><th><button data-prod="m">Mirage<em>Além Ponte · Zona Leste</em></button></th><th><button data-prod="z">Zafira<em>Jd. Vergueiro · Região Sul</em></button></th></tr></thead><tbody id="tl"></tbody></table>
+  <p class="dica">Toque em Mirage ou Zafira no topo da tabela para ver todas as imagens de cada um.</p>
+  <div class="tot"><div><b>30+</b>itens de lazer no Mirage, com 3 rooftops e Casa de Campo reservável</div><div><b>16</b>itens de lazer no Zafira, com piscina climatizada e car wash</div></div>
+  <table class="tb" style="margin-top:30px"><thead><tr><th>Na planta</th><th>Mirage</th><th>Zafira</th></tr></thead><tbody id="tp"></tbody></table>
+  <p class="fonte">Fonte: books dos empreendimentos (Construlike e JCR Incorporadora). Imagens e itens conforme memorial descritivo, sujeitos a alteração.</p>
+</div></section>
+<div class="gl" id="gl" role="dialog" aria-label="Imagens do book"><button class="x" aria-label="Fechar">✕</button><div class="cx"><h3 id="glt"></h3><div id="glc"></div></div></div>
+
+<style>
+.num{background:var(--mata);color:#fff;padding:28px max(5vw,16px)}
+.num .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.num b{display:block;font:400 clamp(30px,4vw,44px)/1 "DM Serif Display",serif;color:var(--ouro)}
+.num span{font-size:14px;color:#cfdad2}
+@media(max-width:700px){.num .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="num"><div class="in">
+  <div><b>30+</b><span>itens de lazer</span></div>
+  <div><b>3</b><span>rooftops, um em cada torre</span></div>
+  <div><b>100%</b><span>do lazer entregue equipado e decorado</span></div>
+  <div><b>2 min</b><span>do Clube de Campo de Sorocaba</span></div>
+</div></section>
+
+
 <style>
 .cc .in{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:center}
 .cc .fotos{display:grid;gap:12px}.cc .fotos img{border-radius:18px;width:100%;aspect-ratio:16/10;object-fit:cover;cursor:zoom-in}
@@ -221,58 +273,6 @@ img{display:block;max-width:100%}
   </div>
   <div><p class="lead" style="margin-top:0">Tempos de carro informados no book do empreendimento.</p><div class="grupos" id="perto"></div></div>
 </div></section>
-
-<style>
-.comp{background:#f2ede3;color:#13213a}
-:root[data-theme=dark] .comp{background:#f2ede3}
-.comp .k{font:800 14px Manrope,sans-serif;letter-spacing:.18em;color:#b07d1f;text-transform:uppercase;margin:0 0 10px}
-.comp h2{font:800 clamp(32px,5vw,54px)/1.02 Manrope,sans-serif;letter-spacing:-.02em;color:#13213a}
-.comp .sub{color:#4a5160;font-size:17px;margin:12px 0 22px;max-width:760px}
-.pls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
-.pl2{background:#fff;border:2px solid #c99a3d;border-radius:16px;padding:18px 18px 20px;text-align:left;color:#13213a;font:inherit;cursor:pointer}
-.pl2 img{width:100%;aspect-ratio:1/1;object-fit:contain;margin-bottom:12px}
-.pl2 small{display:block;font:800 13px Manrope,sans-serif;letter-spacing:.14em;color:#b07d1f}
-.pl2 b{display:block;font:800 clamp(28px,4vw,40px)/1.1 Manrope,sans-serif;margin:4px 0}
-.pl2 span{color:#4a5160;font-size:15px}
-.tb{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:8px}
-.tb th{background:#13213a;color:#fff;text-align:left;padding:14px 14px;font:800 17px Manrope,sans-serif;vertical-align:bottom}
-.tb th button{all:unset;cursor:pointer;display:block}.tb th button em{display:block;font-style:normal;font-size:12.5px;color:#e0b25a;font-weight:700}
-.tb th button:after{content:" ›";color:#e0b25a}
-.tb td{padding:12px 14px;border-bottom:1px solid #e2dccd;vertical-align:middle}
-.tb tr:nth-child(even) td{background:#ece5d8}
-.tb td:first-child{font-weight:800;width:44%}
-.tb td:first-child button{all:unset;cursor:pointer;border-bottom:1.5px dotted #b07d1f}
-.tb td:first-child button:focus-visible,.tb th button:focus-visible{outline:3px solid #c99a3d}
-.ok{color:#1f8a4c;font-weight:900;margin-right:6px}.nt{color:#4a5160;font-size:14.5px}.no{color:#b9b3a6}
-.dica{font-size:14px;color:#6b6555;margin:6px 0 26px}
-.tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0 10px}
-.tot div{background:#13213a;color:#fff;border-radius:16px;padding:20px 22px}.tot b{display:block;font:800 40px/1 Manrope,sans-serif;color:#e0b25a;margin-bottom:8px}
-.fonte{font-size:13px;color:#6b6555}
-.gl{position:fixed;inset:0;z-index:45;background:rgba(10,16,28,.9);display:none;overflow:auto;padding:16px}
-.gl.on{display:block}.gl .cx{max-width:1100px;margin:40px auto;background:#f2ede3;border-radius:20px;padding:22px;color:#13213a}
-.gl h3{font:800 26px Manrope,sans-serif;margin:0 0 16px;padding-right:50px}
-.gl .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer;z-index:46}
-.gl .lados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.gl h4{font:800 13px Manrope,sans-serif;letter-spacing:.14em;color:#b07d1f;margin:0 0 8px}
-.gl .fs{display:grid;gap:10px}.gl .fs img{width:100%;border-radius:12px;cursor:zoom-in;background:#fff}
-.gl .sem{background:#fff;border-radius:12px;padding:18px;color:#6b6555}
-@media(max-width:700px){.pls,.tot{gap:10px}.tb{font-size:14px}.tb th,.tb td{padding:10px 8px}.tb th{font-size:15px}.gl .lados{grid-template-columns:1fr}.pl2{padding:12px}.pl2 span{font-size:13px}}
-</style>
-<section class="band comp" id="comparativo"><div class="in">
-  <p class="k">Comparativo · plantas e lazer</p>
-  <h2>Mirage Clube de Campo<br>× Zafira Residencial</h2>
-  <p class="sub">As duas plantas com suíte, lado a lado, e tudo o que cada condomínio entrega. Toque no nome de cada item para ver as imagens do book.</p>
-  <div class="pls">
-    <button class="pl2" data-prod="m"><img src="img/planta-46.webp" alt="Planta Mirage tipo 01"><small>MIRAGE · TIPO 01</small><b>46,51 m²</b><span>2 dormitórios com suíte<br>Varanda · 1 vaga · sala flex</span></button>
-    <button class="pl2" data-prod="z"><img src="img/z-planta-d.webp" alt="Planta Zafira tipo D"><small>ZAFIRA · TIPO D</small><b>45,84 m²</b><span>2 dormitórios com suíte<br>Varanda · 1 vaga · finais 01, 02 e 03</span></button>
-  </div>
-  <table class="tb"><thead><tr><th>Item de lazer</th><th><button data-prod="m">Mirage<em>Além Ponte · Zona Leste</em></button></th><th><button data-prod="z">Zafira<em>Jd. Vergueiro · Região Sul</em></button></th></tr></thead><tbody id="tl"></tbody></table>
-  <p class="dica">Toque em Mirage ou Zafira no topo da tabela para ver todas as imagens de cada um.</p>
-  <div class="tot"><div><b>30+</b>itens de lazer no Mirage, com 3 rooftops e Casa de Campo reservável</div><div><b>16</b>itens de lazer no Zafira, com piscina climatizada e car wash</div></div>
-  <table class="tb" style="margin-top:30px"><thead><tr><th>Na planta</th><th>Mirage</th><th>Zafira</th></tr></thead><tbody id="tp"></tbody></table>
-  <p class="fonte">Fonte: books dos empreendimentos (Construlike e JCR Incorporadora). Imagens e itens conforme memorial descritivo, sujeitos a alteração.</p>
-</div></section>
-<div class="gl" id="gl" role="dialog" aria-label="Imagens do book"><button class="x" aria-label="Fechar">✕</button><div class="cx"><h3 id="glt"></h3><div id="glc"></div></div></div>
 
 <style>
 .fim{background:var(--mata);color:#fff;text-align:center}
