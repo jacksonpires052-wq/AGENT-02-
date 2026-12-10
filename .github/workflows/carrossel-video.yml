@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 env:
-  PASTA: manuais/2026-12-10-sete-lobos-v2
+  PASTA: manuais/2026-12-10-sete-lobos-v3
 
 jobs:
   postar:
