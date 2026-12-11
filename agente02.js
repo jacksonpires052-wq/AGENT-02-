@@ -489,20 +489,21 @@ async function mainLuxo() {
         try {
           const im = await lerImovel(item);
           if (!(im.preco >= LUXO_MIN && im.preco <= LUXO_MAX) || !/^(casa|sobrado)/i.test(im.tipo.trim()) /* so casas (pedido do Jackson 06/12): nada de apartamento, terreno ou sala */ || im.fotos.length < 6 || !im.bairro || (im.area && im.area < 70)) continue;
-          im.nota = notaBeleza(im); candidatos.push(im);
+          im.nota = notaBeleza(im); im.doCondo = tipoUrl === 'casa-em-condominio' || /condom/i.test(im.tipo); candidatos.push(im);
           if (candidatos.length >= 24) break;
         } catch (e) { log('Pulei', item.codigo, e.message); }
       }
     }
-    if (candidatos.length >= 8) break; // achou casas em condominio suficientes, nao precisa das casas comuns
+    if (candidatos.length >= 12) break; // achou casas em condominio suficientes, nao precisa das casas comuns
   }
   if (!candidatos.length) { log('Nenhuma casa nova de até R$ 600 mil. Nada postado.'); return; }
-  candidatos.sort((a, b) => b.nota - a.nota);
+  // 11/12: condominio SEMPRE na frente (pedido do Jackson); casa comum so se nenhuma de condominio tiver foto de fachada
+  candidatos.sort((a, b) => (b.doCondo - a.doCondo) || (b.nota - a.nota));
   const cache = new Map();
   const baixar = async u => { if (!cache.has(u)) cache.set(u, await pegar(u, 'buffer')); return cache.get(u); };
   // a primeira foto TEM que ser a casa por fora: pula quem nao tem foto de fachada
   let im = null, ordem = null;
-  for (const c of candidatos.slice(0, 10)) {
+  for (const c of candidatos.slice(0, 14)) {
     const o = await fachadaOuNada(c.fotos, baixar);
     if (o) { im = c; ordem = o; break; }
     log(`Pulei ${c.codigo}: nenhuma foto da casa por fora`);
