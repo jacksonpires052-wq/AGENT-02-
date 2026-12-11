@@ -29,7 +29,7 @@ const formatoBruto = args.includes('--formato') ? args[args.indexOf('--formato')
 // POST DE LUXO: casas de 400 a 600 mil, carrossel de 9 imagens (8 fotos + preco). Desde 11/12/2026 so MONTA: o Jackson aprova antes de postar
 const LUXO = args.includes('--luxo') || formatoBruto === 'luxo';
 const formatoArg = LUXO ? 'post' : formatoBruto;
-const LUXO_MIN = 400000; // 08/12/2026: Jackson pediu imoveis de ATE R$ 600 mil, os mais bonitos
+const LUXO_MIN = 500000; // 11/12/2026: Jackson pediu SEMPRE de R$ 500 a 600 mil
 const LUXO_MAX = 600000;
 const faixaArg = args.includes('--faixa') ? parseInt(args[args.indexOf('--faixa') + 1], 10) : null;
 
@@ -125,7 +125,7 @@ function notaBeleza(im) {
   n += Math.min(im.suites || 0, 4);
   n += Math.min((im.area || 0) / 100, 4);
   n += im.fotos.length >= 15 ? 1 : 0;
-  if (im.preco) n += Math.max(0, Math.min((im.preco - 400000) / 100000, 2)); // mais perto do teto costuma ser mais bonita
+  if (im.preco) n += Math.max(0, Math.min((im.preco - 500000) / 50000, 2)); // mais perto do teto costuma ser mais bonita
   return Math.round(n * 10) / 10;
 }
 
