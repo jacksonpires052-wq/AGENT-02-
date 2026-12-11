@@ -502,7 +502,7 @@ async function mainLuxo() {
   // Entao le ate 6 paginas e marca "em condominio" pelo proprio anuncio (tipo, taxa de condominio ou nome do condominio).
   const emCondominio = im => /condom/i.test(im.tipo) || im.condominio > 0 || !!(im.condo && im.condo.toLowerCase() !== (im.bairro || '').toLowerCase());
   const nCondo = () => candidatos.filter(c => c.doCondo).length;
-  for (let pagina = 1; pagina <= 6 && nCondo() < 6 && candidatos.length < 45; pagina++) {
+  for (let pagina = 1; pagina <= 12 && nCondo() < 6; pagina++) {
     let r; try { r = await buscarLuxo(pagina, 'casa-em-condominio'); } catch (e) { log('Falha na busca', e.message); break; }
     if (pagina === 1) log(`Encontrados ${r.total} na busca`);
     if (!r.lista.length) break;
@@ -511,7 +511,9 @@ async function mainLuxo() {
       try {
         const im = await lerImovel(item);
         if (!(im.preco >= LUXO_MIN && im.preco <= LUXO_MAX) || !/^(casa|sobrado)/i.test(im.tipo.trim()) /* so casas (pedido do Jackson 06/12): nada de apartamento, terreno ou sala */ || im.fotos.length < 6 || !im.bairro || (im.area && im.area < 70)) continue;
-        im.nota = notaBeleza(im); im.doCondo = emCondominio(im); candidatos.push(im);
+        // 11/12: SO casa em condominio, nada que pareca apartamento (casa sobreposta, bloco, andar, elevador)
+        if (!emCondominio(im) || /apartamento|sobrepost|\bbloco\b|\bandar\b|elevador|torre/i.test(`${im.titulo} ${im.descricao || ''}`)) continue;
+        im.nota = notaBeleza(im); im.doCondo = true; candidatos.push(im);
       } catch (e) { log('Pulei', item.codigo, e.message); }
     }
   }
@@ -528,7 +530,7 @@ async function mainLuxo() {
     if (o) { im = c; ordem = o; break; }
     log(`Pulei ${c.codigo} (${c.doCondo ? 'condominio' : 'casa comum'}, nota ${c.nota}): nenhuma foto da casa por fora`);
   }
-  if (!im) { log('Nenhuma casa com foto de fachada entre as melhores. Nada montado.'); return; }
+  if (!im) { log('Nenhuma casa em condomínio com foto de fachada. Nada montado.'); return; }
   log(`Escolhida ${im.codigo} (nota ${im.nota}): ${im.titulo} | ${real(im.preco)} | ${im.fotos.length} fotos`);
 
   const pasta = path.join(POSTS, im.codigo); fs.mkdirSync(pasta, { recursive: true });
