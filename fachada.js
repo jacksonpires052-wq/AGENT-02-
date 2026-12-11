@@ -31,4 +31,15 @@ async function fachadaPrimeiro(urls, baixar, max = 20) {
   return [melhor.u, ...urls.filter(u => u !== melhor.u)];
 }
 
-module.exports = { notaFachada, fachadaPrimeiro };
+// 11/12/2026: no post de luxo a primeira foto TEM que ser a casa por fora. Sem foto de fachada, devolve null (a casa e pulada).
+async function fachadaOuNada(urls, baixar, max = 20, minimo = 0.08) {
+  const notas = [];
+  for (const [i, u] of urls.slice(0, max).entries()) {
+    try { notas.push({ u, nota: await notaFachada(await baixar(u)) + (i === 0 ? 0.03 : 0) - i * 0.002 }); } catch { }
+  }
+  notas.sort((a, b) => b.nota - a.nota);
+  if (!notas.length || notas[0].nota < minimo) return null;
+  return [notas[0].u, ...urls.filter(u => u !== notas[0].u)];
+}
+
+module.exports = { notaFachada, fachadaPrimeiro, fachadaOuNada };

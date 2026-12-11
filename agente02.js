@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const { capa, capaSeta, foto, quadroVertical } = require('./capa');
 const { montarReel } = require('./reel');
-const { fachadaPrimeiro } = require('./fachada');
+const { fachadaPrimeiro, fachadaOuNada } = require('./fachada');
 const { capaLuxo, fotoLuxo, fechoLuxo } = require('./luxo');
 
 const DIR = __dirname;
@@ -268,7 +268,7 @@ function legendaLuxo(im) {
     ...itens, '',
     'Arraste até o fim para ver o preço.', '',
     `💰 ${real(im.preco)}`, `📌 Código ${im.codigo}`, '',
-    'Qual foto você mais gostou? Comente de 1 a 5 👇', 'Quer visitar? Mande uma mensagem no direct, e eu ajudo você.', '',
+    'Qual foto você mais gostou? Comente de 1 a 8 👇', 'Quer visitar? Mande uma mensagem no direct, e eu ajudo você.', '',
     `${cfg.corretor} | Corretor | CRECI ${cfg.creci}`, '', tags.join(' ')
   ].join('\n');
 }
@@ -498,13 +498,19 @@ async function mainLuxo() {
   }
   if (!candidatos.length) { log('Nenhuma casa nova de até R$ 600 mil. Nada postado.'); return; }
   candidatos.sort((a, b) => b.nota - a.nota);
-  const im = candidatos[0];
-  log(`Escolhida ${im.codigo} (nota ${im.nota}): ${im.titulo} | ${real(im.preco)} | ${im.fotos.length} fotos. Outras: ${candidatos.slice(1, 4).map(c => c.codigo + '=' + c.nota).join(', ')}`);
-
-  const pasta = path.join(POSTS, im.codigo); fs.mkdirSync(pasta, { recursive: true });
   const cache = new Map();
   const baixar = async u => { if (!cache.has(u)) cache.set(u, await pegar(u, 'buffer')); return cache.get(u); };
-  const ordem = await fachadaPrimeiro(im.fotos, baixar);
+  // a primeira foto TEM que ser a casa por fora: pula quem nao tem foto de fachada
+  let im = null, ordem = null;
+  for (const c of candidatos.slice(0, 10)) {
+    const o = await fachadaOuNada(c.fotos, baixar);
+    if (o) { im = c; ordem = o; break; }
+    log(`Pulei ${c.codigo}: nenhuma foto da casa por fora`);
+  }
+  if (!im) { log('Nenhuma casa com foto de fachada entre as melhores. Nada montado.'); return; }
+  log(`Escolhida ${im.codigo} (nota ${im.nota}): ${im.titulo} | ${real(im.preco)} | ${im.fotos.length} fotos`);
+
+  const pasta = path.join(POSTS, im.codigo); fs.mkdirSync(pasta, { recursive: true });
   const temPiscina = /piscina/i.test(im.descricao || '');
   const esc = await escolherFotosLuxo(ordem, baixar, temPiscina);
   const sel = esc.fotos; // fachada + 7 = 8 fotos
@@ -516,10 +522,10 @@ async function mainLuxo() {
   const ficha = [im.suites ? plural(im.suites, 'suíte', 'suítes') : im.quartos ? plural(im.quartos, 'quarto', 'quartos') : '', im.area ? `${im.area} m²` : '', im.vagas ? plural(im.vagas, 'vaga', 'vagas') : ''].filter(Boolean).join(' · ');
   const total = sel.length + 1; // 8 fotos + o slide do preço
   const ds = esc.piscina ? dest : dest.filter(x => x.destaque !== 'Piscina');
-  const dPisc = ds.find(x => x.destaque === 'Piscina'); const outros = ds.filter(x => x !== dPisc).slice(0, 4);
+  const dPisc = ds.find(x => x.destaque === 'Piscina'); // 11/12: fotos sem texto (texto generico em cima de quarto confundia). So a piscina ganha o destaque na foto dela.
   const imagens = [await capaLuxo({ foto: bufs[0], total, etiqueta: `${emCondo ? 'Casa em condomínio' : 'Casa'} · ${cidade}`, linha: `${im.bairro} · ${cidade}` })];
   for (let i = 1; i < sel.length; i++) {
-    const d = sel[i] === esc.piscina && dPisc ? dPisc : (outros.shift() || { destaque: '', sub: '' });
+    const d = sel[i] === esc.piscina && dPisc ? dPisc : { destaque: '', sub: '' };
     imagens.push(await fotoLuxo({ foto: bufs[i], n: i, total, ...d }));
   }
   imagens.push(await fechoLuxo({ foto: bufs[0], total, preco: real(im.preco), ficha, local: condoOk ? `${im.condo} · ${im.bairro}` : `${im.bairro} · ${cidade}`, codigo: im.codigo, corretor: cfg.corretor, creci: cfg.creci }));
