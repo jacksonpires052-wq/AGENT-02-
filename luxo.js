@@ -1,6 +1,6 @@
 // Agente 02 - POST DE LUXO (pedido do Jackson em 06/12/2026)
-// 1 por dia: casa acima de R$ 700 mil, de preferência em condomínio, carrossel de 5 imagens 1080x1350.
-// 1: capa com a pergunta "VOCÊ MORARIA AQUI?" | 2 a 4: fotos com um destaque cada | 5: o preço revelado + chamada.
+// 11/12/2026: casas de até R$ 600 mil, 8 fotos (a fachada SEMPRE primeiro) + slide do preço = 9 imagens 1080x1350.
+// 1: capa (fachada) com "VOCÊ MORARIA AQUI?" | 2 a 8: fotos, as primeiras com um destaque | 9: o preço revelado + chamada.
 // O preço fica só no fim de propósito: a pessoa arrasta até o último slide (mais tempo no post = mais alcance).
 const path = require('path');
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
@@ -68,7 +68,7 @@ async function capaLuxo(d) {
   const c = createCanvas(W, H); const x = c.getContext('2d');
   cover(x, await loadImage(d.foto), 0, 0, W, H);
   sombraTopo(x); sombraBaixo(x, H * 0.42, H, 0.86);
-  progresso(x, 0, 5);
+  progresso(x, 0, d.total || 5);
   pilula(x, d.etiqueta.toUpperCase(), 40, 74, { fundo: 'rgba(255,255,255,0.92)', cor: '#111', px: 22 });
   // gancho
   x.textAlign = 'left'; x.textBaseline = 'alphabetic';
@@ -92,7 +92,7 @@ async function fotoLuxo(d) {
   const c = createCanvas(W, H); const x = c.getContext('2d');
   cover(x, await loadImage(d.foto), 0, 0, W, H);
   sombraTopo(x); sombraBaixo(x, H * 0.66, H, 0.7);
-  progresso(x, d.n, 5);
+  progresso(x, d.n, d.total || 5);
   if (d.destaque) {
     const px = caber(x, d.destaque.toUpperCase(), 'InterAGX', 940, 64, 40);
     x.font = `${px}px InterAGX`; x.fillStyle = '#fff'; x.textAlign = 'left';
@@ -110,7 +110,7 @@ async function fechoLuxo(d) {
   const img = await loadImage(d.foto);
   x.save(); x.filter = 'blur(26px)'; cover(x, img, -50, -50, W + 100, H + 100); x.restore();
   x.fillStyle = 'rgba(8,10,16,0.66)'; x.fillRect(0, 0, W, H);
-  progresso(x, 4, 5);
+  progresso(x, (d.total || 5) - 1, d.total || 5);
   x.textAlign = 'center';
   espacado(x, 'E AÍ, QUANTO VOCÊ ACHOU QUE CUSTAVA?', 30, 'rgba(255,255,255,0.9)', 3, W / 2, 300, 'center', 'InterAGX');
   // preço

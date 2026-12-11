@@ -26,7 +26,7 @@ const TESTE_MANUAL = args.includes('--teste');
 let TESTE = TESTE_MANUAL;
 const CHECAR = args.includes('--checar');
 const formatoBruto = args.includes('--formato') ? args[args.indexOf('--formato') + 1] : null;
-// POST DE LUXO (06/12/2026): casa acima de R$ 700 mil, de preferencia em condominio, carrossel de 5 imagens, 1 por dia
+// POST DE LUXO: casas de 400 a 600 mil, carrossel de 9 imagens (8 fotos + preco). Desde 11/12/2026 so MONTA: o Jackson aprova antes de postar
 const LUXO = args.includes('--luxo') || formatoBruto === 'luxo';
 const formatoArg = LUXO ? 'post' : formatoBruto;
 const LUXO_MIN = 400000; // 08/12/2026: Jackson pediu imoveis de ATE R$ 600 mil, os mais bonitos
@@ -300,17 +300,17 @@ async function notaFoto(buf) {
   const luz = 1 - Math.abs(media - 140) / 140;
   return { beleza: luz * 0.4 + (cor / n) * 0.8 + Math.min(desvio / 70, 1) * 0.4 + (agua / n) * 0.6, agua: agua / n };
 }
-// 5 fotos: a fachada primeiro e depois as 4 mais bonitas entre as 16 primeiras do site, na ordem do site.
-// Se o anuncio fala em piscina, a foto com mais agua azul entra (e vai pro slide do destaque "Piscina").
-async function escolherFotosLuxo(lista, baixar, temPiscina) {
-  const resto = lista.slice(1, 17); const notas = [];
+// 11/12/2026 (pedido do Jackson): 8 fotos. A fachada SEMPRE primeiro e depois as 7 mais bonitas entre as 20 primeiras do site, na ordem do site.
+// Se o anuncio fala em piscina, a foto com mais agua azul entra (e recebe o destaque "Piscina").
+async function escolherFotosLuxo(lista, baixar, temPiscina, n = 7) {
+  const resto = lista.slice(1, 21); const notas = [];
   for (const u of resto) { try { notas.push({ u, ...(await notaFoto(await baixar(u))) }); } catch {} }
   let piscina = null;
   if (temPiscina) { const p = [...notas].sort((a, b) => b.agua - a.agua)[0]; if (p && p.agua > 0.05) piscina = p.u; }
-  const melhores = [...notas].filter(n => n.u !== piscina).sort((a, b) => b.beleza - a.beleza).slice(0, piscina ? 3 : 4).map(n => n.u);
-  const sel = resto.filter(u => melhores.includes(u));
-  while (sel.length < (piscina ? 3 : 4) && resto.length > sel.length) { const f = resto.find(u => !sel.includes(u) && u !== piscina); if (!f) break; sel.push(f); }
-  return { fotos: [lista[0], ...sel], piscina };
+  const melhores = [...notas].filter(x => x.u !== piscina).sort((a, b) => b.beleza - a.beleza).slice(0, piscina ? n - 1 : n).map(x => x.u);
+  const sel = resto.filter(u => melhores.includes(u) || u === piscina);
+  for (const u of resto) { if (sel.length >= n) break; if (!sel.includes(u)) sel.push(u); }
+  return { fotos: [lista[0], ...sel.slice(0, n)], piscina };
 }
 
 function escolherFotos5(lista) {
@@ -507,30 +507,22 @@ async function mainLuxo() {
   const ordem = await fachadaPrimeiro(im.fotos, baixar);
   const temPiscina = /piscina/i.test(im.descricao || '');
   const esc = await escolherFotosLuxo(ordem, baixar, temPiscina);
-  const sel = esc.fotos.slice(0, esc.piscina ? 4 : 5);
+  const sel = esc.fotos; // fachada + 7 = 8 fotos
   const bufs = []; for (const u of sel) bufs.push(await baixar(u));
   const emCondo = /condom/i.test(im.tipo) || im.condominio > 0;
   const cidade = cidadeCerta(im.cidade);
   const dest = destaquesLuxo(im);
   const condoOk = im.condo && im.condo.toLowerCase() !== im.bairro.toLowerCase();
   const ficha = [im.suites ? plural(im.suites, 'suíte', 'suítes') : im.quartos ? plural(im.quartos, 'quarto', 'quartos') : '', im.area ? `${im.area} m²` : '', im.vagas ? plural(im.vagas, 'vaga', 'vagas') : ''].filter(Boolean).join(' · ');
-  const imagens = [
-    await capaLuxo({ foto: bufs[0], etiqueta: `${emCondo ? 'Casa em condomínio' : 'Casa'} · ${cidade}`, linha: `${im.bairro} · ${cidade}` }),
-    ...(await (async () => {
-      // slides 2 a 4: se tem foto de piscina, ela vai no slide do destaque "Piscina"; sem foto de piscina, nao usa esse destaque
-      let ds = esc.piscina ? dest : dest.filter(x => x.destaque !== 'Piscina');
-      while (ds.length < 3) ds.push({ destaque: '', sub: '' });
-      ds = ds.slice(0, 3);
-      const fotos = bufs.slice(1, 4); const bufPisc = esc.piscina ? await baixar(esc.piscina) : null;
-      const out = []; let k = 0;
-      for (let i = 0; i < 3; i++) {
-        const f = ds[i].destaque === 'Piscina' && bufPisc ? bufPisc : fotos[k++] || fotos[0];
-        out.push(await fotoLuxo({ foto: f, n: i + 1, ...ds[i] }));
-      }
-      return out;
-    })()),
-    await fechoLuxo({ foto: bufs[0], preco: real(im.preco), ficha, local: condoOk ? `${im.condo} · ${im.bairro}` : `${im.bairro} · ${cidade}`, codigo: im.codigo, corretor: cfg.corretor, creci: cfg.creci })
-  ];
+  const total = sel.length + 1; // 8 fotos + o slide do preço
+  const ds = esc.piscina ? dest : dest.filter(x => x.destaque !== 'Piscina');
+  const dPisc = ds.find(x => x.destaque === 'Piscina'); const outros = ds.filter(x => x !== dPisc).slice(0, 4);
+  const imagens = [await capaLuxo({ foto: bufs[0], total, etiqueta: `${emCondo ? 'Casa em condomínio' : 'Casa'} · ${cidade}`, linha: `${im.bairro} · ${cidade}` })];
+  for (let i = 1; i < sel.length; i++) {
+    const d = sel[i] === esc.piscina && dPisc ? dPisc : (outros.shift() || { destaque: '', sub: '' });
+    imagens.push(await fotoLuxo({ foto: bufs[i], n: i, total, ...d }));
+  }
+  imagens.push(await fechoLuxo({ foto: bufs[0], total, preco: real(im.preco), ficha, local: condoOk ? `${im.condo} · ${im.bairro}` : `${im.bairro} · ${cidade}`, codigo: im.codigo, corretor: cfg.corretor, creci: cfg.creci }));
   const nomes = imagens.map((_, i) => `${im.codigo}-${i + 1}${i === 0 ? '-capa' : ''}.jpg`);
   imagens.forEach((b, i) => fs.writeFileSync(path.join(pasta, nomes[i]), b));
   const texto = legendaLuxo(im);

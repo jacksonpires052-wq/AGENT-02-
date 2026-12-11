@@ -1,16 +1,16 @@
 name: Post de luxo
 
-# Disparado pelo relogio as 7h e 18h (lista LUXO). Chama o Agente 02 em formato luxo.
-# Existe porque o disparo direto do agente02.yml com entradas passou a voltar HTTP 422 (06 e 07/12/2026).
+# Disparado pelo relogio as 7h e 18h (lista LUXO).
+# Desde 11/12/2026 so MONTA (luxo-montar.yml). O Jackson ve aqui no chat e aprova antes de postar.
 on:
   workflow_dispatch:
     inputs:
       hora:
-        description: 'Hora de Brasilia pra publicar (HH:MM). Vazio = publica assim que montar'
+        description: 'Nao usado desde 11/12 (o post espera aprovacao)'
         required: false
         default: ''
       teste:
-        description: 'sim = so testa o disparo, nao monta nem posta'
+        description: 'sim = so testa o disparo, nao monta'
         required: false
         default: ''
 
@@ -22,11 +22,8 @@ jobs:
     if: inputs.teste == 'sim'
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Disparo do post de luxo funcionando (teste, nada foi postado)"
+      - run: echo "Disparo do post de luxo funcionando (teste)"
   luxo:
     if: inputs.teste != 'sim'
-    uses: ./.github/workflows/agente02.yml
-    with:
-      formato: luxo
-      hora: ${{ inputs.hora }}
+    uses: ./.github/workflows/luxo-montar.yml
     secrets: inherit

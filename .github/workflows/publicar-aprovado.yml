@@ -1,0 +1,46 @@
+name: Publicar post aprovado
+
+# Posta no Instagram SO o que o Jackson aprovou no chat.
+# Para aprovar: escrever o codigo do imovel em aprovacao/aprovado.txt e dar push.
+on:
+  push:
+    branches: [main]
+    paths: ['aprovacao/aprovado.txt']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agente02
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: instagram
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Arrumar pastas
+        run: |
+          mkdir -p fonts dados posts
+          for f in *.otf *.ttf LICENCA-*.txt; do [ -f "$f" ] && cp -n "$f" fonts/; done
+      - run: npm install --omit=dev --no-audit --no-fund
+      - name: Postar no Instagram
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          cod=$(head -1 aprovacao/aprovado.txt | tr -dc '0-9')
+          [ -n "$cod" ] || { echo "Sem codigo aprovado"; exit 1; }
+          node agente02.js --publicar $cod
+      - name: Guardar na lista de postados
+        run: |
+          git config user.name "Agente 02"
+          git config user.email "agente02@users.noreply.github.com"
+          git add dados/postados.json
+          git commit -m "postado (aprovado) $(head -1 aprovacao/aprovado.txt)" || exit 0
+          git pull --rebase origin main
+          git push

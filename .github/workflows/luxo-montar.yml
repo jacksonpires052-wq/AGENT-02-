@@ -1,0 +1,42 @@
+name: Montar post de luxo (sem postar)
+
+# Desde 11/12/2026: o carrossel de luxo (casas de ate 600 mil, 8 fotos com a fachada primeiro + preco)
+# so e MONTADO e guardado em posts/<codigo>/. Nada vai pro Instagram sem o "sim" do Jackson.
+# Depois do sim, quem posta e o publicar-aprovado.yml.
+on:
+  workflow_call:
+
+permissions:
+  contents: write
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      codigo: ${{ steps.montar.outputs.codigo }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Arrumar pastas
+        run: |
+          mkdir -p fonts dados posts
+          for f in *.otf *.ttf LICENCA-*.txt; do [ -f "$f" ] && cp -n "$f" fonts/; done
+          [ -f postados.json ] && [ ! -f dados/postados.json ] && cp postados.json dados/postados.json || true
+      - run: npm install --omit=dev --no-audit --no-fund
+      - name: Montar o post (sem postar)
+        id: montar
+        run: node agente02.js --teste --luxo
+      - name: Guardar no repositorio (esperando aprovacao)
+        if: steps.montar.outputs.codigo != ''
+        run: |
+          cod="${{ steps.montar.outputs.codigo }}"
+          echo "$cod $(TZ=America/Sao_Paulo date '+%d/%m %H:%M')" >> aprovacao/fila.txt
+          git config user.name "Agente 02"
+          git config user.email "agente02@users.noreply.github.com"
+          git add posts dados aprovacao
+          git commit -m "luxo montado $cod (esperando aprovacao)" || exit 0
+          git pull --rebase origin main
+          git push

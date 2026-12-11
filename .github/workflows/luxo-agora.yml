@@ -1,8 +1,7 @@
 name: Post de luxo agora
 
-# Monta e posta o post de luxo na hora (usado quando o Jackson pede "posta agora").
-# Roda ao mudar este arquivo. O agente02.js nao posta 2 de luxo no mesmo dia.
-# ultimo pedido: 07/12/2026 07h20 (post das 7h que nao saiu: disparo do relogio deu 422)
+# Monta um carrossel de luxo na hora, SEM postar (espera o sim do Jackson).
+# Roda ao mudar este arquivo. ultimo pedido: 11/12/2026 11h (primeiro no formato de 8 fotos)
 on:
   workflow_dispatch:
   push:
@@ -14,7 +13,5 @@ permissions:
 
 jobs:
   luxo:
-    uses: ./.github/workflows/agente02.yml
-    with:
-      formato: luxo
+    uses: ./.github/workflows/luxo-montar.yml
     secrets: inherit
