@@ -519,7 +519,7 @@ async function mainLuxo() {
   for (const c of candidatos.slice(0, 14)) {
     const o = await fachadaOuNada(c.fotos, baixar);
     if (o) { im = c; ordem = o; break; }
-    log(`Pulei ${c.codigo}: nenhuma foto da casa por fora`);
+    log(`Pulei ${c.codigo} (${c.doCondo ? 'condominio' : 'casa comum'}, nota ${c.nota}): nenhuma foto da casa por fora`);
   }
   if (!im) { log('Nenhuma casa com foto de fachada entre as melhores. Nada montado.'); return; }
   log(`Escolhida ${im.codigo} (nota ${im.nota}): ${im.titulo} | ${real(im.preco)} | ${im.fotos.length} fotos`);
@@ -539,7 +539,7 @@ async function mainLuxo() {
   const dPisc = ds.find(x => x.destaque === 'Piscina'); // 11/12: fotos sem texto (texto generico em cima de quarto confundia). So a piscina ganha o destaque na foto dela.
   const imagens = [await capaLuxo({ foto: bufs[0], total, etiqueta: `${emCondo ? 'Casa em condomínio' : 'Casa'} · ${cidade}`, linha: `${im.bairro} · ${cidade}` })];
   for (let i = 1; i < sel.length; i++) {
-    const d = sel[i] === esc.piscina && dPisc ? dPisc : { destaque: '', sub: '' };
+    const d = { destaque: '', sub: '' }; // 11/12: sem destaque em foto (o detector de piscina leu colcha azul como piscina)
     imagens.push(await fotoLuxo({ foto: bufs[i], n: i, total, ...d }));
   }
   imagens.push(await fechoLuxo({ foto: bufs[0], total, preco: real(im.preco), ficha, local: condoOk ? `${im.condo} · ${im.bairro}` : `${im.bairro} · ${cidade}`, codigo: im.codigo, corretor: cfg.corretor, creci: cfg.creci }));
