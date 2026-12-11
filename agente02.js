@@ -492,23 +492,24 @@ async function mainLuxo() {
   const montados = fs.readdirSync(POSTS).filter(d => fs.statSync(path.join(POSTS, d)).isDirectory());
   const ja = new Set([...postados.map(p => p.codigo), ...(NUVEM ? montados : [])]);
   const candidatos = [];
-  for (const tipoUrl of ['casa-em-condominio', 'casa']) {
-    for (let pagina = 1; pagina <= 4 && candidatos.length < 24; pagina++) {
-      let r; try { r = await buscarLuxo(pagina, tipoUrl); } catch (e) { log('Falha na busca', tipoUrl, e.message); break; }
-      if (pagina === 1) log(`Encontrados ${r.total} em ${tipoUrl}`);
-      if (!r.lista.length) break;
-      for (const item of r.lista) {
-        if (ja.has(item.codigo) || candidatos.some(c => c.codigo === item.codigo)) continue;
-        try {
-          const im = await lerImovel(item);
-          if (!(im.preco >= LUXO_MIN && im.preco <= LUXO_MAX) || !/^(casa|sobrado)/i.test(im.tipo.trim()) /* so casas (pedido do Jackson 06/12): nada de apartamento, terreno ou sala */ || im.fotos.length < 6 || !im.bairro || (im.area && im.area < 70)) continue;
-          im.nota = notaBeleza(im); im.doCondo = tipoUrl === 'casa-em-condominio' || /condom/i.test(im.tipo); candidatos.push(im);
-          if (candidatos.length >= 24) break;
-        } catch (e) { log('Pulei', item.codigo, e.message); }
-      }
+  // 11/12: o filtro de tipo da AE nao funciona (a busca de condominio volta 1946 imoveis de todos os tipos).
+  // Entao le ate 6 paginas e marca "em condominio" pelo proprio anuncio (tipo, taxa de condominio ou nome do condominio).
+  const emCondominio = im => /condom/i.test(im.tipo) || im.condominio > 0 || !!(im.condo && im.condo.toLowerCase() !== (im.bairro || '').toLowerCase());
+  const nCondo = () => candidatos.filter(c => c.doCondo).length;
+  for (let pagina = 1; pagina <= 6 && nCondo() < 6 && candidatos.length < 45; pagina++) {
+    let r; try { r = await buscarLuxo(pagina, 'casa-em-condominio'); } catch (e) { log('Falha na busca', e.message); break; }
+    if (pagina === 1) log(`Encontrados ${r.total} na busca`);
+    if (!r.lista.length) break;
+    for (const item of r.lista) {
+      if (ja.has(item.codigo) || candidatos.some(c => c.codigo === item.codigo)) continue;
+      try {
+        const im = await lerImovel(item);
+        if (!(im.preco >= LUXO_MIN && im.preco <= LUXO_MAX) || !/^(casa|sobrado)/i.test(im.tipo.trim()) /* so casas (pedido do Jackson 06/12): nada de apartamento, terreno ou sala */ || im.fotos.length < 6 || !im.bairro || (im.area && im.area < 70)) continue;
+        im.nota = notaBeleza(im); im.doCondo = emCondominio(im); candidatos.push(im);
+      } catch (e) { log('Pulei', item.codigo, e.message); }
     }
-    if (candidatos.length >= 12) break; // achou casas em condominio suficientes, nao precisa das casas comuns
   }
+  log(`Candidatas: ${candidatos.length} (${nCondo()} em condominio)`);
   if (!candidatos.length) { log('Nenhuma casa nova de até R$ 600 mil. Nada postado.'); return; }
   // 11/12: condominio SEMPRE na frente (pedido do Jackson); casa comum so se nenhuma de condominio tiver foto de fachada
   candidatos.sort((a, b) => (b.doCondo - a.doCondo) || (b.nota - a.nota));
