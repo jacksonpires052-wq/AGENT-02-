@@ -851,7 +851,7 @@ function deParceiro(i, fin){
     fotos:(i.f||[]).map(pfoto), capa: pfotoP((i.f||[])[0]), data:i.dt||"" };
 }
 async function carregarBase(){
-  const [m,a,al,geo,cr] = await Promise.all(["/mundo.json","/ae.json","/aluguel.json","/geo.json","/carac.json"].map(pegaJson));
+  const [m,al,geo,cr] = await Promise.all(["/mundo.json","/aluguel.json","/geo.json","/carac.json"].map(pegaJson)); const a=[];
   TODOS = [...LANC, ...[...(a||[]),...(m||[])].filter(i=>i.v>0).map(i=>deParceiro(i,"venda")), ...(al||[]).filter(i=>i.l>0).map(i=>deParceiro(i,"aluguel"))].filter(i=>i.capa);
   if(cr){ CAR_NOMES = cr.nomes||[]; const d=cr.d||{}; TODOS.forEach(i=>{ const v=i.c&&d[i.c]; if(v){ i.banh=v[0]; i.condV=v[1]; i.iptu=v[2]; i.car=Array.isArray(v[3])?v[3]:[]; } }); TODOS.forEach(i=>{ if(i._feat) i.car=i._feat.map(n=>CAR_NOMES.indexOf(n)).filter(k=>k>=0); }); }
   const G = geo||{}, gk = t => (t||"").normalize("NFD").replace(/[^\x00-\x7f]/g,"").toLowerCase().trim();
@@ -939,7 +939,7 @@ function home(){
     
     <div id="hsec">${homeSecs("venda")}</div>
   </div>`;
-  let f="venda"; $$("#hb [data-f]").forEach(b=>b.onclick=()=>{ f=b.dataset.f; if(f==="prime"||f==="diamante"){ location.hash="#/busca?fin=venda&"+f+"=1"; return; } $$("#hb [data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b)); $("#hb").classList.toggle("pr",f==="prime"); $("#hb").classList.toggle("dm",f==="diamante"); $("#hb-t").hidden=f==="prime"||f==="diamante"||f==="cod"; $("#hb-q").placeholder=f==="cod"?"Digite o código do imóvel (ex.: AE761104)":"Digite bairro, condomínio, cidade ou referência"; $("#hb-q").inputMode=f==="cod"?"text":""; $("#hb-erro").hidden=true; if(f==="cod"){ $("#hb-q").value=""; $("#hb-q").focus(); return; } $("#hsec").innerHTML=homeSecs(f); });
+  let f="venda"; $$("#hb [data-f]").forEach(b=>b.onclick=()=>{ f=b.dataset.f; if(f==="prime"||f==="diamante"){ location.hash="#/busca?fin=venda&"+f+"=1"; return; } $$("#hb [data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b)); $("#hb").classList.toggle("pr",f==="prime"); $("#hb").classList.toggle("dm",f==="diamante"); $("#hb-t").hidden=f==="prime"||f==="diamante"||f==="cod"; $("#hb-q").placeholder=f==="cod"?"Digite o código do imóvel":"Digite bairro, condomínio, cidade ou referência"; $("#hb-q").inputMode=f==="cod"?"text":""; $("#hb-erro").hidden=true; if(f==="cod"){ $("#hb-q").value=""; $("#hb-q").focus(); return; } $("#hsec").innerHTML=homeSecs(f); });
   $("#hb").onsubmit = e => { e.preventDefault();
     if(f==="cod"){ const q=$("#hb-q").value.trim().toUpperCase().replace(/^REF\.?\s*/,"").replace(/\s+/g,""); if(!q) return; const n=x=>String(x||"").toUpperCase().replace(/\s+/g,"");
       const achou=TODOS.find(i=>n(i.ref)===q||n(i.c)===q||n(i.ref)==="AE"+q||n(i.ref).replace(/^AE/,"")===q);

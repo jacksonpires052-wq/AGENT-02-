@@ -46,7 +46,7 @@ def compactar(p):
          "d": int(p.get("Dormitorios") or 0), "s": int(p.get("Suites") or 0), "g": int(p.get("Vagas") or 0),
          "b": int(p.get("TotalBanheiros") or 0), "a": round(area, 2) if area % 1 else int(area),
          "br": (p.get("BairroComercial") or p.get("Bairro") or "").strip(), "ci": (p.get("Cidade") or "").strip(),
-         "e": (p.get("Empreendimento") or "").strip(), "f": fotos[:12], "dt": (p.get("DataAtualizacao") or p.get("DataCadastro") or "")[:10]}
+         "e": (p.get("Empreendimento") or "").strip(), "f": fotos[:12], "dt": (p.get("DataAtualizacao") or p.get("DataCadastro") or "")[:10], "cd": (p.get("DataCadastro") or p.get("DataAtualizacao") or "")[:10]}
     return {k: v for k, v in o.items() if v not in ("", 0, None, [])} | {"c": o["c"], "t": o["t"]}
 
 
@@ -66,10 +66,15 @@ def main(saida, fin=""):
             if n % 25 == 0:
                 print("página", n, "->", len(todos), "imóveis", flush=True)
     print("baixados:", len(todos))
-    lista, vistos, rep = [], set(), 0
+    import datetime
+    corte = (datetime.date.today() - datetime.timedelta(days=3 * 365)).isoformat()
+    lista, vistos, rep, velhos = [], set(), 0, 0
     for p in sorted(todos.values(), key=lambda x: (x.get("DataAtualizacao") or ""), reverse=True):
         o = compactar(p)
         if not (o.get("v") or o.get("l")):
+            continue
+        if o.get("cd") and o["cd"] < corte:
+            velhos += 1
             continue
         chave = (o["t"], slug(o.get("br", "")), o.get("a"), o.get("d"), o.get("v"), o.get("l"), slug(o.get("e", "")))
         foto = o["f"][0].split("/")[-1] if o.get("f") else None
@@ -81,7 +86,7 @@ def main(saida, fin=""):
             vistos.add(foto)
         lista.append(o)
     json.dump(lista, open(saida, "w"), ensure_ascii=False, separators=(",", ":"))
-    print("salvos:", len(lista), "| repetidos removidos:", rep)
+    print("salvos:", len(lista), "| repetidos removidos:", rep, "| mais de 3 anos:", velhos)
 
 
 def slug(t):
