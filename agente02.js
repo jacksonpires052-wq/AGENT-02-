@@ -392,7 +392,8 @@ async function publicar(urls, texto) {
   for (const f of filhos) await aguardar(f);
   const carrossel = (await ig('POST', `/${id}/media`, { media_type: 'CAROUSEL', children: filhos.join(','), caption: texto })).id;
   await aguardar(carrossel);
-  const pub = await ig('POST', `/${id}/media_publish`, { creation_id: carrossel });
+  await esperar(8000);
+  const pub = await publicarQuandoPronto(id, carrossel);
   let link = '';
   try { link = (await ig('GET', `/${pub.id}`, { fields: 'permalink' })).permalink; } catch {}
   return { id: pub.id, link, usuario: eu.username };
@@ -407,10 +408,22 @@ async function publicarReel(video, texto) {
   if (!r.ok || j.success === false) throw new Error('Falha ao enviar o vídeo: ' + JSON.stringify(j).slice(0, 300));
   log('Vídeo enviado, esperando o Instagram processar...');
   await aguardar(c.id, 60);
-  const pub = await ig('POST', `/${eu.id}/media_publish`, { creation_id: c.id });
+  await esperar(8000);
+  const pub = await publicarQuandoPronto(eu.id, c.id);
   let link = '';
   try { link = (await ig('GET', `/${pub.id}`, { fields: 'permalink' })).permalink; } catch {}
   return { id: pub.id, link, usuario: eu.username };
+}
+// 11/12/2026: o post das 7h falhou com "A mídia não está pronta para ser publicada" (a Meta ainda processava o carrossel).
+// Agora o publish tenta de novo por ate ~3 min antes de desistir.
+async function publicarQuandoPronto(id, creation) {
+  for (let t = 1; ; t++) {
+    try { return await ig('POST', `/${id}/media_publish`, { creation_id: creation }); }
+    catch (e) {
+      if (t >= 12 || !/pronta|not ready|9007|2207027|aguarde/i.test(e.message)) throw e;
+      log(`Mídia ainda não está pronta (tentativa ${t}), esperando 15 s...`); await esperar(15000);
+    }
+  }
 }
 async function aguardar(container, vezes = 30) {
   for (let t = 0; t < vezes; t++) {
