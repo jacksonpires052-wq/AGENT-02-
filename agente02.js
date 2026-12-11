@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const { capa, capaSeta, foto, quadroVertical } = require('./capa');
 const { montarReel } = require('./reel');
-const { fachadaPrimeiro, fachadaOuNada } = require('./fachada');
+const { fachadaPrimeiro, fachadaOuNada, notaFachada } = require('./fachada');
 const { capaLuxo, fotoLuxo, fechoLuxo } = require('./luxo');
 
 const DIR = __dirname;
@@ -261,7 +261,7 @@ function legendaLuxo(im) {
   if (im.condominio > 0) itens.push(`✅ Condomínio de ${real(im.condominio)}`);
   const ganchos = ['Você moraria nesta casa? 👀', 'Diga a verdade: você moraria aqui? 👀', 'Esta casa em ' + cidade + ' é para morar o resto da vida 👀'];
   const g = ganchos[postados.length % ganchos.length];
-  const tags = [emCondo ? '#casaemcondominio' : '#casaavenda', '#casapropria', '#sorocaba', hashtag(im.bairro), '#imoveissorocaba']
+  const tags = [emCondo ? '#casaemcondominio' : '#casaavenda', '#casapropria', hashtag(cidadeCerta(im.cidade)), hashtag(im.bairro), '#imoveissorocaba'] // 11/12: cidade do imovel (antes sempre #sorocaba)
     .filter((t, i, a) => t.length > 2 && a.indexOf(t) === i).slice(0, 5);
   return [
     g, '', `${emCondo ? 'Casa em condomínio' : 'Casa'} com ${lista(comodos) || 'acabamento caprichado'}. ${onde}`, '',
@@ -307,7 +307,13 @@ async function escolherFotosLuxo(lista, baixar, temPiscina, n = 7) {
   for (const u of resto) { try { notas.push({ u, ...(await notaFoto(await baixar(u))) }); } catch {} }
   let piscina = null;
   if (temPiscina) { const p = [...notas].sort((a, b) => b.agua - a.agua)[0]; if (p && p.agua > 0.05) piscina = p.u; }
-  const melhores = [...notas].filter(x => x.u !== piscina).sort((a, b) => b.beleza - a.beleza).slice(0, piscina ? n - 1 : n).map(x => x.u);
+  // 11/12: no maximo 3 fotos de fora (ceu/verde) no miolo; o resto mostra a casa por dentro
+  for (const x of notas) { try { x.fora = (await notaFachada(await baixar(x.u))) >= 0.08; } catch { x.fora = false; } }
+  const ordenadas = [...notas].filter(x => x.u !== piscina).sort((a, b) => b.beleza - a.beleza);
+  const escolha = []; let fora = 0;
+  for (const x of ordenadas) { if (escolha.length >= (piscina ? n - 1 : n)) break; if (x.fora) { if (fora >= 3) continue; fora++; } escolha.push(x); }
+  for (const x of ordenadas) { if (escolha.length >= (piscina ? n - 1 : n)) break; if (!escolha.includes(x)) escolha.push(x); }
+  const melhores = escolha.map(x => x.u);
   const sel = resto.filter(u => melhores.includes(u) || u === piscina);
   for (const u of resto) { if (sel.length >= n) break; if (!sel.includes(u)) sel.push(u); }
   return { fotos: [lista[0], ...sel.slice(0, n)], piscina };

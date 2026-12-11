@@ -37,6 +37,9 @@ async function fachadaOuNada(urls, baixar, max = 20, minimo = 0.08) {
   for (const [i, u] of urls.slice(0, max).entries()) {
     try { notas.push({ u, nota: await notaFachada(await baixar(u)) + (i === 0 ? 0.03 : 0) - i * 0.002 }); } catch { }
   }
+  // 11/12: a 1a foto do anuncio costuma ser a fachada da casa (a de maior nota pode ser a area comum do condominio). Se ela for de fora, fica ela.
+  const primeira = notas.find(x => x.u === urls[0]);
+  if (primeira && primeira.nota >= minimo) return urls;
   notas.sort((a, b) => b.nota - a.nota);
   if (!notas.length || notas[0].nota < minimo) return null;
   return [notas[0].u, ...urls.filter(u => u !== notas[0].u)];
