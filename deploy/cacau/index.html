@@ -1,8 +1,332 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Morar e investir perto do Cacau Park | Jackson Pires</title>
-<meta property="og:title" content="Morar e investir perto do Cacau Park">
-<meta property="og:description" content="Casas e terrenos a até 5 km do maior parque temático da América Latina. Jackson Pires, corretor em Sorocaba.">
-<meta property="og:image" content="https://jacksonpires.web.app/og-vitrine.jpg">
-<meta name="theme-color" content="#3b2314">
-<script>var n=new URLSearchParams(location.search).get("n")||location.hash.replace(/^#\/?/,"");var pr=new URLSearchParams(location.search).get("p");location.replace("/v/#/cacau"+(n?"/"+encodeURIComponent(n):"")+(n&&pr?"/premium":""));</script>
-</head><body style="background:#3b2314"></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Terrenos perto do Cacau Park | Jackson Pires</title>
+<meta name="description" content="O Cacau Park está nascendo no km 85 da Castello. Separei terrenos perto dele, em condomínio e fora, para quem quer entrar antes da valorização.">
+<meta property="og:title" content="Terrenos perto do Cacau Park">
+<meta property="og:description" content="Quem compra agora, compra antes disso acontecer. Terrenos em condomínio e fora, perto do parque.">
+<meta property="og:image" content="https://jacksonpires.com/cacau/og.jpg?v=1">
+<meta property="og:url" content="https://jacksonpires.com/cacau/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1c0f07">
+<link rel="icon" href="/novo/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ch:#1c0f07;--ch2:#3b2314;--ouro:#e8c27a;--ouro2:#c9973f;--cr:#fbf5ea;--tx:#2a1a10;--mut:#6d5a4b;--verm:#d62b1f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--tx);background:var(--cr);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+.an{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.3px;text-transform:uppercase;line-height:1.02}
+/* topo */
+.topo{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:linear-gradient(rgba(20,10,4,.75),rgba(20,10,4,0));transition:background .3s}
+.topo.cheio{background:rgba(20,10,4,.94);backdrop-filter:blur(8px)}
+.topo a.marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:12.5px;line-height:1.2}
+.topo img{height:34px;width:auto}
+.topo b{display:block;font-size:14px}
+.btz{display:inline-flex;align-items:center;gap:8px;background:#1faa59;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 16px;font-size:14px;box-shadow:0 6px 18px rgba(31,170,89,.35)}
+.btz svg{width:18px;height:18px}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#000}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.05) 35%,rgba(20,10,4,.85) 72%,#1c0f07 100%)}
+.hero .w{position:relative;z-index:2;padding-bottom:42px;padding-top:120px}
+.etq{display:inline-block;background:var(--ouro);color:#2a1606;font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase;border-radius:999px;padding:6px 12px}
+.hero h1{font-size:clamp(40px,11vw,84px);margin:14px 0 10px}
+.hero h1 span{display:inline-block;background:var(--verm);padding:0 10px;margin-top:6px}
+.hero p{font-size:clamp(16px,4.3vw,20px);max-width:620px;margin:0 0 22px;color:#f3e6d3;line-height:1.5}
+.desce{display:inline-flex;gap:8px;align-items:center;color:var(--ouro);font-weight:700;text-decoration:none;margin-left:14px}
+.credito{position:absolute;right:12px;bottom:10px;z-index:2;font-size:10.5px;color:rgba(255,255,255,.55)}
+/* capítulos */
+.cap{padding:64px 0}
+.cap.esc{background:var(--ch);color:#f5ebdd}
+.cap.esc2{background:linear-gradient(#2a170c,#1c0f07);color:#f5ebdd}
+.num{font-family:Anton,sans-serif;color:var(--ouro2);font-size:15px;letter-spacing:2px}
+.cap h2{font-size:clamp(30px,7.5vw,54px);margin:6px 0 14px}
+.cap h2 em{font-style:normal;color:var(--verm)}
+.cap.esc h2 em,.cap.esc2 h2 em{color:var(--ouro)}
+.cap p.l{font-size:17.5px;line-height:1.65;max-width:680px;margin:0 0 14px}
+.cap.esc p.l,.cap.esc2 p.l{color:#e9dccb}
+.dois{display:grid;gap:28px;align-items:center}
+@media(min-width:860px){.dois{grid-template-columns:1.05fr 1fr}.dois.inv>:first-child{order:2}}
+.foto{border-radius:20px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);position:relative}
+.foto small{position:absolute;left:10px;bottom:8px;font-size:10.5px;color:rgba(255,255,255,.8);text-shadow:0 1px 3px #000}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0 0}
+@media(min-width:760px){.nums{grid-template-columns:repeat(4,1fr)}}
+.nums div{background:rgba(255,255,255,.06);border:1px solid rgba(232,194,122,.35);border-radius:16px;padding:16px 14px}
+.nums b{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(26px,6.5vw,36px);color:var(--ouro);display:block;line-height:1.05}
+.nums small{font-size:13px;color:#d9c8b3;line-height:1.35;display:block;margin-top:4px}
+.fonte{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.5}
+.cap.esc .fonte,.cap.esc2 .fonte{color:#a8927c}
+.compara{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 6px}
+.compara .bx{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 8px 26px rgba(59,35,20,.12);min-width:150px}
+.compara .bx small{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
+.compara .bx b{font-family:Anton,sans-serif;font-weight:400;font-size:34px}
+.compara .seta{font-size:28px;color:var(--ouro2)}
+.compara .bx.up b{color:#0f7a3a}
+.selo{display:inline-block;background:#e7f6ec;color:#0f7a3a;font-weight:800;border-radius:999px;padding:7px 14px;font-size:15px}
+/* linha do tempo */
+.tl{list-style:none;padding:0;margin:26px 0 0;position:relative}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--ouro2),rgba(201,151,63,.2))}
+.tl li{position:relative;padding:0 0 22px 40px}
+.tl li::before{content:"";position:absolute;left:4px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--ch);border:3px solid var(--ouro)}
+.tl li.ag::before{background:var(--verm);border-color:#ffb3ab;box-shadow:0 0 0 6px rgba(214,43,31,.25)}
+.tl b{display:block;color:var(--ouro);font-size:14px;letter-spacing:.6px}
+.tl span{color:#e9dccb;font-size:16px;line-height:1.5}
+/* galeria */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+@media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr)}}
+.gal figure{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:9/14;position:relative;cursor:zoom-in}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:13px;font-weight:700}
+/* tempos */
+.tempos{display:grid;gap:12px;margin-top:20px}
+@media(min-width:760px){.tempos{grid-template-columns:repeat(2,1fr)}}
+.tp{background:var(--ch);color:#fff;border:1.5px solid var(--ouro2);border-radius:18px;padding:18px;text-align:center}
+.tp h3{margin:0;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:#f3e6d3}
+.tp b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:38px;color:var(--ouro);margin:4px 0}
+.tp small{color:#cdb9a2;font-size:13px}
+/* terrenos */
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 16px}
+.abas button{border:1.5px solid var(--ouro2);background:#fff;color:var(--ch2);border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.abas button small{font-weight:600;opacity:.7;margin-left:3px}
+.abas button[aria-pressed=true]{background:var(--ch2);color:var(--ouro);border-color:var(--ch2)}
+.grade{display:grid;gap:14px}
+@media(min-width:640px){.grade{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grade{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(59,35,20,.1);text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card .im{aspect-ratio:4/3;background:#eadfce center/cover no-repeat;position:relative}
+.card .km{position:absolute;left:10px;top:10px;background:rgba(28,15,7,.88);color:var(--ouro);font-weight:800;font-size:12.5px;border-radius:999px;padding:5px 10px}
+.card .tg{position:absolute;right:10px;top:10px;background:var(--ouro);color:#2a1606;font-weight:800;font-size:11.5px;border-radius:999px;padding:5px 9px}
+.card .tg.f{background:#fff;color:var(--ch2)}
+.card .cp{padding:14px 15px 16px}
+.card .pr{font-size:21px;font-weight:800}
+.card .ln{color:var(--mut);font-size:14px;margin-top:3px}
+.card .mt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.card .mt span{background:#f5ede1;border-radius:8px;padding:5px 8px;font-size:12.5px;font-weight:700;color:var(--ch2)}
+.vazio{background:#fff;border-radius:18px;padding:26px;text-align:center;color:var(--mut)}
+.mais{display:block;margin:18px auto 0;border:1.5px solid var(--ch2);background:transparent;color:var(--ch2);border-radius:999px;padding:12px 22px;font:inherit;font-weight:800;cursor:pointer}
+.esp{height:220px;border-radius:18px;background:linear-gradient(90deg,#efe5d6,#f8f1e6,#efe5d6);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+/* aviso + fim */
+.aviso{background:#fff;border-left:5px solid var(--ouro2);border-radius:14px;padding:18px 18px;margin-top:22px;font-size:15.5px;line-height:1.6;color:#4a3a2e}
+.fim{background:radial-gradient(120% 100% at 50% 0%,#5a3518 0%,#2a170c 55%,#1c0f07 100%);color:#fff;text-align:center;padding:70px 0 90px}
+.fim h2{font-size:clamp(34px,9vw,64px);margin:0 0 12px}
+.fim h2 span{display:inline-block;background:var(--verm);padding:0 10px}
+.fim p{color:#e9dccb;font-size:17px;max-width:560px;margin:0 auto 24px;line-height:1.55}
+.fim .btz{font-size:17px;padding:15px 24px}
+.fim .tel{display:block;margin-top:14px;color:var(--ouro);font-weight:700;text-decoration:none}
+.rod{background:#120903;color:#9d8a77;font-size:12px;line-height:1.6;padding:22px 0 90px;text-align:center}
+.flut{position:fixed;right:14px;bottom:16px;z-index:30;display:none}
+.flut.on{display:block}
+/* zoom */
+.zm{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.zm.on{display:flex}.zm img{max-height:92vh;border-radius:12px}
+.zm button{position:absolute;top:12px;right:14px;background:#fff;border:0;border-radius:999px;width:42px;height:42px;font-size:22px;cursor:pointer}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.v{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style></head>
+<body>
+
+<header class="topo" id="topo">
+  <a class="marca" href="/"><img src="/novo/logo-prime.webp" alt="Jackson Pires"><span><b>Jackson Pires</b>Corretor · CRECI 323400</span></a>
+  <a class="btz zap" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Conversar</a>
+</header>
+
+<section class="hero">
+  <img class="poster" src="vid/obra.jpg" alt="">
+  <video autoplay muted loop playsinline poster="vid/obra.jpg" preload="metadata"><source src="vid/obra.mp4" type="video/mp4"></video>
+  <div class="w">
+    <span class="etq">Km 85 da Castello · Itu e Sorocaba</span>
+    <h1 class="an">O Cacau Park<br>está saindo do chão.<br><span>A terra em volta, ainda não subiu.</span></h1>
+    <p>Eu separei terrenos perto do parque, em condomínio e fora, para quem quer entrar agora e não depois que todo mundo perceber.</p>
+    <a class="btz zap" href="#" target="_blank" rel="noopener">Quero ver os terrenos</a><a class="desce" href="#c1">Ler a história ↓</a>
+  </div>
+  <span class="credito">Obras do parque · vídeo @alecacaushow e @cacaupark</span>
+</section>
+
+<section class="cap esc" id="c1"><div class="w">
+  <div class="dois">
+    <div class="rv">
+      <span class="num">CAPÍTULO 1</span>
+      <h2 class="an">Uma pergunta <em>simples</em></h2>
+      <p class="l">Você acha que a região do Cajuru do Sul e do Éden vai virar o novo Campolim?</p>
+      <p class="l">Lembra do Campolim de uns 20 anos atrás. Muito terreno vazio, pouca gente acreditando. Hoje é um dos metros quadrados mais caros de Sorocaba. O que mudou foi uma coisa só: chegou algo grande que puxou gente, comércio e prédio pra perto.</p>
+      <p class="l">No norte da cidade, esse algo grande já tem nome.</p>
+    </div>
+    <div class="foto rv"><img src="img/mapa.webp" alt="Mapa de satélite com o Cacau Park ao lado da Castello Branco" loading="lazy"><small>Mapa: Google · Arte: @corretor.jacksonpires</small></div>
+  </div>
+</div></section>
+
+<section class="cap esc2"><div class="w">
+  <div class="dois inv">
+    <div class="rv">
+      <span class="num">CAPÍTULO 2</span>
+      <h2 class="an">O que está <em>nascendo</em> ali</h2>
+      <p class="l">O Cacau Park, da Cacau Show, está sendo construído no km 85 da Castello Branco, entre Itu e Sorocaba. E um pedaço do terreno fica dentro de Sorocaba.</p>
+      <p class="l">Não é promessa de papel. A montanha russa já está montada e testando. Vai ser a mais rápida da América Latina: 55 metros de altura e 120 km/h.</p>
+    </div>
+    <div class="foto rv"><img src="img/letreiro.webp" alt="Projeto do letreiro do Cacau Park" loading="lazy"><small>Projeto: Cacau Show</small></div>
+  </div>
+  <div class="nums rv">
+    <div><b>R$ 2 bi</b><small>de investimento no parque</small></div>
+    <div><b>3 milhões</b><small>de visitantes por ano previstos</small></div>
+    <div><b>7 mi m²</b><small>de área total do projeto</small></div>
+    <div><b>fim de 2027</b><small>abertura principal prevista</small></div>
+  </div>
+  <p class="fonte">Fontes: Cacau Show e imprensa (Gazeta do Povo, Guia da Semana, Mercado &amp; Eventos, DGABC), 2024 a 2026.</p>
+</div></section>
+
+<section class="cap"><div class="w">
+  <div class="dois">
+    <div class="rv">
+      <span class="num">CAPÍTULO 3</span>
+      <h2 class="an">Isso já aconteceu <em>antes</em></h2>
+      <p class="l">O Beto Carrero World abriu em Penha, Santa Catarina, em 1991. Era uma cidade pequena de praia.</p>
+      <p class="l">35 anos depois, a região ainda valoriza forte. Olha o metro quadrado dos apartamentos em Penha:</p>
+      <div class="compara">
+        <div class="bx"><small>2021</small><b>R$ 9.010</b></div><span class="seta">→</span>
+        <div class="bx up"><small>2026</small><b>R$ 14.568</b></div>
+      </div>
+      <p><span class="selo">+61,7% em só 5 anos</span></p>
+      <p class="l">E a cidade ganhou 34% mais moradores em 12 anos. O parque continua investindo, e quem comprou cedo colheu.</p>
+      <p class="fonte">Fontes: Penha Brain (2026), IBGE (2010 e 2022), Beto Carrero World (2026).</p>
+    </div>
+    <div class="foto rv"><img src="img/vila.webp" alt="Projeto de área do Cacau Park" loading="lazy"><small>Projeto do Cacau Park: Cacau Show</small></div>
+  </div>
+</div></section>
+
+<section class="cap esc"><div class="w">
+  <div class="dois inv">
+    <div class="rv">
+      <span class="num">CAPÍTULO 4</span>
+      <h2 class="an">Sorocaba já se <em>preparou</em></h2>
+      <p class="l">Na votação do Plano Diretor de 2025, o Cacau Park foi citado como motor de crescimento da região norte.</p>
+      <p class="l">E a lei liberou prédios residenciais na zona industrial da Região Norte. Traduzindo: a cidade abriu espaço para morar onde antes só tinha galpão. É o primeiro sinal de que a região vai encher.</p>
+      <p class="fonte">Fontes: Câmara de Sorocaba (dez/2024), Lei 13.123/2025.</p>
+    </div>
+    <div class="foto rv"><img src="img/lacreme.webp" alt="Projeto da Vila La Creme no Cacau Park" loading="lazy"><small>Projeto do Cacau Park: Cacau Show</small></div>
+  </div>
+</div></section>
+
+<section class="cap esc2"><div class="w">
+  <div class="rv">
+    <span class="num">CAPÍTULO 5</span>
+    <h2 class="an">Quem trabalha perto, <em>precisa morar perto</em></h2>
+    <p class="l">São 3 mil empregos diretos e mais 6 mil indiretos. Fora os hotéis, restaurantes, lojas e prestadores que nascem em volta de qualquer parque grande.</p>
+    <p class="l">Essa gente toda vai procurar casa, aluguel, ponto comercial. E 3 milhões de visitantes por ano procuram onde dormir e onde comer. Terreno bem localizado vira casa de renda, pousada, comércio ou simplesmente um patrimônio que sobe junto com a região.</p>
+  </div>
+  <ul class="tl rv">
+    <li><b>2024</b><span>Cacau Show anuncia o parque em Itu, na Castello.</span></li>
+    <li><b>2025</b><span>Começam as obras. Plano Diretor de Sorocaba cita o parque.</span></li>
+    <li class="ag"><b>AGORA · 2026</b><span>Montanhas russas montadas e em teste. Os preços em volta ainda não refletem isso.</span></li>
+    <li><b>FIM DE 2027</b><span>Abertura principal prevista. Aqui todo mundo já vai saber.</span></li>
+  </ul>
+  <p class="fonte">Empregos: Gazeta do Povo. Abertura: Diário do Litoral (2026).</p>
+</div></section>
+
+<section class="cap"><div class="w">
+  <div class="rv">
+    <span class="num">AS OBRAS</span>
+    <h2 class="an">Veja com seus <em>olhos</em></h2>
+    <p class="l">Imagens reais da obra. Toque para ampliar.</p>
+  </div>
+  <div class="gal rv">
+    <figure><img src="img/obra1.webp" alt="Vista aérea da obra do Cacau Park" loading="lazy"><figcaption>Vista do alto da montanha russa</figcaption></figure>
+    <figure><img src="img/obra2.webp" alt="Canteiro de obras do parque" loading="lazy"><figcaption>O parque tomando forma</figcaption></figure>
+    <figure><img src="img/obra3.webp" alt="Montanha russa vermelha em teste" loading="lazy"><figcaption>Montanha russa em teste</figcaption></figure>
+    <figure><img src="img/obra4.webp" alt="Montanha russa branca" loading="lazy"><figcaption>55 m de altura, 120 km/h</figcaption></figure>
+  </div>
+  <p class="fonte">Imagens: @alecacaushow e @cacaupark (Instagram).</p>
+
+  <div class="rv" style="margin-top:44px">
+    <span class="num">DISTÂNCIA DE CARRO ATÉ O PARQUE</span>
+    <div class="tempos">
+      <div class="tp"><h3>Jd. Ametista</h3><b>12 min · 9,5 km</b><small>imóveis no meu site de R$ 210 mil a R$ 350 mil</small></div>
+      <div class="tp"><h3>Éden</h3><b>16 min · 12,5 km</b><small>imóveis no meu site de R$ 224 mil a R$ 1,45 mi</small></div>
+    </div>
+    <p class="fonte">Tempos do Google Maps, do centro do bairro. Faixas de preço do meu site em 01/12/2026.</p>
+  </div>
+</div></section>
+
+<section class="cap" id="terrenos" style="background:#f3eadc"><div class="w">
+  <span class="num">PRA ENTRAR AGORA</span>
+  <h2 class="an">Terrenos <em>perto do parque</em></h2>
+  <p class="l">Em condomínio você tem portaria, lazer e revenda mais fácil. Fora de condomínio o metro quadrado costuma ser menor e você tem liberdade para construir casa de renda ou comércio. Os dois fazem sentido, depende do seu plano.</p>
+  <div class="abas" id="abas"></div>
+  <div class="grade" id="grade"><div class="esp"></div><div class="esp"></div><div class="esp"></div></div>
+  <button class="mais" id="mais" hidden>Ver mais terrenos</button>
+  <p class="fonte">Distância em linha reta até o parque, pelo centro do bairro. Valores e disponibilidade sujeitos a confirmação. O endereço exato eu passo na conversa.</p>
+  <div class="aviso"><b>Papo reto:</b> ninguém pode garantir valorização. O parque ainda está em obra e prazo pode mudar. Por isso eu só indico terreno que já faz sentido pelo bairro, pelo acesso e pelo preço, mesmo que o parque demorasse. O parque é o empurrão a mais.</div>
+</div></section>
+
+<section class="fim"><div class="w">
+  <h2 class="an">E aí, vai virar<br><span>o novo Campolim?</span></h2>
+  <p>Quem compra agora compra antes disso acontecer. Me chama que eu te mostro os terrenos, levo você até lá e a gente faz a conta juntos.</p>
+  <a class="btz zap" href="#" target="_blank" rel="noopener">Falar com o Jackson no WhatsApp</a>
+  <a class="tel" href="tel:+5515988432387">(15) 98843-2387</a>
+</div></section>
+
+<footer class="rod"><div class="w">
+  Jackson de Almeida Pires · Corretor de imóveis · CRECI-SP 323400 · Sorocaba<br>
+  Imagens do parque: Cacau Show (@cacaupark e @alecacaushow), divulgação. Este site não tem ligação com a Cacau Show.<br>
+  <a href="/" style="color:var(--ouro)">Ver todos os imóveis</a>
+</div></footer>
+
+<a class="btz zap flut" id="flut" href="#" target="_blank" rel="noopener">WhatsApp</a>
+<div class="zm" id="zm"><button aria-label="Fechar">×</button><img alt=""></div>
+
+<script>
+const WA="5515988432387";
+const zap=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll(".zap").forEach(a=>a.href=zap("Olá, Jackson! Vi a página do Cacau Park e quero saber dos terrenos perto do parque."));
+const topo=document.getElementById("topo"),fl=document.getElementById("flut");
+addEventListener("scroll",()=>{const y=scrollY;topo.classList.toggle("cheio",y>60);fl.classList.toggle("on",y>innerHeight*.9);},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("v");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+const zm=document.getElementById("zm");
+document.querySelectorAll(".gal figure").forEach(f=>f.onclick=()=>{zm.querySelector("img").src=f.querySelector("img").src;zm.classList.add("on");});
+zm.onclick=()=>zm.classList.remove("on");
+
+/* terrenos */
+const PQ=[-23.38311,-47.39083], RAIO=16;
+const MH="https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/";
+const foto=f=>!f?"":/^https?:/.test(f)?f:MH+f.replace(/(\.\w+)$/,"_p$1");
+const nk=t=>(t||"").normalize("NFD").replace(/[^\x00-\x7f]/g,"").toLowerCase().trim();
+const km=(a,b,c,d)=>{const R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
+const brl=v=>v>=1e6?"R$ "+(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+" mi":"R$ "+Math.round(v).toLocaleString("pt-BR");
+const ok=q=>q&&Math.abs(q[0]+23.45)<0.5&&Math.abs(q[1]+47.4)<0.5;
+let L=[],aba="todos",lim=12;
+async function carrega(){
+  const pj=u=>fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const [m,g]=await Promise.all([pj("/mundo.json"),pj("/geo.json")]); const G=g||{};
+  L=(m||[]).filter(i=>i.v>0&&/terreno|lote/i.test(i.t||"")).map(i=>{
+    const ci=(i.ci||"").replace(/\s*[-/]\s*SP$/i,"").trim(); let p=null;
+    if(i.la&&ok([i.la,i.lo])) p=[i.la,i.lo]; else if(ok(G[nk(i.br)+"|"+nk(ci)])) p=G[nk(i.br)+"|"+nk(ci)];
+    const cond=/condom/i.test(i.t||"")||/condom/i.test(i.e||"");
+    const nome=(i.e||"").replace(/^Condom[ií]nio:\s*/i,"").trim();
+    return {id:String(i.c),v:i.v,a:i.a||0,br:i.br||"",ci,cond,nome,f:(i.f||[])[0],d:p?km(PQ[0],PQ[1],p[0],p[1]):null};
+  }).filter(i=>i.d!=null&&i.d<=RAIO&&i.f).sort((a,b)=>a.d-b.d);
+  desenha();
+}
+function desenha(){
+  const c=L.filter(i=>i.cond).length, f=L.length-c;
+  const ab=[["todos","Todos",L.length],["cond","Em condomínio",c],["fora","Fora de condomínio",f]];
+  const A=document.getElementById("abas");
+  A.innerHTML=ab.map(([k,t,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===aba}">${t}<small>(${n})</small></button>`).join("");
+  A.querySelectorAll("button").forEach(b=>b.onclick=()=>{aba=b.dataset.k;lim=12;desenha();});
+  const V=L.filter(i=>aba==="todos"||(aba==="cond"?i.cond:!i.cond));
+  const G=document.getElementById("grade");
+  if(!V.length){G.innerHTML=`<div class="vazio">Agora não tenho terreno ${aba==="cond"?"em condomínio":aba==="fora"?"fora de condomínio":""} publicado nesse raio. Me chama que eu procuro com os parceiros: <a href="${zap("Olá, Jackson! Procuro terreno perto do Cacau Park.")}" target="_blank" rel="noopener">falar no WhatsApp</a>.</div>`;document.getElementById("mais").hidden=true;return;}
+  G.innerHTML=V.slice(0,lim).map(i=>`<a class="card" href="/#/imovel/${encodeURIComponent(i.id)}">
+    <div class="im" style="background-image:url('${foto(i.f)}')"><span class="km">📍 ${i.d.toLocaleString("pt-BR",{maximumFractionDigits:1})} km do parque</span><span class="tg ${i.cond?"":"f"}">${i.cond?"Condomínio":"Fora de condomínio"}</span></div>
+    <div class="cp"><div class="pr">${brl(i.v)}</div><div class="ln">${i.nome?i.nome+" · ":""}${i.br}${i.ci?", "+i.ci:""}</div>
+    <div class="mt">${i.a?`<span>${i.a.toLocaleString("pt-BR")} m²</span><span>${brl(i.v/i.a)}/m²</span>`:""}<span>Cód. ${i.id}</span></div></div></a>`).join("");
+  const b=document.getElementById("mais"); b.hidden=V.length<=lim; b.textContent=`Ver mais terrenos (${V.length-lim})`; b.onclick=()=>{lim+=12;desenha();};
+}
+carrega();
+</script>
+</body></html>
