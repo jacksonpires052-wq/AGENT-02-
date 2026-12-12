@@ -31,7 +31,7 @@ def num(s):
 
 def cards(h):
     out = []
-    for bloco in h.split('<div class="imovel-item"')[1:]:
+    for bloco in re.split(r'<div class\s*=\s*"imovel-item"', h)[1:]:
         m = re.search(r"cod-(\d+)", bloco)
         if not m:
             continue
@@ -65,7 +65,7 @@ def tipo_curto(t, cond):
 
 def detalhe(c):
     h = get(f"{SITE}/imovel/x--cod-{c['cod']}") or ""
-    cond = re.search(r'imovel--condominio">\s*Cond\.\s*<b>([^<]+)</b>', h)
+    cond = re.search(r'imovel--condominio"\s*>\s*Cond\.\s*<b>([^<]+)</b>', h)
     fotos = re.findall(rf"https://storage\.robustcrm\.com\.br/[^\"' )]+/imoveis/{c['cod']}/media/[^\"' )]+", h)
     grandes = []
     for u in fotos:
