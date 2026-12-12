@@ -1,7 +1,7 @@
-[11/12/2026, 17:40:24] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[11/12/2026, 17:40:26] Encontrados 837 na busca
-[11/12/2026, 17:42:12] Candidatas: 6 (6 em condominio)
-[11/12/2026, 17:42:18] Pulei 737720 (condominio, nota 11.9): nenhuma foto da casa por fora
-[11/12/2026, 17:42:23] Escolhida 763860 (nota 10): Casa 3 Quartos sendo 1 Suíte City Castello 1.329m² | R$ 550.000 | 33 fotos
-[11/12/2026, 17:42:24] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/763860
-[11/12/2026, 17:42:24] Post de luxo 763860 MONTADO. Nada foi postado.
+[12/12/2026, 06:40:27] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[12/12/2026, 06:40:30] Encontrados 840 na busca
+[12/12/2026, 06:41:58] Candidatas: 7 (7 em condominio)
+[12/12/2026, 06:42:04] Pulei 737720 (condominio, nota 11.9): nenhuma foto da casa por fora
+[12/12/2026, 06:42:10] Escolhida 798612 (nota 10.4): Casa em Condomínio 2 Quartos Portal De Ibiuna 80m² | R$ 579.000 | 22 fotos
+[12/12/2026, 06:42:11] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/798612
+[12/12/2026, 06:42:11] Post de luxo 798612 MONTADO. Nada foi postado.
