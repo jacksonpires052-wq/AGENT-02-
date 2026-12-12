@@ -90,7 +90,7 @@ def data_foto(c):
 
 def main():
     saida = sys.argv[1] if len(sys.argv) > 1 else "wd.json"
-    meses = int(sys.argv[2]) if len(sys.argv) > 2 else 16
+    meses = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 16
     corte = dt.date.today() - dt.timedelta(days=round(meses * 30.44))
     h1 = get(f"{SITE}/imoveis?negociacao=venda&order=recentes&page=1") or ""
     tot = int((re.search(r"Página 2 de (\d+)", h1) or [0, 1])[1])
@@ -112,8 +112,12 @@ def main():
         if d and d >= corte:
             c["dt"] = d.isoformat(); novos.append(c)
     print("ultimos", meses, "meses:", len(novos), "| sem data:", sum(1 for d in datas if not d), flush=True)
-    with cf.ThreadPoolExecutor(10) as ex:
-        novos = list(ex.map(detalhe, novos))
+    if "--detalhe" in sys.argv:
+        with cf.ThreadPoolExecutor(10) as ex:
+            novos = list(ex.map(detalhe, novos))
+    else:
+        for c in novos:
+            c["cond"] = ""
     out = []
     for c in novos:
         r = {"c": "WD" + c["cod"], "t": tipo_curto(c["tipo"], c["cond"]), "v": int(c["v"]), "d": c["d"], "s": c["s"], "g": c["g"],
