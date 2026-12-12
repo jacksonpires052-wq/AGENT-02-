@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Terrenos perto do Cacau Park | Jackson Pires</title>
-<meta name="description" content="O Cacau Park está nascendo no km 85 da Castello. Separei terrenos perto dele, em condomínio e fora, para quem quer entrar antes da valorização.">
-<meta property="og:title" content="Terrenos perto do Cacau Park">
-<meta property="og:description" content="Quem compra agora, compra antes disso acontecer. Terrenos em condomínio e fora, perto do parque.">
+<title>Imóveis perto do Cacau Park | Jackson Pires</title>
+<meta name="description" content="O Cacau Park está nascendo no km 85 da Castello. Separei terrenos, casas e apartamentos perto dele, para quem quer entrar antes da valorização.">
+<meta property="og:title" content="Imóveis perto do Cacau Park">
+<meta property="og:description" content="Quem compra agora, compra antes disso acontecer. Terrenos, casas e apartamentos perto do parque.">
 <meta property="og:image" content="https://jacksonpires.com/cacau/og.jpg?v=1">
 <meta property="og:url" content="https://jacksonpires.com/cacau/">
 <meta property="og:type" content="website">
@@ -145,8 +145,8 @@ img{max-width:100%;display:block}
   <div class="w">
     <span class="etq">Km 85 da Castello · Itu e Sorocaba</span>
     <h1 class="an">O Cacau Park<br>está saindo do chão.<br><span>A terra em volta, ainda não subiu.</span></h1>
-    <p>Eu separei terrenos perto do parque, em condomínio e fora, para quem quer entrar agora e não depois que todo mundo perceber.</p>
-    <a class="btz zap" href="#" target="_blank" rel="noopener">Quero ver os terrenos</a><a class="desce" href="#c1">Ler a história ↓</a>
+    <p>Eu separei terrenos, casas e apartamentos perto do parque, para quem quer entrar agora e não depois que todo mundo perceber.</p>
+    <a class="btz zap" href="#" target="_blank" rel="noopener">Quero ver os imóveis</a><a class="desce" href="#c1">Ler a história ↓</a>
   </div>
   <span class="credito">Obras do parque · vídeo @alecacaushow e @cacaupark</span>
 </section>
@@ -260,18 +260,18 @@ img{max-width:100%;display:block}
 
 <section class="cap" id="terrenos" style="background:#f3eadc"><div class="w">
   <span class="num">PRA ENTRAR AGORA</span>
-  <h2 class="an">Terrenos <em>perto do parque</em></h2>
-  <p class="l">Em condomínio você tem portaria, lazer e revenda mais fácil. Fora de condomínio o metro quadrado costuma ser menor e você tem liberdade para construir casa de renda ou comércio. Os dois fazem sentido, depende do seu plano.</p>
+  <h2 class="an">Imóveis <em>perto do parque</em></h2>
+  <p class="l">Terreno para construir, casa ou apartamento para morar ou alugar para quem vai trabalhar no parque. Em condomínio você tem portaria, lazer e revenda mais fácil. Fora de condomínio o metro quadrado costuma ser menor e você tem mais liberdade. Escolha pelo seu plano.</p>
   <div class="abas" id="abas"></div>
   <div class="grade" id="grade"><div class="esp"></div><div class="esp"></div><div class="esp"></div></div>
-  <button class="mais" id="mais" hidden>Ver mais terrenos</button>
+  <button class="mais" id="mais" hidden>Ver mais</button>
   <p class="fonte">Distância em linha reta até o parque, pelo centro do bairro. Valores e disponibilidade sujeitos a confirmação. O endereço exato eu passo na conversa.</p>
   <div class="aviso"><b>Papo reto:</b> ninguém pode garantir valorização. O parque ainda está em obra e prazo pode mudar. Por isso eu só indico terreno que já faz sentido pelo bairro, pelo acesso e pelo preço, mesmo que o parque demorasse. O parque é o empurrão a mais.</div>
 </div></section>
 
 <section class="fim"><div class="w">
   <h2 class="an">E aí, vai virar<br><span>o novo Campolim?</span></h2>
-  <p>Quem compra agora compra antes disso acontecer. Me chama que eu te mostro os terrenos, levo você até lá e a gente faz a conta juntos.</p>
+  <p>Quem compra agora compra antes disso acontecer. Me chama que eu te mostro os imóveis, levo você até lá e a gente faz a conta juntos.</p>
   <a class="btz zap" href="#" target="_blank" rel="noopener">Falar com o Jackson no WhatsApp</a>
   <a class="tel" href="tel:+5515988432387">(15) 98843-2387</a>
 </div></section>
@@ -288,7 +288,7 @@ img{max-width:100%;display:block}
 <script>
 const WA="5515988432387";
 const zap=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-document.querySelectorAll(".zap").forEach(a=>a.href=zap("Olá, Jackson! Vi a página do Cacau Park e quero saber dos terrenos perto do parque."));
+document.querySelectorAll(".zap").forEach(a=>a.href=zap("Olá, Jackson! Vi a página do Cacau Park e quero saber dos imóveis perto do parque."));
 const topo=document.getElementById("topo"),fl=document.getElementById("flut");
 addEventListener("scroll",()=>{const y=scrollY;topo.classList.toggle("cheio",y>60);fl.classList.toggle("on",y>innerHeight*.9);},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("v");io.unobserve(e.target);}}),{threshold:.12});
@@ -308,30 +308,31 @@ const ok=q=>q&&Math.abs(q[0]+23.45)<0.5&&Math.abs(q[1]+47.4)<0.5;
 let L=[],aba="todos",lim=12;
 async function carrega(){
   const pj=u=>fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
-  const [m,g,w]=await Promise.all([pj("/mundo.json"),pj("/geo.json"),pj("/wd.json")]); const G=g||{};
-  L=[...(m||[]),...(w||[])].filter(i=>i.v>0&&/terreno|lote/i.test(i.t||"")).map(i=>{
+  const [m,g,w,al]=await Promise.all([pj("/mundo.json"),pj("/geo.json"),pj("/wd.json"),pj("/aluguel.json")]); const G=g||{};
+  L=[...(m||[]),...(w||[]),...(al||[]).map(i=>({...i,_al:1}))].filter(i=>(i._al?i.l:i.v)>0).map(i=>{
     const ci=(i.ci||"").replace(/\s*[-/]\s*SP$/i,"").trim(); let p=null;
     if(i.la&&ok([i.la,i.lo])) p=[i.la,i.lo]; else if(ok(G[nk(i.br)+"|"+nk(ci)])) p=G[nk(i.br)+"|"+nk(ci)];
     const cond=/condom/i.test(i.t||"")||/condom/i.test(i.e||"");
     const nome=(i.e||"").replace(/^Condom[ií]nio:\s*/i,"").trim();
-    return {id:String(i.c),v:i.v,a:i.a||0,br:i.br||"",ci,cond,nome,f:(i.f||[])[0],d:p?km(PQ[0],PQ[1],p[0],p[1]):null};
+    const t=i.t||"", k=i._al?"alug":/terreno|lote/i.test(t)?"terr":/apart|cobert|kit|flat|studio|loft/i.test(t)?"apto":/casa|sobrado/i.test(t)?"casa":"outro";
+    return {id:(i._al?"al-":"")+String(i.c),cod:String(i.c),al:!!i._al,v:i._al?i.l:i.v,a:i.a||0,dm:i.d||0,vg:i.g||0,t:t.replace(/ em Condom[ií]nio/i,""),k,br:i.br||"",ci,cond,nome,f:(i.f||[])[0],d:p?km(PQ[0],PQ[1],p[0],p[1]):null};
   }).filter(i=>i.d!=null&&i.d<=RAIO&&i.f).sort((a,b)=>a.d-b.d);
   desenha();
 }
 function desenha(){
-  const c=L.filter(i=>i.cond).length, f=L.length-c;
-  const ab=[["todos","Todos",L.length],["cond","Em condomínio",c],["fora","Fora de condomínio",f]];
+  const nn=f=>L.filter(f).length, F={todos:i=>!i.al, tcond:i=>i.k==="terr"&&i.cond, tfora:i=>i.k==="terr"&&!i.cond, casa:i=>i.k==="casa", apto:i=>i.k==="apto", outro:i=>i.k==="outro", alug:i=>i.al};
+  const ab=[["todos","Todos à venda"],["tcond","Terrenos em condomínio"],["tfora","Terrenos fora de condomínio"],["casa","Casas"],["apto","Apartamentos"],["outro","Chácaras e outros"],["alug","Para alugar"]].map(([k,t])=>[k,t,nn(F[k])]).filter(x=>x[2]>0||x[0]===aba);
   const A=document.getElementById("abas");
   A.innerHTML=ab.map(([k,t,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===aba}">${t}<small>(${n})</small></button>`).join("");
   A.querySelectorAll("button").forEach(b=>b.onclick=()=>{aba=b.dataset.k;lim=12;desenha();});
-  const V=L.filter(i=>aba==="todos"||(aba==="cond"?i.cond:!i.cond));
+  const V=L.filter(F[aba]||F.todos);
   const G=document.getElementById("grade");
-  if(!V.length){G.innerHTML=`<div class="vazio">Agora não tenho terreno ${aba==="cond"?"em condomínio":aba==="fora"?"fora de condomínio":""} publicado nesse raio. Me chama que eu procuro com os parceiros: <a href="${zap("Olá, Jackson! Procuro terreno perto do Cacau Park.")}" target="_blank" rel="noopener">falar no WhatsApp</a>.</div>`;document.getElementById("mais").hidden=true;return;}
+  if(!V.length){G.innerHTML=`<div class="vazio">Agora não tenho imóvel desse tipo publicado nesse raio. Me chama que eu procuro com os parceiros: <a href="${zap("Olá, Jackson! Procuro imóvel perto do Cacau Park.")}" target="_blank" rel="noopener">falar no WhatsApp</a>.</div>`;document.getElementById("mais").hidden=true;return;}
   G.innerHTML=V.slice(0,lim).map(i=>`<a class="card" href="/#/imovel/${encodeURIComponent(i.id)}">
-    <div class="im" style="background-image:url('${foto(i.f)}')"><span class="km">📍 ${i.d.toLocaleString("pt-BR",{maximumFractionDigits:1})} km do parque</span><span class="tg ${i.cond?"":"f"}">${i.cond?"Condomínio":"Fora de condomínio"}</span></div>
-    <div class="cp"><div class="pr">${brl(i.v)}</div><div class="ln">${i.nome?i.nome+" · ":""}${i.br}${i.ci?", "+i.ci:""}</div>
-    <div class="mt">${i.a?`<span>${i.a.toLocaleString("pt-BR")} m²</span><span>${brl(i.v/i.a)}/m²</span>`:""}<span>Cód. ${i.id}</span></div></div></a>`).join("");
-  const b=document.getElementById("mais"); b.hidden=V.length<=lim; b.textContent=`Ver mais terrenos (${V.length-lim})`; b.onclick=()=>{lim+=12;desenha();};
+    <div class="im" style="background-image:url('${foto(i.f)}')"><span class="km">📍 ${i.d.toLocaleString("pt-BR",{maximumFractionDigits:1})} km do parque</span><span class="tg ${i.cond?"":"f"}">${i.k==="terr"?(i.cond?"Terreno em condomínio":"Terreno"):i.t+(i.cond?" em condomínio":"")}${i.al?" · aluguel":""}</span></div>
+    <div class="cp"><div class="pr">${brl(i.v)}${i.al?"<small style='font-size:13px;font-weight:600'>/mês</small>":""}</div><div class="ln">${i.nome?i.nome+" · ":""}${i.br}${i.ci?", "+i.ci:""}</div>
+    <div class="mt">${i.dm?`<span>${i.dm} ${i.dm>1?"quartos":"quarto"}</span>`:""}${i.vg?`<span>${i.vg} ${i.vg>1?"vagas":"vaga"}</span>`:""}${i.a?`<span>${i.a.toLocaleString("pt-BR")} m²</span>`:""}${i.a&&i.k==="terr"&&!i.al?`<span>${brl(i.v/i.a)}/m²</span>`:""}<span>Cód. ${i.cod}</span></div></div></a>`).join("");
+  const b=document.getElementById("mais"); b.hidden=V.length<=lim; b.textContent=`Ver mais (${V.length-lim})`; b.onclick=()=>{lim+=12;desenha();};
 }
 carrega();
 </script>
