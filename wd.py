@@ -9,14 +9,14 @@ SITE = "https://casasemsorocaba.casa"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124 Safari/537.36"}
 
 
-def get(url, tent=3, head=False):
+def get(url, tent=2, head=False):
     for t in range(tent):
         try:
             req = urllib.request.Request(url, headers=UA, method="HEAD" if head else "GET")
-            r = urllib.request.urlopen(req, timeout=40)
+            r = urllib.request.urlopen(req, timeout=15)
             return r if head else r.read().decode("utf-8", "replace")
         except Exception:
-            time.sleep(2 + 3 * t)
+            time.sleep(1 + 2 * t)
     return None
 
 
@@ -94,7 +94,7 @@ def main():
     corte = dt.date.today() - dt.timedelta(days=round(meses * 30.44))
     h1 = get(f"{SITE}/imoveis?negociacao=venda&order=recentes&page=1") or ""
     tot = int((re.search(r"Página 2 de (\d+)", h1) or [0, 1])[1])
-    print("paginas", tot)
+    print("paginas", tot, flush=True)
     paginas = {1: h1}
     with cf.ThreadPoolExecutor(6) as ex:
         for n, h in zip(range(2, tot + 1), ex.map(lambda n: get(f"{SITE}/imoveis?negociacao=venda&order=recentes&page={n}"), range(2, tot + 1))):
@@ -104,15 +104,15 @@ def main():
         for c in cards(paginas[n]):
             if c["cod"] not in vistos and c["v"] > 0:
                 vistos.add(c["cod"]); todos.append(c)
-    print("imoveis", len(todos))
-    with cf.ThreadPoolExecutor(10) as ex:
+    print("imoveis", len(todos), flush=True)
+    with cf.ThreadPoolExecutor(16) as ex:
         datas = list(ex.map(data_foto, todos))
     novos = []
     for c, d in zip(todos, datas):
         if d and d >= corte:
             c["dt"] = d.isoformat(); novos.append(c)
-    print("ultimos", meses, "meses:", len(novos), "| sem data:", sum(1 for d in datas if not d))
-    with cf.ThreadPoolExecutor(6) as ex:
+    print("ultimos", meses, "meses:", len(novos), "| sem data:", sum(1 for d in datas if not d), flush=True)
+    with cf.ThreadPoolExecutor(10) as ex:
         novos = list(ex.map(detalhe, novos))
     out = []
     for c in novos:
