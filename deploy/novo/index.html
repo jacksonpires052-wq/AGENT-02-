@@ -933,7 +933,7 @@ function home(){
   app.innerHTML = `<section class="capa cv"><video class="cv-v" src="/novo/fundo.mp4" poster="/novo/fundo.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="wrap">
     <h1>${esc(CFG.titulo||"Encontre seu imóvel em Sorocaba e região")}</h1>
     <p>${venda.length.toLocaleString("pt-BR")} imóveis à venda e ${TODOS.filter(i=>i.fin==="aluguel").length} para alugar. Você escolhe, eu cuido do resto.</p>
-    <form class="cx-busca" id="hb"><div class="abas"><button type="button" data-f="venda" aria-pressed="true">Comprar</button><button type="button" data-f="aluguel" aria-pressed="false">Alugar</button><button type="button" data-f="lanc" aria-pressed="false">Lançamentos</button><button type="button" data-f="prime" aria-pressed="false" class="ab-pr">Prime</button><button type="button" data-f="cod" aria-pressed="false">Código</button><a class="ab-cc" href="/cacau/">Terrenos Cacau Park</a></div>
+    <form class="cx-busca" id="hb"><div class="abas"><button type="button" data-f="venda" aria-pressed="true">Comprar</button><button type="button" data-f="aluguel" aria-pressed="false">Alugar</button><button type="button" data-f="lanc" aria-pressed="false">Lançamentos</button><button type="button" data-f="prime" aria-pressed="false" class="ab-pr">Prime</button><a class="ab-cc" href="/cacau/">Terrenos Cacau Park</a></div>
       <div class="ln"><select id="hb-t"><option value="">Todos os tipos</option>${TIPOS.slice(0,6).map(t=>`<option value="${t}">${TIPOS_PL[t]}</option>`).join("")}</select>
       <input id="hb-q" placeholder="Digite bairro, condomínio, cidade ou referência" autocomplete="off"><button class="bt bt-p" type="submit">Buscar</button></div><p id="hb-erro" class="hb-erro" hidden></p></form>
   </div></section>
@@ -946,6 +946,8 @@ function home(){
     if(f==="cod"){ const q=$("#hb-q").value.trim().toUpperCase().replace(/^REF\.?\s*/,"").replace(/\s+/g,""); if(!q) return; const n=x=>String(x||"").toUpperCase().replace(/\s+/g,"");
       const achou=TODOS.find(i=>n(i.ref)===q||n(i.c)===q||n(i.ref)==="AE"+q||n(i.ref).replace(/^AE/,"")===q);
       if(achou){ location.hash="#/imovel/"+achou.id; } else { const er=$("#hb-erro"); er.hidden=false; er.textContent="Não encontrei o código "+q+". Confira o número ou me chama no WhatsApp."; } return; }
+    { const q0=$("#hb-q").value.trim().toUpperCase().replace(/^(REF|C[OÓ]D)\.?\s*/,"").replace(/\s+/g,"");
+      if(/^(AE)?\d{2,7}$/.test(q0)){ const n=x=>String(x||"").toUpperCase().replace(/\s+/g,""); const achou=TODOS.find(i=>n(i.ref)===q0||n(i.c)===q0||n(i.ref)==="AE"+q0); if(achou){ location.hash="#/imovel/"+achou.id; return; } } }
     const p=new URLSearchParams(); p.set("fin",f==="aluguel"?"aluguel":"venda"); if(f==="lanc") p.set("lanc","1"); if(f==="prime") p.set("prime","1"); if(f==="diamante") p.set("diamante","1");
     if(f!=="prime"&&f!=="diamante"&&$("#hb-t").value) p.set("tipo",$("#hb-t").value); if($("#hb-q").value.trim()) p.set("q",$("#hb-q").value.trim()); location.hash="#/busca?"+p; };
 }
