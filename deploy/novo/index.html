@@ -702,7 +702,9 @@ body.prime #bnav-zap{color:#a8834a;font-weight:600}
 body.prime .zapf{background:url(/novo/zap-ouro.png) center/cover;box-shadow:0 6px 18px rgba(120,85,25,.45)}
 body.prime .zapf svg{fill:#fff;filter:drop-shadow(0 1px 2px rgba(90,60,15,.8))}
 #hb .hb-erro{margin:10px 2px 0;color:#b3261e!important;font-size:14px;font-weight:600;text-shadow:none}
-@media(max-width:440px){#hb .abas{gap:0;justify-content:space-between}#hb .abas button{padding:7px 6px;font-size:12.5px;letter-spacing:-.01em}#hb .abas .ab-pr{font-size:14.5px;padding:7px 4px;letter-spacing:.02em}}
+#hb .abas .ab-cc{display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;font-weight:800;color:#6b4226;border:1.5px solid #c9973f;border-radius:999px;padding:7px 12px;background:linear-gradient(135deg,#fff7e6,#f3e2c4)}
+#hb .abas{flex-wrap:wrap;row-gap:8px;overflow:visible}
+@media(max-width:440px){#hb .abas{gap:0;justify-content:space-between}#hb .abas .ab-cc{font-size:13.5px;padding:8px 10px;flex:1 1 100%;justify-content:center}#hb .abas button{padding:7px 6px;font-size:12.5px;letter-spacing:-.01em}#hb .abas .ab-pr{font-size:14.5px;padding:7px 4px;letter-spacing:.02em}}
 @media(max-width:375px){#hb .abas button{padding:6px 4px;font-size:11.5px}#hb .abas .ab-pr{font-size:13.5px;padding:6px 3px}}
 </style>
 </head>
@@ -931,7 +933,7 @@ function home(){
   app.innerHTML = `<section class="capa cv"><video class="cv-v" src="/novo/fundo.mp4" poster="/novo/fundo.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="wrap">
     <h1>${esc(CFG.titulo||"Encontre seu imóvel em Sorocaba e região")}</h1>
     <p>${venda.length.toLocaleString("pt-BR")} imóveis à venda e ${TODOS.filter(i=>i.fin==="aluguel").length} para alugar. Você escolhe, eu cuido do resto.</p>
-    <form class="cx-busca" id="hb"><div class="abas"><button type="button" data-f="venda" aria-pressed="true">Comprar</button><button type="button" data-f="aluguel" aria-pressed="false">Alugar</button><button type="button" data-f="lanc" aria-pressed="false">Lançamentos</button><button type="button" data-f="prime" aria-pressed="false" class="ab-pr">Prime</button><button type="button" data-f="cod" aria-pressed="false">Código</button></div>
+    <form class="cx-busca" id="hb"><div class="abas"><button type="button" data-f="venda" aria-pressed="true">Comprar</button><button type="button" data-f="aluguel" aria-pressed="false">Alugar</button><button type="button" data-f="lanc" aria-pressed="false">Lançamentos</button><button type="button" data-f="prime" aria-pressed="false" class="ab-pr">Prime</button><button type="button" data-f="cod" aria-pressed="false">Código</button><a class="ab-cc" href="/cacau/">Terrenos Cacau Park</a></div>
       <div class="ln"><select id="hb-t"><option value="">Todos os tipos</option>${TIPOS.slice(0,6).map(t=>`<option value="${t}">${TIPOS_PL[t]}</option>`).join("")}</select>
       <input id="hb-q" placeholder="Digite bairro, condomínio, cidade ou referência" autocomplete="off"><button class="bt bt-p" type="submit">Buscar</button></div><p id="hb-erro" class="hb-erro" hidden></p></form>
   </div></section>
