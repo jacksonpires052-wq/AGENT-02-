@@ -817,7 +817,7 @@ const zap = (t=MSG) => "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(
 const marcaOrig = h => { const p=h.split("?")[0]; let o=ORIG; if(/[?&]diamante=1/.test(h)) o="DIAMANTE"; else if(/[?&]prime=1/.test(h)) o="PRIME"; else if(p==="/"||p.startsWith("/busca")) o=""; if(o!==ORIG){ ORIG=o; try{ sessionStorage.setItem("jp_orig",o); }catch(e){} ["#topo-zap","#rod-zap","#zapf","#bnav-zap","#gv-zap"].forEach(s=>{ const a=document.querySelector(s); if(a) a.href=zap(); }); } };
 const imgApto = (p,w=900) => /^img\//.test(p) ? "/"+p : /^(https?:|\/|data:)/.test(p) ? p : "https://api.apto.vc/images/realties/"+p+".webp?w="+w;
 const pfoto = f => !f ? "" : f[0]==="~" ? AE_BASE + f.slice(1) : /^https?:/.test(f) ? f : MH_BASE + f;
-const pfotoP = f => !f ? "" : f[0]==="~" ? AE_BASE + f.slice(1) : /^https?:/.test(f) ? f : MH_BASE + f.replace(/(\.\w+)$/,"_p$1");
+const pfotoP = f => !f ? "" : f[0]==="~" ? AE_BASE + f.slice(1) : /robustcrm/.test(f) ? f.replace(/(--small)?(\.\w+)$/,"--small$2") : /^https?:/.test(f) ? f : MH_BASE + f.replace(/(\.\w+)$/,"_p$1");
 const pegaJson = u => fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
 const entregaTxt = e => !e ? "A confirmar" : MESES[+e.slice(5,7)-1] + "/" + e.slice(0,4);
 const ic = (id, st="") => `<svg class="svg" viewBox="0 0 24 24"${st?` style="${st}"`:""}><use href="#${id}"/></svg>`;
@@ -846,14 +846,14 @@ const LANC = RAW.map(r => {
 }).filter(i => i.capa);
 function deParceiro(i, fin){
   const t = tipoDe(i.t), cid = (i.ci||"").replace(/\s*[-/]\s*SP$/i,"").trim(), cond=(i.e||"").replace(/^Condom[ií]nio:\s*/i,"").trim();
-  return { id:(fin==="aluguel"?"al-":"")+i.c, ref:String(i.c), c:String(i.c), src:/^AE/.test(String(i.c))?"ae":"mh", fin, lanc:false,
+  return { id:(fin==="aluguel"?"al-":"")+i.c, ref:String(i.c), c:String(i.c), src:/^AE/.test(String(i.c))?"ae":/^WD/.test(String(i.c))?"wd":"mh", fin, lanc:false,
     titulo:`${i.t}${i.d?` com ${i.d} ${i.d>1?"quartos":"quarto"}`:""} ${fin==="aluguel"?"para alugar":"à venda"}${i.br?` no ${i.br}`:""}${cid?`, ${cid}`:""}`,
     tipo:t, tipoOrig:i.t, bairro:i.br||"", cidade:cid, regiao: norm(cid)==="votorantim"?"Votorantim":"", preco: fin==="aluguel" ? i.l : i.v,
     dorm:i.d||0, suites:i.s||0, vagas:i.g||0, banh:0, area:i.a||0, cond, condV:0, iptu:0, car:[], la:i.la, lo:i.lo,
     fotos:(i.f||[]).map(pfoto), capa: pfotoP((i.f||[])[0]), data:i.dt||"" };
 }
 async function carregarBase(){
-  const [m,al,geo,cr] = await Promise.all(["/mundo.json","/aluguel.json","/geo.json","/carac.json"].map(pegaJson)); const a=[];
+  const [m,al,geo,cr,wd] = await Promise.all(["/mundo.json","/aluguel.json","/geo.json","/carac.json","/wd.json"].map(pegaJson)); const a=wd||[];
   TODOS = [...LANC, ...[...(a||[]),...(m||[])].filter(i=>i.v>0).map(i=>deParceiro(i,"venda")), ...(al||[]).filter(i=>i.l>0).map(i=>deParceiro(i,"aluguel"))].filter(i=>i.capa);
   if(cr){ CAR_NOMES = cr.nomes||[]; const d=cr.d||{}; TODOS.forEach(i=>{ const v=i.c&&d[i.c]; if(v){ i.banh=v[0]; i.condV=v[1]; i.iptu=v[2]; i.car=Array.isArray(v[3])?v[3]:[]; } }); TODOS.forEach(i=>{ if(i._feat) i.car=i._feat.map(n=>CAR_NOMES.indexOf(n)).filter(k=>k>=0); }); }
   const G = geo||{}, gk = t => (t||"").normalize("NFD").replace(/[^\x00-\x7f]/g,"").toLowerCase().trim();
@@ -947,7 +947,7 @@ function home(){
       const achou=TODOS.find(i=>n(i.ref)===q||n(i.c)===q||n(i.ref)==="AE"+q||n(i.ref).replace(/^AE/,"")===q);
       if(achou){ location.hash="#/imovel/"+achou.id; } else { const er=$("#hb-erro"); er.hidden=false; er.textContent="Não encontrei o código "+q+". Confira o número ou me chama no WhatsApp."; } return; }
     { const q0=$("#hb-q").value.trim().toUpperCase().replace(/^(REF|C[OÓ]D)\.?\s*/,"").replace(/\s+/g,"");
-      if(/^(AE)?\d{2,7}$/.test(q0)){ const n=x=>String(x||"").toUpperCase().replace(/\s+/g,""); const achou=TODOS.find(i=>n(i.ref)===q0||n(i.c)===q0||n(i.ref)==="AE"+q0); if(achou){ location.hash="#/imovel/"+achou.id; return; } } }
+      if(/^(AE|WD)?\d{2,7}$/.test(q0)){ const n=x=>String(x||"").toUpperCase().replace(/\s+/g,""); const achou=TODOS.find(i=>n(i.ref)===q0||n(i.c)===q0||n(i.ref)==="AE"+q0||n(i.ref)==="WD"+q0); if(achou){ location.hash="#/imovel/"+achou.id; return; } } }
     const p=new URLSearchParams(); p.set("fin",f==="aluguel"?"aluguel":"venda"); if(f==="lanc") p.set("lanc","1"); if(f==="prime") p.set("prime","1"); if(f==="diamante") p.set("diamante","1");
     if(f!=="prime"&&f!=="diamante"&&$("#hb-t").value) p.set("tipo",$("#hb-t").value); if($("#hb-q").value.trim()) p.set("q",$("#hb-q").value.trim()); location.hash="#/busca?"+p; };
 }

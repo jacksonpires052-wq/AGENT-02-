@@ -300,7 +300,7 @@ zm.onclick=()=>zm.classList.remove("on");
 /* terrenos */
 const PQ=[-23.38311,-47.39083], RAIO=16;
 const MH="https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/";
-const foto=f=>!f?"":/^https?:/.test(f)?f:MH+f.replace(/(\.\w+)$/,"_p$1");
+const foto=f=>!f?"":/robustcrm/.test(f)?f.replace(/(--small)?(\.\w+)$/,"--small$2"):/^https?:/.test(f)?f:MH+f.replace(/(\.\w+)$/,"_p$1");
 const nk=t=>(t||"").normalize("NFD").replace(/[^\x00-\x7f]/g,"").toLowerCase().trim();
 const km=(a,b,c,d)=>{const R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
 const brl=v=>v>=1e6?"R$ "+(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+" mi":"R$ "+Math.round(v).toLocaleString("pt-BR");
@@ -308,8 +308,8 @@ const ok=q=>q&&Math.abs(q[0]+23.45)<0.5&&Math.abs(q[1]+47.4)<0.5;
 let L=[],aba="todos",lim=12;
 async function carrega(){
   const pj=u=>fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
-  const [m,g]=await Promise.all([pj("/mundo.json"),pj("/geo.json")]); const G=g||{};
-  L=(m||[]).filter(i=>i.v>0&&/terreno|lote/i.test(i.t||"")).map(i=>{
+  const [m,g,w]=await Promise.all([pj("/mundo.json"),pj("/geo.json"),pj("/wd.json")]); const G=g||{};
+  L=[...(m||[]),...(w||[])].filter(i=>i.v>0&&/terreno|lote/i.test(i.t||"")).map(i=>{
     const ci=(i.ci||"").replace(/\s*[-/]\s*SP$/i,"").trim(); let p=null;
     if(i.la&&ok([i.la,i.lo])) p=[i.la,i.lo]; else if(ok(G[nk(i.br)+"|"+nk(ci)])) p=G[nk(i.br)+"|"+nk(ci)];
     const cond=/condom/i.test(i.t||"")||/condom/i.test(i.e||"");

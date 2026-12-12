@@ -1,8 +1,9 @@
 #!/bin/bash
-# Atualiza o estoque (Mundo House venda e aluguel, sem AE; Mundo House dos ultimos 3 anos), fotos, informacoes e descricoes, e publica.
+# Atualiza o estoque (Mundo House venda e aluguel, Imobiliaria WD dos ultimos 16 meses, sem AE; Mundo House dos ultimos 3 anos), fotos, informacoes e descricoes, e publica.
 cd ~/site-jackson; U=$(ls -d up/*/ | head -1)
 echo "== Mundo House venda"; python3 ${U}mundo.py ~/mundo.json 2>&1 | tail -2 && cp ~/mundo.json public/mundo.json
 echo "== Mundo House aluguel"; python3 ${U}mundo.py public/aluguel.json Aluguel 2>&1 | tail -1
+echo "== Imobiliaria WD (ultimos 16 meses)"; python3 ${U}wd.py ~/wd.json 16 2>&1 | tail -2 && cp ~/wd.json public/wd.json
 echo "== AE: retirada do site (dez/2026)"; echo "[]" > public/ae.json
 echo "== Fotos e informacoes"; python3 ${U}fotos/fotos.py 2>&1 | grep -E "slugs|fotos antes|FIM"
 echo "== Descricoes"; python3 ${U}desc/desc.py 2>&1 | tail -1
