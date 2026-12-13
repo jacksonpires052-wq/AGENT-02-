@@ -427,7 +427,7 @@ async function storyDaCapa(buf) {
   x.filter = 'blur(40px) brightness(0.45)'; x.drawImage(img, (W - img.width * k) / 2, (H - img.height * k) / 2, img.width * k, img.height * k); x.filter = 'none';
   const w = 960, h = Math.round(img.height * w / img.width), y = Math.round((H - h) / 2) - 40;
   x.save(); x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 40; x.drawImage(img, (W - w) / 2, y, w, h); x.restore();
-  x.fillStyle = '#F2C94C'; x.font = '46px InterAGX'; x.textAlign = 'center';
+  x.fillStyle = '#10b981'; x.font = '46px InterAGX'; x.textAlign = 'center';
   x.fillText('NOVO POST NO FEED', W / 2, y + h + 110);
   x.fillStyle = '#fff'; x.font = '34px InterAGX'; x.fillText('Toque no perfil e veja o preço no final', W / 2, y + h + 165);
   return c.encode('jpeg', 90);

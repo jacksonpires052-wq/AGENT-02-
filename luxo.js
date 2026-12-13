@@ -11,7 +11,7 @@ GlobalFonts.registerFromPath(path.join(F, 'Inter-Medium.otf'), 'InterAG');
 GlobalFonts.registerFromPath(path.join(F, 'Inter-ExtraBold.otf'), 'InterAGX');
 
 const W = 1080, H = 1350;
-const OURO = '#f5c84c';
+const OURO = '#10b981'; // 13/12: Jackson trocou o amarelo por verde esmeralda (antes #f5c84c)
 
 function cover(x, img, X, Y, w, h) {
   const s = Math.max(w / img.width, h / img.height);
@@ -81,7 +81,7 @@ async function capaLuxo(d) {
   x.font = '128px InterAGX';
   const wq = x.measureText('POR MENOS').width;
   x.fillStyle = OURO; x.fillRect(48, H - 400, wq + 26, 134);
-  x.fillStyle = '#111'; x.fillText('POR MENOS', 60, H - 290);
+  x.fillStyle = '#fff'; x.fillText('POR MENOS', 60, H - 290);
   x.save(); x.shadowColor = 'rgba(0,0,0,0.5)'; x.shadowBlur = 18;
   caber(x, 'DO QUE VOCÊ IMAGINA', 'InterAGX', W - 112, 76, 48); x.fillStyle = '#fff'; x.fillText('DO QUE VOCÊ IMAGINA', 56, H - 180);
   x.restore();
@@ -130,7 +130,7 @@ async function fechoLuxo(d) {
   // chamadas
   espacado(x, 'SALVE PARA MOSTRAR PARA QUEM', 30, '#fff', 3, W / 2, 820, 'center', 'InterAGX');
   espacado(x, 'VAI MORAR COM VOCÊ', 30, '#fff', 3, W / 2, 866, 'center', 'InterAGX');
-  pilula(x, 'QUER VISITAR? ME CHAMA NO DIRECT', W / 2, 950, { fundo: OURO, cor: '#111', px: 30, alinhar: 'center' });
+  pilula(x, 'QUER VISITAR? ME CHAMA NO DIRECT', W / 2, 950, { fundo: OURO, cor: '#fff', px: 30, alinhar: 'center' });
   espacado(x, `CÓDIGO ${d.codigo}`, 20, 'rgba(255,255,255,0.7)', 5, W / 2, 1110, 'center');
   rodape(x, d.corretor, d.creci);
   return c.encode('jpeg', 92);
