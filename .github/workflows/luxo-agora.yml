@@ -1,7 +1,7 @@
 name: Post de luxo agora
 
 # Monta um carrossel de luxo na hora, SEM postar (espera o sim do Jackson).
-# Roda ao mudar este arquivo. ultimo pedido: 11/12/2026 11h26 (so casa em condominio, 500 a 600 mil)
+# Roda ao mudar este arquivo. ultimo pedido: 13/12/2026 07h25 (casa em condominio ate 700 mil, 10 fotos)
 on:
   workflow_dispatch:
   push:

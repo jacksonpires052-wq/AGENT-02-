@@ -29,8 +29,8 @@ const formatoBruto = args.includes('--formato') ? args[args.indexOf('--formato')
 // POST DE LUXO: casas de 400 a 600 mil, carrossel de 9 imagens (8 fotos + preco). Desde 11/12/2026 so MONTA: o Jackson aprova antes de postar
 const LUXO = args.includes('--luxo') || formatoBruto === 'luxo';
 const formatoArg = LUXO ? 'post' : formatoBruto;
-const LUXO_MIN = 500000; // 11/12/2026: Jackson pediu SEMPRE de R$ 500 a 600 mil
-const LUXO_MAX = 600000;
+const LUXO_MIN = 500000; // 13/12/2026: Jackson pediu casas em condominio de ate R$ 700 mil (antes 500 a 600)
+const LUXO_MAX = 700000;
 const faixaArg = args.includes('--faixa') ? parseInt(args[args.indexOf('--faixa') + 1], 10) : null;
 
 fs.mkdirSync(path.join(DIR, 'dados'), { recursive: true });
@@ -125,7 +125,7 @@ function notaBeleza(im) {
   n += Math.min(im.suites || 0, 4);
   n += Math.min((im.area || 0) / 100, 4);
   n += im.fotos.length >= 15 ? 1 : 0;
-  if (im.preco) n += Math.max(0, Math.min((im.preco - 500000) / 50000, 2)); // mais perto do teto costuma ser mais bonita
+  if (im.preco) n += Math.max(0, Math.min((im.preco - 500000) / 100000, 2)); // mais perto do teto costuma ser mais bonita
   return Math.round(n * 10) / 10;
 }
 
@@ -268,7 +268,7 @@ function legendaLuxo(im) {
     ...itens, '',
     'Arraste até o fim para ver o preço.', '',
     `💰 ${real(im.preco)}`, `📌 Código ${im.codigo}`, '',
-    'Qual foto você mais gostou? Comente de 1 a 8 👇', 'Quer visitar? Mande uma mensagem no direct, e eu ajudo você.', '',
+    'Qual foto você mais gostou? Comente de 1 a 10 👇', 'Quer visitar? Mande uma mensagem no direct, e eu ajudo você.', '',
     `${cfg.corretor} | Corretor | CRECI ${cfg.creci}`, '', tags.join(' ')
   ].join('\n');
 }
@@ -311,7 +311,7 @@ async function escolherFotosLuxo(lista, baixar, temPiscina, n = 7) {
   for (const x of notas) { try { x.fora = (await notaFachada(await baixar(x.u))) >= 0.08; } catch { x.fora = false; } }
   const ordenadas = [...notas].filter(x => x.u !== piscina).sort((a, b) => b.beleza - a.beleza);
   const escolha = []; let fora = 0;
-  for (const x of ordenadas) { if (escolha.length >= (piscina ? n - 1 : n)) break; if (x.fora) { if (fora >= 3) continue; fora++; } escolha.push(x); }
+  for (const x of ordenadas) { if (escolha.length >= (piscina ? n - 1 : n)) break; if (x.fora) { if (fora >= 4) continue; fora++; } escolha.push(x); }
   for (const x of ordenadas) { if (escolha.length >= (piscina ? n - 1 : n)) break; if (!escolha.includes(x)) escolha.push(x); }
   const melhores = escolha.map(x => x.u);
   const sel = resto.filter(u => melhores.includes(u) || u === piscina);
@@ -535,15 +535,15 @@ async function mainLuxo() {
 
   const pasta = path.join(POSTS, im.codigo); fs.mkdirSync(pasta, { recursive: true });
   const temPiscina = /piscina/i.test(im.descricao || '');
-  const esc = await escolherFotosLuxo(ordem, baixar, temPiscina);
-  const sel = esc.fotos; // fachada + 7 = 8 fotos
+  const esc = await escolherFotosLuxo(ordem, baixar, temPiscina, 9); // 13/12: 10 fotos (fachada + as 9 mais bonitas)
+  const sel = esc.fotos; // fachada + 9 = 10 fotos
   const bufs = []; for (const u of sel) bufs.push(await baixar(u));
   const emCondo = /condom/i.test(im.tipo) || im.condominio > 0;
   const cidade = cidadeCerta(im.cidade);
   const dest = destaquesLuxo(im);
   const condoOk = im.condo && im.condo.toLowerCase() !== im.bairro.toLowerCase();
   const ficha = [im.suites ? plural(im.suites, 'suíte', 'suítes') : im.quartos ? plural(im.quartos, 'quarto', 'quartos') : '', im.area ? `${im.area} m²` : '', im.vagas ? plural(im.vagas, 'vaga', 'vagas') : ''].filter(Boolean).join(' · ');
-  const total = sel.length + 1; // 8 fotos + o slide do preço
+  const total = sel.length + 1; // 10 fotos + o slide do preço
   const ds = esc.piscina ? dest : dest.filter(x => x.destaque !== 'Piscina');
   const dPisc = ds.find(x => x.destaque === 'Piscina'); // 11/12: fotos sem texto (texto generico em cima de quarto confundia). So a piscina ganha o destaque na foto dela.
   const imagens = [await capaLuxo({ foto: bufs[0], total, etiqueta: `${emCondo ? 'Casa em condomínio' : 'Casa'} · ${cidade}`, linha: `${im.bairro} · ${cidade}` })];
