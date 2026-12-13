@@ -1,6 +1,10 @@
-[13/12/2026, 16:36:33] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[13/12/2026, 16:36:35] Encontrados 2515 na busca
-[13/12/2026, 16:40:47] Candidatas: 6 (6 em condominio)
-[13/12/2026, 16:40:52] Escolhida 746904 (nota 12.4): Casa em Condomínio 2 Suítes Jardim Simus 93m² | R$ 619.000 | 25 fotos
-[13/12/2026, 16:40:53] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/746904
-[13/12/2026, 16:40:53] Post de luxo 746904 MONTADO. Nada foi postado.
+[13/12/2026, 17:40:17] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[13/12/2026, 17:40:19] Encontrados 2515 na busca
+[13/12/2026, 17:44:57] Candidatas: 6 (6 em condominio)
+[13/12/2026, 17:45:01] Pulei 796759 (condominio, nota 11.6): nenhuma foto da casa por fora
+[13/12/2026, 17:45:05] Pulei 737720 (condominio, nota 11.2): nenhuma foto da casa por fora
+[13/12/2026, 17:45:10] Pulei 530620 (condominio, nota 9.4): nenhuma foto da casa por fora
+[13/12/2026, 17:45:15] Pulei 760888 (condominio, nota 7.1): nenhuma foto da casa por fora
+[13/12/2026, 17:45:18] Escolhida 796920 (nota 7): Casa em Condomínio 3 Quartos sendo 1 Suíte Recreio Marajoara 78m² | R$ 430.000 | 36 fotos
+[13/12/2026, 17:45:19] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/796920
+[13/12/2026, 17:45:19] Post de luxo 796920 MONTADO. Nada foi postado.
