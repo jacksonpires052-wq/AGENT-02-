@@ -1,6 +1,6 @@
-[13/12/2026, 14:29:23] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[13/12/2026, 14:29:25] Encontrados 2515 na busca
-[13/12/2026, 14:32:18] Candidatas: 6 (6 em condominio)
-[13/12/2026, 14:32:23] Escolhida 796857 (nota 12.5): Casa em Condomínio 3 Quartos sendo 1 Suíte Jardim Flórida 85m² | R$ 650.000 | 20 fotos
-[13/12/2026, 14:32:24] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/796857
-[13/12/2026, 14:32:24] Post de luxo 796857 MONTADO. Nada foi postado.
+[13/12/2026, 16:31:01] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[13/12/2026, 16:31:03] Encontrados 2515 na busca
+[13/12/2026, 16:35:16] Candidatas: 6 (6 em condominio)
+[13/12/2026, 16:35:23] Escolhida 797406 (nota 12.5): Casa em Condomínio 3 Quartos sendo 1 Suíte Central Parque Sorocaba 88m² | R$ 650.000 | 33 fotos
+[13/12/2026, 16:35:24] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/797406
+[13/12/2026, 16:35:24] Post de luxo 797406 MONTADO. Nada foi postado.
