@@ -509,6 +509,8 @@ async function mainLuxo() {
   const nCondo = () => candidatos.filter(c => c.doCondo).length;
   for (let pagina = 1; pagina <= 12 && nCondo() < 6; pagina++) {
     let r; try { r = await buscarLuxo(pagina, 'casa-em-condominio'); } catch (e) { log('Falha na busca', e.message); break; }
+    // 13/12: a AE as vezes devolve a pagina vazia (2 rodadas seguidas acharam 0). Tenta de novo ate 3x antes de desistir.
+    for (let t = 1; t <= 3 && !r.lista.length; t++) { log(`Busca voltou vazia (pagina ${pagina}), tentando de novo (${t}/3)`); await esperar(20000); try { r = await buscarLuxo(pagina, 'casa-em-condominio'); } catch {} }
     if (pagina === 1) log(`Encontrados ${r.total} na busca`);
     if (!r.lista.length) break;
     for (const item of r.lista) {
@@ -523,7 +525,7 @@ async function mainLuxo() {
     }
   }
   log(`Candidatas: ${candidatos.length} (${nCondo()} em condominio)`);
-  if (!candidatos.length) { log('Nenhuma casa nova de até R$ 600 mil. Nada postado.'); return; }
+  if (!candidatos.length) { log('Nenhuma casa nova de até R$ 700 mil. Nada postado.'); return; }
   // 11/12: condominio SEMPRE na frente (pedido do Jackson); casa comum so se nenhuma de condominio tiver foto de fachada
   candidatos.sort((a, b) => (b.doCondo - a.doCondo) || (b.nota - a.nota));
   const cache = new Map();
