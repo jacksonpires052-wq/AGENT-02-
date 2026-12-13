@@ -1,8 +1,6 @@
-[13/12/2026, 14:14:49] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[13/12/2026, 14:14:51] Encontrados 1408 na busca
-[13/12/2026, 14:16:14] Candidatas: 3 (3 em condominio)
-[13/12/2026, 14:16:19] Pulei 796759 (condominio, nota 11.1): nenhuma foto da casa por fora
-[13/12/2026, 14:16:23] Pulei 737720 (condominio, nota 10.9): nenhuma foto da casa por fora
-[13/12/2026, 14:16:27] Escolhida 797266 (nota 7.5): Casa em Condomínio 3 Quartos Villa Flora 102m² | R$ 650.000 | 15 fotos
-[13/12/2026, 14:16:28] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/797266
-[13/12/2026, 14:16:28] Post de luxo 797266 MONTADO. Nada foi postado.
+[13/12/2026, 14:17:46] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[13/12/2026, 14:17:48] Encontrados 1408 na busca
+[13/12/2026, 14:19:28] Candidatas: 2 (2 em condominio)
+[13/12/2026, 14:19:34] Pulei 796759 (condominio, nota 11.1): nenhuma foto da casa por fora
+[13/12/2026, 14:19:40] Pulei 737720 (condominio, nota 10.9): nenhuma foto da casa por fora
+[13/12/2026, 14:19:40] Nenhuma casa em condomínio com foto de fachada. Nada montado.
