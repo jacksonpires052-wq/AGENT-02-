@@ -545,7 +545,8 @@ async function mainLuxo() {
   // Entao le ate 6 paginas e marca "em condominio" pelo proprio anuncio (tipo, taxa de condominio ou nome do condominio).
   const emCondominio = im => /condom/i.test(im.tipo) || im.condominio > 0 || !!(im.condo && im.condo.toLowerCase() !== (im.bairro || '').toLowerCase());
   const nCondo = () => candidatos.filter(c => c.doCondo).length;
-  for (let pagina = 1; pagina <= 45 && nCondo() < 6; pagina++) // 13/12: 12 paginas so davam 1 casa nova; agora le ate 45 {
+  // 13/12: 12 paginas so davam 1 casa nova; agora le ate 45
+  for (let pagina = 1; pagina <= 45 && nCondo() < 6; pagina++) {
     let r; try { r = await buscarLuxo(pagina, 'casa-em-condominio'); } catch (e) { log('Falha na busca', e.message); break; }
     // 13/12: a AE as vezes devolve a pagina vazia (2 rodadas seguidas acharam 0). Tenta de novo ate 3x antes de desistir.
     for (let t = 1; t <= 3 && !r.lista.length; t++) { log(`Busca voltou vazia (pagina ${pagina}), tentando de novo (${t}/3)`); await esperar(20000); try { r = await buscarLuxo(pagina, 'casa-em-condominio'); } catch {} }

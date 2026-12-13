@@ -1,7 +1,7 @@
 name: Post de luxo agora
 
 # Monta um carrossel de luxo na hora, SEM postar (espera o sim do Jackson).
-# Roda ao mudar este arquivo. ultimo pedido: 13/12/2026 14h45 (le mais paginas)
+# Roda ao mudar este arquivo. ultimo pedido: 13/12/2026 14h50 (le mais paginas, corrigido)
 on:
   workflow_dispatch:
   push:
