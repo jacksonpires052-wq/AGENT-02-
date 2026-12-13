@@ -1537,7 +1537,7 @@
     "fonte": "FGV (IVAR), via InfoMoney/Estadão Conteúdo",
     "link": "https://www.infomoney.com.br/economia/aluguel-residencial-sobe-057-em-novembro-apos-estabilidade-em-outubro-diz-fgv/",
     "data_noticia": "2026-12-07",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261208-cimento-nov-44",
@@ -1551,7 +1551,7 @@
     "fonte": "SNIC, via Agência iNFRA",
     "link": "https://agenciainfra.com/blog/vendas-de-cimento-recuam-44-em-novembro-aponta-snic/",
     "data_noticia": "2026-12-07",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261208-goiania-vendas-503",
@@ -1565,7 +1565,7 @@
     "fonte": "Ademi-GO, via O Popular",
     "link": "https://opopular.com.br/economia/goiania-e-aparecida-tem-alta-de-50-na-venda-de-imoveis-ate-setembro-1.3489196",
     "data_noticia": "2026-12-07",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261208-focus-ipca-2027-532",
@@ -1579,7 +1579,7 @@
     "fonte": "Banco Central (Focus), via UOL",
     "link": "https://economia.uol.com.br/noticias/redacao/2026/12/07/relatorio-focus-7-de-dezembro.ghtm",
     "data_noticia": "2026-12-07",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261208-eua-pedido-cai-3",
@@ -1593,7 +1593,7 @@
     "fonte": "Realtor.com",
     "link": "https://www.realtor.com/news/trends/home-prices-falling-november-2026-housing-report/",
     "data_noticia": "2026-12-07",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261208-uk-halifax-02",
@@ -1607,7 +1607,7 @@
     "fonte": "Lloyds/Halifax, via The Guardian",
     "link": "https://www.theguardian.com/money/2026/dec/07/uk-housing-market-returns-to-growth-but-house-prices-remain-subdued-says-lloyds",
     "data_noticia": "2026-12-07",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261210-copom-mantem-1375",
@@ -1761,6 +1761,6 @@
     "fonte": "Jornal Cruzeiro do Sul",
     "link": "https://www.jornalcruzeiro.com.br/sorocaba/noticias/2026/12/769293-ponte-entre-avenidas-esta-em-fase-final-de-projeto-em-sorocaba.html",
     "data_noticia": "2026-12-07",
-    "usada": false
+    "usada": "vencida"
   }
 ]
