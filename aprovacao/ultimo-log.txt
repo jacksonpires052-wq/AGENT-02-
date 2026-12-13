@@ -1,8 +1,8 @@
-[13/12/2026, 12:27:02] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[13/12/2026, 12:27:05] Encontrados 1408 na busca
-[13/12/2026, 12:28:44] Candidatas: 5 (5 em condominio)
-[13/12/2026, 12:28:49] Pulei 796759 (condominio, nota 11.1): nenhuma foto da casa por fora
-[13/12/2026, 12:28:54] Pulei 737720 (condominio, nota 10.9): nenhuma foto da casa por fora
-[13/12/2026, 12:28:58] Escolhida 751924 (nota 8.2): Casa em Condomínio 2 Quartos sendo 1 Suíte Central Parque Sorocaba 93m² | R$ 625.000 | 29 fotos
-[13/12/2026, 12:28:59] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/751924
-[13/12/2026, 12:28:59] Post de luxo 751924 MONTADO. Nada foi postado.
+[13/12/2026, 14:11:57] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[13/12/2026, 14:11:59] Encontrados 1408 na busca
+[13/12/2026, 14:13:22] Candidatas: 4 (4 em condominio)
+[13/12/2026, 14:13:27] Pulei 796759 (condominio, nota 11.1): nenhuma foto da casa por fora
+[13/12/2026, 14:13:31] Pulei 737720 (condominio, nota 10.9): nenhuma foto da casa por fora
+[13/12/2026, 14:13:36] Escolhida 761888 (nota 7.9): Casa em Condomínio 3 Quartos sendo 1 Suíte Alto Da Boa Vista 75m² | R$ 610.000 | 35 fotos
+[13/12/2026, 14:13:36] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/761888
+[13/12/2026, 14:13:36] Post de luxo 761888 MONTADO. Nada foi postado.
