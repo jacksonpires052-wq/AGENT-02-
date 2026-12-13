@@ -298,7 +298,11 @@ async function notaFoto(buf) {
   }
   const media = soma / n, desvio = Math.sqrt(Math.max(0, soma2 / n - media * media));
   const luz = 1 - Math.abs(media - 140) / 140;
-  return { beleza: luz * 0.4 + (cor / n) * 0.8 + Math.min(desvio / 70, 1) * 0.4 + (agua / n) * 0.6, agua: agua / n };
+  // 13/12: assinatura 8x8 para nao repetir a mesma foto tirada de angulo quase igual (798818 saiu com 4 churrasqueiras)
+  const c8 = createCanvas(8, 8); const x8 = c8.getContext('2d'); x8.drawImage(img, 0, 0, 8, 8);
+  const d8 = x8.getImageData(0, 0, 8, 8).data; const ls = []; for (let i = 0; i < d8.length; i += 4) ls.push((d8[i] + d8[i + 1] + d8[i + 2]) / 3);
+  const m8 = ls.reduce((a, b) => a + b, 0) / ls.length;
+  return { beleza: luz * 0.4 + (cor / n) * 0.8 + Math.min(desvio / 70, 1) * 0.4 + (agua / n) * 0.6, agua: agua / n, sig: ls.map(v => v > m8 ? 1 : 0) };
 }
 // 11/12/2026 (pedido do Jackson): 8 fotos. A fachada SEMPRE primeiro e depois as 7 mais bonitas entre as 20 primeiras do site, na ordem do site.
 // Se o anuncio fala em piscina, a foto com mais agua azul entra (e recebe o destaque "Piscina").
@@ -311,7 +315,8 @@ async function escolherFotosLuxo(lista, baixar, temPiscina, n = 7) {
   for (const x of notas) { try { x.fora = (await notaFachada(await baixar(x.u))) >= 0.08; } catch { x.fora = false; } }
   const ordenadas = [...notas].filter(x => x.u !== piscina).sort((a, b) => b.beleza - a.beleza);
   const escolha = []; let fora = 0;
-  for (const x of ordenadas) { if (escolha.length >= (piscina ? n - 1 : n)) break; if (x.fora) { if (fora >= 4) continue; fora++; } escolha.push(x); }
+  const igual = (a, b) => a.sig && b.sig && a.sig.reduce((t, v, i) => t + (v !== b.sig[i] ? 1 : 0), 0) <= 12;
+  for (const x of ordenadas) { if (escolha.length >= (piscina ? n - 1 : n)) break; if (escolha.some(y => igual(x, y))) continue; if (x.fora) { if (fora >= 4) continue; fora++; } escolha.push(x); }
   for (const x of ordenadas) { if (escolha.length >= (piscina ? n - 1 : n)) break; if (!escolha.includes(x)) escolha.push(x); }
   const melhores = escolha.map(x => x.u);
   const sel = resto.filter(u => melhores.includes(u) || u === piscina);
@@ -510,7 +515,7 @@ async function mainLuxo() {
       if (ja.has(item.codigo) || candidatos.some(c => c.codigo === item.codigo)) continue;
       try {
         const im = await lerImovel(item);
-        if (!(im.preco >= LUXO_MIN && im.preco <= LUXO_MAX) || !/^(casa|sobrado)/i.test(im.tipo.trim()) /* so casas (pedido do Jackson 06/12): nada de apartamento, terreno ou sala */ || im.fotos.length < 6 || !im.bairro || (im.area && im.area < 70)) continue;
+        if (!(im.preco >= LUXO_MIN && im.preco <= LUXO_MAX) || !/^(casa|sobrado)/i.test(im.tipo.trim()) /* so casas (pedido do Jackson 06/12): nada de apartamento, terreno ou sala */ || im.fotos.length < 14 /* 13/12: 10 fotos sem repetir pede anuncio com bastante foto */ || !im.bairro || (im.area && im.area < 70)) continue;
         // 11/12: SO casa em condominio, nada que pareca apartamento (casa sobreposta, bloco, andar, elevador)
         if (!emCondominio(im) || /apartamento|sobrepost|\bbloco\b|\bandar\b|elevador|torre/i.test(`${im.titulo} ${im.descricao || ''}`)) continue;
         im.nota = notaBeleza(im); im.doCondo = true; candidatos.push(im);
