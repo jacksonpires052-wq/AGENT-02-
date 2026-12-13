@@ -1,6 +1,5 @@
-[13/12/2026, 14:17:46] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[13/12/2026, 14:17:48] Encontrados 1408 na busca
-[13/12/2026, 14:19:28] Candidatas: 2 (2 em condominio)
-[13/12/2026, 14:19:34] Pulei 796759 (condominio, nota 11.1): nenhuma foto da casa por fora
-[13/12/2026, 14:19:40] Pulei 737720 (condominio, nota 10.9): nenhuma foto da casa por fora
-[13/12/2026, 14:19:40] Nenhuma casa em condomínio com foto de fachada. Nada montado.
+[13/12/2026, 14:20:49] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[13/12/2026, 14:20:51] Encontrados 2515 na busca
+[13/12/2026, 14:22:24] Candidatas: 1 (1 em condominio)
+[13/12/2026, 14:22:29] Pulei 737720 (condominio, nota 11.2): nenhuma foto da casa por fora
+[13/12/2026, 14:22:29] Nenhuma casa em condomínio com foto de fachada. Nada montado.
