@@ -117,7 +117,9 @@ async function buscarLuxo(pagina, tipoUrl) {
 // 13/12: gancho escolhido pelo Jackson (opcao 2): "Casa com <destaque> por menos do que voce imagina"
 function destaqueGancho(im) {
   const d = ((im.descricao || '') + ' ' + (im.titulo || '')).toLowerCase();
-  if (/piscina/.test(d)) return 'piscina';
+  if (/piscina (privativa|na casa|no quintal)|com piscina privativa/.test(d)) return 'piscina';
+  // piscina so do condominio: nao pode dizer "casa com piscina" (13/12, 796857)
+  if (/piscina/.test(d)) return 'piscina no condomínio';
   if (/gourmet|churrasqueira/.test(d)) return 'espaço gourmet';
   if (im.suites > 1) return `${im.suites} suítes`;
   if (im.suites === 1) return 'suíte';
