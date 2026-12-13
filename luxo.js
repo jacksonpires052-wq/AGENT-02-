@@ -1,6 +1,6 @@
 // Agente 02 - POST DE LUXO (pedido do Jackson em 06/12/2026)
 // 11/12/2026: casas de até R$ 600 mil, 8 fotos (a fachada SEMPRE primeiro) + slide do preço = 9 imagens 1080x1350.
-// 1: capa (fachada) com "VOCÊ MORARIA AQUI?" | 2 a 8: fotos, as primeiras com um destaque | 9: o preço revelado + chamada.
+// 1: capa (fachada) com "CASA COM <DESTAQUE> POR MENOS DO QUE VOCÊ IMAGINA" (13/12; antes "VOCÊ MORARIA AQUI?") | 2 a 8: fotos, as primeiras com um destaque | 9: o preço revelado + chamada.
 // O preço fica só no fim de propósito: a pessoa arrasta até o último slide (mais tempo no post = mais alcance).
 const path = require('path');
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
@@ -74,16 +74,20 @@ async function capaLuxo(d) {
   x.textAlign = 'left'; x.textBaseline = 'alphabetic';
   x.font = '112px InterAGX'; x.fillStyle = '#fff';
   x.save(); x.shadowColor = 'rgba(0,0,0,0.5)'; x.shadowBlur = 18;
-  x.fillText('VOCÊ MORARIA', 56, H - 330);
-  // "AQUI?" com marca-texto dourado
-  x.font = '150px InterAGX';
-  const wq = x.measureText('AQUI?').width;
+  // 13/12: gancho novo (opcao 2 do Jackson): CASA COM <DESTAQUE> / POR MENOS / DO QUE VOCE IMAGINA
+  const l1 = `CASA COM ${(d.destaque || 'condomínio fechado').toUpperCase()}`;
+  caber(x, l1, 'InterAGX', W - 112, 84, 48); x.fillText(l1, 56, H - 420);
   x.restore();
-  x.fillStyle = OURO; x.fillRect(48, H - 318, wq + 26, 150);
-  x.font = '150px InterAGX'; x.fillStyle = '#111'; x.fillText('AQUI?', 60, H - 190);
+  x.font = '128px InterAGX';
+  const wq = x.measureText('POR MENOS').width;
+  x.fillStyle = OURO; x.fillRect(48, H - 400, wq + 26, 134);
+  x.fillStyle = '#111'; x.fillText('POR MENOS', 60, H - 290);
+  x.save(); x.shadowColor = 'rgba(0,0,0,0.5)'; x.shadowBlur = 18;
+  caber(x, 'DO QUE VOCÊ IMAGINA', 'InterAGX', W - 112, 76, 48); x.fillStyle = '#fff'; x.fillText('DO QUE VOCÊ IMAGINA', 56, H - 180);
+  x.restore();
   // linha de apoio
   espacado(x, d.linha.toUpperCase(), 24, '#fff', 4, 58, H - 120);
-  espacado(x, 'ARRASTE E VEJA POR DENTRO  →', 22, OURO, 5, 58, H - 76, 'left', 'InterAGX');
+  espacado(x, 'ARRASTE E VEJA O PREÇO NO FINAL  →', 22, OURO, 5, 58, H - 76, 'left', 'InterAGX');
   return c.encode('jpeg', 92);
 }
 

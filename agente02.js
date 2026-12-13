@@ -114,6 +114,15 @@ async function buscarLuxo(pagina, tipoUrl) {
   const total = parseInt(((h.match(/Encontramos\s*([\d\.]+)/) || [])[1] || '0').replace(/\./g, ''), 10);
   return { lista, total };
 }
+// 13/12: gancho escolhido pelo Jackson (opcao 2): "Casa com <destaque> por menos do que voce imagina"
+function destaqueGancho(im) {
+  const d = ((im.descricao || '') + ' ' + (im.titulo || '')).toLowerCase();
+  if (/piscina/.test(d)) return 'piscina';
+  if (/gourmet|churrasqueira/.test(d)) return 'espaço gourmet';
+  if (im.suites > 1) return `${im.suites} suítes`;
+  if (im.suites === 1) return 'suíte';
+  return 'condomínio fechado';
+}
 // nota de "casa mais linda": lazer, suites, area, condominio e quantidade de fotos
 function notaBeleza(im) {
   const d = (im.descricao || '').toLowerCase();
@@ -259,8 +268,7 @@ function legendaLuxo(im) {
   if (comodos.length) itens.push('✅ ' + lista(comodos));
   if (lazer.length) itens.push('✅ ' + lista(lazer).replace(/^./, c => c.toUpperCase()));
   if (im.condominio > 0) itens.push(`✅ Condomínio de ${real(im.condominio)}`);
-  const ganchos = ['Você moraria nesta casa? 👀', 'Diga a verdade: você moraria aqui? 👀', 'Esta casa em ' + cidade + ' é para morar o resto da vida 👀'];
-  const g = ganchos[postados.length % ganchos.length];
+  const g = `Casa com ${destaqueGancho(im)} em ${cidade} por menos do que você imagina 👀`;
   const tags = [emCondo ? '#casaemcondominio' : '#casaavenda', '#casapropria', hashtag(cidadeCerta(im.cidade)), hashtag(im.bairro), '#imoveissorocaba'] // 11/12: cidade do imovel (antes sempre #sorocaba)
     .filter((t, i, a) => t.length > 2 && a.indexOf(t) === i).slice(0, 5);
   return [
@@ -553,7 +561,7 @@ async function mainLuxo() {
   const total = sel.length + 1; // 10 fotos + o slide do preço
   const ds = esc.piscina ? dest : dest.filter(x => x.destaque !== 'Piscina');
   const dPisc = ds.find(x => x.destaque === 'Piscina'); // 11/12: fotos sem texto (texto generico em cima de quarto confundia). So a piscina ganha o destaque na foto dela.
-  const imagens = [await capaLuxo({ foto: bufs[0], total, etiqueta: `${emCondo ? 'Casa em condomínio' : 'Casa'} · ${cidade}`, linha: `${im.bairro} · ${cidade}` })];
+  const imagens = [await capaLuxo({ foto: bufs[0], total, etiqueta: `${emCondo ? 'Casa em condomínio' : 'Casa'} · ${cidade}`, linha: `${im.bairro} · ${cidade}`, destaque: destaqueGancho(im) })];
   for (let i = 1; i < sel.length; i++) {
     const d = { destaque: '', sub: '' }; // 11/12: sem destaque em foto (o detector de piscina leu colcha azul como piscina)
     imagens.push(await fotoLuxo({ foto: bufs[i], n: i, total, ...d }));
