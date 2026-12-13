@@ -1,9 +1,9 @@
-[12/12/2026, 17:40:15] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[12/12/2026, 17:40:17] Encontrados 840 na busca
-[12/12/2026, 17:41:42] Candidatas: 6 (6 em condominio)
-[12/12/2026, 17:41:47] Pulei 737720 (condominio, nota 11.9): nenhuma foto da casa por fora
-[12/12/2026, 17:41:51] Pulei 539976 (condominio, nota 8.9): nenhuma foto da casa por fora
-[12/12/2026, 17:41:55] Pulei 760888 (condominio, nota 7.8): nenhuma foto da casa por fora
-[12/12/2026, 17:42:00] Escolhida 732740 (nota 7.7): Casa em Condomínio 3 Quartos sendo 1 Suíte Central Parque Sorocaba 100m² | R$ 585.000 | 85 fotos
-[12/12/2026, 17:42:01] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/732740
-[12/12/2026, 17:42:01] Post de luxo 732740 MONTADO. Nada foi postado.
+[13/12/2026, 06:40:17] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[13/12/2026, 06:40:20] Encontrados 839 na busca
+[13/12/2026, 06:42:15] Candidatas: 5 (5 em condominio)
+[13/12/2026, 06:42:21] Pulei 737720 (condominio, nota 11.9): nenhuma foto da casa por fora
+[13/12/2026, 06:42:26] Pulei 796759 (condominio, nota 11.4): nenhuma foto da casa por fora
+[13/12/2026, 06:42:31] Pulei 760888 (condominio, nota 7.8): nenhuma foto da casa por fora
+[13/12/2026, 06:42:36] Pulei 797619 (condominio, nota 7.4): nenhuma foto da casa por fora
+[13/12/2026, 06:42:38] Pulei 797426 (condominio, nota 5.1): nenhuma foto da casa por fora
+[13/12/2026, 06:42:38] Nenhuma casa em condomínio com foto de fachada. Nada montado.
