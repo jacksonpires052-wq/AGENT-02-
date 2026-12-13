@@ -1,5 +1,15 @@
-[13/12/2026, 14:20:49] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[13/12/2026, 14:20:51] Encontrados 2515 na busca
-[13/12/2026, 14:22:24] Candidatas: 1 (1 em condominio)
-[13/12/2026, 14:22:29] Pulei 737720 (condominio, nota 11.2): nenhuma foto da casa por fora
-[13/12/2026, 14:22:29] Nenhuma casa em condomínio com foto de fachada. Nada montado.
+/home/runner/work/AGENT-02-/AGENT-02-/agente02.js:549
+    let r; try { r = await buscarLuxo(pagina, 'casa-em-condominio'); } catch (e) { log('Falha na busca', e.message); break; }
+    ^^^
+
+SyntaxError: Lexical declaration cannot appear in a single-statement context
+    at wrapSafe (node:internal/modules/cjs/loader:1713:18)
+    at Module._compile (node:internal/modules/cjs/loader:1755:20)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
