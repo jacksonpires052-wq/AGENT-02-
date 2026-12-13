@@ -1,6 +1,4 @@
-[13/12/2026, 07:23:27] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[13/12/2026, 07:23:29] Encontrados 1408 na busca
-[13/12/2026, 07:24:15] Candidatas: 6 (6 em condominio)
-[13/12/2026, 07:24:20] Escolhida 798818 (nota 11.1): Casa em Condomínio 3 Quartos sendo 1 Suíte Central Parque Sorocaba 93m² | R$ 615.000 | 23 fotos
-[13/12/2026, 07:24:21] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/798818
-[13/12/2026, 07:24:21] Post de luxo 798818 MONTADO. Nada foi postado.
+[13/12/2026, 07:25:25] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[13/12/2026, 07:25:26] Encontrados 0 na busca
+[13/12/2026, 07:25:26] Candidatas: 0 (0 em condominio)
+[13/12/2026, 07:25:26] Nenhuma casa nova de até R$ 600 mil. Nada postado.
