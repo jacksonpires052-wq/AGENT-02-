@@ -417,6 +417,27 @@ async function publicar(urls, texto) {
   try { link = (await ig('GET', `/${pub.id}`, { fields: 'permalink' })).permalink; } catch {}
   return { id: pub.id, link, usuario: eu.username };
 }
+// 13/12/2026: Jackson pediu o envio sincronizado no story. Depois do carrossel, a capa vai para o story em 9:16
+// (fundo da propria capa desfocado e escurecido, capa no meio, chamada "novo post" embaixo).
+async function storyDaCapa(buf) {
+  const { createCanvas, loadImage } = require('@napi-rs/canvas');
+  const img = await loadImage(buf); const W = 1080, H = 1920;
+  const c = createCanvas(W, H); const x = c.getContext('2d');
+  const k = Math.max(W / img.width, H / img.height);
+  x.filter = 'blur(40px) brightness(0.45)'; x.drawImage(img, (W - img.width * k) / 2, (H - img.height * k) / 2, img.width * k, img.height * k); x.filter = 'none';
+  const w = 960, h = Math.round(img.height * w / img.width), y = Math.round((H - h) / 2) - 40;
+  x.save(); x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 40; x.drawImage(img, (W - w) / 2, y, w, h); x.restore();
+  x.fillStyle = '#F2C94C'; x.font = '46px InterAGX'; x.textAlign = 'center';
+  x.fillText('NOVO POST NO FEED', W / 2, y + h + 110);
+  x.fillStyle = '#fff'; x.font = '34px InterAGX'; x.fillText('Toque no perfil e veja o preço no final', W / 2, y + h + 165);
+  return c.encode('jpeg', 90);
+}
+async function publicarStory(url) {
+  const eu = await contaInstagram();
+  const c = (await ig('POST', `/${eu.id}/media`, { image_url: url, media_type: 'STORIES' })).id;
+  await aguardar(c); await esperar(5000);
+  return publicarQuandoPronto(eu.id, c);
+}
 async function publicarReel(video, texto) {
   const eu = await contaInstagram();
   const c = await ig('POST', `/${eu.id}/media`, { media_type: 'REELS', upload_type: 'resumable', caption: texto, share_to_feed: 'true' });
@@ -475,7 +496,7 @@ async function publicarPronto() {
   if (!codigo) { log('Nenhum post montado esperando aprovação. Rode o testar.bat primeiro.'); return; }
   if (ja.has(codigo)) { log(`O imóvel ${codigo} já foi postado. Nada feito.`); return; }
   const pasta = path.join(POSTS, codigo);
-  const nomes = fs.readdirSync(pasta).filter(f => /\.jpg$/i.test(f)).sort();
+  const nomes = fs.readdirSync(pasta).filter(f => /\.jpg$/i.test(f) && !/story/.test(f)).sort();
   const texto = fs.readFileSync(path.join(pasta, `${codigo}-legenda.txt`), 'utf8');
   const dados = lerJson(path.join(pasta, `${codigo}-dados.json`), {});
   if (dados.formato === 'reel') {
@@ -500,13 +521,22 @@ async function publicarPronto() {
   postados.push({ codigo, ...(dados.luxo ? { luxo: true } : {}), data: new Date().toISOString(), preco: dados.preco, titulo: dados.titulo, post: res.id, link: res.link });
   salvarJson(POSTADOS, postados);
   log(`POSTADO em @${res.usuario || cfg.instagram.usuario}: ${res.link || res.id}`);
+  // story sincronizado (13/12): se falhar, o post do feed ja saiu, entao so avisa
+  try {
+    // o story e montado junto com o post (fica no repositorio, entao o link publico ja existe)
+    let nome = `${codigo}-story.jpeg`;
+    if (!fs.existsSync(path.join(pasta, nome))) throw new Error('story não foi montado junto com o post');
+    const st = fs.readFileSync(path.join(pasta, nome));
+    const u = NUVEM ? linkPublico(codigo, nome) : await subirGithub(`posts/${codigo}/${nome}`, st);
+    await esperar(5000); await publicarStory(u); log('Story publicado com a capa do post.');
+  } catch (e) { log('Story não saiu (o post do feed saiu normal):', e.message); }
   resumo(`## ✅ Postado\n${res.link || res.id}`);
 }
 
 async function mainLuxo() {
-  // 2 por dia (7h e 18h): se ja sairam 2 hoje (horario de Brasilia), nao posta outro
+  // 4 por dia (8h, 10h, 12h e 18h, pedido de 13/12): se ja sairam 4 hoje (horario de Brasilia), nao posta outro
   const hojeBR = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
-  if (!process.env.AMOSTRA && postados.filter(p => p.luxo && new Date(new Date(p.data).getTime() - 3 * 3600e3).toISOString().slice(0, 10) === hojeBR).length >= 2) { log('[LUXO] Ja sairam os 2 posts de luxo de hoje. Nada a fazer.'); return; }
+  if (!process.env.AMOSTRA && postados.filter(p => p.luxo && new Date(new Date(p.data).getTime() - 3 * 3600e3).toISOString().slice(0, 10) === hojeBR).length >= 4) { log('[LUXO] Ja sairam os 4 posts de luxo de hoje. Nada a fazer.'); return; }
   log(`[LUXO] Procurando a casa mais bonita de até ${real(LUXO_MAX)} (de preferência em condomínio)${TESTE ? ' (TESTE, sem postar)' : ''}`);
   const montados = fs.readdirSync(POSTS).filter(d => fs.statSync(path.join(POSTS, d)).isDirectory());
   const ja = new Set([...postados.map(p => p.codigo), ...(NUVEM ? montados : [])]);
@@ -572,6 +602,7 @@ async function mainLuxo() {
   const texto = legendaLuxo(im);
   fs.writeFileSync(path.join(pasta, `${im.codigo}-legenda.txt`), texto);
   salvarJson(path.join(pasta, `${im.codigo}-dados.json`), { ...im, descricao: undefined, formato: 'post', luxo: true, fotosUsadas: sel });
+  try { fs.writeFileSync(path.join(pasta, `${im.codigo}-story.jpeg`), await storyDaCapa(imagens[0])); } catch (e) { log('Não consegui montar o story:', e.message); }
   log('Post de luxo montado em', pasta);
   saida('codigo', im.codigo); saida('formato', 'post');
   resumo([`## 💎 Post de luxo: ${im.titulo}`, `**${real(im.preco)}** · código ${im.codigo} · nota ${im.nota} · [ver no site da AE](${im.url})`, '',

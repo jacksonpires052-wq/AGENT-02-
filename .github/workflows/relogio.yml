@@ -39,7 +39,7 @@ jobs:
           REPO = os.environ["REPO"]; TOKEN = os.environ["GH_TOKEN"]
           HORARIOS = []  # imoveis da AE SUSPENSOS em 11/11/2026 a pedido do Jackson (antes: 06:07 07:07 08:07 11:07 12:07 13:07 18:27 19:27 20:27 21:07)
           NOTICIAS = []  # Reels de noticia DESLIGADOS em 13/11/2026: as noticias agora saem so como story (STORIES)
-          LUXO = ["07:00", "12:00", "18:00"]  # POST DE LUXO: monta 3 por dia (7h, 12h e 18h), casas em condominio de ate 700 mil, 10 fotos; so posta depois do sim do Jackson (13/12/2026)
+          LUXO = ["08:00", "10:00", "12:00", "18:00"]  # POST DE LUXO: monta 4 por dia (8h, 10h, 12h e 18h), casas em condominio de ate 700 mil, 10 fotos; so posta depois do sim do Jackson, e o story sai junto (13/12/2026)
           STORIES = "07:07 19:37".split()  # 2 stories por dia desde 28/11/2026 (pedido do Jackson): 1 boletim (07:07) e 1 imovel (19:37). Antes: 8 (27/11) e 10 por dia
           FISCAL_STORY = 10  # 10 min antes de cada story o fiscal confere se tem story pronto na fila
           EXTRAS = {"00:20": "metricas.yml"}  # Agente 06 fecha os numeros do dia
