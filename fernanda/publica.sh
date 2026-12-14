@@ -16,7 +16,7 @@ cat > firebase.json <<'J'
 {"hosting":{"site":"fernandabrandao","public":"public","headers":[{"source":"**","headers":[
 {"key":"X-Robots-Tag","value":"noai, noimageai"},{"key":"X-Frame-Options","value":"SAMEORIGIN"},
 {"key":"Content-Security-Policy","value":"frame-ancestors 'self'"},{"key":"X-Content-Type-Options","value":"nosniff"},
-{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},{"key":"Cache-Control","value":"no-cache"}]}]}}
+{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},{"key":"Strict-Transport-Security","value":"max-age=31536000; includeSubDomains"},{"key":"Permissions-Policy","value":"camera=(), microphone=(), payment=(), usb=()"},{"key":"Cache-Control","value":"no-cache"}]}]}}
 J
 firebase deploy --only hosting --project fernandabrandao-ab276 2>&1 | tail -2
 echo FIM_FERNANDA

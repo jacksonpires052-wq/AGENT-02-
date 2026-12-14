@@ -30,6 +30,14 @@ service cloud.firestore {
         allow read, delete: if dono(site);
       }
     }
+    // rastreio de clones: quando o site abre em endereco nao autorizado, registra o endereco
+    match /clones/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['site','host','url','ref','t'])
+                    && request.resource.data.host is string && request.resource.data.host.size() < 200
+                    && request.resource.data.url is string && request.resource.data.url.size() < 500
+                    && request.resource.data.ref is string && request.resource.data.ref.size() < 500;
+      allow read: if true;
+    }
     // primeiro acesso: quem tem o codigo de convite vira dono do site
     match /admins/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;

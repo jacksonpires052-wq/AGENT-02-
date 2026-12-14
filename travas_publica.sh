@@ -8,4 +8,6 @@ read ID KEY < ~/fbcfg.txt; sed -i "s/__FBKEY__/$KEY/g; s/__APPID__/$ID/g" public
 cp public/novo/index.html public/index.html; sed -i 's#og:url" content="https://jacksonpires.com/novo/"#og:url" content="https://jacksonpires.com/"#' public/index.html
 cp ${U}deploy/robots.txt public/robots.txt; python3 ${U}travas_firebase.py firebase.json
 firebase deploy --only hosting --project fernandabrandao-ab276 2>&1 | tail -1
+
+mkdir -p ~/regras && cp ${U}firestore.rules ~/regras/firestore.rules && cd ~/regras && echo '{"firestore":{"rules":"firestore.rules"}}' > firebase.json && firebase deploy --only firestore:rules --project fernandabrandao-ab276 2>&1 | tail -1; echo FIM_REGRAS
 echo FIM_JACKSON
