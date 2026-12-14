@@ -558,6 +558,22 @@ async function mainLuxo() {
         fotos: x.f.map(f => MH + f), doCondo: true, data: x.dt };
       im.nota = notaBeleza(im); candidatos.push(im);
     }
+    // vitrine: grade com a 1a e a 2a foto de cada candidata, para o Claude escolher a mais bonita olhando
+    try {
+      const { createCanvas, loadImage } = require('@napi-rs/canvas');
+      const cs = candidatos.slice(0, 40), cw = 300, ch = 200, cols = 4;
+      const cv = createCanvas(cols * cw * 2, Math.ceil(cs.length / cols) * (ch + 30)); const cx = cv.getContext('2d');
+      cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.font = 'bold 22px sans-serif';
+      for (let i = 0; i < cs.length; i++) {
+        const X = (i % cols) * cw * 2, Y = Math.floor(i / cols) * (ch + 30);
+        for (let k = 0; k < 2; k++) { try { const im = await loadImage(await pegar(cs[i].fotos[k], 'buffer')); cx.drawImage(im, X + k * cw, Y + 30, cw - 4, ch); } catch {} }
+        cx.fillStyle = '#000'; cx.fillText(`${cs[i].codigo} ${real(cs[i].preco)} ${cs[i].bairro}`.slice(0, 48), X + 4, Y + 24);
+      }
+      fs.writeFileSync(path.join(__dirname, 'aprovacao', 'vitrine.jpg'), await cv.encode('jpeg', 80));
+    } catch (e) { log('Vitrine falhou:', e.message); }
+    // se o Claude/Jackson escolheu um codigo em aprovacao/escolha.txt, ele vai na frente
+    try { const esc = fs.readFileSync(path.join(__dirname, 'aprovacao', 'escolha.txt'), 'utf8').trim().split(/\s+/).filter(Boolean);
+      if (esc.length) { const ok = candidatos.filter(c => esc.includes(c.codigo)); if (ok.length) { candidatos.length = 0; candidatos.push(...ok.sort((a, b) => esc.indexOf(a.codigo) - esc.indexOf(b.codigo))); } } } catch {}
   }
   // 11/12: o filtro de tipo da AE nao funciona (a busca de condominio volta 1946 imoveis de todos os tipos).
   // Entao le ate 6 paginas e marca "em condominio" pelo proprio anuncio (tipo, taxa de condominio ou nome do condominio).
@@ -584,7 +600,7 @@ async function mainLuxo() {
   log(`Candidatas: ${candidatos.length} (${nCondo()} em condominio)`);
   if (!candidatos.length) { log('Nenhuma casa nova de até R$ 700 mil. Nada postado.'); return; }
   // 11/12: condominio SEMPRE na frente (pedido do Jackson); casa comum so se nenhuma de condominio tiver foto de fachada
-  candidatos.sort((a, b) => (b.doCondo - a.doCondo) || (b.nota - a.nota));
+  if (!SITE || !fs.existsSync(path.join(__dirname, 'aprovacao', 'escolha.txt'))) candidatos.sort((a, b) => (b.doCondo - a.doCondo) || (b.nota - a.nota));
   const cache = new Map();
   const baixar = async u => { if (!cache.has(u)) cache.set(u, await pegar(u, 'buffer')); return cache.get(u); };
   // a primeira foto TEM que ser a casa por fora: pula quem nao tem foto de fachada
