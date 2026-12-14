@@ -278,7 +278,7 @@ function legendaLuxo(im) {
     ...itens, '',
     'Arraste até o fim para ver o preço.', '',
     `💰 ${real(im.preco)}`, `📌 Código ${im.codigo}`, '',
-    'Qual foto você mais gostou? Comente de 1 a 10 👇', 'Quer visitar? Mande uma mensagem no direct, e eu ajudo você.', '',
+    'Qual foto você mais gostou? Comente o número 👇', 'Quer visitar? Mande uma mensagem no direct, e eu ajudo você.', '',
     `${cfg.corretor} | Corretor | CRECI ${cfg.creci}`, '', tags.join(' ')
   ].join('\n');
 }
@@ -543,12 +543,28 @@ async function mainLuxo() {
   const montados = fs.readdirSync(POSTS).filter(d => fs.statSync(path.join(POSTS, d)).isDirectory());
   const ja = new Set([...postados.map(p => p.codigo), ...(NUVEM ? montados : [])]);
   const candidatos = [];
+  // 14/12/2026: Jackson pediu "esqueça os produtos da AE, agora do meu site". Fonte = jacksonpires.com/mundo.json
+  // (casas em condominio da imobiliaria parceira que aparecem no site dele). O site guarda ate 5 fotos por imovel.
+  const SITE = process.env.LUXO_FONTE !== 'ae';
+  if (SITE) {
+    const MH = 'https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/';
+    let lista = []; try { lista = JSON.parse(await pegar('https://www.jacksonpires.com/mundo.json')); } catch (e) { log('Falha ao ler o site:', e.message); }
+    log(`Site: ${lista.length} imoveis lidos`);
+    for (const x of lista) {
+      const codigo = 'MH' + x.c;
+      if (x.t !== 'Casa em Condomínio' || !(x.v >= LUXO_MIN && x.v <= LUXO_MAX) || !x.f || x.f.length < 5 || ja.has(codigo) || (x.a && x.a < 70)) continue;
+      const im = { codigo, titulo: `Casa em condomínio ${x.d || ''} quartos ${x.br}`, tipo: x.t, preco: x.v, bairro: x.br || '', cidade: x.ci || 'Sorocaba',
+        condo: (x.e || '').replace(/^Condom[ií]nio:\s*/i, '').trim(), area: x.a || 0, quartos: x.d || 0, suites: x.s || 0, vagas: x.g || 0, condominio: 0, descricao: '',
+        fotos: x.f.map(f => MH + f), doCondo: true, data: x.dt };
+      im.nota = notaBeleza(im); candidatos.push(im);
+    }
+  }
   // 11/12: o filtro de tipo da AE nao funciona (a busca de condominio volta 1946 imoveis de todos os tipos).
   // Entao le ate 6 paginas e marca "em condominio" pelo proprio anuncio (tipo, taxa de condominio ou nome do condominio).
   const emCondominio = im => /condom/i.test(im.tipo) || im.condominio > 0 || !!(im.condo && im.condo.toLowerCase() !== (im.bairro || '').toLowerCase());
   const nCondo = () => candidatos.filter(c => c.doCondo).length;
   // 13/12: 12 paginas so davam 1 casa nova; agora le ate 45
-  for (let pagina = 1; pagina <= 45 && nCondo() < 6; pagina++) {
+  for (let pagina = 1; !SITE && pagina <= 45 && nCondo() < 6; pagina++) {
     let r; try { r = await buscarLuxo(pagina, 'casa-em-condominio'); } catch (e) { log('Falha na busca', e.message); break; }
     // 13/12: a AE as vezes devolve a pagina vazia (2 rodadas seguidas acharam 0). Tenta de novo ate 3x antes de desistir.
     for (let t = 1; t <= 3 && !r.lista.length; t++) { log(`Busca voltou vazia (pagina ${pagina}), tentando de novo (${t}/3)`); await esperar(20000); try { r = await buscarLuxo(pagina, 'casa-em-condominio'); } catch {} }
