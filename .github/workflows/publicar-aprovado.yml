@@ -33,7 +33,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: |
-          cod=$(head -1 aprovacao/aprovado.txt | tr -dc '0-9')
+          cod=$(head -1 aprovacao/aprovado.txt | tr -dc 'A-Za-z0-9')
           [ -n "$cod" ] || { echo "Sem codigo aprovado"; exit 1; }
           node agente02.js --publicar $cod
       - name: Guardar na lista de postados
