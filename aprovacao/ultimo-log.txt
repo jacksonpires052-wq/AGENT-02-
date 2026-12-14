@@ -1,7 +1,7 @@
-[14/12/2026, 09:40:17] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[14/12/2026, 09:40:18] Site: 2066 imoveis lidos
-[14/12/2026, 09:40:35] Candidatas: 6 (6 em condominio)
-[14/12/2026, 09:40:35] Pulei MH3415 (condominio, nota 7.3): nenhuma foto da casa por fora
-[14/12/2026, 09:40:36] Escolhida MH7982 (nota 6.8): Casa em condomínio 3 quartos Horto Florestal | R$ 690.000 | 5 fotos
-[14/12/2026, 09:40:37] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH7982
-[14/12/2026, 09:40:37] Post de luxo MH7982 MONTADO. Nada foi postado.
+[14/12/2026, 11:40:29] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[14/12/2026, 11:40:29] Site: 2066 imoveis lidos
+[14/12/2026, 11:40:40] Candidatas: 5 (5 em condominio)
+[14/12/2026, 11:40:40] Pulei MH3415 (condominio, nota 7.3): nenhuma foto da casa por fora
+[14/12/2026, 11:40:41] Escolhida MH1443 (nota 7.3): Casa em condomínio 3 quartos Horto Florestal | R$ 670.000 | 5 fotos
+[14/12/2026, 11:40:41] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH1443
+[14/12/2026, 11:40:41] Post de luxo MH1443 MONTADO. Nada foi postado.

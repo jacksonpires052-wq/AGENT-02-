@@ -1,0 +1,33 @@
+{
+  "codigo": "MH1443",
+  "titulo": "Casa em condomínio 3 quartos Horto Florestal",
+  "tipo": "Casa em Condomínio",
+  "preco": 670000,
+  "bairro": "Horto Florestal",
+  "cidade": "Sorocaba",
+  "condo": "Horto Florestal 3",
+  "area": 154,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 1,
+  "condominio": 0,
+  "fotos": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1443/i47ky6T61oM_144367deb3654ab0b.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1443/i47ky6T61oM_144367deb35b7f9de.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1443/i47ky6T61oM_144367deb35d661f0.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1443/i47ky6T61oM_144367deb35f655ce.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1443/i47ky6T61oM_144367deb3614bac2.jpg"
+  ],
+  "doCondo": true,
+  "data": "2025-05-12",
+  "nota": 7.3,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1443/i47ky6T61oM_144367deb3654ab0b.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1443/i47ky6T61oM_144367deb35b7f9de.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1443/i47ky6T61oM_144367deb35d661f0.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1443/i47ky6T61oM_144367deb35f655ce.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1443/i47ky6T61oM_144367deb3614bac2.jpg"
+  ]
+}
