@@ -1,0 +1,33 @@
+{
+  "codigo": "MH3318",
+  "titulo": "Casa em condomínio 3 quartos Horto Florestal",
+  "tipo": "Casa em Condomínio",
+  "preco": 691900,
+  "bairro": "Horto Florestal",
+  "cidade": "Sorocaba",
+  "condo": "Horto Florestal Villagio",
+  "area": 150.5,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/3318/itsea6973y2_331868641589608a8.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/3318/itsea6973y2_33186864159113553.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/3318/itsea6973y2_331868641574dd156.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/3318/itsea6973y2_33186864158c32425.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/3318/itsea6973y2_331868641565937e9.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-10-20",
+  "nota": 7.5,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/3318/itsea6973y2_331868641589608a8.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/3318/itsea6973y2_33186864159113553.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/3318/itsea6973y2_331868641574dd156.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/3318/itsea6973y2_33186864158c32425.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/3318/itsea6973y2_331868641565937e9.jpg"
+  ]
+}
