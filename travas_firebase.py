@@ -1,0 +1,17 @@
+"""Coloca no firebase.json os cabecalhos contra copia e contra o site ser aberto dentro de outro."""
+import json,sys
+p=sys.argv[1] if len(sys.argv)>1 else "firebase.json"
+c=json.load(open(p)); h=c.setdefault("hosting",{}); hs=h.setdefault("headers",[])
+hs[:]=[x for x in hs if x.get("source")!="**/*@(html|json)" or not any(y.get("key")=="X-Robots-Tag" for y in x.get("headers",[]))]
+hs.append({"source":"**","headers":[
+ {"key":"X-Robots-Tag","value":"noai, noimageai"},
+ {"key":"X-Frame-Options","value":"SAMEORIGIN"},
+ {"key":"Content-Security-Policy","value":"frame-ancestors 'self'"},
+ {"key":"X-Content-Type-Options","value":"nosniff"},
+ {"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]})
+seen=set(); out=[]
+for x in hs:
+  k=json.dumps(x,sort_keys=True)
+  if k not in seen: seen.add(k); out.append(x)
+h["headers"]=out
+json.dump(c,open(p,"w"),indent=2); print("travas no firebase.json ok")
