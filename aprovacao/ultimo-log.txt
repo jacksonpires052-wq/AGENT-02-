@@ -1,10 +1,6 @@
-[14/12/2026, 07:40:21] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[14/12/2026, 07:40:23] Encontrados 2515 na busca
-[14/12/2026, 07:45:31] Candidatas: 6 (6 em condominio)
-[14/12/2026, 07:45:38] Pulei 511472 (condominio, nota 12.9): nenhuma foto da casa por fora
-[14/12/2026, 07:45:44] Pulei 796759 (condominio, nota 11.6): nenhuma foto da casa por fora
-[14/12/2026, 07:45:51] Pulei 737720 (condominio, nota 11.2): nenhuma foto da casa por fora
-[14/12/2026, 07:45:56] Pulei 530620 (condominio, nota 9.4): nenhuma foto da casa por fora
-[14/12/2026, 07:46:02] Pulei 760888 (condominio, nota 7.1): nenhuma foto da casa por fora
-[14/12/2026, 07:46:08] Pulei 797619 (condominio, nota 7): nenhuma foto da casa por fora
-[14/12/2026, 07:46:08] Nenhuma casa em condomínio com foto de fachada. Nada montado.
+[14/12/2026, 09:20:42] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[14/12/2026, 09:20:43] Site: 2066 imoveis lidos
+[14/12/2026, 09:20:43] Candidatas: 34 (34 em condominio)
+[14/12/2026, 09:20:44] Escolhida MH5453 (nota 7.7): Casa em condomínio 3 quartos Green Gold Residence | R$ 499.000 | 5 fotos
+[14/12/2026, 09:20:45] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH5453
+[14/12/2026, 09:20:45] Post de luxo MH5453 MONTADO. Nada foi postado.
