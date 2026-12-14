@@ -1649,7 +1649,7 @@
     "fonte": "Portas (estimativa da Abrainc), Agência Brasil e InfoMoney",
     "link": "https://portas.com.br/noticias/iof-sobre-lci-pode-encarecer-credito-e-reduzir-acesso-a-moradia-avalia-entidade/",
     "data_noticia": "2026-12-08",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261210-fipezap-capitais-aracaju",
@@ -1677,7 +1677,7 @@
     "fonte": "Portas, com cartilha da Receita Federal e Estadão",
     "link": "https://portas.com.br/noticias/reforma-tributaria-pequenos-locadores-ficam-fora-do-ibs-e-da-cbs/",
     "data_noticia": "2026-12-08",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261210-rio-orla-45-milhoes",
@@ -1733,7 +1733,7 @@
     "fonte": "INE (instituto de estatística da Espanha), via The Spanish Eye",
     "link": "https://www.thespanisheye.com/2026/12/08/property-prices-in-spain-have-been-rising-for-12-and-a-half-years-straight-new-figures-show/",
     "data_noticia": "2026-12-08",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261210-ifix-cai-071",
@@ -1762,5 +1762,89 @@
     "link": "https://www.jornalcruzeiro.com.br/sorocaba/noticias/2026/12/769293-ponte-entre-avenidas-esta-em-fase-final-de-projeto-em-sorocaba.html",
     "data_noticia": "2026-12-07",
     "usada": "vencida"
+  },
+  {
+    "id": "20261214-secovi-sp-lancamentos-467",
+    "coletada_em": "2026-12-14 04:50",
+    "categoria": "Brasil",
+    "titulo": "SP: lançamentos de imóveis caem 46,7% em outubro",
+    "fato": "A cidade de São Paulo lançou 10,3 mil imóveis novos em outubro, queda de 46,7% em relação a outubro de 2025, e vendeu 9,1 mil unidades, segundo o Secovi-SP.",
+    "numero": "46,7%",
+    "detalhe": "O Minha Casa Minha Vida segurou o mercado: foram 7,1 mil vendas no programa, 78% do total, e a oferta disponível do MCMV cresceu cerca de 52% em um ano.",
+    "pra_voce": "Com menos lançamento e mais estoque parado, quem vai comprar tem mais opções e mais espaço para negociar, principalmente na faixa do MCMV.",
+    "fonte": "Secovi-SP (via Portas e Times Brasil)",
+    "link": "https://portas.com.br/noticias/vendas-imoveis-novos-sp-outubro-2026/",
+    "data_noticia": "2026-12-10",
+    "usada": false
+  },
+  {
+    "id": "20261214-ipca-482-acima-teto",
+    "coletada_em": "2026-12-14 04:50",
+    "categoria": "Crédito e juros",
+    "titulo": "Inflação vai a 4,82% e estoura o teto da meta",
+    "fato": "O IPCA subiu 0,36% em novembro e acumulou 4,82% em 12 meses, acima do teto de 4,5% da meta, segundo o IBGE.",
+    "numero": "4,82%",
+    "detalhe": "É o maior nível desde setembro de 2025, e o grupo habitação voltou a subir (0,31%), puxado pela conta de luz.",
+    "pra_voce": "Inflação acima do teto deixa o Banco Central sem espaço para cortar a Selic logo, então o juro do financiamento deve ficar alto por mais tempo. Quem espera juro cair para comprar pode esperar bastante.",
+    "fonte": "IBGE (via InfoMoney/Reuters e Seu Dinheiro)",
+    "link": "https://www.infomoney.com.br/economia/ipca-inflacao-novembro-2026-dados-ibge/",
+    "data_noticia": "2026-12-10",
+    "usada": false
+  },
+  {
+    "id": "20261214-ifix-cai-236-semana",
+    "coletada_em": "2026-12-14 04:50",
+    "categoria": "Investimento/FII",
+    "titulo": "Fundos imobiliários caem 2,36% na semana",
+    "fato": "O IFIX fechou a sexta (11/12) em 3.506 pontos, com queda de 2,36% na semana, a segunda semana seguida de perdas.",
+    "numero": "2,36%",
+    "detalhe": "Em duas semanas de dezembro o índice já perdeu cerca de 4,3%, mesmo com alguns fundos subindo forte, como o CACR11 (+6,42% na sexta).",
+    "pra_voce": "Cota de FII mais barata significa renda mensal proporcionalmente maior para quem compra agora, mas o tombo mostra que o juro alto pesa no setor.",
+    "fonte": "FIIs.com.br",
+    "link": "https://fiis.com.br/noticias/ifix-queda-segunda-semana-consecutiva-dezembro-2026/",
+    "data_noticia": "2026-12-11",
+    "usada": false
+  },
+  {
+    "id": "20261214-eua-juro-casa-723",
+    "coletada_em": "2026-12-14 04:50",
+    "categoria": "Mundo",
+    "titulo": "EUA: juro da casa sobe a 7,23%, 1 ponto acima de 2025",
+    "fato": "A taxa média do financiamento de 30 anos nos EUA subiu para 7,23% na semana, ante 7,21%, segundo a Freddie Mac. Há um ano estava em 6,22%.",
+    "numero": "7,23%",
+    "detalhe": "A alta foi pequena mesmo com o Fed subindo os juros, porque o mercado já esperava a decisão. Ainda assim, os pedidos de financiamento para compra estão 18% abaixo de um ano atrás.",
+    "pra_voce": "Lá fora o crédito também está caro e as vendas travaram. É o retrato de como juro alto esfria o mercado no mundo todo.",
+    "fonte": "Freddie Mac (via AP e NAR)",
+    "link": "https://www.nar.realtor/news/real-estate-news/mortgage-rates-mostly-hold-steady-despite-fed-rate-hike",
+    "data_noticia": "2026-12-10",
+    "usada": false
+  },
+  {
+    "id": "20261214-uk-rics-pior-desde-2023",
+    "coletada_em": "2026-12-14 04:50",
+    "categoria": "Mundo",
+    "titulo": "Reino Unido: preço da casa tem pior leitura desde 2023",
+    "fato": "No Reino Unido, um saldo de 41% dos corretores e avaliadores apontou queda de preço dos imóveis em novembro, a leitura mais fraca desde outubro de 2023, segundo a RICS.",
+    "numero": "41%",
+    "detalhe": "Enquanto a compra esfria, o aluguel aperta: a procura de inquilinos ficou estável e menos donos colocaram imóveis para alugar. O financiamento fixo lá está perto de 6%.",
+    "pra_voce": "Quando o juro sobe, o comprador some e o aluguel ganha força. Para quem investe em imóvel para alugar, é um sinal que se repete em vários países.",
+    "fonte": "RICS (via ITV/PA)",
+    "link": "https://www.itv.com/news/2026-12-09/downward-pressure-on-house-prices-as-surveyors-record-weakest-reading-since-2023",
+    "data_noticia": "2026-12-10",
+    "usada": false
+  },
+  {
+    "id": "20261214-canada-sobe-275",
+    "coletada_em": "2026-12-14 04:50",
+    "categoria": "Mundo",
+    "titulo": "Canadá sobe os juros para 2,75% e prestação aumenta",
+    "fato": "O Banco do Canadá elevou a taxa básica de 2,50% para 2,75% em 9 de dezembro, a segunda alta em seis semanas.",
+    "numero": "2,75%",
+    "detalhe": "A menor taxa variável de 5 anos subiu de 3,65% para 3,90%, cerca de 90 dólares a mais por mês num imóvel de 700 mil, e as vendas em Toronto caíram 9,9% em um ano.",
+    "pra_voce": "Mostra o efeito direto do juro na parcela. No Brasil é igual: cada ponto a mais na taxa pesa no bolso de quem financia, por isso vale simular antes de fechar.",
+    "fonte": "Banco do Canadá (via Ratehub)",
+    "link": "https://www.ratehub.ca/blog/bank-of-canada-december-2026-rate-hike/",
+    "data_noticia": "2026-12-09",
+    "usada": false
   }
 ]
