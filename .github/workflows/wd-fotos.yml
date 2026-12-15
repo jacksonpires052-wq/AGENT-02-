@@ -15,7 +15,7 @@ jobs:
       - name: Baixa o wd.json que esta no ar
         run: curl -sfL "https://jacksonpires.com/wd.json?x=$(date +%s)" -o /tmp/wd.json && python3 -c "import json;print(len(json.load(open('/tmp/wd.json'))))"
       - name: Todas as fotos e condominio
-        run: python3 wd_fotos.py /tmp/wd.json data/wd_cache.json
+        run: mkdir -p data && python3 wd_fotos.py /tmp/wd.json data/wd_cache.json
       - name: Corrige precos e bairros
         run: python3 wd_corrige.py /tmp/wd.json
       - name: Salva no repositorio
