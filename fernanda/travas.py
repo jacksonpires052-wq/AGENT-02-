@@ -11,7 +11,11 @@ TRAVA='''<!-- Conteúdo, textos, fotos e design: Fernanda Brandão (fernandabran
 '''
 AVISO='<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Aviso de direitos: este site e todo o seu conteúdo pertencem a Fernanda Brandão (fernandabrandao.web.app). Não é permitido copiar, clonar ou reproduzir este site ou partes dele.</div>'
 s=open(f,encoding='utf-8').read()
-if 'fb-origem' in s: print('ja tem travas'); sys.exit()
+AJUSTE='<style id="ajuste-celular">footer.site-footer,.site-footer{padding-left:20px!important;padding-right:20px!important}h1,h2,h3,p,li,b,strong,span,a{overflow-wrap:anywhere}img{max-width:100%;height:auto}</style>'
+if 'ajuste-celular' not in s:
+    s=s.replace('</head>',AJUSTE+'\n</head>',1)
+if 'fb-origem' in s:
+    open(f,'w',encoding='utf-8').write(s); print('ja tem travas, ajuste ok'); sys.exit()
 s=re.sub(r'(<head[^>]*>)',lambda m:m.group(1)+'\n'+TRAVA,s,count=1)
 i=s.index('</head>'); j=s.index('<body',i); k=s.index('>',j)+1
 s=s[:k]+'\n'+AVISO+s[k:]
