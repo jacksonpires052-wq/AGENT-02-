@@ -1189,7 +1189,7 @@ async function detalhe(id){
         <label>Prazo<select class="in" id="s-pz"><option value="420">35 anos</option><option value="360" selected>30 anos</option><option value="240">20 anos</option><option value="120">10 anos</option></select></label>
         <label>Juros ao ano<select class="in" id="s-jr"><option value="0.0816">8,16%</option><option value="0.1049">10,49%</option><option value="0.1199" selected>11,99%</option><option value="0.1299">12,99%</option></select></label></div>
         <div class="simu-r" id="s-res"></div><button class="bt bt-p" id="s-env" style="width:100%;height:48px;margin-top:12px">Continuar e enviar para o Jackson</button><p class="ref" style="margin-top:8px">Simulação aproximada pela tabela Price, sem seguros e taxas. O valor final depende do banco e da sua renda.</p></section>`:""}
-      <section class="bloco"><h2>Sobre o corretor</h2><div class="anun"><img src="/jackson.avif" alt="" onerror="this.src='/jackson.webp'"><div><b>Jackson Pires</b><small>Corretor · CRECI-SP 323400 · ${TODOS.length.toLocaleString("pt-BR")} imóveis no site</small><br><span class="selo-p">Parceiro QuintoAndar</span></div></div>
+      <section class="bloco"><h2>Sobre o corretor</h2><div class="anun"><div><b>Jackson Pires</b><small>Corretor · CRECI-SP 323400 · ${TODOS.length.toLocaleString("pt-BR")} imóveis no site</small><br><span class="selo-p">Parceiro QuintoAndar</span></div></div>
         <div class="aviso"><b>Cuidados a serem tomados:</b> nunca faça nenhum pagamento antecipado sem visitar o imóvel e conferir a documentação.</div></section>
       ${parec.length?`<section class="bloco"><h2>${tpl} ${i.fin==="aluguel"?"para alugar":"à venda"} parecidos</h2><div class="parec">${parec.map(mini).join("")}</div></section>`:""}
     </div>
