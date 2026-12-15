@@ -1,7 +1,7 @@
-[15/12/2026, 09:40:19] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[15/12/2026, 09:40:19] Site: 2066 imoveis lidos
-[15/12/2026, 09:40:23] Candidatas: 3 (3 em condominio)
-[15/12/2026, 09:40:24] Pulei MH3415 (condominio, nota 7.3): nenhuma foto da casa por fora
-[15/12/2026, 09:40:25] Pulei MH2459 (condominio, nota 7.5): nenhuma foto da casa por fora
-[15/12/2026, 09:40:26] Pulei MH418 (condominio, nota 6.6): nenhuma foto da casa por fora
-[15/12/2026, 09:40:26] Nenhuma casa em condomínio com foto de fachada. Nada montado.
+[15/12/2026, 11:40:20] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[15/12/2026, 11:40:20] Site: 2066 imoveis lidos
+[15/12/2026, 11:40:21] Candidatas: 3 (3 em condominio)
+[15/12/2026, 11:40:21] Pulei MH3415 (condominio, nota 7.3): nenhuma foto da casa por fora
+[15/12/2026, 11:40:22] Pulei MH2459 (condominio, nota 7.5): nenhuma foto da casa por fora
+[15/12/2026, 11:40:23] Pulei MH418 (condominio, nota 6.6): nenhuma foto da casa por fora
+[15/12/2026, 11:40:23] Nenhuma casa em condomínio com foto de fachada. Nada montado.
