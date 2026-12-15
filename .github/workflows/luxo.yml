@@ -1,7 +1,8 @@
 name: Post de luxo
 
-# Disparado pelo relogio as 7h e 18h (lista LUXO).
-# Desde 11/12/2026 so MONTA (luxo-montar.yml). O Jackson ve aqui no chat e aprova antes de postar.
+# Disparado pelo relogio as 8h, 10h, 12h e 18h (lista LUXO).
+# 15/12/2026: o Jackson pediu "continue subindo nos horarios": monta (luxo-montar.yml) e JA POSTA (feed + story).
+# As casas saem da lista escolhida a olho na vitrine (aprovacao/escolha.txt). O luxo-agora.yml continua so montando.
 on:
   workflow_dispatch:
     inputs:
@@ -27,3 +28,38 @@ jobs:
     if: inputs.teste != 'sim'
     uses: ./.github/workflows/luxo-montar.yml
     secrets: inherit
+  postar:
+    needs: luxo
+    if: needs.luxo.outputs.codigo != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: instagram
+    concurrency:
+      group: agente02
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Arrumar pastas
+        run: |
+          mkdir -p fonts dados posts
+          for f in *.otf *.ttf LICENCA-*.txt; do [ -f "$f" ] && cp -n "$f" fonts/; done
+      - run: npm install --omit=dev --no-audit --no-fund
+      - name: Postar no Instagram
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          git pull -q origin main || true
+          node agente02.js --publicar ${{ needs.luxo.outputs.codigo }}
+      - name: Guardar na lista de postados
+        run: |
+          git config user.name "Agente 02"
+          git config user.email "agente02@users.noreply.github.com"
+          git add dados/postados.json posts
+          git commit -m "postado no horario ${{ needs.luxo.outputs.codigo }}" || exit 0
+          git pull --rebase origin main
+          git push

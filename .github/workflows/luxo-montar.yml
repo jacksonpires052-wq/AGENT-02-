@@ -5,6 +5,9 @@ name: Montar post de luxo (sem postar)
 # Depois do sim, quem posta e o publicar-aprovado.yml.
 on:
   workflow_call:
+    outputs:
+      codigo:
+        value: ${{ jobs.montar.outputs.codigo }}
 
 permissions:
   contents: write
