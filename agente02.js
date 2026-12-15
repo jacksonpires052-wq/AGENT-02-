@@ -536,9 +536,9 @@ async function publicarPronto() {
 }
 
 async function mainLuxo() {
-  // 4 por dia (8h, 10h, 12h e 18h, pedido de 13/12): se ja sairam 4 hoje (horario de Brasilia), nao posta outro
+  // 3 por dia (8h, 12h e 18h, pedido de 15/12): se ja sairam 4 hoje (horario de Brasilia), nao posta outro
   const hojeBR = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
-  if (!process.env.AMOSTRA && postados.filter(p => p.luxo && new Date(new Date(p.data).getTime() - 3 * 3600e3).toISOString().slice(0, 10) === hojeBR).length >= 4) { log('[LUXO] Ja sairam os 4 posts de luxo de hoje. Nada a fazer.'); return; }
+  if (!process.env.AMOSTRA && postados.filter(p => p.luxo && new Date(new Date(p.data).getTime() - 3 * 3600e3).toISOString().slice(0, 10) === hojeBR).length >= 3) { log('[LUXO] Ja sairam os 3 posts de luxo de hoje. Nada a fazer.'); return; }
   log(`[LUXO] Procurando a casa mais bonita de até ${real(LUXO_MAX)} (de preferência em condomínio)${TESTE ? ' (TESTE, sem postar)' : ''}`);
   const montados = fs.readdirSync(POSTS).filter(d => fs.statSync(path.join(POSTS, d)).isDirectory());
   const ja = new Set([...postados.map(p => p.codigo), ...(NUVEM ? montados : [])]);
