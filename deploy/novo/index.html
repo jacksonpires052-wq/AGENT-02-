@@ -864,7 +864,7 @@ function deParceiro(i, fin){
     fotos:(i.f||[]).map(pfoto), capa: pfotoP((i.f||[])[0]), data:i.dt||"" };
 }
 async function carregarBase(){
-  const [m,al,geo,cr,wd] = await Promise.all(["/mundo.json","/aluguel.json","/geo.json","/carac.json","/wd.json"].map(pegaJson)); const a=wd||[];
+  const [m,al,geo,cr,wd] = await Promise.all(["/mundo.json","/aluguel.json","/geo.json","/carac.json","/wd.json"].map(pegaJson)); const a=(wd||[]).filter(i=>i.v>=30000);
   TODOS = [...LANC, ...[...(a||[]),...(m||[])].filter(i=>i.v>0).map(i=>deParceiro(i,"venda")), ...(al||[]).filter(i=>i.l>0).map(i=>deParceiro(i,"aluguel"))].filter(i=>i.capa);
   if(cr){ CAR_NOMES = cr.nomes||[]; const d=cr.d||{}; TODOS.forEach(i=>{ const v=i.c&&d[i.c]; if(v){ i.banh=v[0]; i.condV=v[1]; i.iptu=v[2]; i.car=Array.isArray(v[3])?v[3]:[]; } }); TODOS.forEach(i=>{ if(i._feat) i.car=i._feat.map(n=>CAR_NOMES.indexOf(n)).filter(k=>k>=0); }); }
   const G = geo||{}, gk = t => (t||"").normalize("NFD").replace(/[^\x00-\x7f]/g,"").toLowerCase().trim();

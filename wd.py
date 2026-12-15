@@ -39,7 +39,7 @@ def cards(h):
         ic = {k: v for k, v in re.findall(r'data-icon="([a-z_]+)"><i[^>]*></i><small>([^<]*)', bloco)}
         tipo = re.search(r'ig-imovel"></i><span>([^<]+)', bloco)
         loc = re.search(r'imovel-item--localizacao[^>]*>\s*([^<]*?),\s*<small>([^<]*)</small>', bloco)
-        preco = re.search(r"Valor de venda</small><b>([^<]*)</b>", bloco)
+        preco = re.search(r"Valor de venda</small><b>\s*R\$\s*([\d.]+,\d{2})\s*</b>", bloco)
         fotos = re.findall(r'<img src="(https://storage\.robustcrm\.com\.br/[^"]+)"', bloco)
         out.append({
             "cod": cod,
