@@ -50,5 +50,10 @@ for i in d:
         else:
             tirados.append(i["c"]); continue
     saida.append(i)
+# preco certo passado pelo Jackson (sistema da WD), vale mais que o site publico
+FIXO = {"WD5947": 1200000}
+for i in saida:
+    if i.get("c") in FIXO:
+        i["v"] = FIXO[i["c"]]
 json.dump(saida, open(arq, "w"), ensure_ascii=False, separators=(",", ":"))
 print("condominio separado do bairro:", nc, "| preco corrigido:", sum(1 for c in achou.values() if c >= MIN), "| tirados sem preco:", len(tirados), tirados[:10], flush=True)
