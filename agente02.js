@@ -606,7 +606,9 @@ async function mainLuxo() {
   // a primeira foto TEM que ser a casa por fora: pula quem nao tem foto de fachada
   let im = null, ordem = null;
   for (const c of candidatos.slice(0, 14)) {
-    const o = await fachadaOuNada(c.fotos, baixar);
+    // 15/12: casa escolhida a olho na vitrine (escolha.txt) ja tem a fachada como 1a foto; o detector recusava casas boas
+    let escolhidas = []; try { escolhidas = fs.readFileSync(path.join(__dirname, 'aprovacao', 'escolha.txt'), 'utf8').split(/\s+/); } catch {}
+    const o = escolhidas.includes(c.codigo) ? c.fotos : await fachadaOuNada(c.fotos, baixar);
     if (o) { im = c; ordem = o; break; }
     log(`Pulei ${c.codigo} (${c.doCondo ? 'condominio' : 'casa comum'}, nota ${c.nota}): nenhuma foto da casa por fora`);
   }
