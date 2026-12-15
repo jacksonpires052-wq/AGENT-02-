@@ -1621,7 +1621,7 @@
     "fonte": "Portas e Diário do Grande ABC, com decisão do Banco Central",
     "link": "https://portas.com.br/noticias/bc-mantem-taxa-basica-de-juros-em-1375-ao-ano-pela-2a-vez-construcao-pede-ajuste-fiscal-mais-rigido/",
     "data_noticia": "2026-12-09",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261210-poupanca-pior-novembro",
@@ -1635,7 +1635,7 @@
     "fonte": "Banco Central, via Portas e Região News",
     "link": "https://portas.com.br/noticias/poupanca-imobiliaria-retirada-recorde-novembro-2026/",
     "data_noticia": "2026-12-09",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261210-iof-lci-financiamento",
@@ -1663,7 +1663,7 @@
     "fonte": "FipeZap, em entrevista ao Portas",
     "link": "https://portas.com.br/noticias/exclusivo-momento-e-de-moderacao-da-valorizacao-de-imoveis-residenciais-mas-ha-mercados-aquecidos-diz-fipezap/",
     "data_noticia": "2026-12-09",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261210-aluguel-imposto-4-imoveis",
@@ -1691,7 +1691,7 @@
     "fonte": "RioM², com registros de ITBI, via Portas e Metro Quadrado",
     "link": "https://portas.com.br/noticias/orla-do-rio-registra-cinco-vendas-acima-de-r-45-milhoes/",
     "data_noticia": "2026-12-09",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261210-eua-usadas-349mi",
@@ -1705,7 +1705,7 @@
     "fonte": "National Association of Realtors (NAR)",
     "link": "https://www.globenewswire.com/news-release/2026/12/09/3418390/0/en/existing-home-sales-decreased-6-2-month-over-month-in-november-according-to-nar-report.html",
     "data_noticia": "2026-12-09",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261210-fed-sobe-425",
@@ -1719,7 +1719,7 @@
     "fonte": "Federal Reserve, via Inman",
     "link": "https://www.inman.com/2026/12/09/fed-rate-hike-housing-market/",
     "data_noticia": "2026-12-09",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261210-espanha-sobe-119",
@@ -1747,7 +1747,7 @@
     "fonte": "Funds Explorer",
     "link": "https://www.fundsexplorer.com.br/noticias/ifix-recua-fecha-abaixo-3550-pontos",
     "data_noticia": "2026-12-09",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261210-sorocaba-ponte-xv-agosto",
@@ -1845,6 +1845,118 @@
     "fonte": "Banco do Canadá (via Ratehub)",
     "link": "https://www.ratehub.ca/blog/bank-of-canada-december-2026-rate-hike/",
     "data_noticia": "2026-12-09",
+    "usada": "vencida"
+  },
+  {
+    "id": "20261215-sorocaba-5965-vendas",
+    "coletada_em": "2026-12-15 04:55",
+    "categoria": "Sorocaba e região",
+    "titulo": "Sorocaba vende 5.965 imóveis novos em 9 meses",
+    "fato": "A região de Sorocaba vendeu 5.965 imóveis novos entre janeiro e setembro de 2026 e ficou em 3º lugar no estado, atrás só da Grande São Paulo e de Campinas, segundo o Secovi-SP com a Brain.",
+    "numero": "5.965 imóveis",
+    "detalhe": "Campinas, logo à frente, vendeu 8.448 no mesmo período e cobra R$ 9.914 o m² do apartamento novo; no MCMV o m² no interior paulista fica em R$ 6.524.",
+    "pra_voce": "Sorocaba está entre os mercados que mais giram no estado. Muita gente comprando significa que os bons lançamentos acabam rápido: quem quer escolher unidade precisa olhar cedo.",
+    "fonte": "g1 Campinas, com dados do Secovi-SP e Brain",
+    "link": "https://g1.globo.com/sp/campinas-regiao/noticia/2026/12/12/um-imovel-novo-e-vendido-a-cada-46-minutos-na-regiao-de-campinas-aponta-pesquisa.ghtml",
+    "data_noticia": "2026-12-12",
+    "usada": false
+  },
+  {
+    "id": "20261215-cbic-vendas-335mil",
+    "coletada_em": "2026-12-15 04:55",
+    "categoria": "Brasil",
+    "titulo": "Brasil vende 335 mil imóveis novos até setembro",
+    "fato": "Entre janeiro e setembro de 2026 foram vendidos 335.283 imóveis residenciais novos no Brasil, alta de 4,9% sobre 2025, segundo a CBIC.",
+    "numero": "335.283 imóveis",
+    "detalhe": "O crescimento vem do Minha Casa Minha Vida. O médio e alto padrão está perdendo força: o economista do Secovi-SP diz que a classe média está endividada e comprando menos.",
+    "pra_voce": "Quem se enquadra no MCMV tem juro de até 8,16% com FGTS e segue comprando. Quem está fora do programa enfrenta juros de mercado e pode negociar melhor, porque a procura caiu.",
+    "fonte": "InfoMoney (republicado pela Abecip), dados da CBIC",
+    "link": "https://www.abecip.org.br/imprensa/noticias/classe-media-perde-forca-e-minha-casa-minha-vida-deve-ganhar-mais-espaco-em-2027-infomoney",
+    "data_noticia": "2026-12-11",
+    "usada": false
+  },
+  {
+    "id": "20261215-curitiba-m2-15935",
+    "coletada_em": "2026-12-15 04:55",
+    "categoria": "Brasil",
+    "titulo": "Curitiba: m² do apartamento novo sobe 9,2%",
+    "fato": "O metro quadrado dos apartamentos novos em Curitiba chegou a R$ 15.935, alta de 9,2% em 12 meses, e a cidade vendeu mais de 12 mil unidades, somando R$ 8,99 bilhões, segundo a ADEMI-PR.",
+    "numero": "9,2%",
+    "detalhe": "Os lançamentos na cidade caíram 36,6% no terceiro trimestre em relação a 2025, e o texto é de um espaço patrocinado por uma incorporadora local.",
+    "pra_voce": "Capital com venda forte e menos lançamento tende a segurar preço. Em cidades que crescem, esperar o preço cair costuma sair mais caro do que comprar bem negociado.",
+    "fonte": "Gazeta do Povo, dados da ADEMI-PR e Brain",
+    "link": "https://www.gazetadopovo.com.br/vozes/parana-sa/mercado-imobiliario-curitiba-2027/",
+    "data_noticia": "2026-12-11",
+    "usada": false
+  },
+  {
+    "id": "20261215-focus-ipca-520",
+    "coletada_em": "2026-12-15 04:55",
+    "categoria": "Crédito e juros",
+    "titulo": "Mercado eleva a inflação de 2026 para 5,20%",
+    "fato": "O Boletim Focus de 14 de dezembro subiu a previsão de inflação de 2026 de 5,18% para 5,20%, a quarta alta seguida, e cortou o crescimento de 2027 para 0,70%.",
+    "numero": "5,20%",
+    "detalhe": "A Selic projetada para o fim de 2027 ficou parada em 13%, ou seja, o mercado ainda espera um corte de 0,75 ponto ao longo do ano que vem.",
+    "pra_voce": "Inflação acima do teto segura os juros altos por mais tempo. Quem espera a parcela do financiamento cair muito em 2027 pode esperar bastante: o alívio previsto é pequeno.",
+    "fonte": "Banco Central, Boletim Focus (via CartaCapital)",
+    "link": "https://www.cartacapital.com.br/economia/boletim-focus-mercado-financeiro-eleva-previsao-da-inflacao-pela-4a-semana-seguida/",
+    "data_noticia": "2026-12-14",
+    "usada": false
+  },
+  {
+    "id": "20261215-taxa-banco-1026-15",
+    "coletada_em": "2026-12-15 04:55",
+    "categoria": "Crédito e juros",
+    "titulo": "Juro da casa vai de 10,26% a 15% conforme o banco",
+    "fato": "Em novembro, a taxa mínima do financiamento pela poupança ia de 10,26% ao ano mais TR na Caixa a 15% no Bradesco. Num imóvel de R$ 800 mil, a 1ª parcela muda R$ 2.267 por mês.",
+    "numero": "R$ 2.267 por mês",
+    "detalhe": "Taxa mínima é taxa de vitrine: a final depende de renda, relacionamento e perfil. E a Caixa estuda subir a taxa desde novembro.",
+    "pra_voce": "Antes de assinar, simule em vários bancos. A diferença entre eles pesa muito mais na parcela do que o corte da Selic previsto para 2027.",
+    "fonte": "Paraíba Business, com radar da MySide",
+    "link": "https://paraibabusiness.com.br/selic-parada-parcela-decidida-na-escolha-do-banco/",
+    "data_noticia": "2026-12-11",
+    "usada": false
+  },
+  {
+    "id": "20261215-ifix-desconto-164",
+    "coletada_em": "2026-12-15 04:55",
+    "categoria": "Investimento/FII",
+    "titulo": "Fundos imobiliários estão baratos demais, diz gestora",
+    "fato": "Estudo da RBR Asset diz que, com os juros de hoje, os fundos imobiliários deveriam valer 11% abaixo do patrimônio, mas o desconto chegou a 16,4%.",
+    "numero": "16,4%",
+    "detalhe": "É a visão de uma gestora que vende fundos imobiliários. E o IFIX caiu 2,36% só na segunda semana de dezembro.",
+    "pra_voce": "Para quem investe em imóvel pela bolsa, há fundos sendo vendidos abaixo do valor dos prédios. Mas a recuperação depende dos juros caírem, e isso ainda não tem data.",
+    "fonte": "NeoFeed, com estudo da RBR Asset",
+    "link": "https://neofeed.com.br/negocios/o-desconto-dos-fundos-imobiliarios-que-nem-os-juros-altos-explicam/",
+    "data_noticia": "2026-12-11",
+    "usada": false
+  },
+  {
+    "id": "20261215-uk-rightmove-29",
+    "coletada_em": "2026-12-15 04:55",
+    "categoria": "Mundo",
+    "titulo": "Reino Unido: casa tem maior queda de preço desde 2012",
+    "fato": "O preço pedido pelas casas que entraram à venda no Reino Unido caiu 2,9% em dezembro, para £ 353.791, a maior queda mensal desde 2012, segundo a Rightmove.",
+    "numero": "2,9%",
+    "detalhe": "Dezembro sempre cai: a média de 10 anos é 1,4%. E a Rightmove previu alta de 2% para 2026, mas o ano fechou com queda de 1,2%.",
+    "pra_voce": "Juro alto derruba preço lá fora. Aqui, o MCMV segura a procura. Quem compra fora do programa deve usar o juro alto como argumento para negociar.",
+    "fonte": "Rightmove (via Financial News)",
+    "link": "https://www.financial-news.co.uk/rightmove-says-december-asking-prices-fell-2-9-the-steepest/",
+    "data_noticia": "2026-12-14",
+    "usada": false
+  },
+  {
+    "id": "20261215-dubai-vendas-475",
+    "coletada_em": "2026-12-15 04:55",
+    "categoria": "Mundo",
+    "titulo": "Dubai: venda de imóveis cai quase pela metade",
+    "fato": "Dubai vendeu 7.877 imóveis de 1 a 26 de novembro, contra 14.994 no mesmo período de 2025, queda de 47,5%, segundo dados do Dubai Land Department.",
+    "numero": "47,5%",
+    "detalhe": "A queda é na planta. O imóvel pronto ficou 3,6% mais caro por pé quadrado e vendeu 9,4% mais que em outubro.",
+    "pra_voce": "Mesmo com a venda na planta despencando, o imóvel pronto valorizou. Imóvel bem localizado e pronto para morar continua sendo o porto seguro.",
+    "fonte": "Dubai Unpacked, com dados do DLD (confirmado por Property Monitor: -46,49%)",
+    "link": "https://dubaiunpacked.com/articles/dubai-property-market-december-2026",
+    "data_noticia": "2026-12-11",
     "usada": false
   }
 ]
