@@ -1775,7 +1775,7 @@
     "fonte": "Secovi-SP (via Portas e Times Brasil)",
     "link": "https://portas.com.br/noticias/vendas-imoveis-novos-sp-outubro-2026/",
     "data_noticia": "2026-12-10",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261214-ipca-482-acima-teto",
@@ -1789,7 +1789,7 @@
     "fonte": "IBGE (via InfoMoney/Reuters e Seu Dinheiro)",
     "link": "https://www.infomoney.com.br/economia/ipca-inflacao-novembro-2026-dados-ibge/",
     "data_noticia": "2026-12-10",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261214-ifix-cai-236-semana",
@@ -1817,7 +1817,7 @@
     "fonte": "Freddie Mac (via AP e NAR)",
     "link": "https://www.nar.realtor/news/real-estate-news/mortgage-rates-mostly-hold-steady-despite-fed-rate-hike",
     "data_noticia": "2026-12-10",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261214-uk-rics-pior-desde-2023",
@@ -1831,7 +1831,7 @@
     "fonte": "RICS (via ITV/PA)",
     "link": "https://www.itv.com/news/2026-12-09/downward-pressure-on-house-prices-as-surveyors-record-weakest-reading-since-2023",
     "data_noticia": "2026-12-10",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261214-canada-sobe-275",
@@ -1957,6 +1957,34 @@
     "fonte": "Dubai Unpacked, com dados do DLD (confirmado por Property Monitor: -46,49%)",
     "link": "https://dubaiunpacked.com/articles/dubai-property-market-december-2026",
     "data_noticia": "2026-12-11",
+    "usada": false
+  },
+  {
+    "id": "20261216-mcmv-29-milhoes",
+    "coletada_em": "2026-12-16 04:55",
+    "categoria": "Brasil",
+    "titulo": "Minha Casa, Minha Vida chega a 2,9 milhões de casas",
+    "fato": "O Minha Casa, Minha Vida já contratou 2,9 milhões de moradias desde 2023, em 5.328 cidades, com R$ 452,5 bilhões investidos, segundo o Ministério das Cidades.",
+    "numero": "2,9 milhões",
+    "detalhe": "Contratada não é entregue: até agora saíram 1,9 milhão de chaves. E a Faixa 4 (renda de R$ 9,6 mil a R$ 13 mil) ainda não rendeu o que o governo esperava.",
+    "pra_voce": "O programa segue forte e o governo quer manter perto de R$ 200 bilhões para habitação em 2027. Quem tem renda para o MCMV tem crédito disponível agora.",
+    "fonte": "Ministério das Cidades (via Cruzeiro do Sul e BPMoney)",
+    "link": "https://www.jornalcruzeiro.com.br/geral/economia/2026/12/769889-minha-casa-minha-vida-chega-a-29-milhoes-de-moradias-contratadas.html",
+    "data_noticia": "2026-12-15",
+    "usada": false
+  },
+  {
+    "id": "20261216-nz-casa-cai-34",
+    "coletada_em": "2026-12-16 04:55",
+    "categoria": "Mundo",
+    "titulo": "Nova Zelândia: preço da casa cai 3,4% em um ano",
+    "fato": "O preço mediano da casa na Nova Zelândia caiu 3,4% em 12 meses até novembro, segundo o REINZ, instituto do setor imobiliário do país.",
+    "numero": "3,4%",
+    "detalhe": "As vendas subiram 24% no ano, mas só porque a base do ano passado era fraca. No mês, o preço até subiu 0,2%, e o banco central acabou de subir os juros para 3%.",
+    "pra_voce": "Juro alto derruba preço até em país rico. Aqui, com a Selic em 13,75%, quem compra com financiamento precisa olhar a parcela, não só o preço.",
+    "fonte": "REINZ (via investingLive)",
+    "link": "https://investinglive.com/news/new-zealand-prices-fall-3-4-year-over-year/",
+    "data_noticia": "2026-12-14",
     "usada": false
   }
 ]
