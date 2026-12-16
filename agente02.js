@@ -115,6 +115,7 @@ async function buscarLuxo(pagina, tipoUrl) {
   return { lista, total };
 }
 // 13/12: gancho escolhido pelo Jackson (opcao 2): "Casa com <destaque> por menos do que voce imagina"
+function linkSite(codigo) { return `www.jacksonpires.com/#/imovel/${String(codigo).replace(/^MH/, '')}`; }
 function destaqueGancho(im) {
   const d = ((im.descricao || '') + ' ' + (im.titulo || '')).toLowerCase();
   if (/piscina (privativa|na casa|no quintal)|com piscina privativa/.test(d)) return 'piscina';
@@ -279,6 +280,8 @@ function legendaLuxo(im) {
     'Arraste até o fim para ver o preço.', '',
     `💰 ${real(im.preco)}`, `📌 Código ${im.codigo}`, '',
     'Qual foto você mais gostou? Comente o número 👇', 'Quer visitar? Mande uma mensagem no direct, e eu ajudo você.', '',
+    // 16/12: Jackson pediu o link do site em todo post
+    `🔗 Mais fotos e detalhes: ${linkSite(im.codigo)} (link na bio)`, '',
     `${cfg.corretor} | Corretor | CRECI ${cfg.creci}`, '', tags.join(' ')
   ].join('\n');
 }
@@ -421,7 +424,7 @@ async function publicar(urls, texto) {
 }
 // 13/12/2026: Jackson pediu o envio sincronizado no story. Depois do carrossel, a capa vai para o story em 9:16
 // (fundo da propria capa desfocado e escurecido, capa no meio, chamada "novo post" embaixo).
-async function storyDaCapa(buf) {
+async function storyDaCapa(buf, site = 'jacksonpires.com') {
   const { createCanvas, loadImage } = require('@napi-rs/canvas');
   const img = await loadImage(buf); const W = 1080, H = 1920;
   const c = createCanvas(W, H); const x = c.getContext('2d');
@@ -432,6 +435,8 @@ async function storyDaCapa(buf) {
   x.fillStyle = '#10b981'; x.font = '46px InterAGX'; x.textAlign = 'center';
   x.fillText('NOVO POST NO FEED', W / 2, y + h + 110);
   x.fillStyle = '#fff'; x.font = '34px InterAGX'; x.fillText('Toque no perfil e veja o preço no final', W / 2, y + h + 165);
+  // 16/12: site no story (a API do Instagram nao deixa colocar figurinha de link, entao vai escrito)
+  if (site) { x.fillStyle = '#ffffff'; x.fillRect(W / 2 - 360, y + h + 205, 720, 86); x.fillStyle = '#10b981'; x.font = '40px InterAGX'; x.fillText(site, W / 2, y + h + 262); }
   return c.encode('jpeg', 90);
 }
 async function publicarStory(url) {
@@ -639,7 +644,7 @@ async function mainLuxo() {
   const texto = legendaLuxo(im);
   fs.writeFileSync(path.join(pasta, `${im.codigo}-legenda.txt`), texto);
   salvarJson(path.join(pasta, `${im.codigo}-dados.json`), { ...im, descricao: undefined, formato: 'post', luxo: true, fotosUsadas: sel });
-  try { fs.writeFileSync(path.join(pasta, `${im.codigo}-story.jpeg`), await storyDaCapa(imagens[0])); } catch (e) { log('Não consegui montar o story:', e.message); }
+  try { fs.writeFileSync(path.join(pasta, `${im.codigo}-story.jpeg`), await storyDaCapa(imagens[0], 'jacksonpires.com')); } catch (e) { log('Não consegui montar o story:', e.message); }
   log('Post de luxo montado em', pasta);
   saida('codigo', im.codigo); saida('formato', 'post');
   resumo([`## 💎 Post de luxo: ${im.titulo}`, `**${real(im.preco)}** · código ${im.codigo} · nota ${im.nota} · [ver no site da AE](${im.url})`, '',
