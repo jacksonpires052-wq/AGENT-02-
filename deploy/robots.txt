@@ -1,9 +1,7 @@
 # jacksonpires.com · conteúdo protegido. Proibido copiar ou usar para treinar IA.
+# Robôs de treino de IA ficam bloqueados. Robôs de BUSCA (Google, ChatGPT Search,
+# Perplexity, Claude Search) podem ler, para o site aparecer nas respostas com link.
 User-agent: GPTBot
-Disallow: /
-User-agent: ChatGPT-User
-Disallow: /
-User-agent: OAI-SearchBot
 Disallow: /
 User-agent: ClaudeBot
 Disallow: /
@@ -16,8 +14,6 @@ Disallow: /
 User-agent: Google-Extended
 Disallow: /
 User-agent: Applebot-Extended
-Disallow: /
-User-agent: PerplexityBot
 Disallow: /
 User-agent: Bytespider
 Disallow: /
@@ -50,3 +46,5 @@ User-agent: *
 Disallow: /novo/painel/
 Disallow: /isabelle/
 Allow: /
+
+Sitemap: https://jacksonpires.com/sitemap.xml

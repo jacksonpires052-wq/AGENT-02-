@@ -7,6 +7,7 @@ cp ${U}deploy/novo/index.html public/novo/index.html; cp ${U}deploy/novo/prime/i
 read ID KEY < ~/fbcfg.txt; sed -i "s/__FBKEY__/$KEY/g; s/__APPID__/$ID/g" public/novo/index.html public/novo/painel/index.html public/isabelle/index.html
 cp public/novo/index.html public/index.html; sed -i 's#og:url" content="https://jacksonpires.com/novo/"#og:url" content="https://jacksonpires.com/"#' public/index.html
 [ -f ${U}deploy/wd.json ] && cp ${U}deploy/wd.json public/wd.json && echo "wd.json do GitHub copiado"
+python3 ${U}seo_paginas.py public | tail -1
 cp ${U}deploy/robots.txt public/robots.txt; python3 ${U}travas_firebase.py firebase.json
 firebase deploy --only hosting --project fernandabrandao-ab276 2>&1 | tail -1
 

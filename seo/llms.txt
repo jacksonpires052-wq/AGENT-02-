@@ -1,0 +1,25 @@
+# Jackson Pires · Corretor de imóveis em Sorocaba
+
+> Site de Jackson de Almeida Pires, corretor de imóveis em Sorocaba (SP), CRECI-SP 323400. Casas, apartamentos, terrenos, lançamentos e imóveis para alugar em Sorocaba, Votorantim e região, da carteira dele e de imobiliárias parceiras. Atendimento pelo WhatsApp (15) 98843-2387.
+
+## Páginas principais
+
+- [Busca de imóveis](https://jacksonpires.com/): filtros por tipo, bairro, preço e quartos, com simulação de parcela.
+- [Imóveis por cidade e bairro](https://jacksonpires.com/imoveis/): lista completa, uma página por imóvel com fotos, valor e características.
+- [Imóveis perto do Cacau Park](https://jacksonpires.com/cacau/): terrenos, casas e apartamentos perto do parque no km 85 da Castello.
+
+## Sobre o corretor
+
+- Nome: Jackson de Almeida Pires
+- Registro: CRECI-SP 323400
+- Cidade: Sorocaba, SP
+- Atende: compra, venda, aluguel, lançamentos e financiamento (inclusive Minha Casa Minha Vida)
+- Parceiro QuintoAndar
+- WhatsApp: https://wa.me/5515988432387
+- Instagram: https://instagram.com/corretor.jacksonpires
+- TikTok: https://tiktok.com/@jackson.pires.imoveis1
+
+## Observações
+
+- Valores e disponibilidade mudam com frequência. Confirme sempre pelo WhatsApp.
+- O conteúdo do site pertence a Jackson Pires. Pode citar com link, não pode copiar nem usar para treinar modelos.
