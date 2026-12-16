@@ -157,7 +157,7 @@ def topo():
 
 
 def rodape():
-    return f"""<footer><div class="w"><p><b>Jackson Pires · Corretor de imóveis em Sorocaba</b><br>CRECI-SP 323400 · WhatsApp <a href="https://wa.me/{WHATS}">(15) 98843-2387</a> · <a href="https://instagram.com/corretor.jacksonpires" rel="noopener">Instagram</a> · <a href="https://tiktok.com/@corretor.jacksonpires" rel="noopener">TikTok</a> · <a href="https://maps.app.goo.gl/roZjiH6kVrqGpepv5" rel="noopener">Perfil no Google</a></p>
+    return f"""<footer><div class="w"><p><b>Jackson Pires · Corretor de imóveis em Sorocaba</b><br>CRECI-SP 323400 · WhatsApp <a href="https://wa.me/{WHATS}">(15) 98843-2387</a> · <a href="https://instagram.com/corretor.jacksonpires" rel="noopener">Instagram</a> · <a href="https://tiktok.com/@corretor.jacksonpires" rel="noopener">TikTok</a> · <a href="https://www.linkedin.com/in/jacksonpires-gerentecomercial" rel="noopener">LinkedIn</a> · <a href="https://maps.app.goo.gl/roZjiH6kVrqGpepv5" rel="noopener">Perfil no Google</a></p>
 <p><a href="/">Buscar imóveis</a> · <a href="/imoveis/">Todos os imóveis por cidade e bairro</a> · <a href="/cacau/">Imóveis perto do Cacau Park</a></p>
 <p>Imóveis da minha carteira e de imobiliárias parceiras. Valores e disponibilidade sujeitos a alteração. Nunca faça pagamento antecipado sem visitar o imóvel.</p></div></footer>"""
 
