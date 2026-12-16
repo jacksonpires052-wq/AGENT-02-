@@ -963,7 +963,7 @@ function homeSecs(f){
 function home(){
   document.title = "Imóveis em Sorocaba e região | Jackson Pires";
   const venda = TODOS.filter(i=>i.fin==="venda");
-  app.innerHTML = `<section class="capa cv"><video class="cv-v" src="/novo/fundo.mp4" poster="/novo/fundo.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="wrap">
+  app.innerHTML = `<section class="capa cv">${matchMedia("(max-width:760px)").matches?'<img class="cv-v" src="/novo/fundo.jpg" alt="" fetchpriority="high" width="1280" height="720">':'<video class="cv-v" src="/novo/fundo.mp4" poster="/novo/fundo.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>'}<div class="wrap">
     <h1>${esc(CFG.titulo||"Encontre seu imóvel em Sorocaba e região")}</h1>
     <p>${venda.length.toLocaleString("pt-BR")} imóveis à venda e ${TODOS.filter(i=>i.fin==="aluguel").length} para alugar. Você escolhe, eu cuido do resto.</p>
     <form class="cx-busca" id="hb"><div class="abas"><button type="button" data-f="venda" aria-pressed="true">Comprar</button><button type="button" data-f="aluguel" aria-pressed="false">Alugar</button><button type="button" data-f="lanc" aria-pressed="false">Lançamentos</button><button type="button" data-f="prime" aria-pressed="false" class="ab-pr">Prime</button><a class="ab-cc" href="/cacau/">Imóveis Cacau Park</a></div>
