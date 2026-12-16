@@ -1,0 +1,33 @@
+{
+  "codigo": "MH424",
+  "titulo": "Casa em condomínio 3 quartos Jardim Residencial Villagio Ipanema I",
+  "tipo": "Casa em Condomínio",
+  "preco": 700000,
+  "bairro": "Jardim Residencial Villagio Ipanema I",
+  "cidade": "Sorocaba",
+  "condo": "Residencial Villaggio Ipanema I",
+  "area": 110,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/424/iPl1U44B8_42467bdc00f0a434.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/424/iPl1U44B8_42467bdbfe6cdcef.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/424/iPl1U44B8_42467bdbfeac88c9.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/424/iPl1U44B8_42467bdbfee2b83a.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/424/iPl1U44B8_42467bdbff1806b0.jpg"
+  ],
+  "doCondo": true,
+  "data": "2025-02-25",
+  "nota": 7.1,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/424/iPl1U44B8_42467bdc00f0a434.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/424/iPl1U44B8_42467bdbfe6cdcef.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/424/iPl1U44B8_42467bdbfeac88c9.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/424/iPl1U44B8_42467bdbfee2b83a.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/424/iPl1U44B8_42467bdbff1806b0.jpg"
+  ]
+}
