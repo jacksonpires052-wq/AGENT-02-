@@ -8,7 +8,7 @@ read ID KEY < ~/fbcfg.txt; sed -i "s/__FBKEY__/$KEY/g; s/__APPID__/$ID/g" public
 cp public/novo/index.html public/index.html; sed -i 's#og:url" content="https://jacksonpires.com/novo/"#og:url" content="https://jacksonpires.com/"#' public/index.html
 [ -f ${U}deploy/wd.json ] && cp ${U}deploy/wd.json public/wd.json && echo "wd.json do GitHub copiado"
 python3 ${U}seo_paginas.py public | tail -1
-cp ${U}deploy/robots.txt public/robots.txt; python3 ${U}travas_firebase.py firebase.json
+cp ${U}deploy/google*.html public/ 2>/dev/null; cp ${U}deploy/robots.txt public/robots.txt; python3 ${U}travas_firebase.py firebase.json
 firebase deploy --only hosting --project fernandabrandao-ab276 2>&1 | tail -1
 
 mkdir -p ~/regras && cp ${U}firestore.rules ~/regras/firestore.rules && cd ~/regras && echo '{"firestore":{"rules":"firestore.rules"}}' > firebase.json && firebase deploy --only firestore:rules --project fernandabrandao-ab276 2>&1 | tail -1; echo FIM_REGRAS
