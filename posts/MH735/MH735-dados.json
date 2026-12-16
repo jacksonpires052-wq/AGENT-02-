@@ -1,0 +1,33 @@
+{
+  "codigo": "MH735",
+  "titulo": "Casa em condomínio 3 quartos Jardim Novo Horizonte",
+  "tipo": "Casa em Condomínio",
+  "preco": 620000,
+  "bairro": "Jardim Novo Horizonte",
+  "cidade": "Sorocaba",
+  "condo": "Residencial Jardim",
+  "area": 101,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/735/iaQ914O1M14TYd4ul_73567cb22205a735.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/735/iaQ914O1M14TYd4ul_73567cb21f67cdd5.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/735/iaQ914O1M14TYd4ul_73567cb21e1407ac.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/735/iaQ914O1M14TYd4ul_73567cb21e3cbe9d.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/735/iaQ914O1M14TYd4ul_73567cb21e6c39ff.jpg"
+  ],
+  "doCondo": true,
+  "data": "2025-05-21",
+  "nota": 6.5,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/735/iaQ914O1M14TYd4ul_73567cb22205a735.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/735/iaQ914O1M14TYd4ul_73567cb21f67cdd5.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/735/iaQ914O1M14TYd4ul_73567cb21e1407ac.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/735/iaQ914O1M14TYd4ul_73567cb21e3cbe9d.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/735/iaQ914O1M14TYd4ul_73567cb21e6c39ff.jpg"
+  ]
+}
