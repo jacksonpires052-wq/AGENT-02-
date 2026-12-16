@@ -8,5 +8,6 @@ echo "== AE: retirada do site (dez/2026)"; echo "[]" > public/ae.json
 echo "== Fotos e informacoes"; python3 ${U}fotos/fotos.py 2>&1 | grep -E "slugs|fotos antes|FIM"
 echo "== Descricoes"; python3 ${U}desc/desc.py 2>&1 | tail -1
 echo "== Caracteristicas"; python3 ${U}fotos/carac.py
+echo "== Paginas do Google"; python3 ${U}seo_paginas.py public | tail -1
 echo "== Publicando"; firebase deploy --only hosting --project fernandabrandao-ab276 2>&1 | tail -1
 echo FIM_ATUALIZA

@@ -289,10 +289,11 @@ def main():
     for i in unicos:
         cidades.setdefault(i["cidade"] or "Outras cidades", []).append(i)
     ordem = sorted(cidades, key=lambda c: (-len(cidades[c]), c))
+    total = f"{len(unicos):,}".replace(",", ".")
     itens = "".join(f'<li><a href="/imoveis/{slug(c) if c != "Outras cidades" else "outras"}/">{e(c)}</a> ({len(cidades[c])})</li>' for c in ordem)
     corpo = f"""<nav class="mig"><a href="/">Início</a> › Imóveis</nav><h1>Imóveis em Sorocaba e região por cidade</h1>
-<p>Todos os imóveis à venda e para alugar que eu atendo, separados por cidade e bairro. São {len(unicos):,} imóveis entre a minha carteira, lançamentos e imobiliárias parceiras.</p>
-<ul class="bai">{itens}</ul>""".replace(",", ".", 1)
+<p>Todos os imóveis à venda e para alugar que eu atendo, separados por cidade e bairro. São {total} imóveis entre a minha carteira, lançamentos e imobiliárias parceiras.</p>
+<ul class="bai">{itens}</ul>"""
     grava("imoveis/", pagina("Imóveis por cidade e bairro | Jackson Pires", "Imóveis à venda e para alugar em Sorocaba, Votorantim e região, separados por cidade e bairro. Atendimento de Jackson Pires, CRECI-SP 323400.", "/imoveis/", corpo))
     for c in ordem:
         sc = slug(c) if c != "Outras cidades" else "outras"
