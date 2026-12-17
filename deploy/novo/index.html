@@ -19,6 +19,8 @@
 .mc-sn{display:flex;gap:8px}
 .mc-sn button{flex:1;height:46px;border:1px solid var(--linha);border-radius:10px;background:#fff;font-weight:600;font-size:15px;color:var(--tx)}
 .mc-sn button[aria-pressed="true"]{background:var(--ac2);border-color:var(--ac2);color:#fff}
+.mc-sn.mc-op{flex-wrap:wrap}.mc-sn.mc-op button{flex:1 1 30%;min-width:96px}
+.mc-tot{font-size:14px;color:var(--tx);background:var(--fundo);border-radius:10px;padding:10px 12px}
 .mc-dica{font-size:12px;color:var(--cl);line-height:1.4}
 .mc-go{width:100%;height:52px;margin-top:16px;font-size:16px;border-radius:12px}
 .mc-err{color:#c0392b;font-size:14px;margin-top:10px}
@@ -1719,13 +1721,13 @@ function mcCalc(d){
   const faixa=L[3], aa=(d.cot?L[1]:L[2])/100, im=aa/12;
   const n=Math.max(0,Math.min(MC.prazoMax, Math.floor((MC.idadeMax-d.idade)*12)));
   if(n<60) return {idade:true};
-  const pmt=r*MC.comprometimento, pvMax=pmt*(1-Math.pow(1+im,-n))/im;
+  const sac=d.tab==="sac", pmt=r*MC.comprometimento, pvMax=sac?pmt/(1/n+im):pmt*(1-Math.pow(1+im,-n))/im;
   let subs=0; if(r<=5000){ const T=MC.subs; if(r<=T[0][0]) subs=T[0][1]; else for(let k=1;k<T.length;k++) if(r<=T[k][0]){ const a=T[k-1],b=T[k]; subs=a[1]+(b[1]-a[1])*(r-a[0])/(b[0]-a[0]); break; } subs=Math.min(MC.subsMax,Math.round(subs/1000)*1000); }
   const fgts=Math.max(0,d.fgts||0), teto=MC.teto[faixa];
   const valor=Math.max(0,Math.min(teto, Math.max(pvMax+subs+fgts, pvMax/MC.cota)));
-  const fin=Math.min(pvMax, valor*MC.cota), parc=fin*im/(1-Math.pow(1+im,-n));
+  const fin=Math.min(pvMax, valor*MC.cota), parc=sac?fin/n+fin*im:fin*im/(1-Math.pow(1+im,-n)), parcFim=sac?(fin/n)*(1+im):parc;
   const bolso=Math.max(0, valor-fin-subs-fgts);
-  return {faixa, aa, n, pmt, fin, parc, subs, fgts, valor, bolso, teto, tetoLim: valor>=teto-1};
+  return {faixa, aa, n, pmt, fin, parc, parcFim, sac, subs, fgts, valor, bolso, teto, tetoLim: valor>=teto-1};
 }
 const pct = v => (v*100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
 const numBR = s => { const x=String(s||"").replace(/[^\d,]/g,"").replace(",","."); return x?Math.round(parseFloat(x)):0; };
@@ -1733,6 +1735,9 @@ function mcmv(){
   document.title="Simulador Minha Casa Minha Vida em Sorocaba | Jackson Pires";
   $$("#bnav [data-b]").forEach(x=>x.classList.remove("on"));
   let S={}; try{ S=JSON.parse(sessionStorage.getItem("jp_mc")||"{}"); }catch(e){}
+  const COMPRA=[["sozinho","Sozinho"],["conjuge","Com cônjuge"],["amigo","Com amigo"],["parente","Com parente"],["outro","Outra pessoa"]], TAB=[["price","Price"],["sac","SAC"]];
+  const op=(id,L,v)=>`<div class="mc-sn mc-op" id="${id}">${L.map(x=>`<button type="button" data-v="${x[0]}" aria-pressed="${v===x[0]}">${x[1]}</button>`).join("")}</div>`;
+  const r1=S.r1||S.renda||0, junto=!!S.compra&&S.compra!=="sozinho";
   const sn=(id,v)=>`<div class="mc-sn" id="${id}"><button type="button" data-v="1" aria-pressed="${v===true}">Sim</button><button type="button" data-v="0" aria-pressed="${v===false}">Não</button></div>`;
   app.innerHTML=`<div class="mc"><div class="migalha"><a href="#/">Início</a>›<span>Simulador Minha Casa Minha Vida</span></div>
     <h1>Simule o seu Minha Casa Minha Vida</h1>
@@ -1740,36 +1745,49 @@ function mcmv(){
     <div class="mc-f">
       <label class="full">Seu nome<input class="in" id="mc-nome" autocomplete="name" value="${esc(S.nome||"")}"></label>
       <label>Seu WhatsApp<input class="in" id="mc-tel" inputmode="tel" autocomplete="tel" placeholder="(15) 99999-9999" value="${esc(S.tel||"")}"></label>
-      <label>Renda bruta da família (R$)<input class="in" id="mc-renda" inputmode="numeric" placeholder="Ex: 3.500" value="${S.renda?S.renda.toLocaleString("pt-BR"):""}"><span class="mc-dica">Soma de quem vai comprar junto, antes dos descontos</span></label>
-      <label>Idade de quem é mais velho<input class="in" id="mc-idade" inputmode="numeric" placeholder="Ex: 32" value="${S.idade||""}"></label>
-      <label>Saldo do FGTS (opcional)<input class="in" id="mc-fgts" inputmode="numeric" placeholder="Ex: 8.000" value="${S.fgts?S.fgts.toLocaleString("pt-BR"):""}"></label>
-      <label class="full">Tem 3 anos ou mais de carteira assinada (somando todos os empregos)?${sn("mc-cot",S.cot)}</label>
+      <label class="full">Vai comprar sozinho ou com outra pessoa?${op("mc-compra",COMPRA,S.compra)}</label>
+      <label>Sua renda bruta por mês (R$)<input class="in" id="mc-r1" inputmode="numeric" placeholder="Ex: 2.000" value="${r1?r1.toLocaleString("pt-BR"):""}"><span class="mc-dica">Antes dos descontos</span></label>
+      <label id="mc-l2" ${junto?"":"hidden"}>Renda de quem compra junto (R$)<input class="in" id="mc-r2" inputmode="numeric" placeholder="Ex: 1.800" value="${S.r2?S.r2.toLocaleString("pt-BR"):""}"><span class="mc-dica">Também antes dos descontos</span></label>
+      <div class="full mc-tot" id="mc-tot" hidden></div>
+      <label><span id="mc-lid">${junto?"Idade de quem é mais velho":"Sua idade"}</span><input class="in" id="mc-idade" inputmode="numeric" placeholder="Ex: 32" value="${S.idade||""}"></label>
+      <label>Saldo do FGTS (opcional)<input class="in" id="mc-fgts" inputmode="numeric" placeholder="Ex: 8.000" value="${S.fgts?S.fgts.toLocaleString("pt-BR"):""}"><span class="mc-dica" id="mc-dfg">${junto?"Pode somar o FGTS dos dois":"Se tiver"}</span></label>
+      <label class="full"><span id="mc-lcot">${junto?"Algum dos dois tem":"Tem"} 3 anos ou mais de carteira assinada (somando todos os empregos)?</span>${sn("mc-cot",S.cot)}</label>
       <label class="full">Tem filho ou dependente?${sn("mc-dep",S.dep)}</label>
+      <label class="full">Tabela do financiamento${op("mc-tab",TAB,S.tab||"price")}<span class="mc-dica">Price: parcela igual do começo ao fim. SAC: começa mais alta e vai caindo todo mês.</span></label>
     </div>
     <button class="bt bt-p mc-go" id="mc-ok">Ver minha simulação</button><div class="mc-err" id="mc-err" hidden></div>
     <div id="mc-res"></div>
-    <p class="mc-obs">Simulação aproximada com as regras do programa em ${MC.atualizado} (Ministério das Cidades e Caixa): juros da Região Sudeste, parcela de até 30% da renda, até 80% do imóvel financiado, prazo de até 35 anos pela tabela Price. Não inclui seguros e taxas do banco. O subsídio é uma estimativa: o valor exato só sai na análise da Caixa. Não é aprovação de crédito.</p></div>`;
+    <p class="mc-obs">Simulação aproximada com as regras do programa em ${MC.atualizado} (Ministério das Cidades e Caixa): juros da Região Sudeste, parcela de até 30% da renda (na SAC, a primeira parcela), até 80% do imóvel financiado, prazo de até 35 anos. Quem compra junto soma a renda e entra no contrato. Não inclui seguros e taxas do banco. O subsídio é uma estimativa: o valor exato só sai na análise da Caixa. Não é aprovação de crédito.</p></div>`;
   $$(".mc-sn").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))));
-  ["#mc-renda","#mc-fgts"].forEach(s=>$(s).addEventListener("blur",e=>{ const v=numBR(e.target.value); e.target.value=v?v.toLocaleString("pt-BR"):""; }));
+  ["#mc-r1","#mc-r2","#mc-fgts"].forEach(s=>$(s).addEventListener("blur",e=>{ const v=numBR(e.target.value); e.target.value=v?v.toLocaleString("pt-BR"):""; tot(); }));
   const pega=id=>{ const b=$(id+" [aria-pressed=true]"); return b?b.dataset.v==="1":null; };
+  const qual=id=>{ const b=$(id+" [aria-pressed=true]"); return b?b.dataset.v:null; };
+  const ehJunto=()=>{ const c=qual("#mc-compra"); return !!c&&c!=="sozinho"; };
+  const tot=()=>{ const t=$("#mc-tot"), a=numBR($("#mc-r1").value), b=numBR($("#mc-r2").value); if(ehJunto()&&a&&b){ t.hidden=false; t.innerHTML=`Renda da família: <b>${reais(a+b)}</b>`; } else t.hidden=true; };
+  const ajusta=()=>{ const j=ehJunto(); $("#mc-l2").hidden=!j; $("#mc-lid").textContent=j?"Idade de quem é mais velho":"Sua idade"; $("#mc-lcot").textContent=(j?"Algum dos dois tem":"Tem")+" 3 anos ou mais de carteira assinada (somando todos os empregos)?"; $("#mc-dfg").textContent=j?"Pode somar o FGTS dos dois":"Se tiver"; tot(); };
+  $$("#mc-compra button").forEach(b=>b.addEventListener("click",()=>setTimeout(ajusta,0))); ajusta();
   $("#mc-ok").onclick=()=>{
-    const d={nome:$("#mc-nome").value.trim(), tel:$("#mc-tel").value.trim(), renda:numBR($("#mc-renda").value), idade:numBR($("#mc-idade").value), fgts:numBR($("#mc-fgts").value), cot:pega("#mc-cot"), dep:pega("#mc-dep")};
-    const er=$("#mc-err"), falta=!d.nome?"seu nome":!d.renda?"a renda da família":!d.idade?"a idade":d.cot===null?"se tem 3 anos de carteira assinada":d.dep===null?"se tem dependente":"";
+    const compra=qual("#mc-compra"), j=!!compra&&compra!=="sozinho", r1=numBR($("#mc-r1").value), r2=j?numBR($("#mc-r2").value):0;
+    const d={nome:$("#mc-nome").value.trim(), tel:$("#mc-tel").value.trim(), compra, r1, r2, renda:r1+r2, idade:numBR($("#mc-idade").value), fgts:numBR($("#mc-fgts").value), cot:pega("#mc-cot"), dep:pega("#mc-dep"), tab:qual("#mc-tab")||"price"};
+    const er=$("#mc-err"), falta=!d.nome?"seu nome":!compra?"se vai comprar sozinho ou com outra pessoa":!r1?"a sua renda":(j&&!r2)?"a renda de quem compra junto":!d.idade?"a idade":d.cot===null?"se tem 3 anos de carteira assinada":d.dep===null?"se tem dependente":"";
     if(falta){ er.hidden=false; er.textContent="Falta preencher "+falta+"."; return; }
     if(d.idade<18||d.idade>80){ er.hidden=false; er.textContent="Confira a idade."; return; }
     if(d.renda<500){ er.hidden=false; er.textContent="Confira a renda: coloque o valor por mês, em reais."; return; }
     er.hidden=true; try{ sessionStorage.setItem("jp_mc",JSON.stringify(d)); }catch(e){}
-    const r=mcCalc(d), dados=[`Nome: ${d.nome}`,`WhatsApp: ${d.tel||"este número"}`,`Renda da família: ${reais(d.renda)}`,`Idade: ${d.idade} anos`,`3 anos de carteira: ${d.cot?"Sim":"Não"}`,`Saldo do FGTS: ${d.fgts?reais(d.fgts):"não informado"}`,`Dependente: ${d.dep?"Sim":"Não"}`];
+    const nomeCompra=(COMPRA.find(x=>x[0]===compra)||["",""])[1], tabNome=d.tab==="sac"?"SAC":"Price";
+    const r=mcCalc(d), dados=[`Nome: ${d.nome}`,`WhatsApp: ${d.tel||"este número"}`,`Compra: ${nomeCompra}`,...(j?[`Minha renda: ${reais(r1)}`,`Renda de quem compra junto: ${reais(r2)}`,`Renda da família: ${reais(d.renda)}`]:[`Minha renda: ${reais(r1)}`]),`Idade${j?" (mais velho)":""}: ${d.idade} anos`,`3 anos de carteira: ${d.cot?"Sim":"Não"}`,`Saldo do FGTS: ${d.fgts?reais(d.fgts):"não informado"}`,`Dependente: ${d.dep?"Sim":"Não"}`], tabLin=`Tabela que prefiro: ${tabNome}`;
     let html, msg;
     if(r.fora){
       html=`<div class="mc-r"><div class="mc-top"><small>Resultado</small><b>Renda acima do Minha Casa Minha Vida</b></div><div class="mc-g" style="display:block;color:var(--tx)">O programa vai até ${reais(13000)} de renda. Para você o caminho é o financiamento normal do banco, e eu faço essa simulação com você.</div><div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>`;
-      msg=[`Olá, Jackson! Fiz a simulação no seu site, mas minha renda passa do Minha Casa Minha Vida. Quero ver o financiamento normal.`,``,`*Meus dados*`,...dados].join("\n");
+      msg=[`Olá, Jackson! Fiz a simulação no seu site, mas minha renda passa do Minha Casa Minha Vida. Quero ver o financiamento normal.`,``,`*Meus dados*`,...dados,tabLin].join("\n");
     } else if(r.idade){
       html=`<div class="mc-r"><div class="mc-top"><small>Resultado</small><b>Preciso ver o seu caso de perto</b></div><div class="mc-g" style="display:block;color:var(--tx)">Pela idade, o prazo do financiamento fica curto. Me manda os dados que eu vejo com você a melhor saída, como compor renda com outra pessoa.</div><div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>`;
-      msg=[`Olá, Jackson! Fiz a simulação do Minha Casa Minha Vida no seu site.`,``,`*Meus dados*`,...dados].join("\n");
+      msg=[`Olá, Jackson! Fiz a simulação do Minha Casa Minha Vida no seu site.`,``,`*Meus dados*`,...dados,tabLin].join("\n");
     } else {
       const anos=Math.floor(r.n/12), mes=r.n%12, prazo=anos+" anos"+(mes?" e "+mes+(mes>1?" meses":" mês"):"");
-      const linhas=[["Juros ao ano",pct(r.aa)],["Prazo",prazo],["Parcela estimada",reais(r.parc)],["Banco financia",reais(r.fin)]];
+      const parcLin=r.sac?[["Tabela","SAC"],["Primeira parcela",reais(r.parc)],["Última parcela",reais(r.parcFim)]]:[["Tabela","Price"],["Parcela fixa",reais(r.parc)]];
+      const parcMsg=r.sac?[`Tabela: SAC`,`Primeira parcela: ${reais(r.parc)}`,`Última parcela: ${reais(r.parcFim)}`]:[`Tabela: Price`,`Parcela fixa: ${reais(r.parc)}`];
+      const linhas=[["Juros ao ano",pct(r.aa)],["Prazo",prazo],...parcLin,["Banco financia",reais(r.fin)]];
       if(r.subs) linhas.push(["Subsídio estimado","até "+reais(r.subs)]);
       if(r.fgts) linhas.push(["Seu FGTS na entrada",reais(r.fgts)]);
       if(r.bolso>500) linhas.push(["Entrada do seu bolso",reais(r.bolso)]);
@@ -1777,7 +1795,7 @@ function mcmv(){
         <div class="mc-g"><span>Imóvel de até</span><b class="big">${reais(r.valor)}</b>${linhas.map(l=>`<span>${l[0]}</span><b>${l[1]}</b>`).join("")}</div>
         ${r.tetoLim?`<div class="mc-g" style="display:block;padding-top:0;font-size:13.5px;color:var(--mut)">${reais(r.teto)} é o valor máximo de imóvel da Faixa ${r.faixa}.</div>`:""}
         <div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar minha simulação para o Jackson</a></div></div>`;
-      msg=[`Olá, Jackson! Fiz a simulação do Minha Casa Minha Vida no seu site.`,``,`*Meus dados*`,...dados,``,`*Simulação*`,`Faixa ${r.faixa}`,`Juros: ${pct(r.aa)} ao ano`,`Prazo: ${prazo}`,`Parcela estimada: ${reais(r.parc)}`,`Banco financia: ${reais(r.fin)}`,...(r.subs?[`Subsídio estimado: até ${reais(r.subs)}`]:[]),...(r.bolso>500?[`Entrada do bolso: ${reais(r.bolso)}`]:[]),`Imóvel de até: ${reais(r.valor)}`,``,`Pode me ajudar a encontrar o imóvel?`].join("\n");
+      msg=[`Olá, Jackson! Fiz a simulação do Minha Casa Minha Vida no seu site.`,``,`*Meus dados*`,...dados,``,`*Simulação*`,`Faixa ${r.faixa}`,`Juros: ${pct(r.aa)} ao ano`,`Prazo: ${prazo}`,...parcMsg,`Banco financia: ${reais(r.fin)}`,...(r.subs?[`Subsídio estimado: até ${reais(r.subs)}`]:[]),...(r.bolso>500?[`Entrada do bolso: ${reais(r.bolso)}`]:[]),`Imóvel de até: ${reais(r.valor)}`,``,`Pode me ajudar a encontrar o imóvel?`].join("\n");
     }
     $("#mc-res").innerHTML=html; $("#mc-zap").href=zap(msg);
     $("#mc-zap").onclick=()=>{ try{ conta("mc"); }catch(e){} };
