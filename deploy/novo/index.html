@@ -1758,10 +1758,13 @@ function mcCalc(d){
 }
 const mcCod = d => { try{ return btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }catch(e){ return ""; } };
 const mcDec = c => { try{ return JSON.parse(decodeURIComponent(escape(atob(String(c).replace(/-/g,"+").replace(/_/g,"/"))))); }catch(e){ return null; } };
+const MC_CP={sozinho:"s",conjuge:"c",amigo:"a",parente:"p",outro:"o"};
+const mcCurto = d => [MC_CP[d.compra]||"s",d.r1||0,d.r2||0,d.idade||0,d.fgts||0,d.ent||0,d.vi||0,d.cot?1:0,d.dep?1:0,d.tab==="sac"?"s":"p"].join("-");
+const mcLe = c => { const a=String(c||"").split("-"); if(a.length===10&&/^[scapo]$/.test(a[0])){ const k=Object.keys(MC_CP).find(x=>MC_CP[x]===a[0]), n=i=>Math.max(0,parseInt(a[i],10)||0), r1=n(1), r2=k==="sozinho"?0:n(2); return {nome:"Cliente",tel:"",compra:k,r1,r2,renda:r1+r2,idade:n(3),fgts:n(4),ent:n(5),vi:n(6),cot:a[7]==="1",dep:a[8]==="1",tab:a[9]==="s"?"sac":"price"}; } return mcDec(c); };
 const pct = v => (v*100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
 const numBR = s => { const x=String(s||"").replace(/[^\d,]/g,"").replace(",","."); return x?Math.round(parseFloat(x)):0; };
 function mcmv(cod){
-  const D=cod?mcDec(cod):null, corretor=!!D;
+  const D=cod?mcLe(cod):null, corretor=!!D;
   document.title="Simulador Minha Casa Minha Vida em Sorocaba | Jackson Pires";
   $$("#bnav [data-b]").forEach(x=>x.classList.remove("on"));
   let S={}; if(D) S=D; else try{ S=JSON.parse(sessionStorage.getItem("jp_mc")||"{}"); }catch(e){}
@@ -1844,16 +1847,16 @@ function mcmv(cod){
         <div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar minha simulação para o Jackson</a></div></div>`;
       msg=[`Olá, Jackson! Fiz a simulação do Minha Casa Minha Vida no seu site.`,``,`*Meus dados*`,...dados,``,`*Simulação*`,`Faixa ${r.faixa}`,`Juros: ${pct(r.aa)} ao ano`,`Prazo: ${prazo}`,...parcMsg,`Banco financia: ${reais(r.fin)}`,`Entrada: ${reais(r.entrada)}`,...(r.subs?[`Subsídio estimado: até ${reais(r.subs)}`]:[]),...(r.subs||r.fgts||r.ent?[`${r.ent?"Ainda falta para a entrada":"Entrada do bolso"}: ${reais(r.bolso)}`]:[]),...(r.sobra>500?[`Sobra do meu dinheiro: ${reais(r.sobra)}`]:[]),`ITBI e cartório (estimativa): ${reais(r.desp)}`,`${r.vi?"Imóvel de":"Imóvel de até"}: ${reais(r.valor)}`,...bkMsg,``,`Pode me ajudar a encontrar o imóvel?`].join("\n");
     }
-    const link="https://jacksonpires.com/#/simulador/r/"+mcCod(d);
+    const link="https://jacksonpires.com/#/sim/"+mcCurto(d);
     if(corretor){
-      const txt=msg.replace(/^Olá, Jackson![^\n]*\n/,`Simulação de ${d.nome} (Minha Casa Minha Vida)\n`).replace(/\n\nPode me ajudar a encontrar o imóvel\?$/,""), dig=String(d.tel||"").replace(/\D/g,""), fone=dig.length>=10&&dig.length<=11?"55"+dig:(dig.length>=12?dig:"");
+      const txt=msg.replace(/^Olá, Jackson![^\n]*\n/,`Sua simulação do Minha Casa Minha Vida\n`).replace(/\n\nPode me ajudar a encontrar o imóvel\?$/,""), dig=String(d.tel||"").replace(/\D/g,""), fone=dig.length>=10&&dig.length<=11?"55"+dig:(dig.length>=12?dig:"");
       html=html.replace(/<div class="mc-bt">[\s\S]*?<\/div><\/div>\s*$/,`<div class="mc-bt" style="display:grid;gap:10px"><button type="button" class="bt bt-p" id="mc-cop" style="width:100%;height:50px;border-radius:12px">Copiar a simulação</button>${fone?`<a class="bt bt-z" target="_blank" rel="noopener" href="https://wa.me/${fone}">Falar com ${esc(d.nome.split(" ")[0])} no WhatsApp</a>`:""}</div></div>`);
       $("#mc-res").innerHTML=html;
       $("#mc-cop").onclick=()=>{ const ok=()=>{ $("#mc-cop").textContent="Copiado"; }; if(navigator.clipboard) navigator.clipboard.writeText(txt).then(ok,()=>prompt("Copie o texto:",txt)); else prompt("Copie o texto:",txt); };
       return;
     }
     const pn=esc(d.nome.split(" ")[0]);
-    html=`<div class="mc-r"><div class="mc-top"><small>Pronto, ${pn}</small><b>Agora é só me mandar</b></div><div class="mc-g" style="display:block;color:var(--tx)">Toque no botão abaixo para me mandar seus dados no WhatsApp. Eu faço a sua simulação com as regras da Caixa e te explico tudo: faixa, parcela, subsídio e entrada.</div><div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>${window.MC_PREVIA?`<p class="mc-obs"><a href="#/simulador/r/${mcCod(d)}">Prévia: ver como o Jackson recebe a simulação</a></p>`:""}`;
+    html=`<div class="mc-r"><div class="mc-top"><small>Pronto, ${pn}</small><b>Agora é só me mandar</b></div><div class="mc-g" style="display:block;color:var(--tx)">Toque no botão abaixo para me mandar seus dados no WhatsApp. Eu faço a sua simulação com as regras da Caixa e te explico tudo: faixa, parcela, subsídio e entrada.</div><div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>${window.MC_PREVIA?`<p class="mc-obs"><a href="#/sim/${mcCurto(d)}">Prévia: ver como o Jackson recebe a simulação</a></p>`:""}`;
     msg=[`Olá, Jackson! Preenchi o simulador do Minha Casa Minha Vida no seu site e quero que você me oriente.`,``,`*Meus dados*`,...dados,tabLin,``,`Minha simulação: ${link}`].join("\n");
     $("#mc-res").innerHTML=html; $("#mc-zap").href=zap(msg);
     $("#mc-zap").onclick=()=>{ try{ conta("mc"); }catch(e){} };
@@ -1869,7 +1872,7 @@ async function rota(){
   try{ if(!sessionStorage.getItem("jp_v")){ sessionStorage.setItem("jp_v","1"); conta("v"); } }catch(e){}
   conta("pg"); if(/[?&]prime=1/.test(h)) conta("pr"); if(/[?&]diamante=1/.test(h)) conta("dm");
   document.body.classList.remove("det-on","wz-on","prime","diam","fl-on"); if(/[?&]diamante=1/.test(h)) document.body.classList.add("diam"); else if(/[?&]prime=1/.test(h)) document.body.classList.add("prime"); document.body.style.overflow=""; $("#gaveta").hidden=true;
-  if(p[0]==="simulador"||p[0]==="mcmv"){ mcmv(p[1]==="r"?p[2]:null); scrollTo(0,0); if(p[1]==="r") try{ document.title="Simulação do cliente | Jackson Pires"; let m=document.querySelector('meta[name="robots"]'); if(!m){ m=document.createElement("meta"); m.name="robots"; document.head.appendChild(m); } m.content="noindex"; }catch(e){} return; }
+  if(p[0]==="simulador"||p[0]==="mcmv"||p[0]==="sim"){ const cod=p[0]==="sim"?p[1]:(p[1]==="r"?p[2]:null); mcmv(cod||null); scrollTo(0,0); if(cod) try{ document.title="Simulação do cliente | Jackson Pires"; let m=document.querySelector('meta[name="robots"]'); if(!m){ m=document.createElement("meta"); m.name="robots"; document.head.appendChild(m); } m.content="noindex"; }catch(e){} return; }
   if(p[0]==="anuncie"){ anuncie(); scrollTo(0,0); return; }
   if(p[0]==="anunciar"){ anunciar(p[1]==="aluguel"?"aluguel":"venda"); scrollTo(0,0); return; }
   if(["vitrines","c","cacau","escolas","v","alugar"].includes(p[0])){ location.replace("/v/#"+h); return; }
