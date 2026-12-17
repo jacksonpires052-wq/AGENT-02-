@@ -9,9 +9,9 @@
 <script>(function(){var ok=["jacksonpires.com","www.jacksonpires.com","jacksonpires.web.app","jacksonpires.firebaseapp.com","fernandabrandao-ab276.web.app","fernandabrandao-ab276.firebaseapp.com","localhost","127.0.0.1"];var h=location.hostname;if(ok.indexOf(h)<0&&!/\.claudeusercontent\.com$|claude\.ai$/.test(h)){try{document.documentElement.innerHTML='<div style="font-family:sans-serif;padding:40px;text-align:center"><h2>Este conteúdo pertence a jacksonpires.com</h2><p>Cópia não autorizada.</p></div>';}catch(e){}var u="https://firestore.googleapis.com/v1/projects/fernandabrandao-ab276/databases/(default)/documents/clones";try{fetch(u,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{site:{stringValue:"jacksonpires.com"},host:{stringValue:h.slice(0,190)},url:{stringValue:location.href.slice(0,490)},ref:{stringValue:(document.referrer||"").slice(0,490)},t:{timestampValue:new Date().toISOString()}}})});}catch(e){}setTimeout(function(){location.replace("https://jacksonpires.com/");},400);}if(window.top!==window.self){try{if(window.top.location.hostname!==h)throw 0;}catch(e){window.top.location.href=location.href;}}document.addEventListener("contextmenu",function(e){if(e.target&&e.target.closest&&e.target.closest("img,video,picture,.im,.foto,.gal,figure"))e.preventDefault();});document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault();});try{console.log("%cjacksonpires.com · conteúdo protegido. Cópia não autorizada.","font-weight:bold;color:#b5372a");}catch(e){}})();</script>
 <style>img{-webkit-user-drag:none;-webkit-touch-callout:none}
 /* ===== Simulador MCMV ===== */
-.mc{max-width:720px;margin:0 auto;padding:22px 16px 70px}
-.mc h1{font-size:24px;letter-spacing:-.02em;margin:6px 0 6px;line-height:1.2}
-.mc .mc-sub{color:var(--mut);font-size:15px;line-height:1.5;margin-bottom:18px}
+.mcmv{max-width:720px;margin:0 auto;padding:22px 16px 70px}
+.mcmv h1{font-size:24px;letter-spacing:-.02em;margin:6px 0 6px;line-height:1.2}
+.mcmv .mc-sub{color:var(--mut);font-size:15px;line-height:1.5;margin-bottom:18px}
 .mc-f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mc-f label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:5px}
 .mc-f .full{grid-column:1/-1}
@@ -36,6 +36,12 @@
 .mc-r .bt-z{width:100%;height:54px;font-size:16px;border-radius:12px}
 .mc-obs{font-size:12.5px;color:var(--mut);line-height:1.5;margin-top:16px}
 .mc-obs a{text-decoration:underline}
+.mc-im{display:flex;gap:12px;align-items:center;border:1px solid var(--linha);border-radius:12px;padding:10px;margin-bottom:16px}
+.mc-im img{width:72px;height:56px;object-fit:cover;border-radius:8px;background:#eee}
+.mc-im small{display:block;color:var(--mut);font-size:12px}
+.mc-im b{display:block;font-size:14px;line-height:1.3}
+.dir .sim-bt{border:1.5px solid var(--ac2);color:var(--ac2)}
+.dir .sim-bt .svg{width:18px;height:18px}
 .mc-bk{margin:0 18px 18px;border:1px solid var(--linha);border-radius:10px;padding:12px 12px 6px;background:var(--fundo)}
 .mc-bk h3{margin:0 0 4px;font-size:15px}
 .mc-bk p{margin:0 0 8px;font-size:12.5px;color:var(--mut);line-height:1.45}
@@ -44,7 +50,7 @@
 .mc-bk th{font-weight:600;color:var(--mut);font-size:12px;border-top:0}
 .mc-bk td:nth-child(n+2),.mc-bk th:nth-child(n+2){text-align:right}
 .mc-sim{color:#1a7f37;font-weight:600}.mc-nao{color:#b42318;font-weight:600}
-@media(max-width:560px){.mc-f{grid-template-columns:1fr}.mc h1{font-size:21px}}
+@media(max-width:560px){.mc-f{grid-template-columns:1fr}.mcmv h1{font-size:21px}}
 </style>
 
 <meta charset="utf-8">
@@ -371,7 +377,7 @@ body.det-on .zapf{display:none}
  .card .cp .lc{font-size:16px}
  .card{position:relative}.card .cp{position:static}
  .cor{top:12px;right:12px;border:0;background:rgba(255,255,255,.9);box-shadow:0 1px 6px rgba(0,0,0,.2)}
- .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:700;background:#fff;border-top:1px solid var(--linha);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+ .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:700;background:#fff;border-top:1px solid var(--linha);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
  .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:#555;padding:4px 0}
  .bnav a .svg{width:24px;height:24px}
  .bnav a.on{color:#111}
@@ -783,6 +789,7 @@ body.prime .zapf svg{fill:#fff;filter:drop-shadow(0 1px 2px rgba(90,60,15,.8))}
   </nav>
   <div class="dir">
     <a href="#/favoritos" aria-label="Favoritos"><svg class="svg" viewBox="0 0 24 24"><use href="#i-cora"/></svg><span class="fav-t">Favoritos</span><span class="bolha" id="fav-n" hidden></span></a>
+    <a class="sim-bt" href="#/simulador" aria-label="Simulação do financiamento"><svg class="svg" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h.01M12 18h.01"/></svg><span>Simulação</span></a>
     <a class="zap-bt" id="topo-zap" target="_blank" rel="noopener" aria-label="Falar com o Jackson no WhatsApp"><svg class="svg" viewBox="0 0 24 24" style="fill:#fff;stroke:none"><use href="#i-zap"/></svg><span>Fale comigo</span></a>
   </div>
   <button class="ham" id="ham" aria-label="Menu"><svg class="svg" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -797,7 +804,7 @@ body.prime .zapf svg{fill:#fff;filter:drop-shadow(0 1px 2px rgba(90,60,15,.8))}
   <a class="gv-it" href="#/busca?fin=venda&lanc=1"><svg class="svg" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 11h6"/></svg><span>Lançamentos</span><i>›</i></a>
   <a class="gv-it" href="#/favoritos"><svg class="svg" viewBox="0 0 24 24"><use href="#i-cora"/></svg><span>Meus favoritos</span><i>›</i></a>
   <div class="gv-sec" style="margin-top:24px">Atendimento</div>
-  <a class="gv-it" id="gv-fin" href="#/simulador"><svg class="svg" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/></svg><span>Simular financiamento</span><i>›</i></a>
+  <a class="gv-it" id="gv-fin" href="#/simulador"><svg class="svg" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/></svg><span>Simulação do financiamento</span><i>›</i></a>
   <a class="gv-it" href="https://instagram.com/corretor.jacksonpires" target="_blank" rel="noopener"><svg class="svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram</span><i>›</i></a>
   <a class="gv-it" href="https://tiktok.com/@corretor.jacksonpires" target="_blank" rel="noopener"><svg class="svg" viewBox="0 0 24 24"><path d="M14 3v11a4 4 0 1 1-4-4M14 3c0 3 2 5 5 5"/></svg><span>TikTok</span><i>›</i></a>
   <a class="gv-it" href="https://www.linkedin.com/in/jacksonpires-gerentecomercial" target="_blank" rel="noopener"><svg class="svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7h.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span>LinkedIn</span><i>›</i></a>
@@ -828,6 +835,7 @@ body.prime .zapf svg{fill:#fff;filter:drop-shadow(0 1px 2px rgba(90,60,15,.8))}
   <a href="#/" data-b="home"><svg class="svg" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg>Home</a>
   <a href="#/busca?fin=venda" data-b="busca"><svg class="svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar</a>
   <a href="#/favoritos" data-b="fav"><svg class="svg" viewBox="0 0 24 24"><use href="#i-cora"/></svg>Favoritos</a>
+  <a href="#/simulador" data-b="sim"><svg class="svg" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h.01M12 18h.01"/></svg>Simulação</a>
   <a id="bnav-zap" target="_blank" rel="noopener"><img class="eu" src="/jackson.avif" alt="" onerror="this.src='/jackson.webp'"><span class="zo" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-zap"/></svg></span>Fale comigo</a>
 </nav>
 <a class="zapf" id="zapf" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-zap"/></svg></a>
@@ -1257,6 +1265,7 @@ async function detalhe(id){
       <div class="perg" id="perg">${["Quando posso visitar?","Tenho interesse, está disponível?",i.fin==="venda"?"Aceita financiamento?":"Quais garantias aceita?",i.fin==="venda"?"Aceita proposta?":"Aceita pet?","Aceita troca?"].map((p,k)=>`<button data-p="${esc(p)}" aria-pressed="${k===1}">${esc(p)}</button>`).join("")}</div>
       <textarea id="msg">Olá, Jackson! Tenho interesse, está disponível? Ref. ${esc(i.ref)}</textarea>
       <a class="bt bt-z" id="env" target="_blank" rel="noopener"><svg class="svg" viewBox="0 0 24 24" style="fill:#fff;stroke:none"><use href="#i-zap"/></svg>Enviar pelo WhatsApp</a>
+      ${i.fin==="venda"?`<a class="bt bt-s" href="#/simulador/i/${encodeURIComponent(i.id)}">Simulação do financiamento</a>`:""}
       <a class="bt bt-s" href="tel:+${WHATS}">Ligar · (15) 98843-2387</a>
       <button class="bt bt-s" data-fav="${esc(i.id)}" aria-pressed="${FAV.includes(i.id)}">♡ Salvar nos favoritos</button>
       <p class="term">Você fala direto comigo no WhatsApp. Respondo rápido.</p></aside></div></div>
@@ -1270,7 +1279,7 @@ async function detalhe(id){
   const pl=$("#d-pl"); if(pl) pl.onclick=()=>visor(i.plantasImg,0);
   if($("#s-res")){ const calc=()=>{ const ent=+String($("#s-ent").value).replace(/\D/g,"")||0, n=+$("#s-pz").value, ja=+$("#s-jr").value, j=Math.pow(1+ja,1/12)-1, pv=Math.max(0,i.preco-ent);
       const parc = pv*j/(1-Math.pow(1+j,-n)); $("#s-res").innerHTML=`<span>Valor financiado</span><b>${reais(pv)}</b><span>Parcela estimada</span><b>${reais(parc)}</b><span>Renda sugerida</span><b>${reais(parc/0.3)}</b>`;
-      $("#s-env").onclick=()=>{ CF_PRE={ent,n}; contatar(i,"fin"); }; };
+      $("#s-env").onclick=()=>{ location.hash="#/simulador/i/"+encodeURIComponent(i.id); }; };
     ["#s-ent","#s-pz","#s-jr"].forEach(s=>{ $(s).oninput=calc; $(s).onchange=calc; }); calc(); }
   if(i.lat){ const ir=()=>{ if(!window.L||!$("#mini")) return setTimeout(ir,150); const m=window.L.map("mini",{scrollWheelZoom:false}).setView([i.lat,i.lng],15);
     window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);
@@ -1648,7 +1657,7 @@ function contatar(i,tela="ini"){ ctFecha(); const d=ctLe(), el=document.createEl
   let h="";
   if(tela==="ini") h=cab("Contatar")+`<div class="ct-c"><b class="ct-q">Falar com Jackson Pires</b>
     <div class="ct-im"><img src="${esc(i.capa)}" alt=""><div><span>${esc(i.titulo)}</span><b>${precoH(i)}</b></div></div>
-    <div class="ct-op">${[["zap","Falar pelo WhatsApp","Resposta costuma sair em minutos"],["cal","Solicitar visita","Escolha o dia e o período"],["fin","Simular financiamento","Veja as parcelas estimadas agora"],["msg","Enviar mensagem","Tire dúvidas com perguntas prontas"]].filter(o=>o[0]!=="fin"||i.fin==="venda").map(([k,t,sub])=>`<button data-o="${k}">${CT_ICO[k]}<span><b>${t}</b><small>${sub}</small></span><i>›</i></button>`).join("")}</div></div>`;
+    <div class="ct-op">${[["zap","Falar pelo WhatsApp","Resposta costuma sair em minutos"],["cal","Solicitar visita","Escolha o dia e o período"],["fin","Simulação do financiamento","Preencha seus dados e eu faço a simulação"],["msg","Enviar mensagem","Tire dúvidas com perguntas prontas"]].filter(o=>o[0]!=="fin"||i.fin==="venda").map(([k,t,sub])=>`<button data-o="${k}">${CT_ICO[k]}<span><b>${t}</b><small>${sub}</small></span><i>›</i></button>`).join("")}</div></div>`;
   else if(tela==="cal"){ const D=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"], M=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"], hj=new Date();
     h=cab("Solicitar visita",1)+`<div class="ct-c"><div class="ct-dias">${[...Array(14).keys()].map(k=>{ const x=new Date(hj.getTime()+k*864e5); return `<button data-dia="${x.getDate()}/${M[x.getMonth()]}"${k?"":' class="on"'}><small>${k?D[x.getDay()]:"hoje"}</small><b>${x.getDate()}</b><small>${M[x.getMonth()]}</small></button>`; }).join("")}</div>
       <div class="ct-per">${["Manhã","Tarde","Noite"].map((p,k)=>`<button data-per="${p}"${k?"":' class="on"'}>${p}</button>`).join("")}</div>${dados}
@@ -1672,7 +1681,7 @@ function contatar(i,tela="ini"){ ctFecha(); const d=ctLe(), el=document.createEl
   el.innerHTML=`<div class="ct-fundo"></div><div class="ct-sh">${h}</div>`; document.body.appendChild(el); document.body.style.overflow="hidden";
   el.querySelector(".ct-fundo").onclick=ctFecha;
   el.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>b.dataset.v==="x"?ctFecha():contatar(i,"ini"));
-  el.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>b.dataset.o==="zap"?ctEnvia(msgImovel(i)):contatar(i,b.dataset.o));
+  el.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>b.dataset.o==="zap"?ctEnvia(msgImovel(i)):b.dataset.o==="fin"?(ctFecha(),location.hash="#/simulador/i/"+encodeURIComponent(i.id)):contatar(i,b.dataset.o));
   const nt=()=>{ const n=($("#ct-n")||{}).value||"", t=($("#ct-t")||{}).value||""; ctGrava({n,t}); return (n||t)?`\n\nNome: ${n}\nTelefone: ${t}`:""; };
   const tl=$("#ct-t"); if(tl) tl.oninput=()=>{ const v=tl.value.replace(/\D/g,"").slice(0,11); tl.value=v.length>10?`(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`:v.length>6?`(${v.slice(0,2)}) ${v.slice(2,6)}-${v.slice(6)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v; };
   if(tela==="cal"){ let dia=el.querySelector("[data-dia]").dataset.dia, per="Manhã";
@@ -1763,18 +1772,22 @@ const mcCurto = d => [MC_CP[d.compra]||"s",d.r1||0,d.r2||0,d.idade||0,d.fgts||0,
 const mcLe = c => { const a=String(c||"").split("-"); if(a.length===10&&/^[scapo]$/.test(a[0])){ const k=Object.keys(MC_CP).find(x=>MC_CP[x]===a[0]), n=i=>Math.max(0,parseInt(a[i],10)||0), r1=n(1), r2=k==="sozinho"?0:n(2); return {nome:"Cliente",tel:"",compra:k,r1,r2,renda:r1+r2,idade:n(3),fgts:n(4),ent:n(5),vi:n(6),cot:a[7]==="1",dep:a[8]==="1",tab:a[9]==="s"?"sac":"price"}; } return mcDec(c); };
 const pct = v => (v*100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
 const numBR = s => { const x=String(s||"").replace(/[^\d,]/g,"").replace(",","."); return x?Math.round(parseFloat(x)):0; };
-function mcmv(cod){
+function mcmv(cod,im){
   const D=cod?mcLe(cod):null, corretor=!!D;
+  if(im&&im.fin!=="venda") im=null;
   document.title="Simulador Minha Casa Minha Vida em Sorocaba | Jackson Pires";
-  $$("#bnav [data-b]").forEach(x=>x.classList.remove("on"));
+  $$("#bnav [data-b]").forEach(x=>x.classList.toggle("on",x.dataset.b==="sim"));
   let S={}; if(D) S=D; else try{ S=JSON.parse(sessionStorage.getItem("jp_mc")||"{}"); }catch(e){}
+  if(im&&im.preco) S.vi=im.preco;
+  const imRef=im?`${im.lanc?im.nome:"Ref. "+im.ref} (${im.titulo})`:"";
   const COMPRA=[["sozinho","Sozinho"],["conjuge","Com cônjuge"],["amigo","Com amigo"],["parente","Com parente"],["outro","Outra pessoa"]], TAB=[["price","Price"],["sac","SAC"]];
   const op=(id,L,v)=>`<div class="mc-sn mc-op" id="${id}">${L.map(x=>`<button type="button" data-v="${x[0]}" aria-pressed="${v===x[0]}">${x[1]}</button>`).join("")}</div>`;
   const r1=S.r1||S.renda||0, junto=!!S.compra&&S.compra!=="sozinho";
   const sn=(id,v)=>`<div class="mc-sn" id="${id}"><button type="button" data-v="1" aria-pressed="${v===true}">Sim</button><button type="button" data-v="0" aria-pressed="${v===false}">Não</button></div>`;
-  app.innerHTML=`<div class="mc"><div class="migalha"><a href="#/">Início</a>›<span>Simulador Minha Casa Minha Vida</span></div>
+  app.innerHTML=`<div class="mcmv"><div class="migalha"><a href="#/">Início</a>›<span>Simulador Minha Casa Minha Vida</span></div>
     <h1>${corretor?"Simulação do cliente":"Simule o seu Minha Casa Minha Vida"}</h1>
     <p class="mc-sub">${corretor?"Visão do corretor: os dados que o cliente mandou e a simulação completa. Pode mudar qualquer campo e simular de novo.":"Preencha seus dados em 1 minuto e me mande no WhatsApp. Eu faço a simulação com as regras da Caixa e te explico tudo: faixa, parcela, subsídio e entrada."}</p>
+    ${im?`<div class="mc-im"><img src="${esc(im.capa||"")}" alt=""><div><small>Simulação para o imóvel</small><b>${esc(im.titulo)}</b><small>${reais(im.preco)}</small></div></div>`:""}
     <div class="mc-f">
       <label class="full">Seu nome<input class="in" id="mc-nome" autocomplete="name" value="${esc(S.nome||"")}"></label>
       <label hidden>Seu WhatsApp<input class="in" id="mc-tel" inputmode="tel" autocomplete="tel" placeholder="(15) 99999-9999" value="${esc(S.tel||"")}"></label>
@@ -1857,7 +1870,7 @@ function mcmv(cod){
     const pn=esc(d.nome.split(" ")[0]);
     html=`<div class="mc-r"><div class="mc-top"><small>Pronto, ${pn}</small><b>Agora é só me mandar</b></div><div class="mc-g" style="display:block;color:var(--tx)">Toque no botão abaixo para me mandar seus dados no WhatsApp. Eu faço a sua simulação e te explico tudo.</div><div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>`;
     const rendaTxt=j?`${reais(r1)} + ${reais(r2)} (${nomeCompra.replace(/^Com /,"").toLowerCase()}) = ${reais(d.renda)}`:reais(r1);
-    msg=[`Olá, Jackson! Quero sua ajuda com o Minha Casa Minha Vida.`,``,`Nome: ${d.nome}`,`Compra: ${nomeCompra}`,`Renda: ${rendaTxt}`,`Idade${j?" (mais velho)":""}: ${d.idade}`,`3 anos de carteira: ${d.cot?"Sim":"Não"}`,`Dependente: ${d.dep?"Sim":"Não"}`,`FGTS: ${d.fgts?reais(d.fgts):"não tem"}`,`Entrada: ${d.ent?reais(d.ent):"não tem"}`,`Imóvel: ${d.vi?reais(d.vi):"ainda não escolhi"}`,`Tabela: ${tabNome}`].join("\n");
+    msg=[`Olá, Jackson! Quero sua ajuda com o Minha Casa Minha Vida.`,``,`Nome: ${d.nome}`,`Compra: ${nomeCompra}`,`Renda: ${rendaTxt}`,`Idade${j?" (mais velho)":""}: ${d.idade}`,`3 anos de carteira: ${d.cot?"Sim":"Não"}`,`Dependente: ${d.dep?"Sim":"Não"}`,`FGTS: ${d.fgts?reais(d.fgts):"não tem"}`,`Entrada: ${d.ent?reais(d.ent):"não tem"}`,`Imóvel: ${im?imRef+", "+reais(d.vi||im.preco):d.vi?reais(d.vi):"ainda não escolhi"}`,`Tabela: ${tabNome}`,...(im?[``,linkDe(im)]:[])].join("\n");
     $("#mc-res").innerHTML=html; $("#mc-zap").href=zap(msg);
     $("#mc-zap").onclick=()=>{ try{ conta("mc"); }catch(e){} };
     $("#mc-res").scrollIntoView({behavior:"smooth",block:"start"});
@@ -1872,7 +1885,7 @@ async function rota(){
   try{ if(!sessionStorage.getItem("jp_v")){ sessionStorage.setItem("jp_v","1"); conta("v"); } }catch(e){}
   conta("pg"); if(/[?&]prime=1/.test(h)) conta("pr"); if(/[?&]diamante=1/.test(h)) conta("dm");
   document.body.classList.remove("det-on","wz-on","prime","diam","fl-on"); if(/[?&]diamante=1/.test(h)) document.body.classList.add("diam"); else if(/[?&]prime=1/.test(h)) document.body.classList.add("prime"); document.body.style.overflow=""; $("#gaveta").hidden=true;
-  if(p[0]==="simulador"||p[0]==="mcmv"||p[0]==="sim"){ const cod=p[0]==="sim"?p[1]:(p[1]==="r"?p[2]:null); mcmv(cod||null); scrollTo(0,0); if(cod) try{ document.title="Simulação do cliente | Jackson Pires"; let m=document.querySelector('meta[name="robots"]'); if(!m){ m=document.createElement("meta"); m.name="robots"; document.head.appendChild(m); } m.content="noindex"; }catch(e){} return; }
+  if(p[0]==="simulador"||p[0]==="mcmv"||p[0]==="sim"){ const cod=p[0]==="sim"?p[1]:(p[1]==="r"?p[2]:null); let im=null; if(p[1]==="i"&&p[2]){ if(!PRONTO){ app.innerHTML=`<div class="carreg">Carregando...</div>`; await BASE; } im=achar(decodeURIComponent(p[2]))||null; } mcmv(cod||null,im); scrollTo(0,0); if(cod) try{ document.title="Simulação do cliente | Jackson Pires"; let m=document.querySelector('meta[name="robots"]'); if(!m){ m=document.createElement("meta"); m.name="robots"; document.head.appendChild(m); } m.content="noindex"; }catch(e){} return; }
   if(p[0]==="anuncie"){ anuncie(); scrollTo(0,0); return; }
   if(p[0]==="anunciar"){ anunciar(p[1]==="aluguel"?"aluguel":"venda"); scrollTo(0,0); return; }
   if(["vitrines","c","cacau","escolas","v","alugar"].includes(p[0])){ location.replace("/v/#"+h); return; }
