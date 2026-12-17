@@ -1803,7 +1803,7 @@
     "fonte": "FIIs.com.br",
     "link": "https://fiis.com.br/noticias/ifix-queda-segunda-semana-consecutiva-dezembro-2026/",
     "data_noticia": "2026-12-11",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261214-eua-juro-casa-723",
@@ -1873,7 +1873,7 @@
     "fonte": "InfoMoney (republicado pela Abecip), dados da CBIC",
     "link": "https://www.abecip.org.br/imprensa/noticias/classe-media-perde-forca-e-minha-casa-minha-vida-deve-ganhar-mais-espaco-em-2027-infomoney",
     "data_noticia": "2026-12-11",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261215-curitiba-m2-15935",
@@ -1887,7 +1887,7 @@
     "fonte": "Gazeta do Povo, dados da ADEMI-PR e Brain",
     "link": "https://www.gazetadopovo.com.br/vozes/parana-sa/mercado-imobiliario-curitiba-2027/",
     "data_noticia": "2026-12-11",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261215-focus-ipca-520",
@@ -1915,7 +1915,7 @@
     "fonte": "Paraíba Business, com radar da MySide",
     "link": "https://paraibabusiness.com.br/selic-parada-parcela-decidida-na-escolha-do-banco/",
     "data_noticia": "2026-12-11",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261215-ifix-desconto-164",
@@ -1929,7 +1929,7 @@
     "fonte": "NeoFeed, com estudo da RBR Asset",
     "link": "https://neofeed.com.br/negocios/o-desconto-dos-fundos-imobiliarios-que-nem-os-juros-altos-explicam/",
     "data_noticia": "2026-12-11",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261215-uk-rightmove-29",
@@ -1957,7 +1957,7 @@
     "fonte": "Dubai Unpacked, com dados do DLD (confirmado por Property Monitor: -46,49%)",
     "link": "https://dubaiunpacked.com/articles/dubai-property-market-december-2026",
     "data_noticia": "2026-12-11",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261216-mcmv-29-milhoes",
@@ -1985,6 +1985,104 @@
     "fonte": "REINZ (via investingLive)",
     "link": "https://investinglive.com/news/new-zealand-prices-fall-3-4-year-over-year/",
     "data_noticia": "2026-12-14",
+    "usada": false
+  },
+  {
+    "id": "20261217-cmn-adia-credito",
+    "coletada_em": "2026-12-17 04:50",
+    "categoria": "Crédito e juros",
+    "titulo": "Governo pode adiar regra nova do crédito da casa",
+    "fato": "O CMN pode votar nesta quinta (17) o adiamento por um ano das novas regras do financiamento com dinheiro da poupança, previstas para janeiro de 2027. Bancos estimam que, sem mudança, o crédito imobiliário poderia cair quase 30% em 2027.",
+    "numero": "quase 30%",
+    "detalhe": "Ainda não há decisão oficial. O governo também estuda derrubar o teto de 12% ao ano nos juros do SFH, e as construtoras são contra essa mudança.",
+    "pra_voce": "Quem quer financiar pela poupança (SBPE) em 2027 deve acompanhar a decisão: ela mexe na oferta de crédito e pode mexer no teto de juros.",
+    "fonte": "Valor Econômico (via Portas) e Folha de S.Paulo",
+    "link": "https://portas.com.br/noticias/cmn-pode-adiar-novas-regras-do-credito-imobiliario-por-um-ano-dizem-fontes/",
+    "data_noticia": "2026-12-15",
+    "usada": false
+  },
+  {
+    "id": "20261217-ata-copom-51",
+    "coletada_em": "2026-12-17 04:50",
+    "categoria": "Crédito e juros",
+    "titulo": "BC prevê inflação de 5,1% em 2027 e juro alto",
+    "fato": "A ata do Copom, divulgada na terça (15), elevou a previsão de inflação de 2027 de 4,7% para 5,1%, acima do teto da meta, e defendeu juros altos por mais tempo, com a Selic em 13,75%.",
+    "numero": "5,1%",
+    "detalhe": "O texto não indica quando os cortes voltam. A próxima decisão sobre a Selic sai em 27 de janeiro.",
+    "pra_voce": "Não conte com financiamento mais barato no começo de 2027. Quem vai comprar deve simular a parcela com os juros de hoje.",
+    "fonte": "Banco Central (ata da 283ª reunião do Copom)",
+    "link": "https://bcb.gov.br/publicacoes/atascopom/09122026",
+    "data_noticia": "2026-12-15",
+    "usada": false
+  },
+  {
+    "id": "20261217-mcmv-juro-industrial",
+    "coletada_em": "2026-12-17 04:50",
+    "categoria": "Brasil",
+    "titulo": "MCMV pode ter juro menor para casa industrial",
+    "fato": "O Ministério das Cidades quer abrir consulta pública para dar juro menor ou desconto maior a quem comprar casa do Minha Casa, Minha Vida feita com método industrial. O orçamento do programa para 2027 deve ficar entre R$ 194 bi e R$ 195 bi.",
+    "numero": "R$ 195 bi",
+    "detalhe": "Por enquanto é só uma minuta: o juro menor ainda não existe e depende de consulta pública e de mudar os códigos de obras das cidades.",
+    "pra_voce": "O dinheiro do MCMV segue garantido para 2027, então quem se enquadra pode planejar a compra sem medo de o programa secar.",
+    "fonte": "Folha de S.Paulo",
+    "link": "https://www1.folha.uol.com.br/mercado/2026/12/minha-casa-minha-vida-pode-oferecer-juro-menor-a-quem-financiar-casa-erguida-com-metodo-industrial.shtml",
+    "data_noticia": "2026-12-16",
+    "usada": false
+  },
+  {
+    "id": "20261217-ipcs-habitacao-112",
+    "coletada_em": "2026-12-17 04:50",
+    "categoria": "Brasil",
+    "titulo": "Custo de morar puxa a inflação: alta de 1,12%",
+    "fato": "O IPC-S da FGV subiu 0,76% na segunda quadrissemana de dezembro. O grupo Habitação foi o que mais pesou, com alta de 1,12%, ante 0,47% na leitura anterior.",
+    "numero": "1,12%",
+    "detalhe": "O índice acumula 4,85% em 12 meses. O grupo Habitação inclui aluguel, condomínio e contas da casa, não só o preço do imóvel.",
+    "pra_voce": "Quem paga aluguel sente o bolso apertar. Comparar aluguel com parcela de financiamento fica mais importante.",
+    "fonte": "FGV IBRE (via Analistas)",
+    "link": "https://www.analistas.com.br/noticias/ipc-s-acelera-a-076-com-pressao-dos-custos-de-habitacao",
+    "data_noticia": "2026-12-16",
+    "usada": false
+  },
+  {
+    "id": "20261217-knpl11-aluguel-164bi",
+    "coletada_em": "2026-12-17 04:50",
+    "categoria": "Investimento/FII",
+    "titulo": "Fundo de R$ 1,64 bi compra prédios só para alugar",
+    "fato": "Kinea (Itaú) e Brookfield começaram a operar o KNPL11, estratégia de R$ 1,64 bilhão em prédios residenciais só para aluguel: 13 empreendimentos em 7 cidades, com 3.171 apartamentos.",
+    "numero": "R$ 1,64 bi",
+    "detalhe": "A oferta ao varejo captou R$ 844 milhões, cerca de 43% do que foi oferecido, e é só para investidor qualificado.",
+    "pra_voce": "Grandes gestoras apostam que mais gente vai alugar com juro alto. Para quem investe em imóvel para renda, o aluguel segue em alta de demanda.",
+    "fonte": "Valor Econômico e Kinea",
+    "link": "https://valor.globo.com/financas/noticia/2026/12/14/kinea-e-brookfield-iniciam-operao-de-fundo-imobilirio-de-r-164-bilho.ghtml",
+    "data_noticia": "2026-12-14",
+    "usada": false
+  },
+  {
+    "id": "20261217-eua-nahb-24",
+    "coletada_em": "2026-12-17 04:50",
+    "categoria": "Mundo",
+    "titulo": "EUA: construtoras no pior humor em 15 anos",
+    "fato": "O índice de confiança das construtoras dos EUA (NAHB) caiu para 24 pontos em dezembro, o menor desde abril de 2012. O desconto médio dado na casa nova subiu para 7%.",
+    "numero": "24 pontos",
+    "detalhe": "Menos construtoras cortaram preço (42%, ante 46%), mas quem cortou cortou mais fundo. Juro da casa acima de 7% trava os compradores.",
+    "pra_voce": "Juro alto esfria o mercado no mundo todo. No Brasil, quem tem dinheiro na mão ganha força para negociar desconto.",
+    "fonte": "NAHB/Wells Fargo (via Bloomberg)",
+    "link": "https://www.nahb.org/news-and-economics/housing-economics/indices/housing-market-index",
+    "data_noticia": "2026-12-16",
+    "usada": false
+  },
+  {
+    "id": "20261217-canada-vendas-44",
+    "coletada_em": "2026-12-17 04:50",
+    "categoria": "Mundo",
+    "titulo": "Canadá: venda de casa cai ao menor nível em 3 anos",
+    "fato": "As vendas de casas no Canadá caíram 4,4% em novembro, para 35.334, o menor nível desde novembro de 2023, depois que o banco central voltou a subir os juros.",
+    "numero": "4,4%",
+    "detalhe": "O estoque chegou a 5,3 meses de oferta, o maior desde 2018/2019, mas ainda não é mercado do comprador (acima de 6,4 meses). O preço caiu 2,9% em um ano.",
+    "pra_voce": "Mostra o efeito direto do juro na venda de imóvel. Com a Selic parada em 13,75%, o comprador brasileiro também tem mais poder de barganha.",
+    "fonte": "CREA (via The Globe and Mail)",
+    "link": "https://www.theglobeandmail.com/business/article-national-home-sales-fall-november-bank-of-canada-rate-hike",
+    "data_noticia": "2026-12-15",
     "usada": false
   }
 ]
