@@ -1857,7 +1857,7 @@ function mcmv(cod){
     }
     const pn=esc(d.nome.split(" ")[0]);
     html=`<div class="mc-r"><div class="mc-top"><small>Pronto, ${pn}</small><b>Agora é só me mandar</b></div><div class="mc-g" style="display:block;color:var(--tx)">Toque no botão abaixo para me mandar seus dados no WhatsApp. Eu faço a sua simulação com as regras da Caixa e te explico tudo: faixa, parcela, subsídio e entrada.</div><div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>${window.MC_PREVIA?`<p class="mc-obs"><a href="#/sim/${mcCurto(d)}">Prévia: ver como o Jackson recebe a simulação</a></p>`:""}`;
-    msg=[`Olá, Jackson! Preenchi o simulador do Minha Casa Minha Vida no seu site e quero que você me oriente.`,``,`*Meus dados*`,...dados,tabLin,``,`Minha simulação: ${link}`].join("\n");
+    msg=[`Olá, Jackson! Quero sua ajuda com o Minha Casa Minha Vida.`,`Nome: ${d.nome}`,`Renda: ${reais(d.renda)}${j?" (com "+nomeCompra.replace(/^Com /,"").toLowerCase()+")":""}`,`Simulação: ${link}`].join("\n");
     $("#mc-res").innerHTML=html; $("#mc-zap").href=zap(msg);
     $("#mc-zap").onclick=()=>{ try{ conta("mc"); }catch(e){} };
     $("#mc-res").scrollIntoView({behavior:"smooth",block:"start"});
