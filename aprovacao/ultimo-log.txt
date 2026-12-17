@@ -1,6 +1,6 @@
-[17/12/2026, 11:40:20] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[17/12/2026, 11:40:21] Site: 2066 imoveis lidos
-[17/12/2026, 11:40:29] Candidatas: 2 (2 em condominio)
-[17/12/2026, 11:40:29] Escolhida MH4807 (nota 5.7): Casa em condomínio 2 quartos Jardim Novo Horizonte | R$ 520.000 | 5 fotos
-[17/12/2026, 11:40:30] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH4807
-[17/12/2026, 11:40:30] Post de luxo MH4807 MONTADO. Nada foi postado.
+[17/12/2026, 17:40:30] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[17/12/2026, 17:40:30] Site: 2066 imoveis lidos
+[17/12/2026, 17:40:34] Candidatas: 1 (1 em condominio)
+[17/12/2026, 17:40:34] Escolhida MH1546 (nota 7.2): Casa em condomínio 3 quartos Jardim Novo Horizonte | R$ 650.000 | 5 fotos
+[17/12/2026, 17:40:35] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH1546
+[17/12/2026, 17:40:35] Post de luxo MH1546 MONTADO. Nada foi postado.

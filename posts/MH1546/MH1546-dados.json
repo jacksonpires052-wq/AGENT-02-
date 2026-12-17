@@ -1,0 +1,33 @@
+{
+  "codigo": "MH1546",
+  "titulo": "Casa em condomínio 3 quartos Jardim Novo Horizonte",
+  "tipo": "Casa em Condomínio",
+  "preco": 650000,
+  "bairro": "Jardim Novo Horizonte",
+  "cidade": "Sorocaba",
+  "condo": "Residencial Jardim",
+  "area": 154,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1546/i1111OO5_154667e1caaee371e.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1546/i1111OO5_154667e1ca7fe29a8.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1546/i1111OO5_154667e1ca81968d5.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1546/i1111OO5_154667e1ca83cb3ad.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1546/i1111OO5_154667e1ca8682d17.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-07-14",
+  "nota": 7.2,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1546/i1111OO5_154667e1caaee371e.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1546/i1111OO5_154667e1ca7fe29a8.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1546/i1111OO5_154667e1ca81968d5.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1546/i1111OO5_154667e1ca83cb3ad.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/1546/i1111OO5_154667e1ca8682d17.jpg"
+  ]
+}
