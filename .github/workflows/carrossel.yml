@@ -2,6 +2,9 @@ name: Agente 10 - Carrossel no feed
 
 # Posta 1 carrossel de carrosseis/<pasta>/ (01.jpg.. e legenda.txt). Disparo manual ou agendado.
 on:
+  push:
+    branches: [main]
+    paths: ['carrosseis/*/postar-agora.txt']
   workflow_dispatch:
     inputs:
       pasta:
@@ -23,6 +26,8 @@ jobs:
     environment: instagram
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -30,4 +35,10 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           PASTA: ${{ inputs.pasta }}
-        run: node agente10/carrossel.js
+        run: |
+          if [ -z "$PASTA" ] && [ "${{ github.event_name }}" = "push" ]; then
+            PASTA=$(git diff --name-only HEAD~1 HEAD | grep 'postar-agora.txt' | head -1 | cut -d/ -f2)
+            [ -z "$PASTA" ] && { echo "nada para postar"; exit 0; }
+          fi
+          export PASTA
+          node agente10/carrossel.js
