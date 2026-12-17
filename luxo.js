@@ -136,4 +136,35 @@ async function fechoLuxo(d) {
   return c.encode('jpeg', 92);
 }
 
-module.exports = { capaLuxo, fotoLuxo, fechoLuxo };
+// 17/12: Jackson achou "Casa com suite" fraco. Modelos novos de capa (d.modelo = 'preco' | 'chute' | 'bolso')
+const milhar = v => `R$ ${Math.round(v / 1000)} MIL`;
+async function capaLuxoV2(d) {
+  const c = createCanvas(W, H); const x = c.getContext('2d');
+  cover(x, await loadImage(d.foto), 0, 0, W, H);
+  sombraTopo(x); sombraBaixo(x, H * 0.38, H, 0.9);
+  progresso(x, 0, d.total || 6);
+  pilula(x, d.etiqueta.toUpperCase(), 40, 74, { fundo: 'rgba(255,255,255,0.92)', cor: '#111', px: 22 });
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  const sombra = () => { x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 18; };
+  const bloco = (txt, y, px) => { x.font = `${px}px InterAGX`; const w = x.measureText(txt).width; x.fillStyle = OURO; x.fillRect(46, y - px * 0.86, w + 30, px * 1.05); x.fillStyle = '#fff'; x.fillText(txt, 61, y); };
+  const branco = (txt, y, px, min = 44) => { x.save(); sombra(); caber(x, txt, 'InterAGX', W - 112, px, min); x.fillStyle = '#fff'; x.fillText(txt, 56, y); x.restore(); };
+  const det = `${d.quartos ? d.quartos + ' QUARTOS' : ''}${d.area ? ' · ' + Math.round(d.area) + ' M²' : ''}${d.vagas ? ' · ' + d.vagas + ' VAGAS' : ''}`;
+  if (d.modelo === 'chute') {
+    branco('QUANTO CUSTA', H - 430, 104); branco('ESSA CASA?', H - 300, 150);
+    bloco('CHUTA NOS COMENTÁRIOS', H - 190, 56);
+    espacado(x, `${det}  ·  ${d.bairroCurto}`.toUpperCase(), 22, '#fff', 3, 58, H - 112);
+    espacado(x, 'A RESPOSTA ESTÁ NO ÚLTIMO SLIDE  →', 22, OURO, 5, 58, H - 70, 'left', 'InterAGX');
+  } else if (d.modelo === 'bolso') {
+    branco('ESSA CASA', H - 430, 120); branco('CABE NO SEU BOLSO?', H - 310, 100);
+    bloco(`${det}`, H - 200, 50);
+    espacado(x, `${d.condo || d.bairroCurto} · ${d.cidade}`.toUpperCase(), 22, '#fff', 3, 58, H - 112);
+    espacado(x, 'ARRASTE E DESCUBRA  →', 22, OURO, 5, 58, H - 70, 'left', 'InterAGX');
+  } else {
+    branco(`${det}`, H - 470, 58); branco('EM CONDOMÍNIO', H - 360, 112);
+    bloco(milhar(d.preco), H - 215, 150);
+    espacado(x, `${d.condo || d.bairroCurto} · ${d.cidade}`.toUpperCase(), 22, '#fff', 3, 58, H - 112);
+    espacado(x, 'ARRASTE E VEJA POR DENTRO  →', 22, OURO, 5, 58, H - 70, 'left', 'InterAGX');
+  }
+  return c.encode('jpeg', 92);
+}
+module.exports = { capaLuxo, capaLuxoV2, fotoLuxo, fechoLuxo };

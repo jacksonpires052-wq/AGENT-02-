@@ -9,7 +9,7 @@ const path = require('path');
 const { capa, capaSeta, foto, quadroVertical } = require('./capa');
 const { montarReel } = require('./reel');
 const { fachadaPrimeiro, fachadaOuNada, notaFachada } = require('./fachada');
-const { capaLuxo, fotoLuxo, fechoLuxo } = require('./luxo');
+const { capaLuxo, capaLuxoV2, fotoLuxo, fechoLuxo } = require('./luxo');
 
 const DIR = __dirname;
 const CONFIG = path.join(DIR, 'config.json');
@@ -271,7 +271,7 @@ function legendaLuxo(im) {
   if (comodos.length) itens.push('✅ ' + lista(comodos));
   if (lazer.length) itens.push('✅ ' + lista(lazer).replace(/^./, c => c.toUpperCase()));
   if (im.condominio > 0) itens.push(`✅ Condomínio de ${real(im.condominio)}`);
-  const g = `Casa com ${destaqueGancho(im)} em ${cidade} por menos do que você imagina 👀`;
+  const g = `${im.quartos ? im.quartos + ' quartos em condomínio' : 'Casa em condomínio'} em ${cidade} por ${real(im.preco)} 👀`;
   const tags = [emCondo ? '#casaemcondominio' : '#casaavenda', '#casapropria', hashtag(cidadeCerta(im.cidade)), hashtag(im.bairro), '#imoveissorocaba'] // 11/12: cidade do imovel (antes sempre #sorocaba)
     .filter((t, i, a) => t.length > 2 && a.indexOf(t) === i).slice(0, 5);
   return [
@@ -633,7 +633,8 @@ async function mainLuxo() {
   const total = sel.length + 1; // 10 fotos + o slide do preço
   const ds = esc.piscina ? dest : dest.filter(x => x.destaque !== 'Piscina');
   const dPisc = ds.find(x => x.destaque === 'Piscina'); // 11/12: fotos sem texto (texto generico em cima de quarto confundia). So a piscina ganha o destaque na foto dela.
-  const imagens = [await capaLuxo({ foto: bufs[0], total, etiqueta: `${emCondo ? 'Casa em condomínio' : 'Casa'} · ${cidade}`, linha: `${im.bairro} · ${cidade}`, destaque: destaqueGancho(im) })];
+  // 17/12: Jackson escolheu a capa com o preco na cara (modelo 'preco')
+  const imagens = [await capaLuxoV2({ ...im, modelo: 'preco', cidade, foto: bufs[0], total, etiqueta: `${emCondo ? 'Casa em condomínio' : 'Casa'} · ${cidade}`, bairroCurto: im.bairro })];
   for (let i = 1; i < sel.length; i++) {
     const d = { destaque: '', sub: '' }; // 11/12: sem destaque em foto (o detector de piscina leu colcha azul como piscina)
     imagens.push(await fotoLuxo({ foto: bufs[i], n: i, total, ...d }));
