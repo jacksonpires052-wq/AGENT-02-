@@ -1756,19 +1756,22 @@ function mcCalc(d){
   const entrada=Math.max(0, valor-fin), bolso=Math.max(0, entrada-subs-fgts-ent), sobra=Math.max(0, ent-Math.max(0, entrada-subs-fgts));
   return {faixa, aa, n, pmt, fin, parc, parcFim, sac, subs, fgts, ent, sobra, valor, entrada, bolso, desp:valor*MC.despesas, teto, vi:!!vi, subiu, renda:L[3], limitado: vi&&fin<valor*MC.cota-1, tetoLim: !vi&&valor>=teto-1};
 }
+const mcCod = d => { try{ return btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }catch(e){ return ""; } };
+const mcDec = c => { try{ return JSON.parse(decodeURIComponent(escape(atob(String(c).replace(/-/g,"+").replace(/_/g,"/"))))); }catch(e){ return null; } };
 const pct = v => (v*100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
 const numBR = s => { const x=String(s||"").replace(/[^\d,]/g,"").replace(",","."); return x?Math.round(parseFloat(x)):0; };
-function mcmv(){
+function mcmv(cod){
+  const D=cod?mcDec(cod):null, corretor=!!D;
   document.title="Simulador Minha Casa Minha Vida em Sorocaba | Jackson Pires";
   $$("#bnav [data-b]").forEach(x=>x.classList.remove("on"));
-  let S={}; try{ S=JSON.parse(sessionStorage.getItem("jp_mc")||"{}"); }catch(e){}
+  let S={}; if(D) S=D; else try{ S=JSON.parse(sessionStorage.getItem("jp_mc")||"{}"); }catch(e){}
   const COMPRA=[["sozinho","Sozinho"],["conjuge","Com cônjuge"],["amigo","Com amigo"],["parente","Com parente"],["outro","Outra pessoa"]], TAB=[["price","Price"],["sac","SAC"]];
   const op=(id,L,v)=>`<div class="mc-sn mc-op" id="${id}">${L.map(x=>`<button type="button" data-v="${x[0]}" aria-pressed="${v===x[0]}">${x[1]}</button>`).join("")}</div>`;
   const r1=S.r1||S.renda||0, junto=!!S.compra&&S.compra!=="sozinho";
   const sn=(id,v)=>`<div class="mc-sn" id="${id}"><button type="button" data-v="1" aria-pressed="${v===true}">Sim</button><button type="button" data-v="0" aria-pressed="${v===false}">Não</button></div>`;
   app.innerHTML=`<div class="mc"><div class="migalha"><a href="#/">Início</a>›<span>Simulador Minha Casa Minha Vida</span></div>
-    <h1>Simule o seu Minha Casa Minha Vida</h1>
-    <p class="mc-sub">Em 1 minuto você vê a sua faixa, os juros e quanto de imóvel cabe na sua renda. Depois é só me mandar no WhatsApp que eu confiro tudo com você.</p>
+    <h1>${corretor?"Simulação do cliente":"Simule o seu Minha Casa Minha Vida"}</h1>
+    <p class="mc-sub">${corretor?"Visão do corretor: os dados que o cliente mandou e a simulação completa. Pode mudar qualquer campo e simular de novo.":"Preencha seus dados em 1 minuto e me mande no WhatsApp. Eu faço a simulação com as regras da Caixa e te explico tudo: faixa, parcela, subsídio e entrada."}</p>
     <div class="mc-f">
       <label class="full">Seu nome<input class="in" id="mc-nome" autocomplete="name" value="${esc(S.nome||"")}"></label>
       <label>Seu WhatsApp<input class="in" id="mc-tel" inputmode="tel" autocomplete="tel" placeholder="(15) 99999-9999" value="${esc(S.tel||"")}"></label>
@@ -1784,9 +1787,9 @@ function mcmv(){
       <label class="full">Valor do imóvel que você quer (opcional)<input class="in" id="mc-vi" inputmode="numeric" placeholder="Ex: 230.000" value="${S.vi?S.vi.toLocaleString("pt-BR"):""}"><span class="mc-dica">Se já escolheu um imóvel. Em branco, eu calculo o máximo que cabe na sua renda.</span></label>
       <label class="full">Tabela do financiamento${op("mc-tab",TAB,S.tab||"price")}<span class="mc-dica">Price: parcela igual do começo ao fim. SAC: começa mais alta e vai caindo todo mês.</span></label>
     </div>
-    <button class="bt bt-p mc-go" id="mc-ok">Ver minha simulação</button><div class="mc-err" id="mc-err" hidden></div>
+    <button class="bt bt-p mc-go" id="mc-ok">${corretor?"Simular":"Continuar"}</button><div class="mc-err" id="mc-err" hidden></div>
     <div id="mc-res"></div>
-    <p class="mc-obs">Simulação aproximada com as regras do programa em ${MC.atualizado} (Ministério das Cidades e Caixa): juros da Região Sudeste, parcela de até 30% da renda (na SAC, a primeira parcela), até 80% do imóvel financiado, prazo de até 35 anos. Quem compra junto soma a renda e entra no contrato. Não inclui seguros e taxas do banco. ITBI e cartório estimados em 5% do imóvel, como na calculadora da Caixa (no MCMV costuma sair menos). Teto das Faixas 1 e 2 em Sorocaba: ${reais(MC.teto[1])}. O subsídio é uma estimativa: o valor exato só sai na análise da Caixa. Não é aprovação de crédito.</p></div>`;
+    <p class="mc-obs"${corretor?"":" hidden"}>Simulação aproximada com as regras do programa em ${MC.atualizado} (Ministério das Cidades e Caixa): juros da Região Sudeste, parcela de até 30% da renda (na SAC, a primeira parcela), até 80% do imóvel financiado, prazo de até 35 anos. Quem compra junto soma a renda e entra no contrato. Não inclui seguros e taxas do banco. ITBI e cartório estimados em 5% do imóvel, como na calculadora da Caixa (no MCMV costuma sair menos). Teto das Faixas 1 e 2 em Sorocaba: ${reais(MC.teto[1])}. O subsídio é uma estimativa: o valor exato só sai na análise da Caixa. Não é aprovação de crédito.</p></div>`;
   $$(".mc-sn").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))));
   ["#mc-r1","#mc-r2","#mc-fgts","#mc-ent","#mc-vi"].forEach(s=>$(s).addEventListener("blur",e=>{ const v=numBR(e.target.value); e.target.value=v?v.toLocaleString("pt-BR"):""; tot(); }));
   const pega=id=>{ const b=$(id+" [aria-pressed=true]"); return b?b.dataset.v==="1":null; };
@@ -1795,6 +1798,7 @@ function mcmv(){
   const tot=()=>{ const t=$("#mc-tot"), a=numBR($("#mc-r1").value), b=numBR($("#mc-r2").value); if(ehJunto()&&a&&b){ t.hidden=false; t.innerHTML=`Renda da família: <b>${reais(a+b)}</b>`; } else t.hidden=true; };
   const ajusta=()=>{ const j=ehJunto(); $("#mc-l2").hidden=!j; $("#mc-lid").textContent=j?"Idade de quem é mais velho":"Sua idade"; $("#mc-lcot").textContent=(j?"Algum dos dois tem":"Tem")+" 3 anos ou mais de carteira assinada (somando todos os empregos)?"; $("#mc-dfg").textContent=j?"Pode somar o FGTS dos dois":"Se tiver"; $("#mc-lent").textContent=j?"Dinheiro de vocês para a entrada":"Dinheiro que você tem para a entrada"; tot(); };
   $$("#mc-compra button").forEach(b=>b.addEventListener("click",()=>setTimeout(ajusta,0))); ajusta();
+  if(corretor) setTimeout(()=>{ $("#mc-ok").click(); },0);
   $("#mc-ok").onclick=()=>{
     const compra=qual("#mc-compra"), j=!!compra&&compra!=="sozinho", r1=numBR($("#mc-r1").value), r2=j?numBR($("#mc-r2").value):0;
     const d={nome:$("#mc-nome").value.trim(), tel:$("#mc-tel").value.trim(), compra, r1, r2, renda:r1+r2, idade:numBR($("#mc-idade").value), fgts:numBR($("#mc-fgts").value), cot:pega("#mc-cot"), dep:pega("#mc-dep"), tab:qual("#mc-tab")||"price", vi:numBR($("#mc-vi").value), ent:numBR($("#mc-ent").value)};
@@ -1803,7 +1807,7 @@ function mcmv(){
     if(d.idade<18||d.idade>80){ er.hidden=false; er.textContent="Confira a idade."; return; }
     if(d.renda<500){ er.hidden=false; er.textContent="Confira a renda: coloque o valor por mês, em reais."; return; }
     if(d.vi&&d.vi<30000){ er.hidden=false; er.textContent="Confira o valor do imóvel: coloque o valor inteiro, em reais."; return; }
-    er.hidden=true; try{ sessionStorage.setItem("jp_mc",JSON.stringify(d)); }catch(e){}
+    er.hidden=true; if(!corretor) try{ sessionStorage.setItem("jp_mc",JSON.stringify(d)); }catch(e){}
     const nomeCompra=(COMPRA.find(x=>x[0]===compra)||["",""])[1], tabNome=d.tab==="sac"?"SAC":"Price";
     const r=mcCalc(d), dados=[`Nome: ${d.nome}`,`WhatsApp: ${d.tel||"este número"}`,`Compra: ${nomeCompra}`,...(j?[`Minha renda: ${reais(r1)}`,`Renda de quem compra junto: ${reais(r2)}`,`Renda da família: ${reais(d.renda)}`]:[`Minha renda: ${reais(r1)}`]),`Idade${j?" (mais velho)":""}: ${d.idade} anos`,`3 anos de carteira: ${d.cot?"Sim":"Não"}`,`Saldo do FGTS: ${d.fgts?reais(d.fgts):"não informado"}`,`Dinheiro para a entrada: ${d.ent?reais(d.ent):"não informado"}`,`Dependente: ${d.dep?"Sim":"Não"}`,...(d.vi?[`Imóvel que quero: ${reais(d.vi)}`]:[])], tabLin=`Tabela que prefiro: ${tabNome}`;
     const V=r.fora||r.caro?(d.vi||sbpeMax(d)):r.idade?0:r.valor, BK=sbpe(d,V);
@@ -1840,6 +1844,17 @@ function mcmv(){
         <div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar minha simulação para o Jackson</a></div></div>`;
       msg=[`Olá, Jackson! Fiz a simulação do Minha Casa Minha Vida no seu site.`,``,`*Meus dados*`,...dados,``,`*Simulação*`,`Faixa ${r.faixa}`,`Juros: ${pct(r.aa)} ao ano`,`Prazo: ${prazo}`,...parcMsg,`Banco financia: ${reais(r.fin)}`,`Entrada: ${reais(r.entrada)}`,...(r.subs?[`Subsídio estimado: até ${reais(r.subs)}`]:[]),...(r.subs||r.fgts||r.ent?[`${r.ent?"Ainda falta para a entrada":"Entrada do bolso"}: ${reais(r.bolso)}`]:[]),...(r.sobra>500?[`Sobra do meu dinheiro: ${reais(r.sobra)}`]:[]),`ITBI e cartório (estimativa): ${reais(r.desp)}`,`${r.vi?"Imóvel de":"Imóvel de até"}: ${reais(r.valor)}`,...bkMsg,``,`Pode me ajudar a encontrar o imóvel?`].join("\n");
     }
+    const link="https://jacksonpires.com/#/simulador/r/"+mcCod(d);
+    if(corretor){
+      const txt=msg.replace(/^Olá, Jackson![^\n]*\n/,`Simulação de ${d.nome} (Minha Casa Minha Vida)\n`).replace(/\n\nPode me ajudar a encontrar o imóvel\?$/,""), dig=String(d.tel||"").replace(/\D/g,""), fone=dig.length>=10&&dig.length<=11?"55"+dig:(dig.length>=12?dig:"");
+      html=html.replace(/<div class="mc-bt">[\s\S]*?<\/div><\/div>\s*$/,`<div class="mc-bt" style="display:grid;gap:10px"><button type="button" class="bt bt-p" id="mc-cop" style="width:100%;height:50px;border-radius:12px">Copiar a simulação</button>${fone?`<a class="bt bt-z" target="_blank" rel="noopener" href="https://wa.me/${fone}">Falar com ${esc(d.nome.split(" ")[0])} no WhatsApp</a>`:""}</div></div>`);
+      $("#mc-res").innerHTML=html;
+      $("#mc-cop").onclick=()=>{ const ok=()=>{ $("#mc-cop").textContent="Copiado"; }; if(navigator.clipboard) navigator.clipboard.writeText(txt).then(ok,()=>prompt("Copie o texto:",txt)); else prompt("Copie o texto:",txt); };
+      return;
+    }
+    const pn=esc(d.nome.split(" ")[0]);
+    html=`<div class="mc-r"><div class="mc-top"><small>Pronto, ${pn}</small><b>Agora é só me mandar</b></div><div class="mc-g" style="display:block;color:var(--tx)">Toque no botão abaixo para me mandar seus dados no WhatsApp. Eu faço a sua simulação com as regras da Caixa e te explico tudo: faixa, parcela, subsídio e entrada.</div><div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>${window.MC_PREVIA?`<p class="mc-obs"><a href="#/simulador/r/${mcCod(d)}">Prévia: ver como o Jackson recebe a simulação</a></p>`:""}`;
+    msg=[`Olá, Jackson! Preenchi o simulador do Minha Casa Minha Vida no seu site e quero que você me oriente.`,``,`*Meus dados*`,...dados,tabLin,``,`Minha simulação: ${link}`].join("\n");
     $("#mc-res").innerHTML=html; $("#mc-zap").href=zap(msg);
     $("#mc-zap").onclick=()=>{ try{ conta("mc"); }catch(e){} };
     $("#mc-res").scrollIntoView({behavior:"smooth",block:"start"});
@@ -1854,7 +1869,7 @@ async function rota(){
   try{ if(!sessionStorage.getItem("jp_v")){ sessionStorage.setItem("jp_v","1"); conta("v"); } }catch(e){}
   conta("pg"); if(/[?&]prime=1/.test(h)) conta("pr"); if(/[?&]diamante=1/.test(h)) conta("dm");
   document.body.classList.remove("det-on","wz-on","prime","diam","fl-on"); if(/[?&]diamante=1/.test(h)) document.body.classList.add("diam"); else if(/[?&]prime=1/.test(h)) document.body.classList.add("prime"); document.body.style.overflow=""; $("#gaveta").hidden=true;
-  if(p[0]==="simulador"||p[0]==="mcmv"){ mcmv(); scrollTo(0,0); return; }
+  if(p[0]==="simulador"||p[0]==="mcmv"){ mcmv(p[1]==="r"?p[2]:null); scrollTo(0,0); if(p[1]==="r") try{ document.title="Simulação do cliente | Jackson Pires"; let m=document.querySelector('meta[name="robots"]'); if(!m){ m=document.createElement("meta"); m.name="robots"; document.head.appendChild(m); } m.content="noindex"; }catch(e){} return; }
   if(p[0]==="anuncie"){ anuncie(); scrollTo(0,0); return; }
   if(p[0]==="anunciar"){ anunciar(p[1]==="aluguel"?"aluguel":"venda"); scrollTo(0,0); return; }
   if(["vitrines","c","cacau","escolas","v","alugar"].includes(p[0])){ location.replace("/v/#"+h); return; }
