@@ -1777,7 +1777,7 @@ function mcmv(cod){
     <p class="mc-sub">${corretor?"Visão do corretor: os dados que o cliente mandou e a simulação completa. Pode mudar qualquer campo e simular de novo.":"Preencha seus dados em 1 minuto e me mande no WhatsApp. Eu faço a simulação com as regras da Caixa e te explico tudo: faixa, parcela, subsídio e entrada."}</p>
     <div class="mc-f">
       <label class="full">Seu nome<input class="in" id="mc-nome" autocomplete="name" value="${esc(S.nome||"")}"></label>
-      <label>Seu WhatsApp<input class="in" id="mc-tel" inputmode="tel" autocomplete="tel" placeholder="(15) 99999-9999" value="${esc(S.tel||"")}"></label>
+      <label hidden>Seu WhatsApp<input class="in" id="mc-tel" inputmode="tel" autocomplete="tel" placeholder="(15) 99999-9999" value="${esc(S.tel||"")}"></label>
       <label class="full">Vai comprar sozinho ou com outra pessoa?${op("mc-compra",COMPRA,S.compra)}</label>
       <label>Sua renda bruta por mês (R$)<input class="in" id="mc-r1" inputmode="numeric" placeholder="Ex: 2.000" value="${r1?r1.toLocaleString("pt-BR"):""}"><span class="mc-dica">Antes dos descontos</span></label>
       <label id="mc-l2" ${junto?"":"hidden"}>Renda de quem compra junto (R$)<input class="in" id="mc-r2" inputmode="numeric" placeholder="Ex: 1.800" value="${S.r2?S.r2.toLocaleString("pt-BR"):""}"><span class="mc-dica">Também antes dos descontos</span></label>
@@ -1847,7 +1847,6 @@ function mcmv(cod){
         <div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar minha simulação para o Jackson</a></div></div>`;
       msg=[`Olá, Jackson! Fiz a simulação do Minha Casa Minha Vida no seu site.`,``,`*Meus dados*`,...dados,``,`*Simulação*`,`Faixa ${r.faixa}`,`Juros: ${pct(r.aa)} ao ano`,`Prazo: ${prazo}`,...parcMsg,`Banco financia: ${reais(r.fin)}`,`Entrada: ${reais(r.entrada)}`,...(r.subs?[`Subsídio estimado: até ${reais(r.subs)}`]:[]),...(r.subs||r.fgts||r.ent?[`${r.ent?"Ainda falta para a entrada":"Entrada do bolso"}: ${reais(r.bolso)}`]:[]),...(r.sobra>500?[`Sobra do meu dinheiro: ${reais(r.sobra)}`]:[]),`ITBI e cartório (estimativa): ${reais(r.desp)}`,`${r.vi?"Imóvel de":"Imóvel de até"}: ${reais(r.valor)}`,...bkMsg,``,`Pode me ajudar a encontrar o imóvel?`].join("\n");
     }
-    const link="https://jacksonpires.com/#/sim/"+mcCurto(d);
     if(corretor){
       const txt=msg.replace(/^Olá, Jackson![^\n]*\n/,`Sua simulação do Minha Casa Minha Vida\n`).replace(/\n\nPode me ajudar a encontrar o imóvel\?$/,""), dig=String(d.tel||"").replace(/\D/g,""), fone=dig.length>=10&&dig.length<=11?"55"+dig:(dig.length>=12?dig:"");
       html=html.replace(/<div class="mc-bt">[\s\S]*?<\/div><\/div>\s*$/,`<div class="mc-bt" style="display:grid;gap:10px"><button type="button" class="bt bt-p" id="mc-cop" style="width:100%;height:50px;border-radius:12px">Copiar a simulação</button>${fone?`<a class="bt bt-z" target="_blank" rel="noopener" href="https://wa.me/${fone}">Falar com ${esc(d.nome.split(" ")[0])} no WhatsApp</a>`:""}</div></div>`);
@@ -1856,8 +1855,9 @@ function mcmv(cod){
       return;
     }
     const pn=esc(d.nome.split(" ")[0]);
-    html=`<div class="mc-r"><div class="mc-top"><small>Pronto, ${pn}</small><b>Agora é só me mandar</b></div><div class="mc-g" style="display:block;color:var(--tx)">Toque no botão abaixo para me mandar seus dados no WhatsApp. Eu faço a sua simulação com as regras da Caixa e te explico tudo: faixa, parcela, subsídio e entrada.</div><div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>${window.MC_PREVIA?`<p class="mc-obs"><a href="#/sim/${mcCurto(d)}">Prévia: ver como o Jackson recebe a simulação</a></p>`:""}`;
-    msg=[`Olá, Jackson! Quero sua ajuda com o Minha Casa Minha Vida.`,`Nome: ${d.nome}`,`Renda: ${reais(d.renda)}${j?" (com "+nomeCompra.replace(/^Com /,"").toLowerCase()+")":""}`,`Simulação: ${link}`].join("\n");
+    html=`<div class="mc-r"><div class="mc-top"><small>Pronto, ${pn}</small><b>Agora é só me mandar</b></div><div class="mc-g" style="display:block;color:var(--tx)">Toque no botão abaixo para me mandar seus dados no WhatsApp. Eu faço a sua simulação e te explico tudo.</div><div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>`;
+    const rendaTxt=j?`${reais(r1)} + ${reais(r2)} (${nomeCompra.replace(/^Com /,"").toLowerCase()}) = ${reais(d.renda)}`:reais(r1);
+    msg=[`Olá, Jackson! Quero sua ajuda com o Minha Casa Minha Vida.`,``,`Nome: ${d.nome}`,`Compra: ${nomeCompra}`,`Renda: ${rendaTxt}`,`Idade${j?" (mais velho)":""}: ${d.idade}`,`3 anos de carteira: ${d.cot?"Sim":"Não"}`,`Dependente: ${d.dep?"Sim":"Não"}`,`FGTS: ${d.fgts?reais(d.fgts):"não tem"}`,`Entrada: ${d.ent?reais(d.ent):"não tem"}`,`Imóvel: ${d.vi?reais(d.vi):"ainda não escolhi"}`,`Tabela: ${tabNome}`].join("\n");
     $("#mc-res").innerHTML=html; $("#mc-zap").href=zap(msg);
     $("#mc-zap").onclick=()=>{ try{ conta("mc"); }catch(e){} };
     $("#mc-res").scrollIntoView({behavior:"smooth",block:"start"});
