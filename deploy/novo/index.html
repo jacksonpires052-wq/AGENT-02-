@@ -1775,22 +1775,23 @@ const numBR = s => { const x=String(s||"").replace(/[^\d,]/g,"").replace(",","."
 function mcmv(cod,im){
   const D=cod?mcLe(cod):null, corretor=!!D;
   if(im&&im.fin!=="venda") im=null;
-  document.title="Simulador Minha Casa Minha Vida em Sorocaba | Jackson Pires";
+  document.title="Simulador de financiamento: Minha Casa Minha Vida e bancos | Jackson Pires";
   $$("#bnav [data-b]").forEach(x=>x.classList.toggle("on",x.dataset.b==="sim"));
   let S={}; if(D) S=D; else try{ S=JSON.parse(sessionStorage.getItem("jp_mc")||"{}"); }catch(e){}
   if(im&&im.preco) S.vi=im.preco;
   const imRef=im?`${im.lanc?im.nome:"Ref. "+im.ref} (${im.titulo})`:"";
-  const COMPRA=[["sozinho","Sozinho"],["conjuge","Com cônjuge"],["amigo","Com amigo"],["parente","Com parente"],["outro","Outra pessoa"]], TAB=[["price","Price"],["sac","SAC"]];
+  const QS=[["ambos","Os dois"],["mcmv","Minha Casa Minha Vida"],["bancos","Outros bancos"]], COMPRA=[["sozinho","Sozinho"],["conjuge","Com cônjuge"],["amigo","Com amigo"],["parente","Com parente"],["outro","Outra pessoa"]], TAB=[["price","Price"],["sac","SAC"]];
   const op=(id,L,v)=>`<div class="mc-sn mc-op" id="${id}">${L.map(x=>`<button type="button" data-v="${x[0]}" aria-pressed="${v===x[0]}">${x[1]}</button>`).join("")}</div>`;
   const r1=S.r1||S.renda||0, junto=!!S.compra&&S.compra!=="sozinho";
   const sn=(id,v)=>`<div class="mc-sn" id="${id}"><button type="button" data-v="1" aria-pressed="${v===true}">Sim</button><button type="button" data-v="0" aria-pressed="${v===false}">Não</button></div>`;
-  app.innerHTML=`<div class="mcmv"><div class="migalha"><a href="#/">Início</a>›<span>Simulador Minha Casa Minha Vida</span></div>
-    <h1>${corretor?"Simulação do cliente":"Simule o seu Minha Casa Minha Vida"}</h1>
-    <p class="mc-sub">${corretor?"Visão do corretor: os dados que o cliente mandou e a simulação completa. Pode mudar qualquer campo e simular de novo.":"Preencha seus dados em 1 minuto e me mande no WhatsApp. Eu faço a simulação com as regras da Caixa e te explico tudo: faixa, parcela, subsídio e entrada."}</p>
+  app.innerHTML=`<div class="mcmv"><div class="migalha"><a href="#/">Início</a>›<span>Simulador de financiamento</span></div>
+    <h1>${corretor?"Simulação do cliente":"Simule seu financiamento"}</h1>
+    <p class="mc-sub">${corretor?"Visão do corretor: os dados que o cliente mandou e a simulação completa. Pode mudar qualquer campo e simular de novo.":"Simulo o Minha Casa Minha Vida (Caixa e Banco do Brasil) e o financiamento nos outros bancos (Itaú, Bradesco, Santander, Sicredi). Preencha seus dados em 1 minuto e me mande no WhatsApp. Eu faço a simulação e te explico tudo."}</p>
     ${im?`<div class="mc-im"><img src="${esc(im.capa||"")}" alt=""><div><small>Simulação para o imóvel</small><b>${esc(im.titulo)}</b><small>${reais(im.preco)}</small></div></div>`:""}
     <div class="mc-f">
       <label class="full">Seu nome<input class="in" id="mc-nome" autocomplete="name" value="${esc(S.nome||"")}"></label>
       <label hidden>Seu WhatsApp<input class="in" id="mc-tel" inputmode="tel" autocomplete="tel" placeholder="(15) 99999-9999" value="${esc(S.tel||"")}"></label>
+      ${corretor?"":`<label class="full">O que você quer simular?${op("mc-qs",QS,S.qs||"ambos")}</label>`}
       <label class="full">Vai comprar sozinho ou com outra pessoa?${op("mc-compra",COMPRA,S.compra)}</label>
       <label>Sua renda bruta por mês (R$)<input class="in" id="mc-r1" inputmode="numeric" placeholder="Ex: 2.000" value="${r1?r1.toLocaleString("pt-BR"):""}"><span class="mc-dica">Antes dos descontos</span></label>
       <label id="mc-l2" ${junto?"":"hidden"}>Renda de quem compra junto (R$)<input class="in" id="mc-r2" inputmode="numeric" placeholder="Ex: 1.800" value="${S.r2?S.r2.toLocaleString("pt-BR"):""}"><span class="mc-dica">Também antes dos descontos</span></label>
@@ -1817,7 +1818,7 @@ function mcmv(cod,im){
   if(corretor) setTimeout(()=>{ $("#mc-ok").click(); },0);
   $("#mc-ok").onclick=()=>{
     const compra=qual("#mc-compra"), j=!!compra&&compra!=="sozinho", r1=numBR($("#mc-r1").value), r2=j?numBR($("#mc-r2").value):0;
-    const d={nome:$("#mc-nome").value.trim(), tel:$("#mc-tel").value.trim(), compra, r1, r2, renda:r1+r2, idade:numBR($("#mc-idade").value), fgts:numBR($("#mc-fgts").value), cot:pega("#mc-cot"), dep:pega("#mc-dep"), tab:qual("#mc-tab")||"price", vi:numBR($("#mc-vi").value), ent:numBR($("#mc-ent").value)};
+    const d={nome:$("#mc-nome").value.trim(), tel:$("#mc-tel").value.trim(), compra, r1, r2, renda:r1+r2, idade:numBR($("#mc-idade").value), fgts:numBR($("#mc-fgts").value), cot:pega("#mc-cot"), dep:pega("#mc-dep"), tab:qual("#mc-tab")||"price", vi:numBR($("#mc-vi").value), ent:numBR($("#mc-ent").value), qs:$("#mc-qs")?(qual("#mc-qs")||"ambos"):"ambos"};
     const er=$("#mc-err"), falta=!d.nome?"seu nome":!compra?"se vai comprar sozinho ou com outra pessoa":!r1?"a sua renda":(j&&!r2)?"a renda de quem compra junto":!d.idade?"a idade":d.cot===null?"se tem 3 anos de carteira assinada":d.dep===null?"se tem dependente":"";
     if(falta){ er.hidden=false; er.textContent="Falta preencher "+falta+"."; return; }
     if(d.idade<18||d.idade>80){ er.hidden=false; er.textContent="Confira a idade."; return; }
@@ -1870,7 +1871,7 @@ function mcmv(cod,im){
     const pn=esc(d.nome.split(" ")[0]);
     html=`<div class="mc-r"><div class="mc-top"><small>Pronto, ${pn}</small><b>Agora é só me mandar</b></div><div class="mc-g" style="display:block;color:var(--tx)">Toque no botão abaixo para me mandar seus dados no WhatsApp. Eu faço a sua simulação e te explico tudo.</div><div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>`;
     const rendaTxt=j?`${reais(r1)} + ${reais(r2)} (${nomeCompra.replace(/^Com /,"").toLowerCase()}) = ${reais(d.renda)}`:reais(r1);
-    msg=[`Olá, Jackson! Quero sua ajuda com o Minha Casa Minha Vida.`,``,`Nome: ${d.nome}`,`Compra: ${nomeCompra}`,`Renda: ${rendaTxt}`,`Idade${j?" (mais velho)":""}: ${d.idade}`,`3 anos de carteira: ${d.cot?"Sim":"Não"}`,`Dependente: ${d.dep?"Sim":"Não"}`,`FGTS: ${d.fgts?reais(d.fgts):"não tem"}`,`Entrada: ${d.ent?reais(d.ent):"não tem"}`,`Imóvel: ${im?imRef+", "+reais(d.vi||im.preco):d.vi?reais(d.vi):"ainda não escolhi"}`,`Tabela: ${tabNome}`,...(im?[``,linkDe(im)]:[])].join("\n");
+    msg=[`Olá, Jackson! Quero simular meu financiamento.`,``,`Nome: ${d.nome}`,`Simular: ${(QS.find(x=>x[0]===d.qs)||QS[0])[1]}`,`Compra: ${nomeCompra}`,`Renda: ${rendaTxt}`,`Idade${j?" (mais velho)":""}: ${d.idade}`,`3 anos de carteira: ${d.cot?"Sim":"Não"}`,`Dependente: ${d.dep?"Sim":"Não"}`,`FGTS: ${d.fgts?reais(d.fgts):"não tem"}`,`Entrada: ${d.ent?reais(d.ent):"não tem"}`,`Imóvel: ${im?imRef+", "+reais(d.vi||im.preco):d.vi?reais(d.vi):"ainda não escolhi"}`,`Tabela: ${tabNome}`,...(im?[``,linkDe(im)]:[])].join("\n");
     $("#mc-res").innerHTML=html; $("#mc-zap").href=zap(msg);
     $("#mc-zap").onclick=()=>{ try{ conta("mc"); }catch(e){} };
     $("#mc-res").scrollIntoView({behavior:"smooth",block:"start"});
