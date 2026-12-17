@@ -7,7 +7,35 @@
 <meta name="author" content="Jackson de Almeida Pires">
 <meta name="jp-origem" content="jacksonpires.com/JP323400">
 <script>(function(){var ok=["jacksonpires.com","www.jacksonpires.com","jacksonpires.web.app","jacksonpires.firebaseapp.com","fernandabrandao-ab276.web.app","fernandabrandao-ab276.firebaseapp.com","localhost","127.0.0.1"];var h=location.hostname;if(ok.indexOf(h)<0&&!/\.claudeusercontent\.com$|claude\.ai$/.test(h)){try{document.documentElement.innerHTML='<div style="font-family:sans-serif;padding:40px;text-align:center"><h2>Este conteúdo pertence a jacksonpires.com</h2><p>Cópia não autorizada.</p></div>';}catch(e){}var u="https://firestore.googleapis.com/v1/projects/fernandabrandao-ab276/databases/(default)/documents/clones";try{fetch(u,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{site:{stringValue:"jacksonpires.com"},host:{stringValue:h.slice(0,190)},url:{stringValue:location.href.slice(0,490)},ref:{stringValue:(document.referrer||"").slice(0,490)},t:{timestampValue:new Date().toISOString()}}})});}catch(e){}setTimeout(function(){location.replace("https://jacksonpires.com/");},400);}if(window.top!==window.self){try{if(window.top.location.hostname!==h)throw 0;}catch(e){window.top.location.href=location.href;}}document.addEventListener("contextmenu",function(e){if(e.target&&e.target.closest&&e.target.closest("img,video,picture,.im,.foto,.gal,figure"))e.preventDefault();});document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault();});try{console.log("%cjacksonpires.com · conteúdo protegido. Cópia não autorizada.","font-weight:bold;color:#b5372a");}catch(e){}})();</script>
-<style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style>
+<style>img{-webkit-user-drag:none;-webkit-touch-callout:none}
+/* ===== Simulador MCMV ===== */
+.mc{max-width:720px;margin:0 auto;padding:22px 16px 70px}
+.mc h1{font-size:24px;letter-spacing:-.02em;margin:6px 0 6px;line-height:1.2}
+.mc .mc-sub{color:var(--mut);font-size:15px;line-height:1.5;margin-bottom:18px}
+.mc-f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mc-f label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:5px}
+.mc-f .full{grid-column:1/-1}
+.mc-f .in{height:48px;font-size:16px}
+.mc-sn{display:flex;gap:8px}
+.mc-sn button{flex:1;height:46px;border:1px solid var(--linha);border-radius:10px;background:#fff;font-weight:600;font-size:15px;color:var(--tx)}
+.mc-sn button[aria-pressed="true"]{background:var(--ac2);border-color:var(--ac2);color:#fff}
+.mc-dica{font-size:12px;color:var(--cl);line-height:1.4}
+.mc-go{width:100%;height:52px;margin-top:16px;font-size:16px;border-radius:12px}
+.mc-err{color:#c0392b;font-size:14px;margin-top:10px}
+.mc-r{margin-top:22px;border:1px solid var(--linha);border-radius:var(--r);overflow:hidden}
+.mc-r .mc-top{background:var(--ac2);color:#fff;padding:16px 18px}
+.mc-r .mc-top small{opacity:.75;font-size:13px}
+.mc-r .mc-top b{display:block;font-size:22px;margin-top:2px}
+.mc-g{display:grid;grid-template-columns:1fr auto;gap:10px 14px;padding:16px 18px;font-size:15px}
+.mc-g span{color:var(--mut)}
+.mc-g b{text-align:right}
+.mc-g .big{font-size:19px}
+.mc-r .mc-bt{padding:0 18px 18px}
+.mc-r .bt-z{width:100%;height:54px;font-size:16px;border-radius:12px}
+.mc-obs{font-size:12.5px;color:var(--mut);line-height:1.5;margin-top:16px}
+.mc-obs a{text-decoration:underline}
+@media(max-width:560px){.mc-f{grid-template-columns:1fr}.mc h1{font-size:21px}}
+</style>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -759,7 +787,7 @@ body.prime .zapf svg{fill:#fff;filter:drop-shadow(0 1px 2px rgba(90,60,15,.8))}
   <a class="gv-it" href="#/busca?fin=venda&lanc=1"><svg class="svg" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 11h6"/></svg><span>Lançamentos</span><i>›</i></a>
   <a class="gv-it" href="#/favoritos"><svg class="svg" viewBox="0 0 24 24"><use href="#i-cora"/></svg><span>Meus favoritos</span><i>›</i></a>
   <div class="gv-sec" style="margin-top:24px">Atendimento</div>
-  <a class="gv-it" id="gv-fin" target="_blank" rel="noopener"><svg class="svg" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/></svg><span>Simular financiamento</span><i>›</i></a>
+  <a class="gv-it" id="gv-fin" href="#/simulador"><svg class="svg" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/></svg><span>Simular financiamento</span><i>›</i></a>
   <a class="gv-it" href="https://instagram.com/corretor.jacksonpires" target="_blank" rel="noopener"><svg class="svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram</span><i>›</i></a>
   <a class="gv-it" href="https://tiktok.com/@corretor.jacksonpires" target="_blank" rel="noopener"><svg class="svg" viewBox="0 0 24 24"><path d="M14 3v11a4 4 0 1 1-4-4M14 3c0 3 2 5 5 5"/></svg><span>TikTok</span><i>›</i></a>
   <a class="gv-it" href="https://www.linkedin.com/in/jacksonpires-gerentecomercial" target="_blank" rel="noopener"><svg class="svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7h.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span>LinkedIn</span><i>›</i></a>
@@ -1667,6 +1695,96 @@ function contatar(i,tela="ini"){ ctFecha(); const d=ctLe(), el=document.createEl
 }
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-ct]"); if(!a) return; const i=achar(a.dataset.ct); if(!i) return; e.preventDefault(); e.stopPropagation(); contatar(i); },true);
 
+
+/* ================= SIMULADOR MINHA CASA MINHA VIDA =================
+   Regras do programa (Ministério das Cidades, Linha Financiada, atualizada em 28/10/2026;
+   Portaria MCID nº 333/2026). Juros da Região Sudeste, cotista e não cotista do FGTS.
+   Revisar quando o governo mudar as faixas. */
+const MC = {
+  atualizado: "dezembro de 2026",
+  // [renda até, juros cotista, juros não cotista, faixa]
+  juros: [[2160,4.25,4.75,1],[2850,4.50,5.00,1],[3200,4.75,5.25,1],[3500,5.00,5.50,2],[4000,5.50,6.00,2],[5000,6.50,7.00,2],[9600,7.66,8.16,3],[13000,10.00,10.00,4]],
+  teto: {1:275000, 2:275000, 3:400000, 4:600000}, // Faixas 1 e 2: teto do município de Sorocaba (confirmar na tabela da Caixa)
+  subsMax: 55000,             // Sul e Sudeste, só até R$ 5.000 de renda
+  // subsídio estimado por renda (a Caixa não publica a conta exata; valor sai na análise)
+  subs: [[1500,55000],[2000,50000],[2500,42000],[2850,32000],[3200,24000],[3500,18000],[4000,10000],[4500,5000],[5000,2000]],
+  comprometimento: 0.30,      // parcela de até 30% da renda bruta
+  cota: 0.80,                 // banco financia até 80% do valor do imóvel
+  prazoMax: 420,              // 35 anos
+  idadeMax: 80.5              // idade + prazo até 80 anos e 6 meses
+};
+function mcCalc(d){
+  const r=d.renda, L=MC.juros.find(x=>r<=x[0]);
+  if(!L) return {fora:true};
+  const faixa=L[3], aa=(d.cot?L[1]:L[2])/100, im=aa/12;
+  const n=Math.max(0,Math.min(MC.prazoMax, Math.floor((MC.idadeMax-d.idade)*12)));
+  if(n<60) return {idade:true};
+  const pmt=r*MC.comprometimento, pvMax=pmt*(1-Math.pow(1+im,-n))/im;
+  let subs=0; if(r<=5000){ const T=MC.subs; if(r<=T[0][0]) subs=T[0][1]; else for(let k=1;k<T.length;k++) if(r<=T[k][0]){ const a=T[k-1],b=T[k]; subs=a[1]+(b[1]-a[1])*(r-a[0])/(b[0]-a[0]); break; } subs=Math.min(MC.subsMax,Math.round(subs/1000)*1000); }
+  const fgts=Math.max(0,d.fgts||0), teto=MC.teto[faixa];
+  const valor=Math.max(0,Math.min(teto, Math.max(pvMax+subs+fgts, pvMax/MC.cota)));
+  const fin=Math.min(pvMax, valor*MC.cota), parc=fin*im/(1-Math.pow(1+im,-n));
+  const bolso=Math.max(0, valor-fin-subs-fgts);
+  return {faixa, aa, n, pmt, fin, parc, subs, fgts, valor, bolso, teto, tetoLim: valor>=teto-1};
+}
+const pct = v => (v*100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
+const numBR = s => { const x=String(s||"").replace(/[^\d,]/g,"").replace(",","."); return x?Math.round(parseFloat(x)):0; };
+function mcmv(){
+  document.title="Simulador Minha Casa Minha Vida em Sorocaba | Jackson Pires";
+  $$("#bnav [data-b]").forEach(x=>x.classList.remove("on"));
+  let S={}; try{ S=JSON.parse(sessionStorage.getItem("jp_mc")||"{}"); }catch(e){}
+  const sn=(id,v)=>`<div class="mc-sn" id="${id}"><button type="button" data-v="1" aria-pressed="${v===true}">Sim</button><button type="button" data-v="0" aria-pressed="${v===false}">Não</button></div>`;
+  app.innerHTML=`<div class="mc"><div class="migalha"><a href="#/">Início</a>›<span>Simulador Minha Casa Minha Vida</span></div>
+    <h1>Simule o seu Minha Casa Minha Vida</h1>
+    <p class="mc-sub">Em 1 minuto você vê a sua faixa, os juros e quanto de imóvel cabe na sua renda. Depois é só me mandar no WhatsApp que eu confiro tudo com você.</p>
+    <div class="mc-f">
+      <label class="full">Seu nome<input class="in" id="mc-nome" autocomplete="name" value="${esc(S.nome||"")}"></label>
+      <label>Seu WhatsApp<input class="in" id="mc-tel" inputmode="tel" autocomplete="tel" placeholder="(15) 99999-9999" value="${esc(S.tel||"")}"></label>
+      <label>Renda bruta da família (R$)<input class="in" id="mc-renda" inputmode="numeric" placeholder="Ex: 3.500" value="${S.renda?S.renda.toLocaleString("pt-BR"):""}"><span class="mc-dica">Soma de quem vai comprar junto, antes dos descontos</span></label>
+      <label>Idade de quem é mais velho<input class="in" id="mc-idade" inputmode="numeric" placeholder="Ex: 32" value="${S.idade||""}"></label>
+      <label>Saldo do FGTS (opcional)<input class="in" id="mc-fgts" inputmode="numeric" placeholder="Ex: 8.000" value="${S.fgts?S.fgts.toLocaleString("pt-BR"):""}"></label>
+      <label class="full">Tem 3 anos ou mais de carteira assinada (somando todos os empregos)?${sn("mc-cot",S.cot)}</label>
+      <label class="full">Tem filho ou dependente?${sn("mc-dep",S.dep)}</label>
+    </div>
+    <button class="bt bt-p mc-go" id="mc-ok">Ver minha simulação</button><div class="mc-err" id="mc-err" hidden></div>
+    <div id="mc-res"></div>
+    <p class="mc-obs">Simulação aproximada com as regras do programa em ${MC.atualizado} (Ministério das Cidades e Caixa): juros da Região Sudeste, parcela de até 30% da renda, até 80% do imóvel financiado, prazo de até 35 anos pela tabela Price. Não inclui seguros e taxas do banco. O subsídio é uma estimativa: o valor exato só sai na análise da Caixa. Não é aprovação de crédito.</p></div>`;
+  $$(".mc-sn").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))));
+  ["#mc-renda","#mc-fgts"].forEach(s=>$(s).addEventListener("blur",e=>{ const v=numBR(e.target.value); e.target.value=v?v.toLocaleString("pt-BR"):""; }));
+  const pega=id=>{ const b=$(id+" [aria-pressed=true]"); return b?b.dataset.v==="1":null; };
+  $("#mc-ok").onclick=()=>{
+    const d={nome:$("#mc-nome").value.trim(), tel:$("#mc-tel").value.trim(), renda:numBR($("#mc-renda").value), idade:numBR($("#mc-idade").value), fgts:numBR($("#mc-fgts").value), cot:pega("#mc-cot"), dep:pega("#mc-dep")};
+    const er=$("#mc-err"), falta=!d.nome?"seu nome":!d.renda?"a renda da família":!d.idade?"a idade":d.cot===null?"se tem 3 anos de carteira assinada":d.dep===null?"se tem dependente":"";
+    if(falta){ er.hidden=false; er.textContent="Falta preencher "+falta+"."; return; }
+    if(d.idade<18||d.idade>80){ er.hidden=false; er.textContent="Confira a idade."; return; }
+    if(d.renda<500){ er.hidden=false; er.textContent="Confira a renda: coloque o valor por mês, em reais."; return; }
+    er.hidden=true; try{ sessionStorage.setItem("jp_mc",JSON.stringify(d)); }catch(e){}
+    const r=mcCalc(d), dados=[`Nome: ${d.nome}`,`WhatsApp: ${d.tel||"este número"}`,`Renda da família: ${reais(d.renda)}`,`Idade: ${d.idade} anos`,`3 anos de carteira: ${d.cot?"Sim":"Não"}`,`Saldo do FGTS: ${d.fgts?reais(d.fgts):"não informado"}`,`Dependente: ${d.dep?"Sim":"Não"}`];
+    let html, msg;
+    if(r.fora){
+      html=`<div class="mc-r"><div class="mc-top"><small>Resultado</small><b>Renda acima do Minha Casa Minha Vida</b></div><div class="mc-g" style="display:block;color:var(--tx)">O programa vai até ${reais(13000)} de renda. Para você o caminho é o financiamento normal do banco, e eu faço essa simulação com você.</div><div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>`;
+      msg=[`Olá, Jackson! Fiz a simulação no seu site, mas minha renda passa do Minha Casa Minha Vida. Quero ver o financiamento normal.`,``,`*Meus dados*`,...dados].join("\n");
+    } else if(r.idade){
+      html=`<div class="mc-r"><div class="mc-top"><small>Resultado</small><b>Preciso ver o seu caso de perto</b></div><div class="mc-g" style="display:block;color:var(--tx)">Pela idade, o prazo do financiamento fica curto. Me manda os dados que eu vejo com você a melhor saída, como compor renda com outra pessoa.</div><div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>`;
+      msg=[`Olá, Jackson! Fiz a simulação do Minha Casa Minha Vida no seu site.`,``,`*Meus dados*`,...dados].join("\n");
+    } else {
+      const anos=Math.floor(r.n/12), mes=r.n%12, prazo=anos+" anos"+(mes?" e "+mes+(mes>1?" meses":" mês"):"");
+      const linhas=[["Juros ao ano",pct(r.aa)],["Prazo",prazo],["Parcela estimada",reais(r.parc)],["Banco financia",reais(r.fin)]];
+      if(r.subs) linhas.push(["Subsídio estimado","até "+reais(r.subs)]);
+      if(r.fgts) linhas.push(["Seu FGTS na entrada",reais(r.fgts)]);
+      if(r.bolso>500) linhas.push(["Entrada do seu bolso",reais(r.bolso)]);
+      html=`<div class="mc-r"><div class="mc-top"><small>Você está na</small><b>Faixa ${r.faixa} do Minha Casa Minha Vida</b></div>
+        <div class="mc-g"><span>Imóvel de até</span><b class="big">${reais(r.valor)}</b>${linhas.map(l=>`<span>${l[0]}</span><b>${l[1]}</b>`).join("")}</div>
+        ${r.tetoLim?`<div class="mc-g" style="display:block;padding-top:0;font-size:13.5px;color:var(--mut)">${reais(r.teto)} é o valor máximo de imóvel da Faixa ${r.faixa}.</div>`:""}
+        <div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar minha simulação para o Jackson</a></div></div>`;
+      msg=[`Olá, Jackson! Fiz a simulação do Minha Casa Minha Vida no seu site.`,``,`*Meus dados*`,...dados,``,`*Simulação*`,`Faixa ${r.faixa}`,`Juros: ${pct(r.aa)} ao ano`,`Prazo: ${prazo}`,`Parcela estimada: ${reais(r.parc)}`,`Banco financia: ${reais(r.fin)}`,...(r.subs?[`Subsídio estimado: até ${reais(r.subs)}`]:[]),...(r.bolso>500?[`Entrada do bolso: ${reais(r.bolso)}`]:[]),`Imóvel de até: ${reais(r.valor)}`,``,`Pode me ajudar a encontrar o imóvel?`].join("\n");
+    }
+    $("#mc-res").innerHTML=html; $("#mc-zap").href=zap(msg);
+    $("#mc-zap").onclick=()=>{ try{ conta("mc"); }catch(e){} };
+    $("#mc-res").scrollIntoView({behavior:"smooth",block:"start"});
+  };
+}
+
 const app=$("#app");
 async function rota(){
   const h=location.hash.slice(1)||"/", [cam,qs]=h.split("?"), p=cam.split("/").filter(Boolean);
@@ -1675,6 +1793,7 @@ async function rota(){
   try{ if(!sessionStorage.getItem("jp_v")){ sessionStorage.setItem("jp_v","1"); conta("v"); } }catch(e){}
   conta("pg"); if(/[?&]prime=1/.test(h)) conta("pr"); if(/[?&]diamante=1/.test(h)) conta("dm");
   document.body.classList.remove("det-on","wz-on","prime","diam","fl-on"); if(/[?&]diamante=1/.test(h)) document.body.classList.add("diam"); else if(/[?&]prime=1/.test(h)) document.body.classList.add("prime"); document.body.style.overflow=""; $("#gaveta").hidden=true;
+  if(p[0]==="simulador"||p[0]==="mcmv"){ mcmv(); scrollTo(0,0); return; }
   if(p[0]==="anuncie"){ anuncie(); scrollTo(0,0); return; }
   if(p[0]==="anunciar"){ anunciar(p[1]==="aluguel"?"aluguel":"venda"); scrollTo(0,0); return; }
   if(["vitrines","c","cacau","escolas","v","alugar"].includes(p[0])){ location.replace("/v/#"+h); return; }
@@ -1692,7 +1811,7 @@ async function rota(){
 addEventListener("hashchange", rota);
 $("#ham").onclick=()=>$("#gaveta").hidden=false;
 $("#gaveta").onclick=e=>{ if(e.target.id==="gaveta"||e.target.closest("a")) $("#gaveta").hidden=true; };
-$("#gv-x").onclick=()=>$("#gaveta").hidden=true; $("#gv-zap").href=zap(); $("#gv-fin").href=zap("Olá, Jackson! Quero simular um financiamento.");
+$("#gv-x").onclick=()=>$("#gaveta").hidden=true; $("#gv-zap").href=zap(); 
 ["#topo-zap","#rod-zap","#zapf","#bnav-zap"].forEach(s=>$(s).href=zap());
 $("#ano").textContent=new Date().getFullYear();
 favSalva();
