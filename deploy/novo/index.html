@@ -36,6 +36,14 @@
 .mc-r .bt-z{width:100%;height:54px;font-size:16px;border-radius:12px}
 .mc-obs{font-size:12.5px;color:var(--mut);line-height:1.5;margin-top:16px}
 .mc-obs a{text-decoration:underline}
+.mc-bk{margin:0 18px 18px;border:1px solid var(--linha);border-radius:10px;padding:12px 12px 6px;background:var(--fundo)}
+.mc-bk h3{margin:0 0 4px;font-size:15px}
+.mc-bk p{margin:0 0 8px;font-size:12.5px;color:var(--mut);line-height:1.45}
+.mc-bk table{width:100%;border-collapse:collapse;font-size:14px}
+.mc-bk th,.mc-bk td{text-align:left;padding:7px 2px;border-top:1px solid var(--linha)}
+.mc-bk th{font-weight:600;color:var(--mut);font-size:12px;border-top:0}
+.mc-bk td:nth-child(n+2),.mc-bk th:nth-child(n+2){text-align:right}
+.mc-sim{color:#1a7f37;font-weight:600}.mc-nao{color:#b42318;font-weight:600}
 @media(max-width:560px){.mc-f{grid-template-columns:1fr}.mc h1{font-size:21px}}
 </style>
 
@@ -1706,28 +1714,47 @@ const MC = {
   atualizado: "dezembro de 2026",
   // [renda até, juros cotista, juros não cotista, faixa]
   juros: [[2160,4.25,4.75,1],[2850,4.50,5.00,1],[3200,4.75,5.25,1],[3500,5.00,5.50,2],[4000,5.50,6.00,2],[5000,6.50,7.00,2],[9600,7.66,8.16,3],[13000,10.00,10.00,4]],
-  teto: {1:275000, 2:275000, 3:400000, 4:600000}, // Faixas 1 e 2: teto do município de Sorocaba (confirmar na tabela da Caixa)
+  teto: {1:264000, 2:264000, 3:400000, 4:600000}, // Faixas 1 e 2: teto de Sorocaba na tabela de municípios da Caixa (vigência 01/01/2026)
   subsMax: 55000,             // Sul e Sudeste, só até R$ 5.000 de renda
   // subsídio estimado por renda (a Caixa não publica a conta exata; valor sai na análise)
   subs: [[1500,55000],[2000,50000],[2500,42000],[2850,32000],[3200,24000],[3500,18000],[4000,10000],[4500,5000],[5000,2000]],
   comprometimento: 0.30,      // parcela de até 30% da renda bruta
   cota: 0.80,                 // banco financia até 80% do valor do imóvel
   prazoMax: 420,              // 35 anos
-  idadeMax: 80.5              // idade + prazo até 80 anos e 6 meses
+  idadeMax: 80.5,             // idade + prazo até 80 anos e 6 meses
+  despesas: 0.05              // ITBI e cartório: a calculadora da Caixa estima 5% do imóvel
 };
+/* Outros bancos: financiamento comum (SBPE), sem subsídio. Juros médios ao ano dos contratos
+   com taxa de mercado em novembro de 2026, mais TR (Banco Central, série TaxasJurosMensalPorMes).
+   Revisar todo mês. */
+const BANCOS = { fonte: "Banco Central, média dos contratos de novembro de 2026",
+  lista: [["Sicredi",11.37],["Caixa",11.97],["Santander",12.40],["Itaú",12.41],["Bradesco",12.65],["Banco do Brasil",14.05]] };
+function prazoMeses(idade){ return Math.max(0,Math.min(MC.prazoMax, Math.floor((MC.idadeMax-idade)*12))); }
+function sbpe(d,V){
+  const n=prazoMeses(d.idade); if(n<60||!V) return null;
+  const fin=V*MC.cota, lim=d.renda*MC.comprometimento, sac=d.tab==="sac";
+  return BANCOS.lista.map(([b,t])=>{ const im=Math.pow(1+t/100,1/12)-1, parc=sac?fin/n+fin*im:fin*im/(1-Math.pow(1+im,-n)); return {b,t,parc,cabe:parc<=lim+0.5}; });
+}
+function sbpeMax(d){ // imóvel que cabe na renda pela taxa média da Caixa (para quem passa do MCMV)
+  const n=prazoMeses(d.idade); if(n<60) return 0;
+  const im=Math.pow(1.1197,1/12)-1, pmt=d.renda*MC.comprometimento, pv=d.tab==="sac"?pmt/(1/n+im):pmt*(1-Math.pow(1+im,-n))/im;
+  return Math.floor(pv/MC.cota/1000)*1000;
+}
 function mcCalc(d){
   const r=d.renda, L=MC.juros.find(x=>r<=x[0]);
   if(!L) return {fora:true};
-  const faixa=L[3], aa=(d.cot?L[1]:L[2])/100, im=aa/12;
-  const n=Math.max(0,Math.min(MC.prazoMax, Math.floor((MC.idadeMax-d.idade)*12)));
+  const n=prazoMeses(d.idade);
   if(n<60) return {idade:true};
+  let faixa=L[3], row=L, subiu=false; const vi=Math.max(0,d.vi||0);
+  if(vi>MC.teto[faixa]){ const F=[3,4].find(f=>f>faixa&&vi<=MC.teto[f]); if(!F) return {caro:true}; faixa=F; row=MC.juros.find(x=>x[3]===F); subiu=true; }
+  const aa=(d.cot?row[1]:row[2])/100, im=aa/12;
   const sac=d.tab==="sac", pmt=r*MC.comprometimento, pvMax=sac?pmt/(1/n+im):pmt*(1-Math.pow(1+im,-n))/im;
-  let subs=0; if(r<=5000){ const T=MC.subs; if(r<=T[0][0]) subs=T[0][1]; else for(let k=1;k<T.length;k++) if(r<=T[k][0]){ const a=T[k-1],b=T[k]; subs=a[1]+(b[1]-a[1])*(r-a[0])/(b[0]-a[0]); break; } subs=Math.min(MC.subsMax,Math.round(subs/1000)*1000); }
+  let subs=0; if(r<=5000){ const T=MC.subs; if(r<=T[0][0]) subs=T[0][1]; else for(let k=1;k<T.length;k++) if(r<=T[k][0]){ const a=T[k-1],b=T[k]; subs=a[1]+(b[1]-a[1])*(r-a[0])/(b[0]-a[0]); break; } subs=Math.min(MC.subsMax,Math.round(subs/1000)*1000); } if(subiu) subs=0;
   const fgts=Math.max(0,d.fgts||0), teto=MC.teto[faixa];
-  const valor=Math.max(0,Math.min(teto, Math.max(pvMax+subs+fgts, pvMax/MC.cota)));
+  const valor=vi?vi:Math.max(0,Math.min(teto, Math.max(pvMax+subs+fgts, pvMax/MC.cota)));
   const fin=Math.min(pvMax, valor*MC.cota), parc=sac?fin/n+fin*im:fin*im/(1-Math.pow(1+im,-n)), parcFim=sac?(fin/n)*(1+im):parc;
-  const bolso=Math.max(0, valor-fin-subs-fgts);
-  return {faixa, aa, n, pmt, fin, parc, parcFim, sac, subs, fgts, valor, bolso, teto, tetoLim: valor>=teto-1};
+  const entrada=Math.max(0, valor-fin), bolso=Math.max(0, entrada-subs-fgts);
+  return {faixa, aa, n, pmt, fin, parc, parcFim, sac, subs, fgts, valor, entrada, bolso, desp:valor*MC.despesas, teto, vi:!!vi, subiu, renda:L[3], limitado: vi&&fin<valor*MC.cota-1, tetoLim: !vi&&valor>=teto-1};
 }
 const pct = v => (v*100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
 const numBR = s => { const x=String(s||"").replace(/[^\d,]/g,"").replace(",","."); return x?Math.round(parseFloat(x)):0; };
@@ -1753,13 +1780,14 @@ function mcmv(){
       <label>Saldo do FGTS (opcional)<input class="in" id="mc-fgts" inputmode="numeric" placeholder="Ex: 8.000" value="${S.fgts?S.fgts.toLocaleString("pt-BR"):""}"><span class="mc-dica" id="mc-dfg">${junto?"Pode somar o FGTS dos dois":"Se tiver"}</span></label>
       <label class="full"><span id="mc-lcot">${junto?"Algum dos dois tem":"Tem"} 3 anos ou mais de carteira assinada (somando todos os empregos)?</span>${sn("mc-cot",S.cot)}</label>
       <label class="full">Tem filho ou dependente?${sn("mc-dep",S.dep)}</label>
+      <label class="full">Valor do imóvel que você quer (opcional)<input class="in" id="mc-vi" inputmode="numeric" placeholder="Ex: 230.000" value="${S.vi?S.vi.toLocaleString("pt-BR"):""}"><span class="mc-dica">Se já escolheu um imóvel. Em branco, eu calculo o máximo que cabe na sua renda.</span></label>
       <label class="full">Tabela do financiamento${op("mc-tab",TAB,S.tab||"price")}<span class="mc-dica">Price: parcela igual do começo ao fim. SAC: começa mais alta e vai caindo todo mês.</span></label>
     </div>
     <button class="bt bt-p mc-go" id="mc-ok">Ver minha simulação</button><div class="mc-err" id="mc-err" hidden></div>
     <div id="mc-res"></div>
-    <p class="mc-obs">Simulação aproximada com as regras do programa em ${MC.atualizado} (Ministério das Cidades e Caixa): juros da Região Sudeste, parcela de até 30% da renda (na SAC, a primeira parcela), até 80% do imóvel financiado, prazo de até 35 anos. Quem compra junto soma a renda e entra no contrato. Não inclui seguros e taxas do banco. O subsídio é uma estimativa: o valor exato só sai na análise da Caixa. Não é aprovação de crédito.</p></div>`;
+    <p class="mc-obs">Simulação aproximada com as regras do programa em ${MC.atualizado} (Ministério das Cidades e Caixa): juros da Região Sudeste, parcela de até 30% da renda (na SAC, a primeira parcela), até 80% do imóvel financiado, prazo de até 35 anos. Quem compra junto soma a renda e entra no contrato. Não inclui seguros e taxas do banco. ITBI e cartório estimados em 5% do imóvel, como na calculadora da Caixa (no MCMV costuma sair menos). Teto das Faixas 1 e 2 em Sorocaba: ${reais(MC.teto[1])}. O subsídio é uma estimativa: o valor exato só sai na análise da Caixa. Não é aprovação de crédito.</p></div>`;
   $$(".mc-sn").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))));
-  ["#mc-r1","#mc-r2","#mc-fgts"].forEach(s=>$(s).addEventListener("blur",e=>{ const v=numBR(e.target.value); e.target.value=v?v.toLocaleString("pt-BR"):""; tot(); }));
+  ["#mc-r1","#mc-r2","#mc-fgts","#mc-vi"].forEach(s=>$(s).addEventListener("blur",e=>{ const v=numBR(e.target.value); e.target.value=v?v.toLocaleString("pt-BR"):""; tot(); }));
   const pega=id=>{ const b=$(id+" [aria-pressed=true]"); return b?b.dataset.v==="1":null; };
   const qual=id=>{ const b=$(id+" [aria-pressed=true]"); return b?b.dataset.v:null; };
   const ehJunto=()=>{ const c=qual("#mc-compra"); return !!c&&c!=="sozinho"; };
@@ -1768,18 +1796,25 @@ function mcmv(){
   $$("#mc-compra button").forEach(b=>b.addEventListener("click",()=>setTimeout(ajusta,0))); ajusta();
   $("#mc-ok").onclick=()=>{
     const compra=qual("#mc-compra"), j=!!compra&&compra!=="sozinho", r1=numBR($("#mc-r1").value), r2=j?numBR($("#mc-r2").value):0;
-    const d={nome:$("#mc-nome").value.trim(), tel:$("#mc-tel").value.trim(), compra, r1, r2, renda:r1+r2, idade:numBR($("#mc-idade").value), fgts:numBR($("#mc-fgts").value), cot:pega("#mc-cot"), dep:pega("#mc-dep"), tab:qual("#mc-tab")||"price"};
+    const d={nome:$("#mc-nome").value.trim(), tel:$("#mc-tel").value.trim(), compra, r1, r2, renda:r1+r2, idade:numBR($("#mc-idade").value), fgts:numBR($("#mc-fgts").value), cot:pega("#mc-cot"), dep:pega("#mc-dep"), tab:qual("#mc-tab")||"price", vi:numBR($("#mc-vi").value)};
     const er=$("#mc-err"), falta=!d.nome?"seu nome":!compra?"se vai comprar sozinho ou com outra pessoa":!r1?"a sua renda":(j&&!r2)?"a renda de quem compra junto":!d.idade?"a idade":d.cot===null?"se tem 3 anos de carteira assinada":d.dep===null?"se tem dependente":"";
     if(falta){ er.hidden=false; er.textContent="Falta preencher "+falta+"."; return; }
     if(d.idade<18||d.idade>80){ er.hidden=false; er.textContent="Confira a idade."; return; }
     if(d.renda<500){ er.hidden=false; er.textContent="Confira a renda: coloque o valor por mês, em reais."; return; }
+    if(d.vi&&d.vi<30000){ er.hidden=false; er.textContent="Confira o valor do imóvel: coloque o valor inteiro, em reais."; return; }
     er.hidden=true; try{ sessionStorage.setItem("jp_mc",JSON.stringify(d)); }catch(e){}
     const nomeCompra=(COMPRA.find(x=>x[0]===compra)||["",""])[1], tabNome=d.tab==="sac"?"SAC":"Price";
-    const r=mcCalc(d), dados=[`Nome: ${d.nome}`,`WhatsApp: ${d.tel||"este número"}`,`Compra: ${nomeCompra}`,...(j?[`Minha renda: ${reais(r1)}`,`Renda de quem compra junto: ${reais(r2)}`,`Renda da família: ${reais(d.renda)}`]:[`Minha renda: ${reais(r1)}`]),`Idade${j?" (mais velho)":""}: ${d.idade} anos`,`3 anos de carteira: ${d.cot?"Sim":"Não"}`,`Saldo do FGTS: ${d.fgts?reais(d.fgts):"não informado"}`,`Dependente: ${d.dep?"Sim":"Não"}`], tabLin=`Tabela que prefiro: ${tabNome}`;
+    const r=mcCalc(d), dados=[`Nome: ${d.nome}`,`WhatsApp: ${d.tel||"este número"}`,`Compra: ${nomeCompra}`,...(j?[`Minha renda: ${reais(r1)}`,`Renda de quem compra junto: ${reais(r2)}`,`Renda da família: ${reais(d.renda)}`]:[`Minha renda: ${reais(r1)}`]),`Idade${j?" (mais velho)":""}: ${d.idade} anos`,`3 anos de carteira: ${d.cot?"Sim":"Não"}`,`Saldo do FGTS: ${d.fgts?reais(d.fgts):"não informado"}`,`Dependente: ${d.dep?"Sim":"Não"}`,...(d.vi?[`Imóvel que quero: ${reais(d.vi)}`]:[])], tabLin=`Tabela que prefiro: ${tabNome}`;
+    const V=r.fora||r.caro?(d.vi||sbpeMax(d)):r.idade?0:r.valor, BK=sbpe(d,V);
+    const bkHtml=BK?`<div class="mc-bk"><h3>Nos outros bancos (financiamento comum)</h3><p>Imóvel de ${reais(V)}, com 80% financiado e ${d.tab==="sac"?"primeira parcela na SAC":"parcela fixa na Price"}. Minha Casa Minha Vida só existe na Caixa e no Banco do Brasil. Nos outros bancos não tem subsídio e os juros são maiores, mais a TR.</p><table><tr><th>Banco</th><th>Juros ao ano</th><th>Parcela</th><th>Cabe?</th></tr>${BK.map(x=>`<tr><td>${x.b}</td><td>${pct(x.t/100)}</td><td>${reais(x.parc)}</td><td class="${x.cabe?"mc-sim":"mc-nao"}">${x.cabe?"Sim":"Não"}</td></tr>`).join("")}</table><p style="margin-top:8px">Juros médios: ${BANCOS.fonte}. Cada banco dá taxa diferente conforme o seu relacionamento com ele. "Cabe" quer dizer parcela de até 30% da renda.</p></div>`:"";
+    const bkMsg=BK?[``,`*Outros bancos (financiamento comum, imóvel de ${reais(V)})*`,...BK.map(x=>`${x.b}: ${pct(x.t/100)} ao ano, parcela ${reais(x.parc)}${x.cabe?"":" (não cabe)"}`)]:[];
     let html, msg;
-    if(r.fora){
-      html=`<div class="mc-r"><div class="mc-top"><small>Resultado</small><b>Renda acima do Minha Casa Minha Vida</b></div><div class="mc-g" style="display:block;color:var(--tx)">O programa vai até ${reais(13000)} de renda. Para você o caminho é o financiamento normal do banco, e eu faço essa simulação com você.</div><div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>`;
-      msg=[`Olá, Jackson! Fiz a simulação no seu site, mas minha renda passa do Minha Casa Minha Vida. Quero ver o financiamento normal.`,``,`*Meus dados*`,...dados,tabLin].join("\n");
+    if(r.caro){
+      html=`<div class="mc-r"><div class="mc-top"><small>Resultado</small><b>Imóvel acima do Minha Casa Minha Vida</b></div><div class="mc-g" style="display:block;color:var(--tx)">O programa vai até imóveis de ${reais(MC.teto[4])}. Para ${reais(d.vi)} o caminho é o financiamento comum do banco. Veja abaixo como fica em cada banco.</div>${bkHtml}<div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>`;
+      msg=[`Olá, Jackson! Fiz a simulação no seu site, mas o imóvel que quero passa do Minha Casa Minha Vida. Quero ver o financiamento comum.`,``,`*Meus dados*`,...dados,tabLin,...bkMsg].join("\n");
+    } else if(r.fora){
+      html=`<div class="mc-r"><div class="mc-top"><small>Resultado</small><b>Renda acima do Minha Casa Minha Vida</b></div><div class="mc-g" style="display:block;color:var(--tx)">O programa vai até ${reais(13000)} de renda. Para você o caminho é o financiamento comum do banco. Veja abaixo como fica em cada banco, e eu confiro tudo com você.</div>${bkHtml}<div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>`;
+      msg=[`Olá, Jackson! Fiz a simulação no seu site, mas minha renda passa do Minha Casa Minha Vida. Quero ver o financiamento comum.`,``,`*Meus dados*`,...dados,tabLin,...bkMsg].join("\n");
     } else if(r.idade){
       html=`<div class="mc-r"><div class="mc-top"><small>Resultado</small><b>Preciso ver o seu caso de perto</b></div><div class="mc-g" style="display:block;color:var(--tx)">Pela idade, o prazo do financiamento fica curto. Me manda os dados que eu vejo com você a melhor saída, como compor renda com outra pessoa.</div><div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar para o Jackson no WhatsApp</a></div></div>`;
       msg=[`Olá, Jackson! Fiz a simulação do Minha Casa Minha Vida no seu site.`,``,`*Meus dados*`,...dados,tabLin].join("\n");
@@ -1788,14 +1823,19 @@ function mcmv(){
       const parcLin=r.sac?[["Tabela","SAC"],["Primeira parcela",reais(r.parc)],["Última parcela",reais(r.parcFim)]]:[["Tabela","Price"],["Parcela fixa",reais(r.parc)]];
       const parcMsg=r.sac?[`Tabela: SAC`,`Primeira parcela: ${reais(r.parc)}`,`Última parcela: ${reais(r.parcFim)}`]:[`Tabela: Price`,`Parcela fixa: ${reais(r.parc)}`];
       const linhas=[["Juros ao ano",pct(r.aa)],["Prazo",prazo],...parcLin,["Banco financia",reais(r.fin)]];
+      linhas.push(["Entrada",reais(r.entrada)]);
       if(r.subs) linhas.push(["Subsídio estimado","até "+reais(r.subs)]);
       if(r.fgts) linhas.push(["Seu FGTS na entrada",reais(r.fgts)]);
-      if(r.bolso>500) linhas.push(["Entrada do seu bolso",reais(r.bolso)]);
+      if(r.subs||r.fgts) linhas.push(["Entrada do seu bolso",reais(r.bolso)]);
+      linhas.push(["ITBI e cartório (estimativa)",reais(r.desp)]);
       html=`<div class="mc-r"><div class="mc-top"><small>Você está na</small><b>Faixa ${r.faixa} do Minha Casa Minha Vida</b></div>
-        <div class="mc-g"><span>Imóvel de até</span><b class="big">${reais(r.valor)}</b>${linhas.map(l=>`<span>${l[0]}</span><b>${l[1]}</b>`).join("")}</div>
-        ${r.tetoLim?`<div class="mc-g" style="display:block;padding-top:0;font-size:13.5px;color:var(--mut)">${reais(r.teto)} é o valor máximo de imóvel da Faixa ${r.faixa}.</div>`:""}
+        <div class="mc-g"><span>${r.vi?"Imóvel de":"Imóvel de até"}</span><b class="big">${reais(r.valor)}</b>${linhas.map(l=>`<span>${l[0]}</span><b>${l[1]}</b>`).join("")}</div>
+        ${r.tetoLim?`<div class="mc-g" style="display:block;padding-top:0;font-size:13.5px;color:var(--mut)">${reais(r.teto)} é o valor máximo de imóvel da Faixa ${r.faixa}${r.faixa<3?" em Sorocaba":""}.</div>`:""}
+        ${r.subiu?`<div class="mc-g" style="display:block;padding-top:0;font-size:13.5px;color:var(--mut)">Pela ${j?"renda de vocês":"sua renda"} você seria Faixa ${r.renda}, mas esse imóvel passa de ${reais(MC.teto[r.renda])}. Por isso entra com os juros da Faixa ${r.faixa} e sem subsídio.</div>`:""}
+        ${r.limitado?`<div class="mc-g" style="display:block;padding-top:0;font-size:13.5px;color:var(--mut)">Pela ${j?"renda de vocês":"sua renda"} o banco não chega a financiar 80% desse imóvel, por isso a entrada fica maior.${j?"":" Somar a renda de outra pessoa ajuda."}</div>`:""}
+        ${bkHtml}
         <div class="mc-bt"><a class="bt bt-z" target="_blank" rel="noopener" id="mc-zap">Enviar minha simulação para o Jackson</a></div></div>`;
-      msg=[`Olá, Jackson! Fiz a simulação do Minha Casa Minha Vida no seu site.`,``,`*Meus dados*`,...dados,``,`*Simulação*`,`Faixa ${r.faixa}`,`Juros: ${pct(r.aa)} ao ano`,`Prazo: ${prazo}`,...parcMsg,`Banco financia: ${reais(r.fin)}`,...(r.subs?[`Subsídio estimado: até ${reais(r.subs)}`]:[]),...(r.bolso>500?[`Entrada do bolso: ${reais(r.bolso)}`]:[]),`Imóvel de até: ${reais(r.valor)}`,``,`Pode me ajudar a encontrar o imóvel?`].join("\n");
+      msg=[`Olá, Jackson! Fiz a simulação do Minha Casa Minha Vida no seu site.`,``,`*Meus dados*`,...dados,``,`*Simulação*`,`Faixa ${r.faixa}`,`Juros: ${pct(r.aa)} ao ano`,`Prazo: ${prazo}`,...parcMsg,`Banco financia: ${reais(r.fin)}`,`Entrada: ${reais(r.entrada)}`,...(r.subs?[`Subsídio estimado: até ${reais(r.subs)}`]:[]),...(r.subs||r.fgts?[`Entrada do bolso: ${reais(r.bolso)}`]:[]),`ITBI e cartório (estimativa): ${reais(r.desp)}`,`${r.vi?"Imóvel de":"Imóvel de até"}: ${reais(r.valor)}`,...bkMsg,``,`Pode me ajudar a encontrar o imóvel?`].join("\n");
     }
     $("#mc-res").innerHTML=html; $("#mc-zap").href=zap(msg);
     $("#mc-zap").onclick=()=>{ try{ conta("mc"); }catch(e){} };
