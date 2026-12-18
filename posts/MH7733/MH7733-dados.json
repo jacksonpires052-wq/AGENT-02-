@@ -1,0 +1,33 @@
+{
+  "codigo": "MH7733",
+  "titulo": "Casa em condomínio 3 quartos Além Ponte",
+  "tipo": "Casa em Condomínio",
+  "preco": 585000,
+  "bairro": "Além Ponte",
+  "cidade": "Sorocaba",
+  "condo": "Residencial Paineira",
+  "area": 92.84,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7733/i95Sx12_77336acee1626038a.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7733/i95Sx12_77336acee16dbe554.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7733/i95Sx12_77336acee1751fa16.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7733/i95Sx12_77336acee17b24dd8.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7733/i95Sx12_77336acee17901109.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-10-14",
+  "nota": 6.2,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7733/i95Sx12_77336acee1626038a.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7733/i95Sx12_77336acee16dbe554.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7733/i95Sx12_77336acee1751fa16.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7733/i95Sx12_77336acee17b24dd8.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7733/i95Sx12_77336acee17901109.jpg"
+  ]
+}
