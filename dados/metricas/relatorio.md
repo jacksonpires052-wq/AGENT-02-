@@ -1,7 +1,7 @@
-# Relatório do Agente 06 · 16/12/2026
+# Relatório do Agente 06 · 17/12/2026
 
 ## Conta
-- Seguidores agora: 5.630 (+135 no dia)
+- Seguidores agora: 5.731 (+101 no dia)
 - Alcance do perfil: 0 · views: 0 · contas que interagiram: 0
 - Cliques no link da bio: 0
 
@@ -11,12 +11,12 @@
 - Envios a cada mil alcançados: 0.0 · salvos a cada mil: 0.0
 
 **Os 3 melhores**
-- 23h · Nova York tem o Central Park. Sorocaba tem o Central Parque. E dá pra morar 🏡 · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DhCFT8sKWrN/
+- 20h · Vai comprar apartamento na planta pelo Minha Casa Minha Vida em Sorocaba? Começa · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DhEZ0OGqLh3/
 
 ## Melhores horários (7 dias)
-- 11h: alcance médio 0 (4 Reels)
-- 12h: alcance médio 0 (5 Reels)
-- 13h: alcance médio 0 (2 Reels)
+- 11h: alcance médio 0 (2 Reels)
+- 12h: alcance médio 0 (4 Reels)
+- 13h: alcance médio 0 (1 Reels)
 - 14h: alcance médio 0 (1 Reels)
 - 15h: alcance médio 0 (1 Reels)
 
