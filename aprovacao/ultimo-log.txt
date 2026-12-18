@@ -1,6 +1,6 @@
-[18/12/2026, 11:40:26] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[18/12/2026, 11:40:27] Site: 2066 imoveis lidos
-[18/12/2026, 11:40:45] Candidatas: 5 (5 em condominio)
-[18/12/2026, 11:40:45] Escolhida MH7733 (nota 6.2): Casa em condomínio 3 quartos Além Ponte | R$ 585.000 | 5 fotos
-[18/12/2026, 11:40:47] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH7733
-[18/12/2026, 11:40:47] Post de luxo MH7733 MONTADO. Nada foi postado.
+[18/12/2026, 17:40:27] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[18/12/2026, 17:40:28] Site: 2066 imoveis lidos
+[18/12/2026, 17:40:33] Candidatas: 4 (4 em condominio)
+[18/12/2026, 17:40:33] Escolhida MH4661 (nota 4.2): Casa em condomínio 2 quartos Quintais do Imperador | R$ 420.000 | 5 fotos
+[18/12/2026, 17:40:36] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH4661
+[18/12/2026, 17:40:36] Post de luxo MH4661 MONTADO. Nada foi postado.

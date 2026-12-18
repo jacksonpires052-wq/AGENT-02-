@@ -1,0 +1,33 @@
+{
+  "codigo": "MH4661",
+  "titulo": "Casa em condomínio 2 quartos Quintais do Imperador",
+  "tipo": "Casa em Condomínio",
+  "preco": 420000,
+  "bairro": "Quintais do Imperador",
+  "cidade": "Sorocaba",
+  "condo": "Residencial Villa Del Rey",
+  "area": 105,
+  "quartos": 2,
+  "suites": 0,
+  "vagas": 0,
+  "condominio": 0,
+  "fotos": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4661/i8591SdP39_46616b04521a34012.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4661/i8591SdP39_46616b04521d190be.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4661/i8591SdP39_46616b04522321182.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4661/i8591SdP39_46616b04522611123.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4661/i8591SdP39_46616b0452293ddf6.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-11-23",
+  "nota": 4.2,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4661/i8591SdP39_46616b04521a34012.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4661/i8591SdP39_46616b04521d190be.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4661/i8591SdP39_46616b04522321182.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4661/i8591SdP39_46616b04522611123.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4661/i8591SdP39_46616b0452293ddf6.jpg"
+  ]
+}
