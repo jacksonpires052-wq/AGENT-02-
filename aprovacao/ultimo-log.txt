@@ -1,6 +1,6 @@
-[17/12/2026, 17:40:30] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[17/12/2026, 17:40:30] Site: 2066 imoveis lidos
-[17/12/2026, 17:40:34] Candidatas: 1 (1 em condominio)
-[17/12/2026, 17:40:34] Escolhida MH1546 (nota 7.2): Casa em condomínio 3 quartos Jardim Novo Horizonte | R$ 650.000 | 5 fotos
-[17/12/2026, 17:40:35] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH1546
-[17/12/2026, 17:40:35] Post de luxo MH1546 MONTADO. Nada foi postado.
+[18/12/2026, 07:40:27] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[18/12/2026, 07:40:28] Site: 2066 imoveis lidos
+[18/12/2026, 07:40:31] Candidatas: 6 (6 em condominio)
+[18/12/2026, 07:40:31] Escolhida MH1537 (nota 5.4): Casa em condomínio 3 quartos Wanel Ville | R$ 550.000 | 5 fotos
+[18/12/2026, 07:40:32] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH1537
+[18/12/2026, 07:40:32] Post de luxo MH1537 MONTADO. Nada foi postado.
