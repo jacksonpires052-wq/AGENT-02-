@@ -1,6 +1,6 @@
-[19/12/2026, 11:40:21] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[19/12/2026, 11:40:21] Site: 2066 imoveis lidos
-[19/12/2026, 11:40:24] Candidatas: 2 (2 em condominio)
-[19/12/2026, 11:40:24] Escolhida MH4976 (nota 6.1): Casa em condomínio 1 quartos Recreio dos Sorocabanos | R$ 420.000 | 5 fotos
-[19/12/2026, 11:40:26] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH4976
-[19/12/2026, 11:40:26] Post de luxo MH4976 MONTADO. Nada foi postado.
+[19/12/2026, 17:40:24] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[19/12/2026, 17:40:24] Site: 2066 imoveis lidos
+[19/12/2026, 17:40:25] Candidatas: 1 (1 em condominio)
+[19/12/2026, 17:40:25] Escolhida MH7917 (nota 5.7): Casa em condomínio 3 quartos Loteamento Dinorá Rosa | R$ 499.990 | 5 fotos
+[19/12/2026, 17:40:27] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH7917
+[19/12/2026, 17:40:27] Post de luxo MH7917 MONTADO. Nada foi postado.

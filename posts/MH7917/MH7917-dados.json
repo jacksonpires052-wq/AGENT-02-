@@ -1,0 +1,33 @@
+{
+  "codigo": "MH7917",
+  "titulo": "Casa em condomínio 3 quartos Loteamento Dinorá Rosa",
+  "tipo": "Casa em Condomínio",
+  "preco": 499990,
+  "bairro": "Loteamento Dinorá Rosa",
+  "cidade": "Sorocaba",
+  "condo": "Condomínio Golden Park Residence II",
+  "area": 100,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7917/iA2Lbb94tC647dcdF412_79176aedd8776d361.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7917/iA2Lbb94tC647dcdF412_79176aedd86c4e76d.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7917/iA2Lbb94tC647dcdF412_79176aedd87231137.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7917/iA2Lbb94tC647dcdF412_79176aedd86f1af3f.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7917/iA2Lbb94tC647dcdF412_79176aedd874ec471.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-11-06",
+  "nota": 5.7,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7917/iA2Lbb94tC647dcdF412_79176aedd8776d361.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7917/iA2Lbb94tC647dcdF412_79176aedd86c4e76d.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7917/iA2Lbb94tC647dcdF412_79176aedd87231137.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7917/iA2Lbb94tC647dcdF412_79176aedd86f1af3f.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7917/iA2Lbb94tC647dcdF412_79176aedd874ec471.jpg"
+  ]
+}
