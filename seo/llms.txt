@@ -33,6 +33,9 @@ Segunda a sexta, das 8h às 18h. Sábado, das 9h às 13h. Pelo WhatsApp responde
 - [Simulador de financiamento](https://jacksonpires.com/#/simulador): mostra a parcela pelo Minha Casa Minha Vida e por outros bancos.
 - [Imóveis por cidade e bairro](https://jacksonpires.com/imoveis/): lista completa, uma página por imóvel com fotos, valor e características.
 - [Imóveis em Sorocaba](https://jacksonpires.com/imoveis/sorocaba/) e [Imóveis em Votorantim](https://jacksonpires.com/imoveis/votorantim/)
+- [Minha Casa Minha Vida em Sorocaba](https://jacksonpires.com/minha-casa-minha-vida-sorocaba/): faixas de renda 2026, valor máximo do imóvel, subsídio, Casa Paulista, FGTS e imóveis que se encaixam.
+- [Onde morar em Sorocaba](https://jacksonpires.com/onde-morar-em-sorocaba/): zonas, bairros mais populosos e preço do meio dos imóveis à venda por bairro.
+- [Perguntas sobre comprar imóvel em Sorocaba](https://jacksonpires.com/perguntas/): custos, documentos, prazo e entrada.
 - [Imóveis perto do Cacau Park](https://jacksonpires.com/cacau/): terrenos, casas e apartamentos perto do parque no km 85 da Castello Branco.
 
 ## Sobre o corretor

@@ -20,6 +20,7 @@ import sys
 import unicodedata
 
 PUB = sys.argv[1] if len(sys.argv) > 1 else "public"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://jacksonpires.com"
 WHATS = "5515988432387"
@@ -144,7 +145,7 @@ nav.mig{font-size:14px;color:#6b717a;margin:18px 0 6px}nav.mig a{text-decoration
 .ch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}.ch li{background:#fff;border:1px solid #e3e5e8;border-radius:999px;padding:6px 14px;font-size:15px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:0 0 20px}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#dde0e4;display:block}
 .cx{background:#fff;border:1px solid #e3e5e8;border-radius:16px;padding:20px;margin:0 0 18px}.cx h2{font-size:20px;margin:0 0 10px}
-.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}table{border-collapse:collapse;width:100%}td{padding:6px 0;border-bottom:1px solid #eef0f2}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}table{border-collapse:collapse;width:100%}td{padding:6px 4px;border-bottom:1px solid #eef0f2;vertical-align:top}td[style*=right]{white-space:nowrap}
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;list-style:none;padding:0;margin:0}
 .lista a{display:block;background:#fff;border:1px solid #e3e5e8;border-radius:14px;overflow:hidden;text-decoration:none}.lista img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#dde0e4}
 .lista span{display:block;padding:10px 12px;font-size:14px}.lista b{display:block;font-size:16px}
@@ -158,7 +159,7 @@ def topo():
 
 def rodape():
     return f"""<footer><div class="w"><p><b>Jackson Pires · Corretor de imóveis em Sorocaba</b><br>CRECI-SP 323400 · WhatsApp <a href="https://wa.me/{WHATS}">(15) 98843-2387</a> · <a href="https://instagram.com/corretor.jacksonpires" rel="noopener">Instagram</a> · <a href="https://tiktok.com/@corretor.jacksonpires" rel="noopener">TikTok</a> · <a href="https://www.linkedin.com/in/jacksonpires-gerentecomercial" rel="noopener">LinkedIn</a> · <a href="https://maps.app.goo.gl/roZjiH6kVrqGpepv5" rel="noopener">Perfil no Google</a></p>
-<p><a href="/">Buscar imóveis</a> · <a href="/imoveis/">Todos os imóveis por cidade e bairro</a> · <a href="/cacau/">Imóveis perto do Cacau Park</a></p>
+<p><a href="/">Buscar imóveis</a> · <a href="/minha-casa-minha-vida-sorocaba/">Minha Casa Minha Vida em Sorocaba</a> · <a href="/onde-morar-em-sorocaba/">Onde morar em Sorocaba</a> · <a href="/imoveis/">Todos os imóveis por cidade e bairro</a> · <a href="/cacau/">Imóveis perto do Cacau Park</a></p>
 <p>Imóveis da minha carteira e de imobiliárias parceiras. Valores e disponibilidade sujeitos a alteração. Nunca faça pagamento antecipado sem visitar o imóvel.</p></div></footer>"""
 
 
@@ -312,7 +313,9 @@ def main():
                                       f"Casas, apartamentos, terrenos e imóveis para alugar em {c}, por bairro. Atendimento de Jackson Pires, corretor CRECI-SP 323400.",
                                       f"/imoveis/{sc}/", corpo))
 
-    urls = ["/", "/imoveis/", "/cacau/"] + [f"/imoveis/{slug(c) if c != 'Outras cidades' else 'outras'}/" for c in ordem] + [i["url"] for i in unicos]
+    import seo_guias
+    guias = seo_guias.gera(unicos, pagina, grava, e, reais, SITE, WHATS, AQUI)
+    urls = ["/", "/imoveis/", "/cacau/"] + guias + [] + [f"/imoveis/{slug(c) if c != 'Outras cidades' else 'outras'}/" for c in ordem] + [i["url"] for i in unicos]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"<url><loc>{SITE}{html.escape(u)}</loc><lastmod>{HOJE}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(PUB, "sitemap.xml"), "w", encoding="utf-8").write(xml)
