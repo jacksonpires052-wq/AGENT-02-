@@ -1901,7 +1901,7 @@
     "fonte": "Banco Central, Boletim Focus (via CartaCapital)",
     "link": "https://www.cartacapital.com.br/economia/boletim-focus-mercado-financeiro-eleva-previsao-da-inflacao-pela-4a-semana-seguida/",
     "data_noticia": "2026-12-14",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261215-taxa-banco-1026-15",
@@ -1943,7 +1943,7 @@
     "fonte": "Rightmove (via Financial News)",
     "link": "https://www.financial-news.co.uk/rightmove-says-december-asking-prices-fell-2-9-the-steepest/",
     "data_noticia": "2026-12-14",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261215-dubai-vendas-475",
@@ -1985,7 +1985,7 @@
     "fonte": "REINZ (via investingLive)",
     "link": "https://investinglive.com/news/new-zealand-prices-fall-3-4-year-over-year/",
     "data_noticia": "2026-12-14",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261217-cmn-adia-credito",
@@ -2055,7 +2055,7 @@
     "fonte": "Valor Econômico e Kinea",
     "link": "https://valor.globo.com/financas/noticia/2026/12/14/kinea-e-brookfield-iniciam-operao-de-fundo-imobilirio-de-r-164-bilho.ghtml",
     "data_noticia": "2026-12-14",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261217-eua-nahb-24",
@@ -2083,6 +2083,62 @@
     "fonte": "CREA (via The Globe and Mail)",
     "link": "https://www.theglobeandmail.com/business/article-national-home-sales-fall-november-bank-of-canada-rate-hike",
     "data_noticia": "2026-12-15",
+    "usada": false
+  },
+  {
+    "id": "20261220-mcmv-teto-290mil",
+    "coletada_em": "2026-12-20 04:50",
+    "categoria": "Crédito e juros",
+    "titulo": "MCMV sobe teto para R$ 290 mil e corta juros",
+    "fato": "O Conselho Curador do FGTS aprovou em 17/12 alta média de 7% no teto do imóvel das faixas 1 e 2 do Minha Casa, Minha Vida (até R$ 290 mil nas grandes metrópoles) e cortou os juros da faixa 3 de 8,16% para 7,5% ao ano e da classe média de 10% para 9% ao ano.",
+    "numero": "R$ 290 mil",
+    "detalhe": "O teto de R$ 290 mil vale só para grandes metrópoles com mais de 750 mil habitantes; nas outras cidades o limite é menor. E a data em que as regras novas passam a valer ainda não foi informada.",
+    "pra_voce": "Quem ganha até R$ 5 mil pode financiar um imóvel um pouco mais caro, e quem está na faixa 3 ou na classe média paga parcela menor. Vale refazer a simulação assim que a Caixa aplicar a regra.",
+    "fonte": "Conselho Curador do FGTS, via O Povo e Registro de Imóveis do Brasil",
+    "link": "https://mais.opovo.com.br/jornal/economia/2026/12/18/conselho-do-fgts-eleva-limite-e-reduz-juros-do-minha-casa-minha-vida.html",
+    "data_noticia": "2026-12-17",
+    "usada": false
+  },
+  {
+    "id": "20261220-eua-obras-menor-2020",
+    "coletada_em": "2026-12-20 04:50",
+    "categoria": "Mundo",
+    "titulo": "EUA: obra de casa nova cai ao menor nível desde 2020",
+    "fato": "O início de obras de casas unifamiliares nos EUA caiu 6,5% em novembro, para 786 mil por ano, o menor nível desde maio de 2020. Na comparação anual, a queda foi de 15,4%. As licenças para novas casas caíram 18,2% em um ano.",
+    "numero": "-15,4%",
+    "detalhe": "Os prédios de apartamentos foram na contramão: as obras de 5 ou mais unidades subiram 3,7% em um ano. E o juro da casa por lá já recuou do pico de 7,40% de outubro.",
+    "pra_voce": "Juro alto trava a construção até na maior economia do mundo. Menos obra hoje costuma significar menos oferta e preço firme lá na frente, lição que vale para o Brasil também.",
+    "fonte": "Census Bureau (EUA), via Reuters/GV Wire",
+    "link": "https://gvwire.com/2026/12/17/us-single-family-housing-starts-dive-to-6-1-2-year-low-in-november/",
+    "data_noticia": "2026-12-17",
+    "usada": false
+  },
+  {
+    "id": "20261220-uk-boe-mantem-4",
+    "coletada_em": "2026-12-20 04:50",
+    "categoria": "Mundo",
+    "titulo": "Inglaterra segura os juros em 4% e surpreende",
+    "fato": "O Banco da Inglaterra manteve a taxa básica em 4% ao ano na última reunião de 2026, em 17/12. O mercado dava cerca de 90% de chance de alta.",
+    "numero": "4%",
+    "detalhe": "Analistas dizem que é cedo para falar em fim das altas: uma subida de 0,25 ponto no começo de 2027 não está descartada, e o teto da conta de energia sobe 26% em janeiro, o que pode pressionar a inflação.",
+    "pra_voce": "Quem tem financiamento com taxa variável lá escapou de aumento agora. Mostra que juro parado já vira notícia boa para o mercado de imóveis, igual ao que acontece aqui com a Selic.",
+    "fonte": "Banco da Inglaterra, via Mortgage Professional (MPA)",
+    "link": "https://www.mpamag.com/uk/mortgage-industry/market-trends/bank-of-england-reveals-latest-base-rate-decision/601455",
+    "data_noticia": "2026-12-17",
+    "usada": false
+  },
+  {
+    "id": "20261220-eua-juro-casa-715",
+    "coletada_em": "2026-12-20 04:50",
+    "categoria": "Crédito e juros",
+    "titulo": "EUA: juro da casa cai para 7,15%",
+    "fato": "A taxa média do financiamento de 30 anos nos EUA caiu de 7,23% para 7,15% na semana, o menor nível em mais de um mês, segundo a Freddie Mac.",
+    "numero": "7,15%",
+    "detalhe": "Ainda está quase 1 ponto acima de um ano atrás (6,21%), e a taxa de 15 anos subiu na mesma semana, de 6,51% para 6,55%.",
+    "pra_voce": "Juro de casa acima de 7% ao ano nos EUA mostra que crédito caro é problema mundial. Comparar ajuda a entender o peso do juro na parcela antes de fechar negócio.",
+    "fonte": "Freddie Mac (Primary Mortgage Market Survey)",
+    "link": "https://www.morningstar.com/news/globe-newswire/9898330/mortgage-rates-fall-to-715",
+    "data_noticia": "2026-12-17",
     "usada": false
   }
 ]
