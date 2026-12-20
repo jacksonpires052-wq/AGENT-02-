@@ -1,8 +1,8 @@
-[20/12/2026, 11:40:27] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[20/12/2026, 11:40:27] Site: 2066 imoveis lidos
-[20/12/2026, 11:40:31] Candidatas: 17 (17 em condominio)
-[20/12/2026, 11:40:33] Pulei MH7736 (condominio, nota 5.6): nenhuma foto da casa por fora
-[20/12/2026, 11:40:34] Pulei MH7735 (condominio, nota 5.2): nenhuma foto da casa por fora
-[20/12/2026, 11:40:36] Escolhida MH7338 (nota 5.6): Casa em condomínio 2 quartos Vila Guimarães | R$ 547.000 | 5 fotos
-[20/12/2026, 11:40:36] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH7338
-[20/12/2026, 11:40:36] Post de luxo MH7338 MONTADO. Nada foi postado.
+[20/12/2026, 17:40:34] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[20/12/2026, 17:40:35] Site: 2054 imoveis lidos
+[20/12/2026, 17:40:39] Candidatas: 16 (16 em condominio)
+[20/12/2026, 17:40:40] Pulei MH7736 (condominio, nota 5.6): nenhuma foto da casa por fora
+[20/12/2026, 17:40:41] Pulei MH7735 (condominio, nota 5.2): nenhuma foto da casa por fora
+[20/12/2026, 17:40:42] Escolhida MH4342 (nota 7.2): Casa em condomínio 2 quartos Jardim São Lucas | R$ 600.000 | 5 fotos
+[20/12/2026, 17:40:42] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH4342
+[20/12/2026, 17:40:42] Post de luxo MH4342 MONTADO. Nada foi postado.

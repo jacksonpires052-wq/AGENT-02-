@@ -1,0 +1,33 @@
+{
+  "codigo": "MH4342",
+  "titulo": "Casa em condomínio 2 quartos Jardim São Lucas",
+  "tipo": "Casa em Condomínio",
+  "preco": 600000,
+  "bairro": "Jardim São Lucas",
+  "cidade": "Salto de Pirapora",
+  "condo": "Jardim São Lucas Loteamento Planejado",
+  "area": 185,
+  "quartos": 2,
+  "suites": 1,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4342/i4nd3kZq48N8Fe7_43426a05e27773890.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4342/i4nd3kZq48N8Fe7_43426a05e2883824b.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4342/i4nd3kZq48N8Fe7_43426a05e293dbfbc.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4342/i4nd3kZq48N8Fe7_43426a05e28e85377.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4342/i4nd3kZq48N8Fe7_43426a05e2917d3aa.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-08-19",
+  "nota": 7.2,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4342/i4nd3kZq48N8Fe7_43426a05e27773890.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4342/i4nd3kZq48N8Fe7_43426a05e2883824b.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4342/i4nd3kZq48N8Fe7_43426a05e293dbfbc.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4342/i4nd3kZq48N8Fe7_43426a05e28e85377.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/4342/i4nd3kZq48N8Fe7_43426a05e2917d3aa.jpg"
+  ]
+}
