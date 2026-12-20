@@ -1,0 +1,33 @@
+{
+  "codigo": "MH7338",
+  "titulo": "Casa em condomínio 2 quartos Vila Guimarães",
+  "tipo": "Casa em Condomínio",
+  "preco": 547000,
+  "bairro": "Vila Guimarães",
+  "cidade": "Sorocaba",
+  "condo": "PARQUE DOS PRÍNCIPES",
+  "area": 157.3,
+  "quartos": 2,
+  "suites": 0,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7338/iotF66f4t63ehVc6De4s_73386a878ec8c304c.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7338/iotF66f4t63ehVc6De4s_73386a878eb3140a2.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7338/iotF66f4t63ehVc6De4s_73386a878eb7a9941.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7338/iotF66f4t63ehVc6De4s_73386a878ebabad7f.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7338/iotF66f4t63ehVc6De4s_73386a878ebd5632f.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-10-06",
+  "nota": 5.6,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7338/iotF66f4t63ehVc6De4s_73386a878eb7a9941.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7338/iotF66f4t63ehVc6De4s_73386a878ec8c304c.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7338/iotF66f4t63ehVc6De4s_73386a878eb3140a2.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7338/iotF66f4t63ehVc6De4s_73386a878ebabad7f.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7338/iotF66f4t63ehVc6De4s_73386a878ebd5632f.jpg"
+  ]
+}
