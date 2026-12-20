@@ -1,0 +1,33 @@
+{
+  "codigo": "MH7768",
+  "titulo": "Casa em condomínio 2 quartos Jardim São Lucas II",
+  "tipo": "Casa em Condomínio",
+  "preco": 550000,
+  "bairro": "Jardim São Lucas II",
+  "cidade": "Salto de Pirapora",
+  "condo": "",
+  "area": 80.58,
+  "quartos": 2,
+  "suites": 1,
+  "vagas": 3,
+  "condominio": 0,
+  "fotos": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7768/iTg597OW8E5W2_77686ad5257892bc9.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7768/iTg597OW8E5W2_77686ad5257e0dad5.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7768/iTg597OW8E5W2_77686ad52567cbdba.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7768/iTg597OW8E5W2_77686ad5256a8262e.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7768/iTg597OW8E5W2_77686ad52570360bb.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-10-18",
+  "nota": 5.8,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7768/iTg597OW8E5W2_77686ad5257892bc9.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7768/iTg597OW8E5W2_77686ad5257e0dad5.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7768/iTg597OW8E5W2_77686ad52567cbdba.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7768/iTg597OW8E5W2_77686ad5256a8262e.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/7768/iTg597OW8E5W2_77686ad52570360bb.jpg"
+  ]
+}
