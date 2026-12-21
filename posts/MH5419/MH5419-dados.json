@@ -1,0 +1,33 @@
+{
+  "codigo": "MH5419",
+  "titulo": "Casa em condomínio 2 quartos Jardim Karolyne",
+  "tipo": "Casa em Condomínio",
+  "preco": 550000,
+  "bairro": "Jardim Karolyne",
+  "cidade": "Votorantim",
+  "condo": "Residencial Karolyne Ville 2",
+  "area": 72,
+  "quartos": 2,
+  "suites": 0,
+  "vagas": 1,
+  "condominio": 0,
+  "fotos": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5419/i41A92N1K1n_54196935c8a661540.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5419/i41A92N1K1n_54196935c8ad1ca38.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5419/i41A92N1K1n_54196935c896ccf52.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5419/i41A92N1K1n_54196935c898c5561.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5419/i41A92N1K1n_54196935c88d8f255.jpg"
+  ],
+  "doCondo": true,
+  "data": "2025-12-09",
+  "nota": 4.7,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5419/i41A92N1K1n_54196935c8a661540.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5419/i41A92N1K1n_54196935c8ad1ca38.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5419/i41A92N1K1n_54196935c896ccf52.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5419/i41A92N1K1n_54196935c898c5561.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5419/i41A92N1K1n_54196935c88d8f255.jpg"
+  ]
+}
