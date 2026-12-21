@@ -1,0 +1,33 @@
+{
+  "codigo": "MH2012",
+  "titulo": "Casa em condomínio 3 quartos Jardim Novo Horizonte",
+  "tipo": "Casa em Condomínio",
+  "preco": 435000,
+  "bairro": "Jardim Novo Horizonte",
+  "cidade": "Sorocaba",
+  "condo": "Bosque Ipanema Residencial",
+  "area": 140,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/2012/i3pH6oF8mBmKIW7_201267f00f817a47f.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/2012/i3pH6oF8mBmKIW7_201267f00f490cf9f.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/2012/i3pH6oF8mBmKIW7_201267f00f4a7b3da.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/2012/i3pH6oF8mBmKIW7_201267f00f4c37355.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/2012/i3pH6oF8mBmKIW7_201267f00f4e20f7c.jpg"
+  ],
+  "doCondo": true,
+  "data": "2025-07-29",
+  "nota": 5.6,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/2012/i3pH6oF8mBmKIW7_201267f00f817a47f.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/2012/i3pH6oF8mBmKIW7_201267f00f490cf9f.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/2012/i3pH6oF8mBmKIW7_201267f00f4a7b3da.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/2012/i3pH6oF8mBmKIW7_201267f00f4c37355.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/2012/i3pH6oF8mBmKIW7_201267f00f4e20f7c.jpg"
+  ]
+}
