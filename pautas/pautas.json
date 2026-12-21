@@ -1971,7 +1971,7 @@
     "fonte": "Ministério das Cidades (via Cruzeiro do Sul e BPMoney)",
     "link": "https://www.jornalcruzeiro.com.br/geral/economia/2026/12/769889-minha-casa-minha-vida-chega-a-29-milhoes-de-moradias-contratadas.html",
     "data_noticia": "2026-12-15",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261216-nz-casa-cai-34",
@@ -1999,7 +1999,7 @@
     "fonte": "Valor Econômico (via Portas) e Folha de S.Paulo",
     "link": "https://portas.com.br/noticias/cmn-pode-adiar-novas-regras-do-credito-imobiliario-por-um-ano-dizem-fontes/",
     "data_noticia": "2026-12-15",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261217-ata-copom-51",
@@ -2013,7 +2013,7 @@
     "fonte": "Banco Central (ata da 283ª reunião do Copom)",
     "link": "https://bcb.gov.br/publicacoes/atascopom/09122026",
     "data_noticia": "2026-12-15",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261217-mcmv-juro-industrial",
@@ -2083,7 +2083,7 @@
     "fonte": "CREA (via The Globe and Mail)",
     "link": "https://www.theglobeandmail.com/business/article-national-home-sales-fall-november-bank-of-canada-rate-hike",
     "data_noticia": "2026-12-15",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261220-mcmv-teto-290mil",
@@ -2138,6 +2138,48 @@
     "pra_voce": "Juro de casa acima de 7% ao ano nos EUA mostra que crédito caro é problema mundial. Comparar ajuda a entender o peso do juro na parcela antes de fechar negócio.",
     "fonte": "Freddie Mac (Primary Mortgage Market Survey)",
     "link": "https://www.morningstar.com/news/globe-newswire/9898330/mortgage-rates-fall-to-715",
+    "data_noticia": "2026-12-17",
+    "usada": false
+  },
+  {
+    "id": "20261221-eua-pendentes-162",
+    "coletada_em": "2026-12-21 04:55",
+    "categoria": "Mundo",
+    "titulo": "EUA: contratos de compra de casa caem 16,2%",
+    "fato": "Nas quatro semanas até 13 de dezembro, as vendas pendentes de casas nos EUA caíram 16,2% em um ano, para 257.233 contratos, o menor nível desde 2021, segundo a Redfin. Houve queda nas 50 maiores cidades.",
+    "numero": "16,2%",
+    "detalhe": "O preço não subiu: a mediana caiu 0,4%, para US$ 383.527. O que pesou foi o juro de 7,23%, que deixou a parcela 7,2% mais cara. E quem compra paga em média 97,9% do preço pedido, então há espaço pra negociar.",
+    "pra_voce": "Mostra que juro alto trava a venda mesmo com preço parado. Aqui, com Selic em 13,75%, acontece igual: quem chega com crédito aprovado tem mais força pra negociar desconto.",
+    "fonte": "Redfin (via The Mortgage Reports)",
+    "link": "https://themortgagereports.com/139086/redfin-pending-home-sales-record-low-december-2026",
+    "data_noticia": "2026-12-18",
+    "usada": false
+  },
+  {
+    "id": "20261221-japao-juro-15",
+    "coletada_em": "2026-12-21 04:55",
+    "categoria": "Mundo",
+    "titulo": "Japão sobe os juros para 1,5%, o maior desde 1995",
+    "fato": "O Banco do Japão subiu o juro básico de 1,25% para 1,5% ao ano em 18 de dezembro, com 7 votos a 2. É o nível mais alto em 31 anos.",
+    "numero": "1,5%",
+    "detalhe": "A economia japonesa não vai bem: o PIB caiu 0,8% anualizado no 3º trimestre e economistas dizem que a inflação vem da energia cara, não do consumo. Mesmo assim, já se fala em nova alta em abril, para 1,75%.",
+    "pra_voce": "Até o país do juro zero está encarecendo o dinheiro. Esperar o juro despencar pra comprar pode não dar certo: melhor simular agora e ver se a parcela cabe no bolso.",
+    "fonte": "Banco do Japão (via Al Jazeera)",
+    "link": "https://www.aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995",
+    "data_noticia": "2026-12-18",
+    "usada": false
+  },
+  {
+    "id": "20261221-bc-credito-2027-71",
+    "coletada_em": "2026-12-21 04:55",
+    "categoria": "Crédito e juros",
+    "titulo": "BC prevê crédito mais fraco em 2027: alta de 7,1%",
+    "fato": "No Relatório de Política Monetária de 17 de dezembro, o Banco Central cortou a previsão de crescimento do crédito em 2027 de 8,8% para 7,1%. A do PIB caiu pela metade, de 1,4% para 0,7%.",
+    "numero": "7,1%",
+    "detalhe": "O BC diz que isso não quer dizer recessão. Mas as famílias já comprometem 50,1% da renda com dívidas, o maior nível da série, e a inadimplência bateu 5,1% em outubro, também recorde.",
+    "pra_voce": "Com crédito crescendo menos, o banco fica mais exigente em 2027. Quem quer financiar deve limpar o nome, organizar a renda e deixar a aprovação pronta antes do aperto.",
+    "fonte": "Banco Central (via IstoÉ e Acessa)",
+    "link": "https://istoe.com.br/banco-central-corta-previsao-crescimento-pib-brasil-2027",
     "data_noticia": "2026-12-17",
     "usada": false
   }
