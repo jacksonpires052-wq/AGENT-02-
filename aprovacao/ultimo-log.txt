@@ -1,6 +1,5 @@
-[21/12/2026, 11:40:25] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[21/12/2026, 11:40:25] Site: 2054 imoveis lidos
-[21/12/2026, 11:40:26] Candidatas: 5 (5 em condominio)
-[21/12/2026, 11:40:26] Escolhida MH2012 (nota 5.6): Casa em condomínio 3 quartos Jardim Novo Horizonte | R$ 435.000 | 5 fotos
-[21/12/2026, 11:40:28] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH2012
-[21/12/2026, 11:40:28] Post de luxo MH2012 MONTADO. Nada foi postado.
+[21/12/2026, 17:40:32] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[21/12/2026, 17:40:33] Site: 2054 imoveis lidos
+[21/12/2026, 17:43:14] Candidatas: 4 (4 em condominio)
+[21/12/2026, 17:43:14] Escolhida MH5419 (nota 4.7): Casa em condomínio 2 quartos Jardim Karolyne | R$ 550.000 | 5 fotos
+[21/12/2026, 17:43:45] ERRO: HTTP 418
