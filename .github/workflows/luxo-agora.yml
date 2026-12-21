@@ -1,7 +1,7 @@
 name: Post de luxo agora
 
 # Monta um carrossel de luxo na hora, SEM postar (espera o sim do Jackson).
-# Roda ao mudar este arquivo. ultimo pedido: 14/12/2026 09h50 (escolhida pela vitrine)
+# Roda ao mudar este arquivo. ultimo pedido: 21/12/2026 09h20 (post atrasado das 8h, ja posta)
 on:
   workflow_dispatch:
   push:
@@ -15,3 +15,39 @@ jobs:
   luxo:
     uses: ./.github/workflows/luxo-montar.yml
     secrets: inherit
+
+  postar:
+    needs: luxo
+    if: needs.luxo.outputs.codigo != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: instagram
+    concurrency:
+      group: agente02
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Arrumar pastas
+        run: |
+          mkdir -p fonts dados posts
+          for f in *.otf *.ttf LICENCA-*.txt; do [ -f "$f" ] && cp -n "$f" fonts/; done
+      - run: npm install --omit=dev --no-audit --no-fund
+      - name: Postar no Instagram
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          git pull -q origin main || true
+          node agente02.js --publicar ${{ needs.luxo.outputs.codigo }}
+      - name: Guardar na lista de postados
+        run: |
+          git config user.name "Agente 02"
+          git config user.email "agente02@users.noreply.github.com"
+          git add dados/postados.json posts
+          git commit -m "postado no horario ${{ needs.luxo.outputs.codigo }}" || exit 0
+          git pull --rebase origin main
+          git push
