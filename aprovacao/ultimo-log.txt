@@ -1,18 +1,6 @@
-[21/12/2026, 07:40:29] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[21/12/2026, 07:40:30] Site: 2054 imoveis lidos
-[21/12/2026, 07:43:38] Candidatas: 15 (15 em condominio)
-[21/12/2026, 07:44:10] Pulei MH7736 (condominio, nota 5.6): nenhuma foto da casa por fora
-[21/12/2026, 07:44:41] Pulei MH7735 (condominio, nota 5.2): nenhuma foto da casa por fora
-[21/12/2026, 07:45:12] Pulei MH7280 (condominio, nota 5.6): nenhuma foto da casa por fora
-[21/12/2026, 07:45:43] Pulei MH6990 (condominio, nota 5): nenhuma foto da casa por fora
-[21/12/2026, 07:46:14] Pulei MH6149 (condominio, nota 6.1): nenhuma foto da casa por fora
-[21/12/2026, 07:46:45] Pulei MH1309 (condominio, nota 4.4): nenhuma foto da casa por fora
-[21/12/2026, 07:47:16] Pulei MH5453 (condominio, nota 7.7): nenhuma foto da casa por fora
-[21/12/2026, 07:47:48] Pulei MH5832 (condominio, nota 6.2): nenhuma foto da casa por fora
-[21/12/2026, 07:48:19] Pulei MH317 (condominio, nota 5.3): nenhuma foto da casa por fora
-[21/12/2026, 07:48:51] Pulei MH5419 (condominio, nota 4.7): nenhuma foto da casa por fora
-[21/12/2026, 07:49:22] Pulei MH2339 (condominio, nota 7.2): nenhuma foto da casa por fora
-[21/12/2026, 07:49:53] Pulei MH4859 (condominio, nota 7): nenhuma foto da casa por fora
-[21/12/2026, 07:50:24] Pulei MH3415 (condominio, nota 7.3): nenhuma foto da casa por fora
-[21/12/2026, 07:50:56] Pulei MH2277 (condominio, nota 7.1): nenhuma foto da casa por fora
-[21/12/2026, 07:50:56] Nenhuma casa em condomínio com foto de fachada. Nada montado.
+[21/12/2026, 09:20:08] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[21/12/2026, 09:20:08] Site: 2054 imoveis lidos
+[21/12/2026, 09:20:11] Candidatas: 6 (6 em condominio)
+[21/12/2026, 09:20:11] Escolhida MH5832 (nota 6.2): Casa em condomínio 2 quartos Jardim Residencial Villa Amato | R$ 500.000 | 5 fotos
+[21/12/2026, 09:20:12] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH5832
+[21/12/2026, 09:20:12] Post de luxo MH5832 MONTADO. Nada foi postado.

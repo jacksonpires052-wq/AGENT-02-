@@ -1,0 +1,33 @@
+{
+  "codigo": "MH5832",
+  "titulo": "Casa em condomínio 2 quartos Jardim Residencial Villa Amato",
+  "tipo": "Casa em Condomínio",
+  "preco": 500000,
+  "bairro": "Jardim Residencial Villa Amato",
+  "cidade": "Sorocaba",
+  "condo": "Condominio Alecrim",
+  "area": 150,
+  "quartos": 2,
+  "suites": 1,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5832/i2F1t_5832698650306ed70.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5832/i2F1t_58326986502c51ed0.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5832/i2F1t_583269864ff006a7a.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5832/i2F1t_583269864ffecf414.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5832/i2F1t_583269864ff7832b7.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-02-06",
+  "nota": 6.2,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5832/i2F1t_5832698650306ed70.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5832/i2F1t_58326986502c51ed0.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5832/i2F1t_583269864ff006a7a.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5832/i2F1t_583269864ffecf414.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/5832/i2F1t_583269864ff7832b7.jpg"
+  ]
+}
