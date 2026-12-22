@@ -1,0 +1,33 @@
+{
+  "codigo": "MH317",
+  "titulo": "Casa em condomínio 3 quartos Jardim São Lucas",
+  "tipo": "Casa em Condomínio",
+  "preco": 419000,
+  "bairro": "Jardim São Lucas",
+  "cidade": "Salto de Pirapora",
+  "condo": "Jardim São Lucas Loteamento Planejado",
+  "area": 116,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/317/i49X1W8_317695fa7feeda8a.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/317/i49X1W8_317695fa7a486fad.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/317/i49X1W8_317695fa7a881881.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/317/i49X1W8_317695fa7acbedbb.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/317/i49X1W8_317695fa7b10e94e.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-01-15",
+  "nota": 5.3,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/317/i49X1W8_317695fa7feeda8a.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/317/i49X1W8_317695fa7a486fad.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/317/i49X1W8_317695fa7a881881.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/317/i49X1W8_317695fa7acbedbb.jpg",
+    "https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/317/i49X1W8_317695fa7b10e94e.jpg"
+  ]
+}
