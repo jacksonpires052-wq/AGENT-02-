@@ -1,6 +1,6 @@
-[22/12/2026, 11:40:26] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[22/12/2026, 11:40:26] Site: 2054 imoveis lidos
-[22/12/2026, 11:40:27] Candidatas: 2 (2 em condominio)
-[22/12/2026, 11:40:27] Escolhida MH5453 (nota 7.7): Casa em condomínio 3 quartos Green Gold Residence | R$ 499.000 | 5 fotos
-[22/12/2026, 11:40:27] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH5453
-[22/12/2026, 11:40:27] Post de luxo MH5453 MONTADO. Nada foi postado.
+[22/12/2026, 17:40:29] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[22/12/2026, 17:40:29] Site: 2054 imoveis lidos
+[22/12/2026, 17:40:30] Candidatas: 1 (1 em condominio)
+[22/12/2026, 17:40:30] Escolhida MH6149 (nota 6.1): Casa em condomínio 3 quartos Alto da Boa Vista | R$ 610.000 | 5 fotos
+[22/12/2026, 17:40:32] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/MH6149
+[22/12/2026, 17:40:32] Post de luxo MH6149 MONTADO. Nada foi postado.
