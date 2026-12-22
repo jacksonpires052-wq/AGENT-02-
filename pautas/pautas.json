@@ -2027,7 +2027,7 @@
     "fonte": "Folha de S.Paulo",
     "link": "https://www1.folha.uol.com.br/mercado/2026/12/minha-casa-minha-vida-pode-oferecer-juro-menor-a-quem-financiar-casa-erguida-com-metodo-industrial.shtml",
     "data_noticia": "2026-12-16",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261217-ipcs-habitacao-112",
@@ -2041,7 +2041,7 @@
     "fonte": "FGV IBRE (via Analistas)",
     "link": "https://www.analistas.com.br/noticias/ipc-s-acelera-a-076-com-pressao-dos-custos-de-habitacao",
     "data_noticia": "2026-12-16",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261217-knpl11-aluguel-164bi",
@@ -2069,7 +2069,7 @@
     "fonte": "NAHB/Wells Fargo (via Bloomberg)",
     "link": "https://www.nahb.org/news-and-economics/housing-economics/indices/housing-market-index",
     "data_noticia": "2026-12-16",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261217-canada-vendas-44",
@@ -2181,6 +2181,48 @@
     "fonte": "Banco Central (via IstoÉ e Acessa)",
     "link": "https://istoe.com.br/banco-central-corta-previsao-crescimento-pib-brasil-2027",
     "data_noticia": "2026-12-17",
+    "usada": false
+  },
+  {
+    "id": "20261222-focus-selic-2027-1275",
+    "coletada_em": "2026-12-22 07:45",
+    "categoria": "Crédito e juros",
+    "titulo": "Mercado volta a ver Selic de 12,75% no fim de 2027",
+    "fato": "No Boletim Focus desta segunda (21), os economistas baixaram a previsão da Selic no fim de 2027 de 13% para 12,75% ao ano. Hoje a taxa está em 13,75%.",
+    "numero": "12,75%",
+    "detalhe": "Na mesma pesquisa, a inflação esperada para 2027 subiu de 5,32% para 5,38% e a previsão do PIB caiu de 0,7% para 0,6%. Ou seja, o juro deve cair devagar e com a economia mais fraca.",
+    "pra_voce": "Se a Selic cair ao longo de 2027, o financiamento tende a ficar um pouco mais barato. Mas o corte previsto é pequeno: quem já tem renda e entrada não precisa esperar um milagre nos juros.",
+    "fonte": "Banco Central (Boletim Focus), via Canal Rural e A Crítica",
+    "link": "https://acritica.net/economia/focus-inflacao-2027-5-38-selic-12-75-pib-0-6/",
+    "data_noticia": "2026-12-21",
+    "usada": false
+  },
+  {
+    "id": "20261222-aluguel-ate-1500-688",
+    "coletada_em": "2026-12-22 07:45",
+    "categoria": "Brasil",
+    "titulo": "Aluguel de até R$ 1.500 some dos anúncios mais rápido",
+    "fato": "Levantamento da Lastro mostra que 68,8% dos apartamentos anunciados por até R$ 1.500 saíram do catálogo em até 90 dias em 2026, contra 61,1% em 2025. Acima de R$ 6 mil, só 37% saíram.",
+    "numero": "68,8%",
+    "detalhe": "Mais de um terço de quem procura aluguel tem orçamento de até R$ 1.500, mas só 12% da oferta está nessa faixa. E sair do anúncio não prova que o imóvel foi alugado; a base cobre só imobiliárias que usam a plataforma.",
+    "pra_voce": "Quem tem imóvel barato para alugar acha inquilino rápido. Quem procura nessa faixa precisa decidir rápido, e para muita gente a parcela do Minha Casa, Minha Vida já sai parecida com esse aluguel.",
+    "fonte": "Lastro, via Portas e Times Brasil",
+    "link": "https://portas.com.br/noticias/apartamentos-com-aluguel-de-ate-r-1-500-deixam-anuncios-mais-rapido/",
+    "data_noticia": "2026-12-18",
+    "usada": false
+  },
+  {
+    "id": "20261222-mcmv-102mil-18-estados",
+    "coletada_em": "2026-12-22 07:45",
+    "categoria": "Brasil",
+    "titulo": "Governo libera mais 10,2 mil casas do Minha Casa, Minha Vida",
+    "fato": "Portarias do Ministério das Cidades publicadas no Diário Oficial autorizam 9.499 moradias urbanas e 762 rurais em 18 estados. São Paulo leva 1.091 unidades em oito cidades, como Araraquara, Diadema e Mauá.",
+    "numero": "10,2 mil",
+    "detalhe": "Sorocaba e região não estão na lista desta vez. O programa já soma 2,9 milhões de moradias contratadas e mira 3 milhões, com mudanças previstas para 2027.",
+    "pra_voce": "O programa segue liberando obra nova, o que mantém a oferta para quem ganha até R$ 13 mil por mês. Vale deixar o cadastro e a simulação prontos para não perder a vez.",
+    "fonte": "Ministério das Cidades, via ND+",
+    "link": "https://ndmais.com.br/cidadania/governo-autoriza-10-2-mil-moradias-minha-casa-minha-vida-18-estados/",
+    "data_noticia": "2026-12-21",
     "usada": false
   }
 ]
