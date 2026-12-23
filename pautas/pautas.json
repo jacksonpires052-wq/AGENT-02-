@@ -2097,7 +2097,7 @@
     "fonte": "Conselho Curador do FGTS, via O Povo e Registro de Imóveis do Brasil",
     "link": "https://mais.opovo.com.br/jornal/economia/2026/12/18/conselho-do-fgts-eleva-limite-e-reduz-juros-do-minha-casa-minha-vida.html",
     "data_noticia": "2026-12-17",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261220-eua-obras-menor-2020",
@@ -2111,7 +2111,7 @@
     "fonte": "Census Bureau (EUA), via Reuters/GV Wire",
     "link": "https://gvwire.com/2026/12/17/us-single-family-housing-starts-dive-to-6-1-2-year-low-in-november/",
     "data_noticia": "2026-12-17",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261220-uk-boe-mantem-4",
@@ -2125,7 +2125,7 @@
     "fonte": "Banco da Inglaterra, via Mortgage Professional (MPA)",
     "link": "https://www.mpamag.com/uk/mortgage-industry/market-trends/bank-of-england-reveals-latest-base-rate-decision/601455",
     "data_noticia": "2026-12-17",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261220-eua-juro-casa-715",
@@ -2139,7 +2139,7 @@
     "fonte": "Freddie Mac (Primary Mortgage Market Survey)",
     "link": "https://www.morningstar.com/news/globe-newswire/9898330/mortgage-rates-fall-to-715",
     "data_noticia": "2026-12-17",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261221-eua-pendentes-162",
@@ -2181,7 +2181,7 @@
     "fonte": "Banco Central (via IstoÉ e Acessa)",
     "link": "https://istoe.com.br/banco-central-corta-previsao-crescimento-pib-brasil-2027",
     "data_noticia": "2026-12-17",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261222-focus-selic-2027-1275",
@@ -2222,6 +2222,104 @@
     "pra_voce": "O programa segue liberando obra nova, o que mantém a oferta para quem ganha até R$ 13 mil por mês. Vale deixar o cadastro e a simulação prontos para não perder a vez.",
     "fonte": "Ministério das Cidades, via ND+",
     "link": "https://ndmais.com.br/cidadania/governo-autoriza-10-2-mil-moradias-minha-casa-minha-vida-18-estados/",
+    "data_noticia": "2026-12-21",
+    "usada": false
+  },
+  {
+    "id": "20261223-intencao-aluguel-16",
+    "coletada_em": "2026-12-23 04:55",
+    "categoria": "Brasil",
+    "titulo": "Menos gente quer alugar: intenção cai de 26% para 16%",
+    "fato": "A parcela de brasileiros que planeja alugar caiu de 26% para 16% entre setembro e dezembro, segundo a Brain. São cerca de 8,1 milhões de famílias.",
+    "numero": "16%",
+    "detalhe": "A queda não virou compra: o aluguel subiu perto do dobro da inflação em 2026 e muita família está adiando a troca de casa, ficando com os pais ou no aluguel atual.",
+    "pra_voce": "Com aluguel caro e menos gente trocando de casa, vale fazer a conta da parcela do financiamento contra o aluguel antes de renovar contrato.",
+    "fonte": "Exame / Brain Inteligência Estratégica",
+    "link": "https://exame.com/mercado-imobiliario/intencao-de-alugar-imovel-cai-de-26-para-16-e-compra-nao-absorve-a-demanda",
+    "data_noticia": "2026-12-22",
+    "usada": false
+  },
+  {
+    "id": "20261223-mcmv-faixa5-12mi",
+    "coletada_em": "2026-12-23 04:55",
+    "categoria": "Crédito e juros",
+    "titulo": "Setor pede faixa 5 no MCMV para imóvel de até R$ 1,2 mi",
+    "fato": "O setor imobiliário defende criar a faixa 5 do Minha Casa, Minha Vida, para imóveis de R$ 600 mil a R$ 1,2 milhão e famílias com renda de até R$ 21 mil.",
+    "numero": "R$ 1,2 milhão",
+    "detalhe": "É só um pedido do setor, não há regra aprovada. E o orçamento do programa para 2027 ficou estável em R$ 144,5 bilhões, depois de crescer 130% entre 2022 e 2026 (BofA).",
+    "pra_voce": "Por enquanto nada muda: quem ganha acima de R$ 13 mil continua fora do MCMV e financia pelas taxas normais dos bancos.",
+    "fonte": "Valor Econômico (via Abecip)",
+    "link": "https://abecip.org.br/p/setor-imobiliario-defende-faixa-5-para-minha-casa-minha-vida-valor-economico",
+    "data_noticia": "2026-12-22",
+    "usada": false
+  },
+  {
+    "id": "20261223-economico-vgv-23",
+    "coletada_em": "2026-12-23 04:55",
+    "categoria": "Brasil",
+    "titulo": "Imóvel econômico cresce 23%; médio e alto padrão cai 21%",
+    "fato": "De janeiro a setembro de 2026, o valor dos lançamentos do segmento econômico cresceu 23%, enquanto o médio e alto padrão caiu 21%, segundo a Abrainc.",
+    "numero": "23%",
+    "detalhe": "A Brain projeta queda de cerca de 10% em lançamentos e vendas em 2027, e a Abrainc estima que os recursos do MCMV caiam de R$ 207 bi para R$ 184 bi.",
+    "pra_voce": "O mercado está indo para o imóvel do Minha Casa, Minha Vida: deve ter mais opção nessa faixa, mas o dinheiro do programa fica mais disputado.",
+    "fonte": "Valor Econômico / Abrainc",
+    "link": "https://valor.globo.com/publicacoes/especiais/tendencias-do-futuro/noticia/2026/12/22/mercado-imobiliario-passa-a-priorizar-as-habitacoes-economicas.ghtml",
+    "data_noticia": "2026-12-22",
+    "usada": false
+  },
+  {
+    "id": "20261223-lci-lig-58",
+    "coletada_em": "2026-12-23 04:55",
+    "categoria": "Crédito e juros",
+    "titulo": "Poupança perde espaço: LCI e LIG já bancam 58% do crédito",
+    "fato": "A fatia de LCI e LIG no dinheiro do SBPE, que financia o médio e alto padrão, passou de 21% para 58% entre 2021 e 2026, segundo a Abrainc.",
+    "numero": "58%",
+    "detalhe": "Esse dinheiro custa mais caro para o banco do que a poupança, por isso o juro do financiamento fora do MCMV segue alto e limita o acesso ao crédito.",
+    "pra_voce": "Quem financia fora do MCMV deve comparar a taxa de vários bancos: a diferença pode pesar muito na parcela.",
+    "fonte": "Valor Econômico / Abrainc",
+    "link": "https://valor.globo.com/publicacoes/especiais/tendencias-do-futuro/noticia/2026/12/22/mercado-imobiliario-passa-a-priorizar-as-habitacoes-economicas.ghtml",
+    "data_noticia": "2026-12-22",
+    "usada": false
+  },
+  {
+    "id": "20261223-canada-casa-nova-2",
+    "coletada_em": "2026-12-23 04:55",
+    "categoria": "Mundo",
+    "titulo": "Canadá: casa nova fica 2% mais barata; Toronto cai 5%",
+    "fato": "O preço da casa nova no Canadá caiu 0,2% em novembro e acumula queda de 2% em 12 meses, segundo a Statistics Canada. Toronto teve a maior queda: 5%.",
+    "numero": "5%",
+    "detalhe": "Não caiu em todo lugar: Sherbrooke subiu 3,2% e Winnipeg 3% no ano.",
+    "pra_voce": "Lá fora juro alto derruba preço. Aqui o preço ainda sobe, então negociar bem e comprar no momento certo faz diferença.",
+    "fonte": "Canadian Mortgage Trends / Statistics Canada",
+    "link": "https://www.canadianmortgagetrends.com/newsdesk/2026/12/22/new-home-prices-fall-2-annually-led-by-toronto",
+    "data_noticia": "2026-12-22",
+    "usada": false
+  },
+  {
+    "id": "20261223-uk-venda-30-dias-96",
+    "coletada_em": "2026-12-23 04:55",
+    "categoria": "Mundo",
+    "titulo": "Reino Unido: só 9,6% das casas vendem em 30 dias",
+    "fato": "Só 9,6% das casas à venda no início de novembro fecharam negócio em 30 dias, o pior novembro da série da TwentyCi. Em 2025 eram 11%.",
+    "numero": "9,6%",
+    "detalhe": "A oferta cresce: anúncios novos subiram 2,1% e estão no maior nível em dez anos, enquanto as vendas fechadas caíram 6,4%.",
+    "pra_voce": "Quando a casa demora para vender, quem compra ganha poder de negociar. Vale olhar o tempo de anúncio do imóvel antes de fazer proposta.",
+    "fonte": "Mortgage Solutions / TwentyCi",
+    "link": "https://www.mortgagesolutions.co.uk/mortgage-news/2026/12/22/fewer-than-one-in-10-uk-homes-sell-within-30-days-in-record-november-low",
+    "data_noticia": "2026-12-22",
+    "usada": false
+  },
+  {
+    "id": "20261223-eua-pedido-casa-nova-166",
+    "coletada_em": "2026-12-23 04:55",
+    "categoria": "Mundo",
+    "titulo": "EUA: pedido de crédito para casa nova cai 16,6%",
+    "fato": "Os pedidos de financiamento para comprar casa nova nos EUA caíram 16,6% em novembro na comparação com 2025, segundo a MBA. É o quinto mês seguido abaixo do ano anterior.",
+    "numero": "16,6%",
+    "detalhe": "Construtoras já baixam preço e pagam parte do juro do comprador, mas com taxa acima de 7% isso quase não trouxe mais vendas.",
+    "pra_voce": "Juro alto trava a compra no mundo todo. Aqui, quem cabe no MCMV tem taxa bem menor que o mercado: vale simular.",
+    "fonte": "NestOrderly / Mortgage Bankers Association",
+    "link": "https://www.nestorderly.com/new-home-applications-fall-16-6-percent-december-2026",
     "data_noticia": "2026-12-21",
     "usada": false
   }
