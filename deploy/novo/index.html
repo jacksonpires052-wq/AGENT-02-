@@ -1061,6 +1061,8 @@ function ordena(L){ const o=F.ord;
   if(o==="area") return L.sort((a,b)=>(b.areaMax||b.area)-(a.areaMax||a.area));
   if(o==="perto" && F.geo) return L.sort((a,b)=>KM(F.geo[0],F.geo[1],a.lat,a.lng)-KM(F.geo[0],F.geo[1],b.lat,b.lng));
   if(o==="novo") return L.sort((a,b)=>(b.data||"0").localeCompare(a.data||"0"));
+  if(F.tipos.length===1&&F.tipos[0]==="Casa em condomínio"){ const lindo=i=>i.fotos.length>=8&&(i.preco||0)>=600000&&(i.area||0)>=120;
+    return L.sort((a,b)=>(lindo(b)-lindo(a))||(lindo(a)&&lindo(b)?(Math.min(b.fotos.length,15)-Math.min(a.fotos.length,15))||((b.preco||0)-(a.preco||0)):0)||(Math.min(b.fotos.length,8)-Math.min(a.fotos.length,8))||(b.data||"").localeCompare(a.data||"")); }
   return L.sort((a,b)=>(Math.min(b.fotos.length,8)-Math.min(a.fotos.length,8))||(b.data||"").localeCompare(a.data||"")); }
 const nAplic = () => F.tipos.length+F.zonas.length+F.locais.length+F.car.length+(F.cidade?1:0)+(F.vmin||F.vmax?1:0)+(F.dorm?1:0)+(F.banh?1:0)+(F.vagas?1:0)+(F.amin||F.amax?1:0)+(F.lanc?1:0)+(F.pronto?1:0)+F.perto.length+(F.geo?1:0)+(F.q?1:0);
 function titulo(n){ if(F.diam) return n.toLocaleString("pt-BR")+" casas Diamante acima de R$ 2 milhões"; if(F.prime) return n.toLocaleString("pt-BR")+" casas Prime acima de R$ 1 milhão"; const tp = F.tipos.length===1 ? TIPOS_PL[F.tipos[0]] : "Imóveis";
