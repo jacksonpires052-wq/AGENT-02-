@@ -30,7 +30,7 @@ const formatoBruto = args.includes('--formato') ? args[args.indexOf('--formato')
 const LUXO = args.includes('--luxo') || formatoBruto === 'luxo';
 const formatoArg = LUXO ? 'post' : formatoBruto;
 const LUXO_MIN = 400000; // 13/12/2026: ate R$ 700 mil (Jackson). Piso baixou de 500 para 400 mil porque so restavam 2 casas na faixa 500-700
-const LUXO_MAX = 700000;
+const LUXO_MAX = 600000; // 23/12/2026: Jackson pediu casas lindas ate R$ 600 mil, da WD
 const faixaArg = args.includes('--faixa') ? parseInt(args[args.indexOf('--faixa') + 1], 10) : null;
 
 fs.mkdirSync(path.join(DIR, 'dados'), { recursive: true });
@@ -552,15 +552,18 @@ async function mainLuxo() {
   // (casas em condominio da imobiliaria parceira que aparecem no site dele). O site guarda ate 5 fotos por imovel.
   const SITE = process.env.LUXO_FONTE !== 'ae';
   if (SITE) {
-    const MH = 'https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/';
-    let lista = []; try { lista = JSON.parse(await pegar('https://www.jacksonpires.com/mundo.json')); } catch (e) { log('Falha ao ler o site:', e.message); }
-    log(`Site: ${lista.length} imoveis lidos`);
+    // 23/12/2026: Jackson pediu "veja da wd agora". Fonte padrao = jacksonpires.com/wd.json (fotos completas no robustcrm;
+    // o vistahost da MH passou a responder HTTP 418 e derrubou os posts de 23/12). LUXO_FONTE=mh volta para a MH.
+    const WD = process.env.LUXO_FONTE !== 'mh';
+    const MH = WD ? '' : 'https://cdn.vistahost.com.br/mundohou/vista.imobi/fotos/';
+    let lista = []; try { lista = JSON.parse(await pegar(WD ? 'https://www.jacksonpires.com/wd.json' : 'https://www.jacksonpires.com/mundo.json')); } catch (e) { log('Falha ao ler o site:', e.message); }
+    log(`Site (${WD ? 'WD' : 'MH'}): ${lista.length} imoveis lidos`);
     for (const x of lista) {
-      const codigo = 'MH' + x.c;
-      if (x.t !== 'Casa em Condomínio' || !(x.v >= LUXO_MIN && x.v <= LUXO_MAX) || !x.f || x.f.length < 5 || ja.has(codigo) || (x.a && x.a < 70)) continue;
+      const codigo = WD ? String(x.c) : 'MH' + x.c;
+      if (!/^(Casa|Sobrado) em Condomínio$/.test(x.t) || !(x.v >= LUXO_MIN && x.v <= LUXO_MAX) || !x.f || x.f.length < 5 || ja.has(codigo) || (x.a && (x.a < 70 || x.a > 2000))) continue;
       const im = { codigo, titulo: `Casa em condomínio ${x.d || ''} quartos ${x.br}`, tipo: x.t, preco: x.v, bairro: x.br || '', cidade: x.ci || 'Sorocaba',
         condo: (x.e || '').replace(/^Condom[ií]nio:\s*/i, '').trim(), area: x.a || 0, quartos: x.d || 0, suites: x.s || 0, vagas: x.g || 0, condominio: 0, descricao: '',
-        fotos: x.f.map(f => MH + f), doCondo: true, data: x.dt };
+        fotos: x.f.slice(0, 10).map(f => MH + f), doCondo: true, data: x.dt };
       im.nota = notaBeleza(im); candidatos.push(im);
     }
     // vitrine: grade com a 1a e a 2a foto de cada candidata, para o Claude escolher a mais bonita olhando
