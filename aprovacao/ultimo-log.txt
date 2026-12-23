@@ -1,5 +1,5 @@
-[23/12/2026, 11:40:46] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
-[23/12/2026, 11:40:47] Site: 2054 imoveis lidos
-[23/12/2026, 11:42:39] Candidatas: 6 (6 em condominio)
-[23/12/2026, 11:42:39] Escolhida MH7736 (nota 5.6): Casa em condomínio 3 quartos Wanel Vile | R$ 480.000 | 5 fotos
-[23/12/2026, 11:43:11] ERRO: HTTP 418
+[23/12/2026, 11:55:51] [LUXO] Procurando a casa mais bonita de até R$ 700.000 (de preferência em condomínio) (TESTE, sem postar)
+[23/12/2026, 11:55:51] Site: 2054 imoveis lidos
+[23/12/2026, 11:57:43] Candidatas: 6 (6 em condominio)
+[23/12/2026, 11:57:43] Escolhida MH7736 (nota 5.6): Casa em condomínio 3 quartos Wanel Vile | R$ 480.000 | 5 fotos
+[23/12/2026, 11:58:14] ERRO: HTTP 418
