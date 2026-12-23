@@ -1,0 +1,43 @@
+{
+  "codigo": "WD7439",
+  "titulo": "Casa em condomínio 3 quartos Santa Marta",
+  "tipo": "Casa em Condomínio",
+  "preco": 585000,
+  "bairro": "Santa Marta",
+  "cidade": "Sorocaba",
+  "condo": "villagio ipanema",
+  "area": 96,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--682c8c70.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--105171f5.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--998e3195.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--ae9f5d77.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--575b5357.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--6ddb30f9.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--c290b724.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--8f93bbee.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--8612db42.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--4bee55ad.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-10-27",
+  "nota": 6.2,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--682c8c70.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--105171f5.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--998e3195.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--ae9f5d77.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--575b5357.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--6ddb30f9.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--c290b724.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--8f93bbee.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--8612db42.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7439/media/casa-santa-marta-sorocaba-sp--4bee55ad.jpg"
+  ]
+}
