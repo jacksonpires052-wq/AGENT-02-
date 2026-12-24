@@ -1,6 +1,6 @@
-[24/12/2026, 07:40:30] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[24/12/2026, 07:40:31] Site (WD): 2274 imoveis lidos
-[24/12/2026, 07:41:06] Candidatas: 5 (5 em condominio)
-[24/12/2026, 07:41:06] Escolhida WD7686 (nota 6): Casa em condomínio 3 quartos parque são bento | R$ 564.000 | 10 fotos
-[24/12/2026, 07:41:12] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD7686
-[24/12/2026, 07:41:12] Post de luxo WD7686 MONTADO. Nada foi postado.
+[24/12/2026, 11:40:26] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[24/12/2026, 11:40:27] Site (WD): 2274 imoveis lidos
+[24/12/2026, 11:40:32] Candidatas: 4 (4 em condominio)
+[24/12/2026, 11:40:32] Escolhida WD4975 (nota 5.5): Casa em condomínio 3 quartos Parque São Bento | R$ 490.000 | 10 fotos
+[24/12/2026, 11:40:39] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD4975
+[24/12/2026, 11:40:39] Post de luxo WD4975 MONTADO. Nada foi postado.
