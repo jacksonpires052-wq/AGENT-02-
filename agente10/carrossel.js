@@ -37,7 +37,7 @@ async function main() {
   if (!d) return resumo('Nenhum carrossel esperando.');
   if (pub(d)) return resumo(`${d} já foi publicado. Nada feito.`);
   const dir = path.join(BASE, d);
-  const imgs = fs.readdirSync(dir).filter(f => /^\d+\.jpg$/.test(f)).sort();
+  const imgs = fs.readdirSync(dir).filter(f => /^\d+\.(jpg|mp4)$/.test(f)).sort();
   if (imgs.length < 2 || imgs.length > 10) throw new Error(`${d}: precisa de 2 a 10 imagens (tem ${imgs.length})`);
   const legenda = fs.readFileSync(path.join(dir, 'legenda.txt'), 'utf8').trim();
   const raw = f => `https://raw.githubusercontent.com/${REPO}/main/carrosseis/${encodeURIComponent(d)}/${f}`;
@@ -58,7 +58,8 @@ async function main() {
   const filhos = [];
   for (const f of imgs) {
     const id = await comRetry(f, async () => {
-      const c = await ig('POST', `/${CONTA}/media`, { image_url: raw(f), is_carousel_item: 'true' });
+      // 24/12/2026: aceita video (NN.mp4) como item do carrossel
+      const c = await ig('POST', `/${CONTA}/media`, /\.mp4$/.test(f) ? { media_type: 'VIDEO', video_url: raw(f), is_carousel_item: 'true' } : { image_url: raw(f), is_carousel_item: 'true' });
       await pronto(c.id); return c.id;
     });
     filhos.push(id);
