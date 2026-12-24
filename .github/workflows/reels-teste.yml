@@ -2,6 +2,9 @@ name: Agente 03 - Reels teste e posts
 
 # Disparado pelo relogio.yml: cada disparo publica 1 noticia da fila (reels/<id>/ com 'fila').
 on:
+  push:
+    branches: [main]
+    paths: ['reels/*/postar-agora.txt']
   workflow_dispatch:
     inputs:
       estrategia:
