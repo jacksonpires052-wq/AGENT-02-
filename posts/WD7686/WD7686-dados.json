@@ -1,0 +1,43 @@
+{
+  "codigo": "WD7686",
+  "titulo": "Casa em condomínio 3 quartos parque são bento",
+  "tipo": "Casa em Condomínio",
+  "preco": 564000,
+  "bairro": "parque são bento",
+  "cidade": "Sorocaba",
+  "condo": "Horto Florestal II",
+  "area": 90,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--a0677d80.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--bcad8859.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--b38e2633.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--830b75f0.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--eb064871.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--3b49c4fc.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--bf45034f.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--4705e7d4.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--d90a345e.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--1fe4af9b.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-11-16",
+  "nota": 6,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--a0677d80.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--bcad8859.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--b38e2633.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--830b75f0.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--eb064871.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--3b49c4fc.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--bf45034f.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--4705e7d4.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--d90a345e.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7686/media/casa-3-quartos-parque-sao-bento-sorocaba-sp--1fe4af9b.jpg"
+  ]
+}
