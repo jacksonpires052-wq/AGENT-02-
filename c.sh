@@ -13,6 +13,12 @@ inicia() {
 if grep -q FIM_B ~/b.log 2>/dev/null && [ $(( $(date +%s) - $(stat -c %Y ~/b.log) )) -gt 10800 ]; then roda || inicia; fi
 # se nao terminou e nao esta rodando (a maquina do Google desligou no meio), comeca de novo
 grep -q FIM_B ~/b.log 2>/dev/null || roda || inicia
+volta() {
+  B=~/bkp_dados
+  for p in fotos info desc; do [ -d $B/$p ] && rm -rf public/$p && cp -r $B/$p public/$p; done
+  cp $B/carac.json $B/mundo.json $B/aluguel.json $B/wd.json public/ 2>/dev/null
+  cp $B/wd.json ~/wd.json 2>/dev/null; cp $B/mundo.json ~/mundo.json 2>/dev/null; cp $B/wd_cache.json ~/wd_cache.json 2>/dev/null
+}
 n=0
 while ! grep -q FIM_B ~/b.log 2>/dev/null; do
   if ! roda; then
@@ -48,12 +54,16 @@ if ruim:
 print('CONFERE: numeros ok')
 PY
 if [ $? -ne 0 ]; then
-  B=~/bkp_dados
-  cp -r $B/fotos $B/info $B/desc public/ 2>/dev/null
-  cp $B/carac.json $B/mundo.json $B/aluguel.json $B/wd.json public/ 2>/dev/null
-  cp $B/wd.json ~/wd.json 2>/dev/null; cp $B/mundo.json ~/mundo.json 2>/dev/null; cp $B/wd_cache.json ~/wd_cache.json 2>/dev/null
+  volta
   echo "DADOS_ESTRANHOS: voltei os dados de antes e NAO publiquei"
   grep -n -B2 -A6 Traceback ~/b.log | tail -20
+  exit 1
+fi
+# nenhuma descricao pode ir para o ar com telefone, link, nome de imobiliaria ou endereco de rua
+U=$(ls -d up/*/ | head -1)
+if ! python3 ${U}confere_texto.py public; then
+  volta
+  echo "TEXTO_COM_PROBLEMA: voltei os dados de antes e NAO publiquei"
   exit 1
 fi
 curl -sL raw.githubusercontent.com/jacksonpires052-wq/AGENT-02-/site-jackson-imagens/p.sh | bash

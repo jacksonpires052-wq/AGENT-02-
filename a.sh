@@ -1,4 +1,3 @@
-cd ~/site-jackson && rm -rf up && mkdir up && curl -sL https://codeload.github.com/jacksonpires052-wq/AGENT-02-/tar.gz/site-jackson-imagens | tar xz -C up || exit 1
-[ -s ~/wd_cache.json ] || cp up/*/data/wd_cache.json ~/wd_cache.json
-bash up/*/atualiza.sh 2>&1 | grep -v "^\s*$" | tail -25
-bash up/*/travas_publica.sh 2>&1 | tail -3
+#!/bin/bash
+# Atualiza o estoque e publica. Agora e o mesmo que o c.sh: confere os numeros e os textos antes de publicar.
+curl -sL raw.githubusercontent.com/jacksonpires052-wq/AGENT-02-/site-jackson-imagens/c.sh | bash
