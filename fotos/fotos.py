@@ -109,5 +109,17 @@ def grava(pasta_, D):
     for c,v in D.items():
         n = re.sub(r'\D','',c); sh.setdefault(n[-2:].zfill(2), {})[c] = v
     for k,v in sh.items(): json.dump(v, open(PUB+f'{pasta_}/{k}.json','w'), ensure_ascii=False, separators=(',',':'))
-grava('fotos', FOTOS); grava('info', INFO)
+def total_no_site():
+    t = 0
+    for n in (os.listdir(PUB+'fotos') if os.path.isdir(PUB+'fotos') else []):
+        try: t += sum(len(v) for v in json.load(open(PUB+'fotos/'+n)).values())
+        except Exception: pass
+    return t
+velho, novo = total_no_site(), sum(len(v) for v in FOTOS.values())
+# protecao: se o site de origem mudar e as fotos sumirem, fica o que ja estava publicado
+if velho and novo < 0.6 * velho:
+    print('ALERTA_FOTOS: vieram', novo, 'fotos e o site tinha', velho, '- mantive as fotos que ja estavam', flush=True)
+else:
+    grava('fotos', FOTOS)
+grava('info', INFO)
 print('FIM_FOTOS')
