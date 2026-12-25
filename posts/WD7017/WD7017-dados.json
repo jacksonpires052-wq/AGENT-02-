@@ -1,0 +1,43 @@
+{
+  "codigo": "WD7017",
+  "titulo": "Casa em condomínio 2 quartos Cidade Jardim",
+  "tipo": "Sobrado em Condomínio",
+  "preco": 430000,
+  "bairro": "Cidade Jardim",
+  "cidade": "Sorocaba",
+  "condo": "Residencial Victoria",
+  "area": 73,
+  "quartos": 2,
+  "suites": 1,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--2a22d962.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--8c1fb906.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--82ee87f3.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--776f7f70.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--17f715b5.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--22ab2541.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--a647fe0e.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--8372c236.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--3090d613.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--5639af1a.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-09-23",
+  "nota": 4.9,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--2a22d962.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--8c1fb906.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--82ee87f3.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--776f7f70.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--17f715b5.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--22ab2541.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--a647fe0e.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--8372c236.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--3090d613.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7017/media/sobrado-2-quartos-cidade-jardim-sorocaba-sp--5639af1a.jpg"
+  ]
+}
