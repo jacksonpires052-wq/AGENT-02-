@@ -57,6 +57,8 @@ SOME = [  # (texto de entrada, trecho que NAO pode sobrar)
     ('Fica na Rua da Penha. Tem quintal grande.', 'Penha'),
     ('Fica na rua do Mercadão do Campolim, próximo a tudo. Tem quintal grande.', 'Mercadão'),
     ('Fica na Rua dos Andradas, 55. Tem quintal grande.', 'Andradas'),
+    (' ** CASA NA PLANTA COM PREVISÃO PARA NOV/2025**Linda casa térrea em localização privilegiada e condomínio completo com 159,36m² de construção com fachada modernaCondomínio Helena MariaConfira os detalhes abaixo:3 Dormitórios sendo 3 SuíteUma das Suítes sendo Master com ClosetSala de Estar e Sala de Jantar com conceito aberto e p', '**'), (' ** CASA NA PLANTA COM PREVISÃO PARA NOV/2025**Linda casa térrea em localização privilegiada e condomínio completo com 159,36m² de construção com fachada modernaCondomínio Helena MariaConfira os detalhes abaixo:3 Dormitórios sendo 3 SuíteUma das Suítes sendo Master com ClosetSala de Estar e Sala de Jantar com conceito aberto e p', '2025Linda'),
+    (' Este Belíssimo imóvel oferece uma excelente oportunidade de aquisição. Confira os detalhes abaixo:2 Dormitórios sendo&nbsp; 1 SuíteSala de Tv&nbsp;CozinhaLavanderia1&nbsp; Vaga de Garagem&nbsp;Casa grande e espaçosa !!CÓDIGO: 6393Gostou?&nbsp;Não perca tempo e agende já uma visita!!As info', 'Lavanderia1'), (' Este Belíssimo imóvel oferece uma excelente oportunidade de aquisição. Confira os detalhes abaixo:2 Dormitórios sendo&nbsp; 1 SuíteSala de Tv&nbsp;CozinhaLavanderia1&nbsp; Vaga de Garagem&nbsp;Casa grande e espaçosa !!CÓDIGO: 6393Gostou?&nbsp;Não perca tempo e agende já uma visita!!As info', 'CÓDIGO'),
 ]
 FICA = [  # (texto de entrada, trecho que TEM de continuar)
     ('Rua tranquila e sem saída. Tem quintal grande.', 'Rua tranquila'),
@@ -105,6 +107,8 @@ FICA = [  # (texto de entrada, trecho que TEM de continuar)
     ('Casa em rua de terra batida, sem saída. Tem quintal.', 'rua de terra'),
     ('Fica na rua do condomínio, perto da portaria. Tem quintal.', 'rua do condomínio'),
     ('Rua Sem Saída e bem tranquila. Tem quintal.', 'Rua Sem Saída'),
+    (' ** CASA NA PLANTA COM PREVISÃO PARA NOV/2025**Linda casa térrea em localização privilegiada e condomínio completo com 159,36m² de construção com fachada modernaCondomínio Helena MariaConfira os detalhes abaixo:3 Dormitórios sendo 3 SuíteUma das Suítes sendo Master com ClosetSala de Estar e Sala de Jantar com conceito aberto e p', 'Linda casa térrea'), (' ** CASA NA PLANTA COM PREVISÃO PARA NOV/2025**Linda casa térrea em localização privilegiada e condomínio completo com 159,36m² de construção com fachada modernaCondomínio Helena MariaConfira os detalhes abaixo:3 Dormitórios sendo 3 SuíteUma das Suítes sendo Master com ClosetSala de Estar e Sala de Jantar com conceito aberto e p', 'CASA NA PLANTA COM PREVISÃO PARA NOV/2025'),
+    (' Este Belíssimo imóvel oferece uma excelente oportunidade de aquisição. Confira os detalhes abaixo:2 Dormitórios sendo&nbsp; 1 SuíteSala de Tv&nbsp;CozinhaLavanderia1&nbsp; Vaga de Garagem&nbsp;Casa grande e espaçosa !!CÓDIGO: 6393Gostou?&nbsp;Não perca tempo e agende já uma visita!!As info', 'Lavanderia\n1 Vaga de Garagem'), (' Este Belíssimo imóvel oferece uma excelente oportunidade de aquisição. Confira os detalhes abaixo:2 Dormitórios sendo&nbsp; 1 SuíteSala de Tv&nbsp;CozinhaLavanderia1&nbsp; Vaga de Garagem&nbsp;Casa grande e espaçosa !!CÓDIGO: 6393Gostou?&nbsp;Não perca tempo e agende já uma visita!!As info', '2 Dormitórios sendo 1 Suíte'),
 ]
 erros = 0
 for e, x in SOME:

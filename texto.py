@@ -37,7 +37,7 @@ MEIO = re.compile(r'(?i)\b(?:e a[ií],?\s+)?gostou\s*(?:\?+|(?=\s*,?\s*vamos (?:
                   r'|\bc[oó]d(?:igo)?\.?\s*(?:do im[oó]vel)?\s*:?\s*(?:\d+|x)\b\.?')
 
 
-def limpa(t, maximo=3000):
+def _passo(t, maximo):
     t = t or ''
     # tira as tags (respeitando aspas, porque ha classe com ">" dentro) e desfaz &amp; etc., duas vezes: ha texto escapado em dobro
     for _ in range(2):
@@ -46,27 +46,28 @@ def limpa(t, maximo=3000):
         t = html.unescape(t)
     t = re.sub(r'<br\s*/?>|</p>|</li>|</div>|</h\d>', '\n', t, flags=re.I)
     t = TAG.sub(' ', t)
-    t = t.replace('\r', '\n').replace('\xa0', ' ')
+    t = t.replace('\r', '\n').replace('\xa0', ' ').replace('**', '')
+    t = re.sub(r'[ \t]+', ' ', t)
+    t = re.sub(r' ?\n ?', '\n', t)
     # texto colado de assistente: $47 \text{ m}^2$ vira 47 m²
     t = re.sub(r'\$\s*([\d.,]+)\s*\\?text\s*\{\s*m\s*\}\s*\^\s*\{?2\}?\s*\$', r'\1 m²', t)
     t = re.sub(r'\bm\s*\^\s*2\b', 'm²', t)
-    # com 3 ou mais itens grudados e uma lista: cada item vai para a sua linha; senao, so um espaco
+    # abreviacao de rua por extenso, para a frase nao ser cortada no ponto da abreviacao
+    for ab, ex in (('R', 'Rua'), ('Av', 'Avenida'), ('Al', 'Alameda'), ('Rod', 'Rodovia'), ('Tv', 'Travessa')):
+        t = re.sub(r'\b' + ab + r'\.\s+(?=[A-ZÀ-Ú0-9])', ex + ' ', t)
     t = re.sub(r'#[A-Za-zÀ-ú_]\w*', ' ', t)                       # hashtags de rede social
+    # com 3 ou mais itens grudados e uma lista: cada item vai para a sua linha; senao, so um espaco
     lista = sum(len(GRUDE[n].findall(t)) for n in (2, 4, 5)) >= 3
     for n, rx in enumerate(GRUDE):
         t = rx.sub('\n' if lista and n in (2, 4, 5) else ' ', t)
     if len(ITEM.findall(t)) >= 3:
         t = ITEM.sub('\n- ', t)
     t = MEIO.sub('\n', t)
-    # abreviacao de rua por extenso, para a frase nao ser cortada no ponto da abreviacao
-    for ab, ex in (('R', 'Rua'), ('Av', 'Avenida'), ('Al', 'Alameda'), ('Rod', 'Rodovia'), ('Tv', 'Travessa')):
-        t = re.sub(r'\b' + ab + r'\.\s+(?=[A-ZÀ-Ú0-9])', ex + ' ', t)
     linhas = []
     for l in t.split('\n'):
         l = re.sub(r'[ \t]+', ' ', l).strip()
         l = re.sub(r'^(?:#{1,6}|>+)\s+', '', l)                 # titulo e citacao de texto colado
-        l = re.sub(r'^([-*•]\s*)?\?+\s+', r'\1', l)               # emoji que virou "?" na origem
-        l = l.replace('**', '')
+        l = re.sub(r'^([-*•]\s*)?\?+\s+', r'\1', l).strip()       # emoji que virou "?" na origem
         if not l:
             if linhas and linhas[-1] != '':
                 linhas.append('')
@@ -83,4 +84,15 @@ def limpa(t, maximo=3000):
         t = t[:maximo]
         fim = max(t.rfind('. '), t.rfind('.\n'), t.rfind('! '), t.rfind('\n'))
         t = t[:fim + 1].strip() if fim > maximo * 0.6 else t.rsplit(' ', 1)[0]
+    return t
+
+
+def limpa(t, maximo=3000):
+    """Repete a limpeza ate o texto parar de mudar: limpar um texto ja limpo nunca muda nada."""
+    t = t or ''
+    for _ in range(5):
+        n = _passo(t, maximo)
+        if n == t:
+            break
+        t = n
     return t
