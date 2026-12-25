@@ -1,6 +1,6 @@
-[25/12/2026, 07:40:40] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[25/12/2026, 07:40:40] Site (WD): 2274 imoveis lidos
-[25/12/2026, 07:41:12] Candidatas: 6 (6 em condominio)
-[25/12/2026, 07:41:12] Escolhida WD5383 (nota 4.8): Casa em condomínio 3 quartos Quintais do Imperador | R$ 550.000 | 10 fotos
-[25/12/2026, 07:41:21] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD5383
-[25/12/2026, 07:41:21] Post de luxo WD5383 MONTADO. Nada foi postado.
+[25/12/2026, 11:40:30] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[25/12/2026, 11:40:30] Site (WD): 2274 imoveis lidos
+[25/12/2026, 11:40:52] Candidatas: 5 (5 em condominio)
+[25/12/2026, 11:40:52] Escolhida WD6918 (nota 5.2): Casa em condomínio 3 quartos Chácaras Reunidas São Jorge | R$ 585.000 | 10 fotos
+[25/12/2026, 11:40:58] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD6918
+[25/12/2026, 11:40:58] Post de luxo WD6918 MONTADO. Nada foi postado.
