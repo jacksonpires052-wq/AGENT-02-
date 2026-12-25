@@ -1006,7 +1006,7 @@ function homeSecs(f){
   const vt=vitrineMix(f);
   return `${vt.length?`<section class="home-sec"><h2>${f==="aluguel"?"Para alugar":f==="lanc"?"Lançamentos para você":"Casas para você"}</h2><div class="vt">${vt.map(i=>`<a class="vc" href="#/imovel/${esc(i.id)}"><img loading="lazy" src="${esc(i.capa)}" alt=""><div><b>${precoH(i)}</b><span>${[i.area?i.area+" m²":"",i.dorm?i.dorm+(i.dorm>1?" quartos":" quarto"):"",i.vagas?i.vagas+(i.vagas>1?" vagas":" vaga"):""].filter(Boolean).join(" · ")}</span><small>${esc(onde(i))}</small></div></a>`).join("")}</div></section>`:""}
     ${tipos.length?`<section class="home-sec"><h2>${f==="aluguel"?"Alugar":f==="lanc"?"Lançamentos":"Comprar"} por tipo</h2><div class="tiles">${tipos.map(t=>`<a href="#/busca?${base}&tipo=${encodeURIComponent(t)}"><b>${TIPOS_PL[t]}</b><span>${L.filter(i=>i.tipo===t).length.toLocaleString("pt-BR")} anúncios</span></a>`).join("")}</div></section>`:""}
-    <section class="home-sec"><h2>Por região</h2><div class="links-g">${Object.keys(ZONA_TXT).map(z=>`<a href="#/busca?${base}&zona=${z}">Imóveis ${verbo} ${z==="Central"?"no":"na"} ${ZONA_TXT[z]}</a>`).join("")}${Object.entries(cids).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>`<a href="#/busca?${base}&cidade=${encodeURIComponent(c)}">Imóveis ${verbo} em ${esc(c)} <small>${n}</small></a>`).join("")}</div></section>`; }
+    <section class="home-sec"><h2>Por região</h2><div class="links-g">${Object.keys(ZONA_TXT).map(z=>`<a href="#/busca?${base}&zona=${z}">Imóveis ${verbo} na ${ZONA_TXT[z]}</a>`).join("")}${Object.entries(cids).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>`<a href="#/busca?${base}&cidade=${encodeURIComponent(c)}">Imóveis ${verbo} em ${esc(c)} <small>${n}</small></a>`).join("")}</div></section>`; }
 function home(){
   document.title = "Imóveis em Sorocaba e região | Jackson Pires";
   const venda = TODOS.filter(i=>i.fin==="venda");
@@ -1067,7 +1067,7 @@ function ordena(L){ const o=F.ord;
   return L.sort((a,b)=>(Math.min(b.fotos.length,8)-Math.min(a.fotos.length,8))||(b.data||"").localeCompare(a.data||"")); }
 const nAplic = () => F.tipos.length+F.zonas.length+F.locais.length+F.car.length+(F.cidade?1:0)+(F.vmin||F.vmax?1:0)+(F.dorm?1:0)+(F.banh?1:0)+(F.vagas?1:0)+(F.amin||F.amax?1:0)+(F.lanc?1:0)+(F.pronto?1:0)+F.perto.length+(F.geo?1:0)+(F.q?1:0);
 function titulo(n){ if(F.diam) return n.toLocaleString("pt-BR")+" casas Diamante acima de R$ 2 milhões"; if(F.prime) return n.toLocaleString("pt-BR")+" casas Prime acima de R$ 1 milhão"; const tp = F.tipos.length===1 ? TIPOS_PL[F.tipos[0]] : "Imóveis";
-  const lugar = F.locais.length===1 ? `no ${F.locais[0]}` : F.zonas.length===1 ? `${F.zonas[0]==="Central"?"no":"na"} ${ZONA_TXT[F.zonas[0]]}` : F.cidade ? `em ${F.cidade} - SP` : "em Sorocaba e região";
+  const lugar = F.locais.length===1 ? `no ${F.locais[0]}` : F.zonas.length===1 ? `na ${ZONA_TXT[F.zonas[0]]}` : F.cidade ? `em ${F.cidade} - SP` : "em Sorocaba e região";
   return `${n.toLocaleString("pt-BR")} ${tp} ${F.lanc?"em lançamento":F.fin==="aluguel"?"para alugar":"à venda"} ${lugar}`; }
 
 function busca(qs){ lerQs(qs); document.body.classList.toggle("prime",!!F.prime&&!F.diam); document.body.classList.toggle("diam",!!F.diam);
@@ -1262,7 +1262,7 @@ async function detalhe(id){
         <div class="simu-r" id="s-res"></div><button class="bt bt-p" id="s-env" style="width:100%;height:48px;margin-top:12px">Continuar e enviar para o Jackson</button><p class="ref" style="margin-top:8px">Simulação aproximada pela tabela Price, sem seguros e taxas. O valor final depende do banco e da sua renda.</p></section>`:""}
       <section class="bloco"><h2>Sobre o corretor</h2><div class="anun"><div><b>Jackson Pires</b><small>Corretor · CRECI-SP 323400 · ${TODOS.length.toLocaleString("pt-BR")} imóveis no site</small><br><span class="selo-p">Parceiro QuintoAndar</span><div class="av-g"><a href="https://maps.app.goo.gl/roZjiH6kVrqGpepv5" target="_blank" rel="noopener">Ver avaliações no Google</a><a href="https://search.google.com/local/writereview?placeid=ChIJKWLrUmHxzWIRtlS4nQv0FpE" target="_blank" rel="noopener">Avaliar meu atendimento</a></div></div></div>
         <div class="aviso"><b>Cuidados a serem tomados:</b> nunca faça nenhum pagamento antecipado sem visitar o imóvel e conferir a documentação.</div></section>
-      ${parec.length?`<section class="bloco"><h2>${tpl} ${i.fin==="aluguel"?"para alugar":"à venda"} ${/^(Casas|Chácaras)/.test(tpl)?"parecidas":"parecidos"}</h2><div class="parec">${parec.map(mini).join("")}</div></section>`:""}
+      ${parec.length?`<section class="bloco"><h2>${tpl} ${i.fin==="aluguel"?"para alugar":"à venda"} parecidos</h2><div class="parec">${parec.map(mini).join("")}</div></section>`:""}
     </div>
     <aside class="lado"><h3>Falar com o corretor</h3>
       <div class="perg" id="perg">${["Quando posso visitar?","Tenho interesse, está disponível?",i.fin==="venda"?"Aceita financiamento?":"Quais garantias aceita?",i.fin==="venda"?"Aceita proposta?":"Aceita pet?","Aceita troca?"].map((p,k)=>`<button data-p="${esc(p)}" aria-pressed="${k===1}">${esc(p)}</button>`).join("")}</div>
