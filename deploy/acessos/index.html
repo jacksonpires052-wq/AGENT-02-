@@ -170,7 +170,7 @@ function limpaDia(r) {
   const o = {}; if (!r) return o;
   const v = int(r.v), pg = int(r.pg);
   o.v = v; o.pg = pg; o.ct = int(r.ct);
-  for (const k of ["an", "mc"]) o[k] = Math.min(int(r[k]), v);
+  for (const k of ["an", "mc", "sh"]) o[k] = Math.min(int(r[k]), k === "sh" ? pg : v);
   for (const k of ["pr", "dm"]) o[k] = Math.min(int(r[k]), pg);
   for (const [k] of TIPOS) o[k] = Math.min(int(r[k]), pg);
   for (const [k] of ORIG) o[k] = Math.min(int(r[k]), v);
@@ -289,7 +289,7 @@ function desenha() {
   h += `<section class="heroi"><small>${umDia ? "Visitas hoje" : "Visitas nos últimos " + PER + " dias"}</small><b>${num(v)}</b>${umDia ? `<span class="delta">${ontemTxt()}</span>` : (comp.v ? varia(v, soma(Lant, "v"), perTxt) : "")}</section>`;
   const tile = (nome, valor, k) => `<div class="tile"><small>${nome}</small><b>${valor}</b>${k && comp[k] ? varia(soma(L, k), soma(Lant, k), "antes") : ""}</div>`;
   h += `<div class="tiles">${tile("Páginas vistas", num(pg), "pg")}${tile("Cliques no WhatsApp", num(ct), "ct")}${tile("Cliques no WhatsApp a cada 100 visitas", v ? (ct / v * 100).toLocaleString("pt-BR", { maximumFractionDigits: ct / v < 0.1 ? 1 : 0 }) : "0")}${tile("Simulações enviadas", num(mc), "mc")}</div>`;
-  const ex = [["an", "pedido de anúncio", "pedidos de anúncio"], ["pr", "visita na vitrine Prime", "visitas na vitrine Prime"], ["dm", "visita na vitrine Diamante", "visitas na vitrine Diamante"]].map(([k, a, b]) => [soma(L, k), a, b]).filter(x => x[0]);
+  const ex = [["sh", "imóvel compartilhado", "imóveis compartilhados"], ["an", "pedido de anúncio", "pedidos de anúncio"], ["pr", "visita na vitrine Prime", "visitas na vitrine Prime"], ["dm", "visita na vitrine Diamante", "visitas na vitrine Diamante"]].map(([k, a, b]) => [soma(L, k), a, b]).filter(x => x[0]);
   if (ex.length) h += `<p class="mais">${ex.map(([n, a, b]) => `<span><b>${num(n)}</b> ${pl(n, a, b)}</span>`).join("")}</p>`;
 
   /* por dia, ou por hora quando o periodo e hoje */

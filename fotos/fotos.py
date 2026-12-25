@@ -1,5 +1,6 @@
 # Puxa TODAS as fotos e as informacoes extras de cada imovel (Mundo House venda e aluguel, AE ultimos 12 meses)
 # Grava public/fotos/NN.json {codigo: [fotos]} e public/info/NN.json {codigo: {...}}
+# Da Mundo House guarda tambem a descricao completa em ~/mh_desc.json (o desc.py usa, sem abrir as paginas de novo)
 import re, json, os, time, urllib.request, concurrent.futures as cf
 UA = {'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124 Safari/537.36'}
 PUB = os.path.expanduser('~/site-jackson/public/')
@@ -69,11 +70,14 @@ with cf.ThreadPoolExecutor(12) as ex:
 print('slugs', len(slug), '| no site', len(mh), '| achados', sum(1 for c in mh if c in slug), flush=True)
 def mh1(c):
     s = slug.get(c)
-    h = get(f'https://mundohouse.com.br/imovel/{s}') if s else ''
-    h = h and h.replace('\\"', '"').replace('\\/', '/')
+    bruto = get(f'https://mundohouse.com.br/imovel/{s}') if s else ''
+    h = bruto and bruto.replace('\\"', '"').replace('\\/', '/')
     F = []
-    for m in re.finditer(r'\{"Codigo":"%s","Foto":"([^"]+)"[^{}]*?"Ordem":"?(\d+)"?[^{}]*?"ExibirNoSite":"(\w+)"' % re.escape(c), h):
-        if m.group(3).lower().startswith('s'): F.append((int(m.group(2)), m.group(1)))
+    # cada foto e um bloco {...} com Foto, Ordem, Codigo e ExibirNoSite, em qualquer ordem
+    for m in re.finditer(r'\{[^{}]*"Foto":"[^"]+"[^{}]*\}', h):
+        b = m.group(0); g = lambda k: (re.search(r'"%s":"?([^",}]*)' % k, b) or [0, ''])[1]
+        if g('Codigo') == c and not g('ExibirNoSite').lower().startswith('n'):
+            F.append((int(re.sub(r'\D', '', g('Ordem')) or 0), g('Foto')))
     L = []
     for _, f in sorted(F):
         f = f[len(MB):] if f.startswith(MB) else f
@@ -81,14 +85,20 @@ def mh1(c):
     o = DADOS.get(c) or {}
     vids = re.findall(r'"videos":\[(.*?)\]', h)
     vid = [v for v in re.findall(r'https?://[^"\s]+', vids[0])] if vids else []
+    val = lambda k: num((re.search(r'"%s":"?([\d.]+)' % k, h) or [0, 0])[1])
     inf = {'at': num(o.get('AreaTotal')), 'ap': num(o.get('AreaPrivativa')), 'bh': int(num(o.get('TotalBanheiros'))),
-           'constr': o.get('Construtora') or '', 'vid': vid[:3]}
-    return c, L, inf
+           'constr': o.get('Construtora') or '', 'vid': vid[:3], 'cond': val('valorCondominio'), 'iptu': val('valorIptu')}
+    d = re.search(r'>Descri[cç][aã]o</h\d>\s*<div[^>]*>\s*<p[^>]*>(.*?)</p>', bruto, re.S)
+    return c, L, inf, d.group(1) if d else ''
+DESC_MH = {}
 with cf.ThreadPoolExecutor(12) as ex:
-    for k,(c,L,inf) in enumerate(ex.map(mh1, list(mh))):
+    for k,(c,L,inf,d) in enumerate(ex.map(mh1, list(mh))):
         if L: FOTOS[c] = L
         guarda_info(c, inf)
+        if d: DESC_MH[c] = d
         if k % 300 == 0: print('mh', k, '/', len(mh), flush=True)
+json.dump(DESC_MH, open(os.path.expanduser('~/mh_desc.json'), 'w'), ensure_ascii=False)
+print('descricoes completas da Mundo House:', len(DESC_MH), '| com condominio:', sum(1 for c, i in INFO.items() if not c.startswith('AE') and i.get('cond')), '| com IPTU:', sum(1 for c, i in INFO.items() if not c.startswith('AE') and i.get('iptu')), flush=True)
 # so as fotos da pasta da capa (protecao contra foto de outro imovel)
 pasta = lambda f: f.rsplit('/', 1)[0]
 for c in list(FOTOS): FOTOS[c] = [f for f in FOTOS[c] if pasta(f) == pasta(FOTOS[c][0])]

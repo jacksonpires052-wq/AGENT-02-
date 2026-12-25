@@ -141,6 +141,14 @@ img{display:block;max-width:100%}
 .capa .wrap{padding:70px 16px 64px;text-align:center}
 .capa h1{font-size:clamp(28px,4.4vw,46px);letter-spacing:-.03em;line-height:1.1}
 .capa p{color:#4b4f56;font-size:16px;margin:12px 0 28px}
+.capa .h-conf{font-size:13px;margin:-14px 0 18px;color:#c9d1d9}
+@media(max-width:480px){.capa .h-conf .q{display:none}}
+/* celular estreito (360 px): o topo cabe sem a pagina rolar para o lado */
+@media(max-width:400px){.topo .wrap{gap:8px}.dir{gap:2px}.dir a{padding:9px 8px}}
+/* celular baixo: aperta os espacos da capa para o botao Buscar aparecer sem rolar */
+@media(max-height:760px) and (max-width:480px){.capa.cv .wrap{margin-top:-40px}.capa p{margin:8px 0 28px}.capa .h-conf{margin:-18px 0 12px}}
+.capa .h-conf a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){#h-num{min-height:48px}}
 .cx-busca{max-width:820px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.14);padding:16px;text-align:left}
 .abas{display:flex;gap:4px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}.abas::-webkit-scrollbar{display:none}.abas button{white-space:nowrap;flex:none}
 .abas button{padding:8px 14px;border-radius:999px;font-weight:600;color:var(--mut)}
@@ -272,6 +280,8 @@ img{display:block;max-width:100%}
 .det{padding:14px 16px 60px}
 .abas-d{display:flex;gap:18px;border-bottom:1px solid var(--linha);margin:6px 0 14px;font-weight:600;color:var(--mut)}
 .abas-d a{padding:10px 0;border-bottom:2px solid transparent}
+.abas-d .comp{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:600;color:#222;padding:8px 0;min-height:44px}
+.abas-d .comp .svg{width:18px;height:18px}
 .abas-d a:hover{color:#222;border-color:#222}
 .det h1{font-size:clamp(20px,2.6vw,26px);letter-spacing:-.02em;margin:6px 0 14px}
 .gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:6px;border-radius:14px;overflow:hidden;position:relative}
@@ -972,7 +982,7 @@ const icones = i => [
   i.banh ? `<span title="Banheiros">${ic("i-banho")}${i.banh}</span>` : "",
   i.vagas ? `<span title="Vagas">${ic("i-carro")}${i.vagas}</span>` : ""].join("");
 const RAIZ = location.pathname.startsWith("/novo")?"/novo/":"/";
-const linkDe = i => `${location.origin}${RAIZ}#/imovel/${i.id}`;
+const linkDe = i => i.url ? location.origin+i.url : `${location.origin}${RAIZ}#/imovel/${i.id}`;
 const msgImovel = i => `Olá, Jackson! Tenho interesse no imóvel ${i.lanc?i.nome:"Ref. "+i.ref} (${i.titulo}) que vi no seu site: ${linkDe(i)}`;
 const corBt = i => `<button class="cor" data-fav="${esc(i.id)}" aria-pressed="${FAV.includes(i.id)}" aria-label="Favoritar"><svg viewBox="0 0 24 24"><use href="#i-cora"/></svg></button>`;
 function card(i){ const fs=(i.fotos.length?i.fotos:[i.capa]).slice(0,6);
@@ -1006,22 +1016,23 @@ function homeSecs(f){
   const vt=vitrineMix(f);
   return `${vt.length?`<section class="home-sec"><h2>${f==="aluguel"?"Para alugar":f==="lanc"?"Lançamentos para você":"Casas para você"}</h2><div class="vt">${vt.map(i=>`<a class="vc" href="#/imovel/${esc(i.id)}"><img loading="lazy" src="${esc(i.capa)}" alt=""><div><b>${precoH(i)}</b><span>${[i.area?i.area+" m²":"",i.dorm?i.dorm+(i.dorm>1?" quartos":" quarto"):"",i.vagas?i.vagas+(i.vagas>1?" vagas":" vaga"):""].filter(Boolean).join(" · ")}</span><small>${esc(onde(i))}</small></div></a>`).join("")}</div></section>`:""}
     ${tipos.length?`<section class="home-sec"><h2>${f==="aluguel"?"Alugar":f==="lanc"?"Lançamentos":"Comprar"} por tipo</h2><div class="tiles">${tipos.map(t=>`<a href="#/busca?${base}&tipo=${encodeURIComponent(t)}"><b>${TIPOS_PL[t]}</b><span>${L.filter(i=>i.tipo===t).length.toLocaleString("pt-BR")} anúncios</span></a>`).join("")}</div></section>`:""}
-    <section class="home-sec"><h2>Por região</h2><div class="links-g">${Object.keys(ZONA_TXT).map(z=>`<a href="#/busca?${base}&zona=${z}">Imóveis ${verbo} na ${ZONA_TXT[z]}</a>`).join("")}${Object.entries(cids).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>`<a href="#/busca?${base}&cidade=${encodeURIComponent(c)}">Imóveis ${verbo} em ${esc(c)} <small>${n}</small></a>`).join("")}</div></section>`; }
+    <section class="home-sec"><h2>Por região</h2><div class="links-g">${Object.keys(ZONA_TXT).map(z=>`<a href="#/busca?${base}&zona=${z}">Imóveis ${verbo} ${z==="Central"?"no":"na"} ${ZONA_TXT[z]}</a>`).join("")}${Object.entries(cids).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>`<a href="#/busca?${base}&cidade=${encodeURIComponent(c)}">Imóveis ${verbo} em ${esc(c)} <small>${n}</small></a>`).join("")}</div></section>`; }
 function home(){
   document.title = "Imóveis em Sorocaba e região | Jackson Pires";
-  const venda = TODOS.filter(i=>i.fin==="venda");
+  if(!$("#hb")){
   app.innerHTML = `<section class="capa cv"><video class="cv-v" src="/novo/fundo.mp4" poster="/novo/fundo.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="wrap">
-    <h1>${esc(CFG.titulo||"Encontre seu imóvel em Sorocaba e região")}</h1>
-    <p>${venda.length.toLocaleString("pt-BR")} imóveis à venda e ${TODOS.filter(i=>i.fin==="aluguel").length} para alugar. Você escolhe, eu cuido do resto.</p>
+    <h1 id="h-tit"></h1>
+    <p id="h-num"></p>
+    <p class="h-conf">CRECI-SP 323400<span class="q"> · Parceiro QuintoAndar</span> · <a href="https://maps.app.goo.gl/roZjiH6kVrqGpepv5" target="_blank" rel="noopener">Avaliações no Google</a></p>
     <form class="cx-busca" id="hb"><div class="abas"><button type="button" data-f="venda" aria-pressed="true">Comprar</button><button type="button" data-f="aluguel" aria-pressed="false">Alugar</button><button type="button" data-f="lanc" aria-pressed="false">Lançamentos</button><button type="button" data-f="prime" aria-pressed="false" class="ab-pr">Prime</button><a class="ab-cc" href="/cacau/">Imóveis Cacau Park</a></div>
       <div class="ln"><select id="hb-t" aria-label="Tipo de imóvel"><option value="">Todos os tipos</option>${TIPOS.slice(0,6).map(t=>`<option value="${t}">${TIPOS_PL[t]}</option>`).join("")}</select>
       <input id="hb-q" placeholder="Digite bairro, condomínio, cidade ou referência" autocomplete="off"><button class="bt bt-p" type="submit">Buscar</button></div><p id="hb-erro" class="hb-erro" hidden></p></form>
   </div></section>
   <div class="wrap">
     
-    <div id="hsec">${homeSecs("venda")}</div>
+    <div id="hsec"></div>
   </div>`;
-  let f="venda"; $$("#hb [data-f]").forEach(b=>b.onclick=()=>{ f=b.dataset.f; if(f==="prime"||f==="diamante"){ location.hash="#/busca?fin=venda&"+f+"=1"; return; } $$("#hb [data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b)); $("#hb").classList.toggle("pr",f==="prime"); $("#hb").classList.toggle("dm",f==="diamante"); $("#hb-t").hidden=f==="prime"||f==="diamante"||f==="cod"; $("#hb-q").placeholder=f==="cod"?"Digite o código do imóvel":"Digite bairro, condomínio, cidade ou referência"; $("#hb-q").inputMode=f==="cod"?"text":""; $("#hb-erro").hidden=true; if(f==="cod"){ $("#hb-q").value=""; $("#hb-q").focus(); return; } $("#hsec").innerHTML=homeSecs(f); });
+  let f="venda"; $("#hb").dataset.f=f; $$("#hb [data-f]").forEach(b=>b.onclick=()=>{ f=b.dataset.f; if(f==="prime"||f==="diamante"){ location.hash="#/busca?fin=venda&"+f+"=1"; return; } $("#hb").dataset.f=f; $$("#hb [data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b)); $("#hb").classList.toggle("pr",f==="prime"); $("#hb").classList.toggle("dm",f==="diamante"); $("#hb-t").hidden=f==="prime"||f==="diamante"||f==="cod"; $("#hb-q").placeholder=f==="cod"?"Digite o código do imóvel":"Digite bairro, condomínio, cidade ou referência"; $("#hb-q").inputMode=f==="cod"?"text":""; $("#hb-erro").hidden=true; if(f==="cod"){ $("#hb-q").value=""; $("#hb-q").focus(); return; } if(PRONTO) $("#hsec").innerHTML=homeSecs(f); });
   $("#hb").onsubmit = e => { e.preventDefault();
     if(f==="cod"){ const q=$("#hb-q").value.trim().toUpperCase().replace(/^REF\.?\s*/,"").replace(/\s+/g,""); if(!q) return; const n=x=>String(x||"").toUpperCase().replace(/\s+/g,"");
       const achou=TODOS.find(i=>n(i.ref)===q||n(i.c)===q||n(i.ref)==="AE"+q||n(i.ref).replace(/^AE/,"")===q);
@@ -1030,6 +1041,11 @@ function home(){
       if(/^(AE|WD)?\d{2,7}$/.test(q0)){ const n=x=>String(x||"").toUpperCase().replace(/\s+/g,""); const achou=TODOS.find(i=>n(i.ref)===q0||n(i.c)===q0||n(i.ref)==="AE"+q0||n(i.ref)==="WD"+q0); if(achou){ location.hash="#/imovel/"+achou.id; return; } } }
     const p=new URLSearchParams(); p.set("fin",f==="aluguel"?"aluguel":"venda"); if(f==="lanc") p.set("lanc","1"); if(f==="prime") p.set("prime","1"); if(f==="diamante") p.set("diamante","1");
     if(f!=="prime"&&f!=="diamante"&&$("#hb-t").value) p.set("tipo",$("#hb-t").value); if($("#hb-q").value.trim()) p.set("q",$("#hb-q").value.trim()); location.hash="#/busca?"+p; };
+  }
+  /* a capa aparece na hora; os numeros e as listas entram quando os imoveis chegam */
+  $("#h-tit").textContent = CFG.titulo||"Encontre seu imóvel em Sorocaba e região";
+  $("#h-num").textContent = PRONTO ? `${TODOS.filter(i=>i.fin==="venda").length.toLocaleString("pt-BR")} imóveis à venda e ${TODOS.filter(i=>i.fin==="aluguel").length} para alugar. Você escolhe, eu cuido do resto.` : "Milhares de imóveis à venda e para alugar. Você escolhe, eu cuido do resto.";
+  $("#hsec").innerHTML = PRONTO ? homeSecs($("#hb").dataset.f||"venda") : `<div class="carreg">Carregando imóveis...</div>`;
 }
 
 const FX = () => ({fin:"venda", lanc:0, pronto:0, perto:[], geo:null, tipos:[], zonas:[], cidade:"", locais:[], q:"", vmin:0, vmax:0, dorm:0, banh:0, vagas:0, amin:0, amax:0, car:[], ord:"rel", pag:1});
@@ -1067,7 +1083,7 @@ function ordena(L){ const o=F.ord;
   return L.sort((a,b)=>(Math.min(b.fotos.length,8)-Math.min(a.fotos.length,8))||(b.data||"").localeCompare(a.data||"")); }
 const nAplic = () => F.tipos.length+F.zonas.length+F.locais.length+F.car.length+(F.cidade?1:0)+(F.vmin||F.vmax?1:0)+(F.dorm?1:0)+(F.banh?1:0)+(F.vagas?1:0)+(F.amin||F.amax?1:0)+(F.lanc?1:0)+(F.pronto?1:0)+F.perto.length+(F.geo?1:0)+(F.q?1:0);
 function titulo(n){ if(F.diam) return n.toLocaleString("pt-BR")+" casas Diamante acima de R$ 2 milhões"; if(F.prime) return n.toLocaleString("pt-BR")+" casas Prime acima de R$ 1 milhão"; const tp = F.tipos.length===1 ? TIPOS_PL[F.tipos[0]] : "Imóveis";
-  const lugar = F.locais.length===1 ? `no ${F.locais[0]}` : F.zonas.length===1 ? `na ${ZONA_TXT[F.zonas[0]]}` : F.cidade ? `em ${F.cidade} - SP` : "em Sorocaba e região";
+  const lugar = F.locais.length===1 ? `no ${F.locais[0]}` : F.zonas.length===1 ? `${F.zonas[0]==="Central"?"no":"na"} ${ZONA_TXT[F.zonas[0]]}` : F.cidade ? `em ${F.cidade} - SP` : "em Sorocaba e região";
   return `${n.toLocaleString("pt-BR")} ${tp} ${F.lanc?"em lançamento":F.fin==="aluguel"?"para alugar":"à venda"} ${lugar}`; }
 
 function busca(qs){ lerQs(qs); document.body.classList.toggle("prime",!!F.prime&&!F.diam); document.body.classList.toggle("diam",!!F.diam);
@@ -1214,6 +1230,11 @@ function mapa(L){ const ir=()=>{ if(!window.L||!window.L.markerClusterGroup&&(ir
   if(g.length) m.fitBounds(g,{padding:[30,30],maxZoom:15}); }; ir(); }
 
 const SH={}; const shard=(p,c)=>{ const n=String(c).replace(/\D/g,"").slice(-2).padStart(2,"0"), k=p+n; if(!SH[k]) SH[k]=pegaJson(`/${p}/${n}.json`).then(j=>j||{}); return SH[k].then(j=>j[String(c)]); };
+/* endereco da pagina pronta do imovel (a que mostra foto e preco quando o link e colado no WhatsApp) */
+const linkBonito = i => i.url||i.src==="jp" ? Promise.resolve(linkDe(i)) : shard("im",String(i.id).replace(/[^A-Za-z0-9_-]/g,"_")).then(f=>{ if(f&&typeof f[3]==="string"&&f[3][0]==="/") i.url=f[3]; return linkDe(i); }).catch(()=>linkDe(i));
+async function compartilha(i,bt){ const url=await linkBonito(i), txt=`${i.titulo} · ${i.preco?reais(i.preco)+(i.fin==="aluguel"?" por mês":""):"Consulte"}`; conta("sh");
+  if(navigator.share){ try{ await navigator.share({title:i.titulo,text:txt,url}); }catch(e){} return; }
+  try{ await navigator.clipboard.writeText(url); const t=bt.lastChild; t.textContent="Link copiado"; setTimeout(()=>{ t.textContent="Compartilhar"; },2200); }catch(e){ window.open("https://wa.me/?text="+encodeURIComponent(txt+"\n"+url),"_blank","noopener"); } }
 let GAL=[]; let VISTOS=new Set(); try{ VISTOS=new Set(JSON.parse(localStorage.getItem("jp_vistos")||"[]")); }catch(e){}
 const marcaVisto=id=>{ VISTOS.delete(id); VISTOS.add(id); try{ localStorage.setItem("jp_vistos",JSON.stringify([...VISTOS].slice(-300))); }catch(e){} };
 async function detalhe(id){
@@ -1226,14 +1247,14 @@ async function detalhe(id){
   const tpl = TIPOS_PL[i.tipo]||"Imóveis", oq = i.tipo==="Apartamento"?"este apartamento":i.tipo.startsWith("Casa")?"esta casa":"este imóvel";
   app.innerHTML=`<div class="wrap det">
     <div class="migalha"><a href="#/busca?fin=${i.fin}&tipo=${encodeURIComponent(i.tipo)}">${tpl} ${i.fin==="aluguel"?"para alugar":"à venda"}</a>›<a href="#/busca?fin=${i.fin}&cidade=${encodeURIComponent(i.cidade)}">${esc(i.cidade)}</a>${i.bairro?`›<a href="#/busca?fin=${i.fin}&local=${encodeURIComponent(i.bairro)}">${esc(i.bairro)}</a>`:""}</div>
-    <nav class="abas-d"><a href="#d-an" data-sc>Anúncio</a><a href="#gal" data-sc>Galeria</a>${i.lat?`<a href="#d-loc" data-sc>Localização</a>`:""}</nav>
+    <nav class="abas-d"><a href="#d-an" data-sc>Anúncio</a><a href="#gal" data-sc>Galeria</a>${i.lat?`<a href="#d-loc" data-sc>Localização</a>`:""}<button class="comp" id="d-comp" type="button">${icx('<path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>')}<span>Compartilhar</span></button></nav>
     <h1>${esc(i.titulo)}</h1>
     <div class="gal" id="gal"></div>
     <div class="dg"><div id="d-an">
       <div class="pv">${precoH(i)}</div>
       <div id="d-cond" style="color:var(--mut)">${i.condV?`Condomínio ${reais(i.condV)}`:""}</div>
       ${i.fin==="venda"&&i.preco?`<a class="bt bt-p vparc" href="#d-simu" data-sc>Ver parcelas</a>`:""}
-      <div class="fca"><b>Falar com o corretor</b><div><a href="tel:+${WHATS}">${icx('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}Ligar</a><a target="_blank" rel="noopener" href="${zap(msgImovel(i))}"><svg class="svg" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><use href="#i-zap"/></svg>WhatsApp</a><button data-cto="msg">${icx('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>')}Mensagem</button><button data-cto="cal">${icx('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>')}Visita</button></div></div>
+      <div class="fca"><b>Falar com o corretor</b><div><a href="tel:+${WHATS}">${icx('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}Ligar</a><a target="_blank" rel="noopener" data-zi href="${zap(msgImovel(i))}"><svg class="svg" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><use href="#i-zap"/></svg>WhatsApp</a><button data-cto="msg">${icx('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>')}Mensagem</button><button data-cto="cal">${icx('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>')}Visita</button></div></div>
       <div class="loc">${ic("i-pin")}<b>${esc([i.bairro,i.cidade].filter(Boolean).join(", "))} – SP</b><small>Localização aproximada</small>${i.lat?`<a class="lnk" href="#d-loc" data-sc>Ver no mapa</a>`:""}</div>
       <ul class="feat" id="d-feat">${[
         i.dorm?`<li>${ic("i-cama")}<b>${i.dorm}${i.dormMax&&i.dormMax!==i.dorm?"–"+i.dormMax:""}</b> quartos${i.suites?` (${i.suites} suíte${i.suites>1?"s":""})`:""}</li>`:"",
@@ -1262,7 +1283,7 @@ async function detalhe(id){
         <div class="simu-r" id="s-res"></div><button class="bt bt-p" id="s-env" style="width:100%;height:48px;margin-top:12px">Continuar e enviar para o Jackson</button><p class="ref" style="margin-top:8px">Simulação aproximada pela tabela Price, sem seguros e taxas. O valor final depende do banco e da sua renda.</p></section>`:""}
       <section class="bloco"><h2>Sobre o corretor</h2><div class="anun"><div><b>Jackson Pires</b><small>Corretor · CRECI-SP 323400 · ${TODOS.length.toLocaleString("pt-BR")} imóveis no site</small><br><span class="selo-p">Parceiro QuintoAndar</span><div class="av-g"><a href="https://maps.app.goo.gl/roZjiH6kVrqGpepv5" target="_blank" rel="noopener">Ver avaliações no Google</a><a href="https://search.google.com/local/writereview?placeid=ChIJKWLrUmHxzWIRtlS4nQv0FpE" target="_blank" rel="noopener">Avaliar meu atendimento</a></div></div></div>
         <div class="aviso"><b>Cuidados a serem tomados:</b> nunca faça nenhum pagamento antecipado sem visitar o imóvel e conferir a documentação.</div></section>
-      ${parec.length?`<section class="bloco"><h2>${tpl} ${i.fin==="aluguel"?"para alugar":"à venda"} parecidos</h2><div class="parec">${parec.map(mini).join("")}</div></section>`:""}
+      ${parec.length?`<section class="bloco"><h2>${tpl} ${i.fin==="aluguel"?"para alugar":"à venda"} ${/^(Casas|Chácaras)/.test(tpl)?"parecidas":"parecidos"}</h2><div class="parec">${parec.map(mini).join("")}</div></section>`:""}
     </div>
     <aside class="lado"><h3>Falar com o corretor</h3>
       <div class="perg" id="perg">${["Quando posso visitar?","Tenho interesse, está disponível?",i.fin==="venda"?"Aceita financiamento?":"Quais garantias aceita?",i.fin==="venda"?"Aceita proposta?":"Aceita pet?","Aceita troca?"].map((p,k)=>`<button data-p="${esc(p)}" aria-pressed="${k===1}">${esc(p)}</button>`).join("")}</div>
@@ -1272,12 +1293,14 @@ async function detalhe(id){
       <a class="bt bt-s" href="tel:+${WHATS}">Ligar · (15) 98843-2387</a>
       <button class="bt bt-s" data-fav="${esc(i.id)}" aria-pressed="${FAV.includes(i.id)}">♡ Salvar nos favoritos</button>
       <p class="term">Você fala direto comigo no WhatsApp. Respondo rápido.</p></aside></div></div>
-  <div class="fixo"><div><b>${i.preco?reais(i.preco):"Consulte"}${i.fin==="aluguel"?"<small>/mês</small>":""}</b><small>Ref: ${esc(i.ref)}</small></div><a class="fx-tel" href="tel:+${WHATS}" aria-label="Ligar">${icx('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}</a><a class="bt fx-msg" data-ct="${esc(i.id)}" href="${zap(msgImovel(i))}">Mensagem</a><a class="bt bt-z" target="_blank" rel="noopener" href="${zap(msgImovel(i))}"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#fff"><use href="#i-zap"/></svg>WhatsApp</a></div>`;
+  <div class="fixo"><div><b>${i.preco?reais(i.preco):"Consulte"}${i.fin==="aluguel"?"<small>/mês</small>":""}</b><small>Ref: ${esc(i.ref)}</small></div><a class="fx-tel" href="tel:+${WHATS}" aria-label="Ligar">${icx('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}</a><a class="bt fx-msg" data-ct="${esc(i.id)}" data-zi href="${zap(msgImovel(i))}">Mensagem</a><a class="bt bt-z" target="_blank" rel="noopener" data-zi href="${zap(msgImovel(i))}"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#fff"><use href="#i-zap"/></svg>WhatsApp</a></div>`;
   galeria();
   $$("[data-sc]").forEach(a=>a.onclick=e=>{ e.preventDefault(); const t=document.getElementById(a.getAttribute("href").slice(1)); if(t) scrollTo({top:t.getBoundingClientRect().top+scrollY-80,behavior:"smooth"}); });
   const atualizaMsg=()=>{ $("#env").href=zap($("#msg").value+"\n"+linkDe(i)); };
   $$("#perg [data-p]").forEach(b=>b.onclick=()=>{ $$("#perg [data-p]").forEach(x=>x.setAttribute("aria-pressed",x===b)); $("#msg").value=`Olá, Jackson! ${b.dataset.p} Ref. ${i.ref}`; atualizaMsg(); });
   $("#msg").oninput=atualizaMsg; atualizaMsg();
+  $("#d-comp").onclick=()=>compartilha(i,$("#d-comp"));
+  linkBonito(i).then(()=>{ if(!i.url||!location.hash.includes(i.id)||!$("#env")) return; atualizaMsg(); $$("[data-zi]").forEach(a=>{ a.href=zap(msgImovel(i)); }); });
   $$("[data-cto]").forEach(b=>b.onclick=()=>contatar(i,b.dataset.cto));
   const pl=$("#d-pl"); if(pl) pl.onclick=()=>visor(i.plantasImg,0);
   if($("#s-res")){ const calc=()=>{ const ent=+String($("#s-ent").value).replace(/\D/g,"")||0, n=+$("#s-pz").value, ja=+$("#s-jr").value, j=Math.pow(1+ja,1/12)-1, pv=Math.max(0,i.preco-ent);
@@ -1299,7 +1322,8 @@ async function detalhe(id){
   if(fl&&fl.length>GAL.length){ GAL=fl.map(pfoto); galeria(); }
   if(ds){ $("#d-desc").textContent=ds; $("#d-descb").hidden=false; const t=$("#d-desc"),b=$("#d-mais"); if(t.scrollHeight>t.clientHeight+30){ b.hidden=false; b.onclick=()=>{ const c=t.classList.toggle("corta"); b.textContent=c?"Ler mais":"Ler menos"; }; } else t.classList.remove("corta"); }
   if(inf){ const v=$("#d-vals"); const set=(rot,val)=>{ const s=[...v.querySelectorAll("span")].find(x=>x.textContent===rot); if(s) s.nextElementSibling.textContent=val; else v.insertAdjacentHTML("beforeend",`<span>${rot}</span><b>${esc(val)}</b>`); };
-    if(inf.cond){ set("Condomínio",reais(inf.cond)); $("#d-cond").textContent="Condomínio "+reais(inf.cond); } if(inf.iptu) set("IPTU",reais(inf.iptu));
+    if(inf.cond){ set("Condomínio",reais(inf.cond)); $("#d-cond").textContent="Condomínio "+reais(inf.cond); } if(inf.iptu) set("IPTU",reais(inf.iptu)+(inf.im?" por mês":""));
+    if(inf.te) set("Área do terreno",String(+(+inf.te).toFixed(2)).replace(".",",")+" m²");
     if(inf.at&&inf.at!==inf.ap) set("Área total",String(+(+inf.at).toFixed(2)).replace(".",",")+" m²"); if(inf.constr) set("Construtora",inf.constr);
     if(inf.bh&&!i.banh) $("#d-feat").insertAdjacentHTML("beforeend",`<li>${ic("i-banho")}<b>${inf.bh}</b> banheiros</li>`);
     const lk=[...(inf.vid||[]).map(u=>["▶ Ver vídeo",u]),...(inf.tour?[["Tour virtual",inf.tour]]:[])].filter(([,u])=>/^https?:\/\//.test(u));
@@ -1897,8 +1921,12 @@ async function rota(){
   if(p[0]==="pronto"){ location.replace("#/imovel/"+p[1]); return; }
   if(p[0]==="aluguel"){ location.replace(p[1]?"#/imovel/al-"+p[1]:"#/busca?fin=aluguel"); return; }
   if(["imoveis","prontos","lancamentos"].includes(p[0])){ location.replace(p[0]==="lancamentos"?"#/busca?fin=venda&lanc=1":"#/busca?fin=venda"); return; }
-  if(!PRONTO){ app.innerHTML=`<div class="carreg">Carregando imóveis...</div>`; await BASE; }
-  $$("#bnav [data-b]").forEach(x=>x.classList.toggle("on", x.dataset.b===(p[0]==="busca"?"busca":p[0]==="favoritos"?"fav":p[0]?"":"home")));
+  const ehHome=!(p[0]==="busca"||(p[0]==="imovel"&&p[1])||p[0]==="favoritos");
+  const marcaNav=()=>$$("#bnav [data-b]").forEach(x=>x.classList.toggle("on", x.dataset.b===(p[0]==="busca"?"busca":p[0]==="favoritos"?"fav":p[0]?"":"home")));
+  /* a pagina inicial aparece na hora, sem esperar os imoveis; o resto entra quando eles chegam */
+  if(!PRONTO){ if(ehHome){ marcaNav(); home(); scrollTo(0,0); } else app.innerHTML=`<div class="carreg">Carregando imóveis...</div>`;
+    await BASE; if((location.hash.slice(1)||"/")!==h) return; if(ehHome){ home(); return; } }
+  marcaNav();
   if(p[0]==="busca") busca(qs);
   else if(p[0]==="imovel"&&p[1]) await detalhe(decodeURIComponent(p[1]));
   else if(p[0]==="favoritos") favoritos();

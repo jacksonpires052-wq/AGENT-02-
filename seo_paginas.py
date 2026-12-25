@@ -81,7 +81,34 @@ def bairro_de(br):
     return b.title() if b.isupper() or b.islower() else b
 
 
+def curto(v):
+    """Preco curto para o titulo: R$ 650 mil, R$ 1,2 mi."""
+    v = round(v or 0)
+    if v >= 1000000:
+        return "R$ " + (f"{v / 1e6:.2f}".rstrip("0").rstrip(".")).replace(".", ",") + " mi"
+    if v >= 10000:
+        return f"R$ {round(v / 1000)} mil"
+    return reais(v)
+
+
 IMOVEIS = []
+EXTRA = {"desc": {}, "fotos": {}, "carac": {}, "nomes": []}
+
+
+def carrega_extras():
+    """Descricao, fotos e caracteristicas que a atualizacao do estoque deixou em public/. Se faltar, a pagina sai sem."""
+    import glob
+    for pasta in ("desc", "fotos"):
+        for arq in glob.glob(os.path.join(PUB, pasta, "[0-9][0-9].json")):
+            try:
+                EXTRA[pasta].update(json.load(open(arq, encoding="utf-8")))
+            except Exception:
+                pass
+    try:
+        c = json.load(open(os.path.join(PUB, "carac.json"), encoding="utf-8"))
+        EXTRA["carac"], EXTRA["nomes"] = c.get("d") or {}, c.get("nomes") or []
+    except Exception:
+        pass
 
 
 def parceiro(i, fin):
@@ -96,10 +123,16 @@ def parceiro(i, fin):
     cond = re.sub(r"^Condom[ií]nio:\s*", "", i.get("e") or "", flags=re.I).strip()
     titulo = f"{t}{f' com {d} quarto' + ('s' if d > 1 else '') if d else ''} {'para alugar' if fin == 'aluguel' else 'à venda'}{f' no {br}' if br else ''}{f', {cid}' if cid else ''}"
     cod = str(i["c"])
+    mais = [foto(f) for f in (EXTRA["fotos"].get(cod) or []) if f]
+    if len(mais) > len(fotos) and mais[0] == fotos[0]:
+        fotos = mais
+    ca = EXTRA["carac"].get(cod) or [0, 0, 0, []]
+    itens = [EXTRA["nomes"][k] for k in (ca[3] if len(ca) > 3 and isinstance(ca[3], list) else []) if isinstance(k, int) and 0 <= k < len(EXTRA["nomes"])]
     IMOVEIS.append(dict(
         cod=cod, spa=("al-" if fin == "aluguel" else "") + cod, fin=fin, tipo=t, titulo=titulo,
         cidade=cid, bairro=br, cond=cond, preco=preco, a_partir=False, d=d, s=i.get("s") or 0,
         g=i.get("g") or 0, area=i.get("a") or 0, fotos=fotos[:8], capa=foto_p((i.get("f") or [""])[0]),
+        desc=EXTRA["desc"].get(cod) or "", bh=int(ca[0] or i.get("b") or 0), condv=ca[1] or 0, iptu=ca[2] or 0, itens=itens,
         dt=i.get("dt") or "", plantas=[], entrega="",
         url=f"/imovel/{slug(titulo)}-{slug(('al-' if fin == 'aluguel' else '') + cod)}/"))
 
@@ -163,13 +196,13 @@ def rodape():
 <p>Imóveis da minha carteira e de imobiliárias parceiras. Valores e disponibilidade sujeitos a alteração. Nunca faça pagamento antecipado sem visitar o imóvel.</p></div></footer>"""
 
 
-def pagina(titulo, desc, canon, corpo, og="", ld=None, pg="pe", im=""):
+def pagina(titulo, desc, canon, corpo, og="", ld=None, pg="pe", im="", og_titulo=""):
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     og = og or SITE + "/novo/og.jpg?v=2"
     return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titulo)}</title><meta name="description" content="{e(desc)}">{'<meta name="robots" content="noindex">' if canon == "/404.html" else f'<link rel="canonical" href="{SITE}{canon}">'}
 <meta name="robots" content="noai, noimageai"><meta name="author" content="Jackson de Almeida Pires">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Jackson Pires"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{canon}"><meta property="og:image" content="{e(og)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Jackson Pires"><meta property="og:title" content="{e(og_titulo or titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{canon}"><meta property="og:image" content="{e(og)}">
 <link rel="icon" href="/novo/icone.png">{TRAVA}<style>{ESTILO}</style>{lds}</head><body>{topo()}<main class="w">{corpo}</main>{rodape()}<script src="/jp.js" defer data-pg="{pg}"{f' data-im="{e(im)}"' if im else ''}></script></body></html>"""
 
 
@@ -184,6 +217,7 @@ def pg_imovel(i, vizinhos):
     fatos = []
     if i["d"]: fatos.append(f"{i['d']}{' ou mais' if i.get('lanc') and i['d'] else ''} quarto{'s' if i['d'] > 1 else ''}")
     if i["s"]: fatos.append(f"{i['s']} suíte{'s' if i['s'] > 1 else ''}")
+    if i.get("bh"): fatos.append(f"{i['bh']} banheiro{'s' if i['bh'] > 1 else ''}")
     if i["g"]: fatos.append(f"{i['g']} vaga{'s' if i['g'] > 1 else ''}")
     if i["area"] and i["area"] > 5: fatos.append(f"{'a partir de ' if i.get('lanc') else ''}{round(i['area'])} m²")
     chips = "".join(f"<li>{e(x)}</li>" for x in fatos)
@@ -201,6 +235,14 @@ def pg_imovel(i, vizinhos):
                  + f"Valor de {preco}. "
                  + ("Agendo a visita com você e cuido da negociação e da papelada." if aluguel else
                     "Agendo a visita, confiro a documentação com você e faço a simulação do financiamento."))
+    mes = " · ".join(x for x in [f"Condomínio {reais(i['condv'])}" if i.get("condv") else "", f"IPTU {reais(i['iptu'])}" if i.get("iptu") else ""] if x)
+    descricao = ""
+    if i.get("desc"):
+        par = "".join(f"<p>{e(b).replace(chr(10), '<br>')}</p>" for b in re.split(r"\n\s*\n", i["desc"]) if b.strip())
+        descricao = f'<section class="cx"><h2>Descrição</h2>{par}</section>'
+    itens = ""
+    if i.get("itens"):
+        itens = f'<section class="cx"><h2>O que tem</h2><ul class="ch">{"".join(f"<li>{e(x)}</li>" for x in i["itens"])}</ul></section>'
     plantas = ""
     if i["plantas"]:
         linhas = "".join(f"<tr><td>{round(m)} m²</td><td style='text-align:right'>a partir de {reais(p)}</td></tr>" for m, p in i["plantas"])
@@ -215,12 +257,20 @@ def pg_imovel(i, vizinhos):
 <ul class="ch">{chips}<li>{e(onde)}</li></ul>
 <div class="acoes"><a class="zap" href="{e(zap)}" target="_blank" rel="noopener">Falar com o Jackson no WhatsApp</a><a class="bt" href="/#/imovel/{e(i['spa'])}">Ver todas as fotos e simular a parcela</a></div>
 <div class="gal">{gal}</div>
-<section class="cx"><h2>Sobre o imóvel</h2><p>{e(texto)}</p><p style="color:#6b717a;font-size:14px">Código {e(i['cod'].upper() if not i.get('lanc') else i['cond'])}. Atendimento de Jackson Pires, corretor de imóveis CRECI-SP 323400.</p></section>
-{plantas}{viz}"""
-    desc = f"{i['titulo']}. {preco}{'. ' + ', '.join(fatos) if fatos else ''}. Fale com Jackson Pires, corretor CRECI-SP 323400, no WhatsApp."
-    tit = f"{i['titulo']} | Jackson Pires"
+<section class="cx"><h2>Sobre o imóvel</h2><p>{e(texto)}</p>{f'<p><b>{e(mes)}</b></p>' if mes else ''}<p style="color:#6b717a;font-size:14px">Código {e(i['cod'].upper() if not i.get('lanc') else i['cond'])}. Atendimento de Jackson Pires, corretor de imóveis CRECI-SP 323400.</p></section>
+{descricao}{itens}{plantas}{viz}"""
+    cod_txt = i["cod"].upper() if not i.get("lanc") else ""
+    so_dele = [f"{round(i['area'])} m²" if i["area"] and i["area"] > 5 and not i.get("lanc") else "", curto(i["preco"]) + ("/mês" if aluguel else ""), cod_txt]
+    tit = " · ".join([i["titulo"]] + [x for x in so_dele if x])
+    if len(tit) > 105:      # nome de bairro muito comprido: sai a area, depois encurta o comeco. Preco e codigo ficam, sao eles que deixam o titulo unico.
+        rabo = " · ".join(x for x in so_dele[1:] if x)
+        tit = i["titulo"] + " · " + rabo
+        if len(tit) > 105:
+            tit = i["titulo"][:102 - len(rabo)].rsplit(" ", 1)[0].rstrip(",") + " · " + rabo
+    resumo = re.sub(r"\s+", " ", i.get("desc") or "").strip()
+    desc = f"{i['titulo']}. {preco}{'. ' + ', '.join(fatos) if fatos else ''}.{' Cód. ' + cod_txt + '.' if cod_txt else ''} Fale com Jackson Pires, corretor CRECI-SP 323400, no WhatsApp."
     ld = [{"@context": "https://schema.org", "@type": "RealEstateListing", "name": i["titulo"], "url": SITE + i["url"],
-           "image": i["fotos"][:5], "description": texto,
+           "image": i["fotos"][:5], "description": (resumo[:480].rsplit(" ", 1)[0] if len(resumo) > 480 else resumo) or texto,
            **({"datePosted": i["dt"][:10]} if re.match(r"\d{4}-\d\d-\d\d", i["dt"] or "") else {}),
            "offers": {"@type": "Offer", "price": round(i["preco"]), "priceCurrency": "BRL",
                       "businessFunction": "http://purl.org/goodrelations/v1#LeaseOut" if aluguel else "http://purl.org/goodrelations/v1#Sell",
@@ -231,13 +281,13 @@ def pg_imovel(i, vizinhos):
               {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"},
               {"@type": "ListItem", "position": 2, "name": i["cidade"] or "Outras cidades", "item": f"{SITE}/imoveis/{slug(i['cidade']) or 'outras'}/"},
               {"@type": "ListItem", "position": 3, "name": i["titulo"], "item": SITE + i["url"]}]}]
-    if len(tit) > 65:
-        tit = i["titulo"] if len(i["titulo"]) <= 65 else i["titulo"][:64].rsplit(" ", 1)[0]
     if len(desc) > 160:
-        desc = f"{i['titulo']}. {preco}{'. ' + ', '.join(fatos) if fatos else ''}. Jackson Pires, CRECI-SP 323400."
+        desc = f"{i['titulo']}. {preco}{'. ' + ', '.join(fatos[:3]) if fatos else ''}.{' Cód. ' + cod_txt + '.' if cod_txt else ''} Jackson Pires, CRECI-SP 323400."
+    if len(desc) > 160:
+        desc = f"{i['titulo']}. {preco}.{' Cód. ' + cod_txt + '.' if cod_txt else ''}"
     if len(desc) > 160:
         desc = desc[:157].rsplit(" ", 1)[0] + "..."
-    return pagina(tit, desc, i["url"], corpo, i["capa"], ld, "pi", i["spa"])
+    return pagina(tit, desc, i["url"], corpo, i["capa"], ld, "pi", i["spa"], og_titulo=i["titulo"])
 
 
 def grava(rel, txt):
@@ -247,6 +297,7 @@ def grava(rel, txt):
 
 
 def main():
+    carrega_extras()
     for i in le("wd.json"):
         parceiro(i, "venda")
     for i in le("mundo.json"):
@@ -327,8 +378,14 @@ def main():
     import seo_guias
     guias = seo_guias.gera(unicos, pagina, grava, e, reais, SITE, WHATS, AQUI)
     urls = ["/", "/imoveis/", "/cacau/"] + guias + [] + [f"/imoveis/{slug(c) if c != 'Outras cidades' else 'outras'}/" for c in ordem] + [i["url"] for i in unicos]
+    # data de cada endereco: a do cadastro do imovel quando existe; guias e listas mudam junto com o estoque
+    quando = {i["url"]: i["dt"][:10] for i in unicos if re.match(r"\d{4}-\d\d-\d\d", i.get("dt") or "") and i["dt"][:10] <= HOJE}
+    de_imovel = {i["url"] for i in unicos}
+    def data(u):
+        d = quando.get(u) or ("" if u in de_imovel else HOJE)
+        return f"<lastmod>{d}</lastmod>" if d else ""
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-        f"<url><loc>{SITE}{html.escape(u)}</loc><lastmod>{HOJE}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+        f"<url><loc>{SITE}{html.escape(u)}</loc>{data(u)}</url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(PUB, "sitemap.xml"), "w", encoding="utf-8").write(xml)
 
     shutil.copy(os.path.join(AQUI, "seo", "llms.txt"), os.path.join(PUB, "llms.txt"))

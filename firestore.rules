@@ -12,10 +12,10 @@ service cloud.firestore {
       allow write: if dono(site);
     }
     // contador de acessos: o visitante so soma de 1 em 1 no dia de hoje; so o dono le e apaga
-    // v visitas, pg paginas, ct WhatsApp, an anuncio, pr Prime, dm Diamante, mc simulacao enviada
+    // v visitas, pg paginas, ct WhatsApp, an anuncio, pr Prime, dm Diamante, mc simulacao enviada, sh imovel compartilhado
     // p* tipo de pagina, mob/desk aparelho, o* de onde veio, h* hora (Brasilia)
     function chavesAcesso() {
-      return ['v','pg','ct','an','pr','dm','mc','ph','pb','pi','ps','pe','pl','p4','mob','desk',
+      return ['v','pg','ct','an','pr','dm','mc','sh','ph','pb','pi','ps','pe','pl','p4','mob','desk',
               'og','om','op','oi','ot','ow','of','oy','ol','oa','ob','oo','od',
               'h0','h1','h2','h3','h4','h5','h6','h7','h8','h9','h10','h11','h12','h13','h14','h15','h16','h17','h18','h19','h20','h21','h22','h23'];
     }
