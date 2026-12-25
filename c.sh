@@ -1,10 +1,21 @@
 #!/bin/bash
-# Espera a atualizacao do estoque (b.sh) terminar, confere os numeros e publica.
+# Atualiza o estoque (b.sh), espera terminar, confere os numeros e publica. Se o b.sh ja estiver rodando, so espera.
 # Se os numeros vierem estranhos, volta os dados de antes e NAO publica.
 cd ~/site-jackson || exit 1
+roda() { pgrep -f "at_sem[.]sh|/b[.]sh" > /dev/null; }
+inicia() {
+  echo "comecando a atualizacao do estoque agora (uns 25 minutos)..."
+  curl -sL raw.githubusercontent.com/jacksonpires052-wq/AGENT-02-/site-jackson-imagens/b.sh > ~/b.sh
+  nohup bash ~/b.sh > ~/b.log 2>&1 < /dev/null &
+  sleep 3
+}
+# uma atualizacao terminada ha mais de 3 horas nao vale: faz de novo
+if grep -q FIM_B ~/b.log 2>/dev/null && [ $(( $(date +%s) - $(stat -c %Y ~/b.log) )) -gt 10800 ]; then roda || inicia; fi
+# se nao terminou e nao esta rodando (a maquina do Google desligou no meio), comeca de novo
+grep -q FIM_B ~/b.log 2>/dev/null || roda || inicia
 n=0
 while ! grep -q FIM_B ~/b.log 2>/dev/null; do
-  if ! pgrep -f "at_sem[.]sh|/b[.]sh" > /dev/null; then
+  if ! roda; then
     echo "PAROU: a atualizacao do estoque nao esta rodando e nao terminou. Nada novo foi publicado."
     tail -c 400 ~/b.log 2>/dev/null; exit 1
   fi
