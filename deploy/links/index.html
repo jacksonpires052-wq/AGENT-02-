@@ -126,5 +126,6 @@ document.getElementById('cod').onsubmit=function(e){e.preventDefault();
 var c=document.getElementById('c').value.trim().toUpperCase().replace(/^C[OÓ]D\.?\s*/,'').replace(/\s+/g,'');if(!c)return;
 location.href=/^[A-Z]{2}\d+$/.test(c)?'/#/pronto/'+c:'/#/imovel/'+encodeURIComponent(c.toLowerCase());};
 </script>
+<script src="/jp.js" defer data-pg="pl"></script>
 </body>
 </html>

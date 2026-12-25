@@ -865,6 +865,7 @@ body.prime .zapf svg{fill:#fff;filter:drop-shadow(0 1px 2px rgba(90,60,15,.8))}
 </svg>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
+<script src="/jp.js" async></script>
 <script>
 const WHATS = "5515988432387";
 const MSG = "Olá, Jackson! Vi o seu site e quero conversar sobre imóveis.";
@@ -1005,7 +1006,7 @@ function homeSecs(f){
   const vt=vitrineMix(f);
   return `${vt.length?`<section class="home-sec"><h2>${f==="aluguel"?"Para alugar":f==="lanc"?"Lançamentos para você":"Casas para você"}</h2><div class="vt">${vt.map(i=>`<a class="vc" href="#/imovel/${esc(i.id)}"><img loading="lazy" src="${esc(i.capa)}" alt=""><div><b>${precoH(i)}</b><span>${[i.area?i.area+" m²":"",i.dorm?i.dorm+(i.dorm>1?" quartos":" quarto"):"",i.vagas?i.vagas+(i.vagas>1?" vagas":" vaga"):""].filter(Boolean).join(" · ")}</span><small>${esc(onde(i))}</small></div></a>`).join("")}</div></section>`:""}
     ${tipos.length?`<section class="home-sec"><h2>${f==="aluguel"?"Alugar":f==="lanc"?"Lançamentos":"Comprar"} por tipo</h2><div class="tiles">${tipos.map(t=>`<a href="#/busca?${base}&tipo=${encodeURIComponent(t)}"><b>${TIPOS_PL[t]}</b><span>${L.filter(i=>i.tipo===t).length.toLocaleString("pt-BR")} anúncios</span></a>`).join("")}</div></section>`:""}
-    <section class="home-sec"><h2>Por região</h2><div class="links-g">${Object.keys(ZONA_TXT).map(z=>`<a href="#/busca?${base}&zona=${z}">Imóveis ${verbo} na ${ZONA_TXT[z]}</a>`).join("")}${Object.entries(cids).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>`<a href="#/busca?${base}&cidade=${encodeURIComponent(c)}">Imóveis ${verbo} em ${esc(c)} <small>${n}</small></a>`).join("")}</div></section>`; }
+    <section class="home-sec"><h2>Por região</h2><div class="links-g">${Object.keys(ZONA_TXT).map(z=>`<a href="#/busca?${base}&zona=${z}">Imóveis ${verbo} ${z==="Central"?"no":"na"} ${ZONA_TXT[z]}</a>`).join("")}${Object.entries(cids).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>`<a href="#/busca?${base}&cidade=${encodeURIComponent(c)}">Imóveis ${verbo} em ${esc(c)} <small>${n}</small></a>`).join("")}</div></section>`; }
 function home(){
   document.title = "Imóveis em Sorocaba e região | Jackson Pires";
   const venda = TODOS.filter(i=>i.fin==="venda");
@@ -1066,7 +1067,7 @@ function ordena(L){ const o=F.ord;
   return L.sort((a,b)=>(Math.min(b.fotos.length,8)-Math.min(a.fotos.length,8))||(b.data||"").localeCompare(a.data||"")); }
 const nAplic = () => F.tipos.length+F.zonas.length+F.locais.length+F.car.length+(F.cidade?1:0)+(F.vmin||F.vmax?1:0)+(F.dorm?1:0)+(F.banh?1:0)+(F.vagas?1:0)+(F.amin||F.amax?1:0)+(F.lanc?1:0)+(F.pronto?1:0)+F.perto.length+(F.geo?1:0)+(F.q?1:0);
 function titulo(n){ if(F.diam) return n.toLocaleString("pt-BR")+" casas Diamante acima de R$ 2 milhões"; if(F.prime) return n.toLocaleString("pt-BR")+" casas Prime acima de R$ 1 milhão"; const tp = F.tipos.length===1 ? TIPOS_PL[F.tipos[0]] : "Imóveis";
-  const lugar = F.locais.length===1 ? `no ${F.locais[0]}` : F.zonas.length===1 ? `na ${ZONA_TXT[F.zonas[0]]}` : F.cidade ? `em ${F.cidade} - SP` : "em Sorocaba e região";
+  const lugar = F.locais.length===1 ? `no ${F.locais[0]}` : F.zonas.length===1 ? `${F.zonas[0]==="Central"?"no":"na"} ${ZONA_TXT[F.zonas[0]]}` : F.cidade ? `em ${F.cidade} - SP` : "em Sorocaba e região";
   return `${n.toLocaleString("pt-BR")} ${tp} ${F.lanc?"em lançamento":F.fin==="aluguel"?"para alugar":"à venda"} ${lugar}`; }
 
 function busca(qs){ lerQs(qs); document.body.classList.toggle("prime",!!F.prime&&!F.diam); document.body.classList.toggle("diam",!!F.diam);
@@ -1261,7 +1262,7 @@ async function detalhe(id){
         <div class="simu-r" id="s-res"></div><button class="bt bt-p" id="s-env" style="width:100%;height:48px;margin-top:12px">Continuar e enviar para o Jackson</button><p class="ref" style="margin-top:8px">Simulação aproximada pela tabela Price, sem seguros e taxas. O valor final depende do banco e da sua renda.</p></section>`:""}
       <section class="bloco"><h2>Sobre o corretor</h2><div class="anun"><div><b>Jackson Pires</b><small>Corretor · CRECI-SP 323400 · ${TODOS.length.toLocaleString("pt-BR")} imóveis no site</small><br><span class="selo-p">Parceiro QuintoAndar</span><div class="av-g"><a href="https://maps.app.goo.gl/roZjiH6kVrqGpepv5" target="_blank" rel="noopener">Ver avaliações no Google</a><a href="https://search.google.com/local/writereview?placeid=ChIJKWLrUmHxzWIRtlS4nQv0FpE" target="_blank" rel="noopener">Avaliar meu atendimento</a></div></div></div>
         <div class="aviso"><b>Cuidados a serem tomados:</b> nunca faça nenhum pagamento antecipado sem visitar o imóvel e conferir a documentação.</div></section>
-      ${parec.length?`<section class="bloco"><h2>${tpl} ${i.fin==="aluguel"?"para alugar":"à venda"} parecidos</h2><div class="parec">${parec.map(mini).join("")}</div></section>`:""}
+      ${parec.length?`<section class="bloco"><h2>${tpl} ${i.fin==="aluguel"?"para alugar":"à venda"} ${/^(Casas|Chácaras)/.test(tpl)?"parecidas":"parecidos"}</h2><div class="parec">${parec.map(mini).join("")}</div></section>`:""}
     </div>
     <aside class="lado"><h3>Falar com o corretor</h3>
       <div class="perg" id="perg">${["Quando posso visitar?","Tenho interesse, está disponível?",i.fin==="venda"?"Aceita financiamento?":"Quais garantias aceita?",i.fin==="venda"?"Aceita proposta?":"Aceita pet?","Aceita troca?"].map((p,k)=>`<button data-p="${esc(p)}" aria-pressed="${k===1}">${esc(p)}</button>`).join("")}</div>
@@ -1627,7 +1628,8 @@ let _db=null, CFG={};
 async function fdb(){ if(_db) return _db; const [{initializeApp},fs]=await Promise.all([import(GS+"firebase-app.js"),import(GS+"firebase-firestore.js")]); _db={d:fs.getFirestore(initializeApp(FBC)),fs}; return _db; }
 const hojeBR=()=>new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
 const ehAdmin=()=>{ try{ return localStorage.getItem("jp_admin")==="1"; }catch(e){ return false; } };
-async function conta(k){ if(/^(localhost|127\.)/.test(location.hostname)||FBC.apiKey.startsWith("__")||ehAdmin()) return; try{ const {d,fs}=await fdb(); await fs.setDoc(fs.doc(d,"sites",SITE,"acessos",hojeBR()),{[k]:fs.increment(1)},{merge:true}); }catch(e){} }
+function jp(f,...a){ try{ if(window.JP) JP[f](...a); else (window.JPq=window.JPq||[]).push([f,a]); }catch(e){} }
+function conta(k){ if(k==="ct") jp("zap"); else jp("c",[k]); }
 const TIPO_AN={"Apartamento":"Apartamento","Kitnet / Studio":"Apartamento","Cobertura":"Apartamento","Casa":"Casa","Sobrado":"Casa","Casa em condomínio":"Casa em condomínio","Terreno":"Terreno","Terreno em condomínio":"Terreno","Chácara":"Rural","Sítio":"Rural"};
 async function carregaExtras(){ if(FBC.apiKey.startsWith("__")) return; try{ const {d,fs}=await fdb();
   const [cf,an]=await Promise.all([fs.getDoc(fs.doc(d,"sites",SITE,"config","site")),fs.getDocs(fs.collection(d,"sites",SITE,"anuncios"))]);
@@ -1642,7 +1644,7 @@ async function carregaExtras(){ if(FBC.apiKey.startsWith("__")) return; try{ con
       fotos:[], capa:a.capa||"", nf:+a.nf||0, desc:a.desc||"", data:a.data||"", destaque:true, pt:[] }); });
   TODOS=[...meus.filter(i=>i.capa), ...TODOS];
 }catch(e){} }
-document.addEventListener("click",e=>{ const a=e.target.closest('a[href*="wa.me"]'); if(a) conta("ct"); },true);
+
 
 /* ===== Contatar (folha com opcoes) ===== */
 const CT_ICO={zap:'<svg class="svg" viewBox="0 0 24 24" style="fill:#25d366;stroke:none;width:26px;height:26px"><use href="#i-zap"/></svg>',cal:icx('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),fin:icx('<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M9 12h.01M12 12h.01M15 12h.01"/>'),msg:icx('<path d="M4 5h16v11H9l-5 4z"/>')};
@@ -1885,8 +1887,8 @@ async function rota(){
   const h=location.hash.slice(1)||"/", [cam,qs]=h.split("?"), p=cam.split("/").filter(Boolean);
   marcaOrig(h);
   try{ const pr=/[?&]prime=1/.test(h)&&!/[?&]diamante=1/.test(h), alvo=pr?"/prime/":RAIZ; if(location.pathname!==alvo) history.replaceState(history.state,"",alvo+location.hash); }catch(e){}
-  try{ if(!sessionStorage.getItem("jp_v")){ sessionStorage.setItem("jp_v","1"); conta("v"); } }catch(e){}
-  conta("pg"); if(/[?&]prime=1/.test(h)) conta("pr"); if(/[?&]diamante=1/.test(h)) conta("dm");
+  if(!["vitrines","c","cacau","escolas","v","alugar","pronto","aluguel","imoveis","prontos","lancamentos"].includes(p[0])) try{ const im=p[0]==="imovel"&&p[1]?decodeURIComponent(p[1]).replace(/^mh-/,""):""; jp("pagina", im?"pi":p[0]==="busca"?"pb":["simulador","mcmv","sim"].includes(p[0])?"ps":!p[0]?"ph":"", im); }catch(e){}
+  if(/[?&]prime=1/.test(h)) conta("pr"); if(/[?&]diamante=1/.test(h)) conta("dm");
   document.body.classList.remove("det-on","wz-on","prime","diam","fl-on"); if(/[?&]diamante=1/.test(h)) document.body.classList.add("diam"); else if(/[?&]prime=1/.test(h)) document.body.classList.add("prime"); document.body.style.overflow=""; $("#gaveta").hidden=true;
   if(p[0]==="simulador"||p[0]==="mcmv"||p[0]==="sim"){ const cod=p[0]==="sim"?p[1]:(p[1]==="r"?p[2]:null); let im=null; if(p[1]==="i"&&p[2]){ if(!PRONTO){ app.innerHTML=`<div class="carreg">Carregando...</div>`; await BASE; } im=achar(decodeURIComponent(p[2]))||null; } mcmv(cod||null,im); scrollTo(0,0); if(cod) try{ document.title="Simulação do cliente | Jackson Pires"; let m=document.querySelector('meta[name="robots"]'); if(!m){ m=document.createElement("meta"); m.name="robots"; document.head.appendChild(m); } m.content="noindex"; }catch(e){} return; }
   if(p[0]==="anuncie"){ anuncie(); scrollTo(0,0); return; }

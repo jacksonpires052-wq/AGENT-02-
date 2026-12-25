@@ -163,14 +163,14 @@ def rodape():
 <p>Imóveis da minha carteira e de imobiliárias parceiras. Valores e disponibilidade sujeitos a alteração. Nunca faça pagamento antecipado sem visitar o imóvel.</p></div></footer>"""
 
 
-def pagina(titulo, desc, canon, corpo, og="", ld=None):
+def pagina(titulo, desc, canon, corpo, og="", ld=None, pg="pe", im=""):
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     og = og or SITE + "/novo/og.jpg?v=2"
     return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titulo)}</title><meta name="description" content="{e(desc)}">{'<meta name="robots" content="noindex">' if canon == "/404.html" else f'<link rel="canonical" href="{SITE}{canon}">'}
 <meta name="robots" content="noai, noimageai"><meta name="author" content="Jackson de Almeida Pires">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Jackson Pires"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{canon}"><meta property="og:image" content="{e(og)}">
-<link rel="icon" href="/novo/icone.png">{TRAVA}<style>{ESTILO}</style>{lds}</head><body>{topo()}<main class="w">{corpo}</main>{rodape()}</body></html>"""
+<link rel="icon" href="/novo/icone.png">{TRAVA}<style>{ESTILO}</style>{lds}</head><body>{topo()}<main class="w">{corpo}</main>{rodape()}<script src="/jp.js" defer data-pg="{pg}"{f' data-im="{e(im)}"' if im else ''}></script></body></html>"""
 
 
 AGENTE = {"@type": "RealEstateAgent", "@id": SITE + "/#corretor", "name": "Jackson Pires", "url": SITE + "/",
@@ -237,7 +237,7 @@ def pg_imovel(i, vizinhos):
         desc = f"{i['titulo']}. {preco}{'. ' + ', '.join(fatos) if fatos else ''}. Jackson Pires, CRECI-SP 323400."
     if len(desc) > 160:
         desc = desc[:157].rsplit(" ", 1)[0] + "..."
-    return pagina(tit, desc, i["url"], corpo, i["capa"], ld)
+    return pagina(tit, desc, i["url"], corpo, i["capa"], ld, "pi", i["spa"])
 
 
 def grava(rel, txt):
@@ -286,6 +286,17 @@ def main():
         viz = [v for v in por_bairro[(i["cidade"], i["bairro"])] if v is not i and v["fin"] == i["fin"]][:6]
         grava(i["url"], pg_imovel(i, viz))
 
+    # indice leve para o app de acessos (/acessos/): codigo -> [titulo, preco, foto, endereco, 1 se aluguel]
+    shutil.rmtree(os.path.join(PUB, "im"), ignore_errors=True)
+    os.makedirs(os.path.join(PUB, "im"), exist_ok=True)
+    partes = {}
+    for i in unicos:
+        k = re.sub(r"[^A-Za-z0-9_-]", "_", i["spa"])[:80]
+        n = re.sub(r"\D", "", k)[-2:].zfill(2)
+        partes.setdefault(n, {})[k] = [i["titulo"], round(i["preco"]), i["capa"], i["url"], 1 if i["fin"] == "aluguel" else 0]
+    for n, v in partes.items():
+        json.dump(v, open(os.path.join(PUB, "im", n + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
     cidades = {}
     for i in unicos:
         cidades.setdefault(i["cidade"] or "Outras cidades", []).append(i)
@@ -323,7 +334,7 @@ def main():
     shutil.copy(os.path.join(AQUI, "seo", "llms.txt"), os.path.join(PUB, "llms.txt"))
     corpo = """<h1>Página não encontrada</h1><p>Esse endereço não existe mais ou o imóvel já foi vendido. Veja os imóveis disponíveis:</p>
 <p><a class="bt" href="/">Buscar imóveis</a> <a class="bt" href="/imoveis/" style="background:#5b616b">Ver por cidade e bairro</a></p>"""
-    open(os.path.join(PUB, "404.html"), "w", encoding="utf-8").write(pagina("Página não encontrada | Jackson Pires", "Página não encontrada.", "/404.html", corpo))
+    open(os.path.join(PUB, "404.html"), "w", encoding="utf-8").write(pagina("Página não encontrada | Jackson Pires", "Página não encontrada.", "/404.html", corpo, pg="p4"))
     print(f"SEO: {len(unicos)} páginas de imóvel, {len(ordem)} cidades, sitemap com {len(urls)} endereços")
 
 

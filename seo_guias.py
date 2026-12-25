@@ -16,12 +16,6 @@ ZONAS = {"norte": "Zona Norte", "sul": "Zona Sul", "leste": "Zona Leste", "oeste
          "centro": "Centro", "votorantim": "Votorantim"}
 
 
-def _faq_ld(perguntas):
-    return {"@context": "https://schema.org", "@type": "FAQPage",
-            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
-                           for q, a in perguntas]}
-
-
 def _art_ld(site, url, titulo, desc):
     return {"@context": "https://schema.org", "@type": "Article", "headline": titulo, "description": desc,
             "url": site + url, "inLanguage": "pt-BR", "dateModified": __import__("datetime").date.today().isoformat(),
@@ -115,7 +109,7 @@ def gera(imoveis, pagina, grava, e, reais, site, whats, aqui):
 <p style="margin-top:22px"><a href="/imoveis/sorocaba/">Ver todos os imóveis em Sorocaba</a> · <a href="/onde-morar-em-sorocaba/">Onde morar em Sorocaba</a> · <a href="/perguntas/">Mais perguntas sobre comprar imóvel</a></p>
 <p style="font-size:13px;color:#6b717a">Fontes: {e(FONTES)}</p>"""
     u = "/minha-casa-minha-vida-sorocaba/"
-    grava(u, pagina(tit, desc, u, corpo, "", [_art_ld(site, u, tit, desc), _faq_ld(perguntas)]))
+    grava(u, pagina(tit, desc, u, corpo, "", [_art_ld(site, u, tit, desc)]))
     urls.append(u)
 
     # ---------- Onde morar em Sorocaba ----------
@@ -159,7 +153,7 @@ def gera(imoveis, pagina, grava, e, reais, site, whats, aqui):
 <p style="margin-top:18px"><a href="/minha-casa-minha-vida-sorocaba/">Guia do Minha Casa Minha Vida em Sorocaba</a> · <a href="/perguntas/">Perguntas sobre comprar imóvel</a> · <a href="https://instagram.com/corretor.jacksonpires" rel="noopener">Série das zonas no Instagram</a></p>
 <p style="font-size:13px;color:#6b717a">Atualizado em {ATUALIZADO}. Fontes: {e(FONTES)}</p>"""
     u = "/onde-morar-em-sorocaba/"
-    grava(u, pagina(tit2, desc2, u, corpo2, "", [_art_ld(site, u, tit2, desc2), _faq_ld(perg2)]))
+    grava(u, pagina(tit2, desc2, u, corpo2, "", [_art_ld(site, u, tit2, desc2)]))
     urls.append(u)
 
     # ---------- Perguntas frequentes ----------
@@ -194,6 +188,6 @@ def gera(imoveis, pagina, grava, e, reais, site, whats, aqui):
 <div class="acoes"><a class="zap" href="https://wa.me/{whats}" target="_blank" rel="noopener">Tirar minha dúvida no WhatsApp</a><a class="bt" href="/minha-casa-minha-vida-sorocaba/">Guia do Minha Casa Minha Vida</a></div>
 <p><a href="/onde-morar-em-sorocaba/">Onde morar em Sorocaba</a> · <a href="/imoveis/">Todos os imóveis</a></p>"""
     u = "/perguntas/"
-    grava(u, pagina(tit3, desc3, u, corpo3, "", [_art_ld(site, u, tit3.split(" |")[0], desc3), _faq_ld(perg3)]))
+    grava(u, pagina(tit3, desc3, u, corpo3, "", [_art_ld(site, u, tit3.split(" |")[0], desc3)]))
     urls.append(u)
     return urls

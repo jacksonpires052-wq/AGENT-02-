@@ -11,6 +11,10 @@ hs.append({"source":"**","headers":[
  {"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},{"key":"Strict-Transport-Security","value":"max-age=31536000; includeSubDomains"},{"key":"Permissions-Policy","value":"camera=(), microphone=(), payment=(), usb=()"}]})
 hs[:]=[x for x in hs if x.get("source")!="**/*.@(jpg|jpeg|png|webp|avif|gif|svg|mp4|woff2|ico)"]
 hs.append({"source":"**/*.@(jpg|jpeg|png|webp|avif|gif|svg|mp4|woff2|ico)","headers":[{"key":"Cache-Control","value":"public, max-age=2592000"}]})
+# app de acessos: fora do Google e sempre a versao mais nova
+hs[:]=[x for x in hs if x.get("source") not in ("/acessos/**","/acessos/","/acessos")]
+for fonte in ("/acessos/**","/acessos/"):
+  hs.append({"source":fonte,"headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow, noai, noimageai"},{"key":"Cache-Control","value":"no-cache"}]})
 seen=set(); out=[]
 for x in hs:
   k=json.dumps(x,sort_keys=True)

@@ -141,7 +141,8 @@ async function resumo(){ const m=$("#m"); m.innerHTML=`<div class="vazio">Carreg
     ${PER>1?`<div class="cx"><h2 style="margin-top:0">Visitantes por dia</h2><div class="graf">${L.map(d=>{ const v=+(D[d]||{}).v||0; return `<div style="height:${v/mx*100}%" data-t="${d.slice(8)}/${d.slice(5,7)}: ${v}"></div>`; }).join("")}</div>
       <div class="eixo"><span>${L[0].slice(8)}/${L[0].slice(5,7)}</span><span>${L.at(-1).slice(8)}/${L.at(-1).slice(5,7)}</span></div></div>`:""}
     <div class="cx" style="margin-top:16px"><h2 style="margin-top:0">Semanas</h2><table class="tab"><tr><th>Semana (segunda a domingo)</th><th>Visitantes</th><th>Páginas</th><th>WhatsApp</th></tr>${semanas(D).map(s=>`<tr><td>${s.t}</td><td>${fmt(s.v)}</td><td>${fmt(s.pg)}</td><td>${fmt(s.ct)}</td></tr>`).join("")}</table>
-    <p style="color:var(--mut);font-size:12.5px;margin-top:10px">Seus próprios acessos, com este painel aberto no aparelho, não entram na conta.</p></div>`;
+    <p style="color:var(--mut);font-size:12.5px;margin-top:10px">Seus próprios acessos, com este painel aberto no aparelho, não entram na conta.</p></div>
+    <p style="margin-top:16px"><a class="bt" href="/acessos/">Abrir o app de acessos</a> <span style="color:var(--mut);font-size:13px">De onde as visitas vêm, horários e imóveis mais vistos.</span></p>`;
   $$("[data-p]").forEach(b=>b.onclick=()=>{ PER=+b.dataset.p; resumo(); });
 }
 function semanas(D){ const out=[], h=new Date(Date.now()-3*3600e3); const seg=new Date(h); seg.setUTCDate(h.getUTCDate()-((h.getUTCDay()+6)%7));

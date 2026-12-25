@@ -6,16 +6,46 @@ service cloud.firestore {
         && exists(/databases/$(db)/documents/admins/$(request.auth.uid))
         && get(/databases/$(db)/documents/admins/$(request.auth.uid)).data.site == site;
     }
+    // dados do site: todos leem, so o dono escreve. Os numeros de acesso so o dono le.
     match /sites/{site}/{col}/{id} {
-      allow read: if true;
+      allow read: if col != 'acessos' || dono(site);
       allow write: if dono(site);
     }
-    // contador de acessos: qualquer visitante soma, so o dono apaga
+    // contador de acessos: o visitante so soma de 1 em 1 no dia de hoje; so o dono le e apaga
+    // v visitas, pg paginas, ct WhatsApp, an anuncio, pr Prime, dm Diamante, mc simulacao enviada
+    // p* tipo de pagina, mob/desk aparelho, o* de onde veio, h* hora (Brasilia)
+    function chavesAcesso() {
+      return ['v','pg','ct','an','pr','dm','mc','ph','pb','pi','ps','pe','pl','p4','mob','desk',
+              'og','om','op','oi','ot','ow','of','oy','ol','oa','ob','oo','od',
+              'h0','h1','h2','h3','h4','h5','h6','h7','h8','h9','h10','h11','h12','h13','h14','h15','h16','h17','h18','h19','h20','h21','h22','h23'];
+    }
+    function sobe(k) {
+      return (request.resource.data.get(k, 0) - resource.data.get(k, 0)) in [0, 1];
+    }
+    function diaValido(dia) {
+      let t = timestamp.date(int(dia[0:4]), int(dia[5:7]), int(dia[8:10]));
+      return request.time + duration.value(21, 'h') > t && request.time < t + duration.value(51, 'h');
+    }
     match /sites/{site}/acessos/{dia} {
-      allow create: if request.resource.data.keys().hasOnly(['v','pg','pr','dm','an','ct'])
+      allow create: if dia.matches('20[0-9][0-9]-[01][0-9]-[0-3][0-9]') && diaValido(dia)
+                    && request.resource.data.keys().hasOnly(chavesAcesso())
                     && request.resource.data.values().hasOnly([1]);
-      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['v','pg','pr','dm','an','ct'])
-                    && request.resource.data.keys().hasOnly(['v','pg','pr','dm','an','ct']);
+      allow update: if dia.matches('20[0-9][0-9]-[01][0-9]-[0-3][0-9]') && diaValido(dia)
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(chavesAcesso())
+                    && request.resource.data.diff(resource.data).removedKeys().size() == 0
+                    && request.resource.data.diff(resource.data).affectedKeys().size() <= 8
+                    && sobe('v') && sobe('pg') && sobe('ct');
+      // por imovel: n vezes que foi aberto, z cliques no WhatsApp
+      match /im/{cod} {
+        allow read, delete: if dono(site);
+        allow create: if dia.matches('20[0-9][0-9]-[01][0-9]-[0-3][0-9]') && diaValido(dia)
+                      && cod.matches('[A-Za-z0-9_-]{1,80}')
+                      && request.resource.data.keys().hasOnly(['n','z'])
+                      && request.resource.data.values().hasOnly([1]);
+        allow update: if dia.matches('20[0-9][0-9]-[01][0-9]-[0-3][0-9]') && diaValido(dia)
+                      && request.resource.data.keys().hasOnly(['n','z'])
+                      && sobe('n') && sobe('z');
+      }
     }
     // visitas das paginas de clientes: o visitante so soma, todos podem ler
     match /sites/{site}/paginas/{pag} {

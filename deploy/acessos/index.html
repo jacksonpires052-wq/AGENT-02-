@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Conteúdo, textos e design: Jackson de Almeida Pires, corretor CRECI-SP 323400 (jacksonpires.com). Todos os direitos reservados. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acessos do site · Jackson Pires</title>
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="theme-color" content="#2b2f35">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Acessos">
+<link rel="manifest" href="/acessos/manifest.json">
+<link rel="icon" href="/acessos/icone-192.png">
+<link rel="apple-touch-icon" href="/acessos/icone-192.png">
+<script>(function(){var ok=["jacksonpires.com","www.jacksonpires.com","jacksonpires.web.app","jacksonpires.firebaseapp.com","fernandabrandao-ab276.web.app","fernandabrandao-ab276.firebaseapp.com","localhost","127.0.0.1"];var h=location.hostname;if(ok.indexOf(h)<0&&!/\.claudeusercontent\.com$|claude\.ai$/.test(h)){try{document.documentElement.innerHTML='<div style="font-family:sans-serif;padding:40px;text-align:center"><h2>Este conteúdo pertence a jacksonpires.com</h2><p>Cópia não autorizada.</p></div>';}catch(e){}var u="https://firestore.googleapis.com/v1/projects/fernandabrandao-ab276/databases/(default)/documents/clones";try{fetch(u,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{site:{stringValue:"jacksonpires.com"},host:{stringValue:h.slice(0,190)},url:{stringValue:location.href.slice(0,490)},ref:{stringValue:(document.referrer||"").slice(0,490)},t:{timestampValue:new Date().toISOString()}}})});}catch(e){}setTimeout(function(){location.replace("https://jacksonpires.com/");},400);}if(window.top!==window.self){try{if(window.top.location.hostname!==h)throw 0;}catch(e){window.top.location.href=location.href;}}document.addEventListener("contextmenu",function(e){if(e.target&&e.target.closest&&e.target.closest("img,video,picture,.im,.foto,.gal,figure"))e.preventDefault();});document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault();});try{console.log("%cjacksonpires.com · conteúdo protegido. Cópia não autorizada.","font-weight:bold;color:#b5372a");}catch(e){}})();</script>
+<style>
+:root{color-scheme:light;
+  --plano:#f7f7f7;--sup:#ffffff;--tx:#191919;--tx2:#666666;--grade:#e7e7e7;--eixo:#c2c2c2;--borda:rgba(11,11,11,.10);
+  --s1:#257de0;--s1b:#84b9f3;--s2:#f47230;--bom:#0aac23;--ruim:#dc3c3d;--topo:#2b2f35;--sel:#2b2f35;--r:14px}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --plano:#0b0b0b;--sup:#191919;--tx:#efefef;--tx2:#9c9c9c;--grade:#303030;--eixo:#474747;--borda:rgba(255,255,255,.10);
+  --s1:#338ced;--s1b:#1b64be;--s2:#e76624;--bom:#0aac23;--ruim:#dc3c3d;--sel:#474d57}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--plano);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px;border-radius:6px}
+.topo{position:sticky;top:0;z-index:5;background:var(--topo);color:#fff;padding-top:env(safe-area-inset-top)}
+.topo .in{max-width:760px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;gap:10px}
+.topo img{width:30px;height:30px;border-radius:8px}
+.topo b{font-size:17px;letter-spacing:-.01em}
+.topo span{color:#b9bec6;font-size:13px}
+.topo button{margin-left:auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.topo button svg{width:22px;height:22px}
+.topo button.gira svg{animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.topo button.gira svg{animation:none}}
+main{max-width:760px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-inset-bottom));transition:opacity .15s}
+main.esp{opacity:.55}
+.seg{display:flex;background:var(--sup);border:1px solid var(--borda);border-radius:999px;padding:4px;gap:2px}
+.seg button{flex:1;min-height:40px;padding:0 10px;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--tx2);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--sel);color:#fff}
+.seg.p{display:inline-flex}
+.seg.p button{min-height:32px;font-size:13px;padding:0 12px}
+.heroi{padding:22px 4px 6px}
+.heroi small{display:block;color:var(--tx2);font-size:15px}
+.heroi b{display:block;font-size:58px;line-height:1.05;font-weight:650;letter-spacing:-.03em;margin:2px 0 4px}
+.delta{color:var(--tx2);font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.delta i{font-style:normal;font-size:12px}
+.delta i.s{color:var(--bom)}.delta i.d{color:var(--ruim)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.tile{background:var(--sup);border:1px solid var(--borda);border-radius:var(--r);padding:14px}
+.tile small{display:block;color:var(--tx2);font-size:13.5px;line-height:1.25;min-height:34px}
+.tile b{display:block;font-size:28px;font-weight:650;letter-spacing:-.02em;line-height:1.15}
+.tile .delta{font-size:12.5px;margin-top:4px;display:block}
+.tile .delta i{margin-right:5px}
+.mais{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--tx2);font-size:13.5px;padding:0 4px 4px}
+.mais b{color:var(--tx);font-weight:650}
+.cx{background:var(--sup);border:1px solid var(--borda);border-radius:var(--r);padding:16px;margin-top:12px}
+.cx .cab{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.cx h2{font-size:17px;margin:0;letter-spacing:-.01em;line-height:1.25}
+.cx .sub{color:var(--tx2);font-size:13.5px;margin:2px 0 0}
+.cx .lado{margin-left:auto;flex:none}
+.lk{color:var(--tx2);font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:32px;padding:0 2px}
+.ctl{margin:10px 0 2px}
+.nota{color:var(--tx2);font-size:12.5px;margin:10px 0 0}
+.vazio{color:var(--tx2);font-size:14px;padding:18px 0 6px}
+svg.col{display:block;width:100%;height:auto;overflow:visible;margin-top:8px}
+svg.col text{font:11.5px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--tx2);font-variant-numeric:tabular-nums}
+svg.col text.v{fill:var(--tx);font-weight:650;font-size:12px}
+svg.col .gr{stroke:var(--grade);stroke-width:1}
+svg.col .bs{stroke:var(--eixo);stroke-width:1}
+svg.col .m{fill:var(--s1)}
+svg.col .m.p{fill:var(--s1b)}
+svg.col g.c{outline:none}
+svg.col g.c:hover .m,svg.col g.c:focus-visible .m,svg.col g.c.on .m{filter:brightness(1.18)}
+svg.col g.c:focus-visible .hit{stroke:var(--s1);stroke-width:1.5}
+.rk{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.rk .ln{display:grid;grid-template-columns:minmax(96px,40%) 1fr 48px;gap:10px;align-items:center;border-radius:6px}
+.rk .nm{font-size:14px;line-height:1.25}
+.rk .tr{height:14px;display:flex}
+.rk .tr i{display:block;height:14px;min-width:2px;background:var(--s1);border-radius:0 4px 4px 0}
+.rk .vl{font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.rk .ln:hover .tr i,.rk .ln:focus-visible .tr i,.rk .ln.on .tr i{filter:brightness(1.18)}
+.rk .ln:focus-visible .nm{text-decoration:underline}
+.sgb{display:flex;gap:2px;height:8px;margin:14px 0 12px}
+.sgb i{display:block;height:8px;border-radius:999px;min-width:4px}
+.lg{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.lg div{display:flex;align-items:center;gap:8px}
+.lg em{width:10px;height:10px;border-radius:3px;flex:none}
+.lg b{margin-left:auto;font-weight:650;font-variant-numeric:tabular-nums}
+.lg span{color:var(--tx2);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+.im{display:flex;flex-direction:column;margin-top:8px}
+.im a{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--grade);text-decoration:none}
+.im a:first-child{border-top:0}
+.im img,.im .sf{width:64px;height:48px;border-radius:8px;object-fit:cover;background:var(--grade);display:block}
+.im .t{font-size:13.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.im .p{color:var(--tx2);font-size:12.5px;margin-top:2px}
+.im .n{text-align:right;font-size:12.5px;color:var(--tx2);white-space:nowrap}
+.im .n b{display:block;font-size:17px;color:var(--tx);font-weight:650;font-variant-numeric:tabular-nums}
+table.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+table.tb th,table.tb td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--grade)}
+table.tb th{color:var(--tx2);font-weight:600;font-size:12.5px}
+table.tb td:not(:first-child),table.tb th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.rol{max-height:320px;overflow:auto}
+#dica{position:fixed;z-index:20;pointer-events:none;background:var(--tx);color:var(--sup);border-radius:8px;padding:6px 10px;font-size:12.5px;line-height:1.3;max-width:240px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#dica b{display:block;font-size:14px;font-weight:650}
+.inst{display:flex;align-items:center;gap:12px}
+.inst img{width:44px;height:44px;border-radius:10px;flex:none}
+.inst p{margin:0;font-size:14px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--topo);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.bt.c{background:none;color:var(--tx);border:1px solid var(--borda)}
+.pe{color:var(--tx2);font-size:13px;margin-top:22px;padding:0 4px;display:flex;flex-direction:column;gap:10px}
+.pe .ac{display:flex;gap:10px;flex-wrap:wrap}
+.login{max-width:380px;margin:0 auto;padding:44px 20px}
+.login img{width:64px;height:64px;border-radius:16px}
+.login h1{font-size:24px;letter-spacing:-.02em;margin:16px 0 4px}
+.login p{color:var(--tx2);margin:0 0 18px;font-size:15px}
+.login label{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px}
+.login input{width:100%;height:48px;border-radius:12px;border:1px solid var(--eixo);background:var(--sup);color:var(--tx);font:inherit;padding:0 14px}
+.login .bt{width:100%;margin-top:18px;height:48px}
+.login .msg{min-height:22px;font-size:14px;margin-top:12px;color:var(--tx2)}
+.login .msg.e{color:var(--ruim)}
+.login .lk{display:inline-block;margin-top:8px}
+.aviso{padding:60px 24px;text-align:center;color:var(--tx2)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="raiz"><div class="aviso">Abrindo...</div></div>
+<script type="module">
+const FB = { apiKey: "__FBKEY__", authDomain: "fernandabrandao-ab276.firebaseapp.com", projectId: "fernandabrandao-ab276", appId: "__APPID__" };
+const GS = "https://www.gstatic.com/firebasejs/10.12.2/", SITE = "jacksonpires";
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), EMU = LOCAL && /[?&]emu=1/.test(location.search);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], R = $("#raiz");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const int = x => { const n = Math.floor(Number(x)); return Number.isFinite(n) && n > 0 ? n : 0; };
+const num = n => n >= 10000 ? (n / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mil" : Math.round(n).toLocaleString("pt-BR");
+const pct = (a, b) => b ? (a / b * 100).toLocaleString("pt-BR", { maximumFractionDigits: a / b < 0.1 ? 1 : 0 }) + "%" : "0%";
+const pl = (n, um, muitos) => n === 1 ? um : muitos;
+
+/* ---------- nomes ---------- */
+const ORIG = [["og", "Google (busca)"], ["om", "Google Maps e perfil"], ["op", "Anúncio do Google"], ["oi", "Instagram"], ["ot", "TikTok"], ["of", "Facebook"], ["ow", "WhatsApp"], ["oy", "YouTube"], ["ol", "LinkedIn"], ["oa", "ChatGPT e outras IAs"], ["ob", "Outros buscadores"], ["oo", "Outros sites"], ["od", "Direto ou link sem identificação"]];
+const TIPOS = [["pi", "Página de imóvel"], ["pb", "Busca"], ["ph", "Página inicial"], ["ps", "Simulador"], ["pe", "Guias e listas por bairro"], ["pl", "Links, Cacau Park e Isabelle"], ["p4", "Endereço que não existe mais"]];
+const MED = { v: ["Visitas", "visita", "visitas"], ct: ["WhatsApp", "clique no WhatsApp", "cliques no WhatsApp"], pg: ["Páginas", "página vista", "páginas vistas"] };
+const PERS = [[1, "Hoje"], [7, "7 dias"], [30, "30 dias"], [90, "90 dias"]];
+
+/* ---------- datas (horario de Brasilia) ---------- */
+const BR = 3 * 3600e3;
+const diaBR = (n = 0) => new Date(Date.now() - BR - n * 864e5).toISOString().slice(0, 10);
+const dias = (n, pula = 0) => Array.from({ length: n }, (_, k) => diaBR(pula + n - 1 - k));
+const ddmm = d => d.slice(8) + "/" + d.slice(5, 7);
+const SEM = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+const sem = d => SEM[new Date(d + "T12:00:00Z").getUTCDay()];
+const fixo = d => d < diaBR(1);
+
+/* ---------- estado ---------- */
+let fb = null, db = null, auth = null, MSG = "";
+let PER = 7, MEDIDA = "v", ORDEM = "n", TAB = {}, MAIS = false, ULT = null, INSTALAR = null, timer = null;
+try { const p = +localStorage.getItem("jpa_per"); if (PERS.some(x => x[0] === p)) PER = p; } catch (e) {}
+const DIAS = {}, IMS = {}, PARTES = {};
+const CK = "jpa1:";
+const leC = k => { try { return JSON.parse(localStorage.getItem(CK + k)); } catch (e) { return null; } };
+const grC = (k, v) => { try { localStorage.setItem(CK + k, JSON.stringify(v)); } catch (e) {} };
+
+/* so numeros inteiros, e nenhuma parte maior que o todo */
+function limpaDia(r) {
+  const o = {}; if (!r) return o;
+  const v = int(r.v), pg = int(r.pg);
+  o.v = v; o.pg = pg; o.ct = int(r.ct);
+  for (const k of ["an", "mc"]) o[k] = Math.min(int(r[k]), v);
+  for (const k of ["pr", "dm"]) o[k] = Math.min(int(r[k]), pg);
+  for (const [k] of TIPOS) o[k] = Math.min(int(r[k]), pg);
+  for (const [k] of ORIG) o[k] = Math.min(int(r[k]), v);
+  o.mob = Math.min(int(r.mob), v); o.desk = Math.min(int(r.desk), v);
+  for (let h = 0; h < 24; h++) o["h" + h] = Math.min(int(r["h" + h]), v);
+  for (const k in o) if (!o[k]) delete o[k];
+  return o;
+}
+
+/* ---------- leitura (dias antigos ficam guardados no aparelho, so hoje e ontem sao lidos de novo) ---------- */
+async function carregaDias(n) {
+  const L = dias(n); let ini = null;
+  for (const d of L) {
+    if (fixo(d)) { if (d in DIAS) continue; const c = leC("d:" + d); if (c) { DIAS[d] = c; continue; } }
+    if (!ini) ini = d;
+  }
+  const s = await fb.getDocs(fb.query(fb.collection(db, "sites", SITE, "acessos"), fb.where(fb.documentId(), ">=", ini), fb.where(fb.documentId(), "<=", L[L.length - 1])));
+  const veio = {}; s.forEach(x => { veio[x.id] = limpaDia(x.data()); });
+  for (const d of L) if (d >= ini) { DIAS[d] = veio[d] || {}; if (fixo(d)) grC("d:" + d, DIAS[d]); }
+}
+async function carregaIms(L, forcaHoje) {
+  /* a contagem por imovel so existe a partir do primeiro dia do contador novo: antes disso nem pergunta */
+  const d1 = Object.keys(DIAS).filter(d => TIPOS.some(([k]) => DIAS[d][k])).sort()[0];
+  await Promise.all(L.map(async d => {
+    const f = fixo(d);
+    if (d in IMS && (f || !forcaHoje)) return;
+    if (f) { const c = leC("i:" + d); if (c) { IMS[d] = c; return; } }
+    if (!d1 || d < d1) { IMS[d] = {}; return; }
+    const o = {}, dd = DIAS[d] || {};
+    try {
+      const s = await fb.getDocs(fb.query(fb.collection(db, "sites", SITE, "acessos", d, "im"), fb.orderBy("n", "desc"), fb.limit(40)));
+      s.forEach(x => { const a = x.data(), n = Math.min(int(a.n), dd.pg || 0), z = Math.min(int(a.z), dd.ct || 0); if (n || z) o[x.id] = z ? [n, z] : [n]; });
+    } catch (e) { return; }
+    IMS[d] = o; if (f) grC("i:" + d, o);
+  }));
+}
+const parte = c => String(c).replace(/\D/g, "").slice(-2).padStart(2, "0");
+async function fichas(cods) {
+  await Promise.all([...new Set(cods.map(parte))].filter(p => !(p in PARTES)).map(async p => {
+    try { const r = await fetch("/im/" + p + ".json"); PARTES[p] = r.ok ? await r.json() : {}; } catch (e) { PARTES[p] = {}; }
+  }));
+}
+
+/* ---------- contas ---------- */
+const soma = (L, k) => L.reduce((t, d) => t + ((DIAS[d] || {})[k] || 0), 0);
+function varia(a, b, per) {
+  if (!b) return "";
+  const p = Math.round((a - b) / b * 100);
+  if (!p) return `<span class="delta">Mesmo número de antes</span>`;
+  return `<span class="delta"><i class="${p > 0 ? "s" : "d"}" aria-hidden="true">${p > 0 ? "▲" : "▼"}</i>${Math.abs(p)}% ${p > 0 ? "a mais" : "a menos"} que ${esc(per)}</span>`;
+}
+
+function ontemTxt() {
+  const o = DIAS[diaBR(1)] || {}, hora = new Date(Date.now() - BR).getUTCHours();
+  let ate = 0, tem = false;
+  for (let k = 0; k < 24; k++) if (o["h" + k]) { tem = true; if (k <= hora) ate += o["h" + k]; }
+  return (tem && hora < 23 ? `Ontem, até as ${hora + 1}h, foram ${num(ate)}. ` : "") + `Ontem o dia fechou com ${num(o.v || 0)}.`;
+}
+
+/* ---------- graficos ---------- */
+function teto(m) {
+  if (m <= 2) return 2; if (m <= 4) return 4; if (m <= 6) return 6; if (m <= 8) return 8; if (m <= 10) return 10;
+  const p = 10 ** Math.floor(Math.log10(m)), f = m / p;
+  return (f <= 1 ? 1 : f <= 1.2 ? 1.2 : f <= 1.6 ? 1.6 : f <= 2 ? 2 : f <= 3 ? 3 : f <= 4 ? 4 : f <= 5 ? 5 : f <= 6 ? 6 : f <= 8 ? 8 : 10) * p;
+}
+/* colunas: itens = [{r: rotulo do eixo ou "", v: valor, d: texto da dica, p: parcial}] */
+function colunas(itens, um, muitos, nome) {
+  const W = Math.max(280, Math.min(728, (R.clientWidth || 360) - 66)), n = itens.length;
+  const mx = Math.max(0, ...itens.map(i => i.v)), T = teto(mx), ticks = [0, T / 2, T];
+  const E = 12 + String(num(T)).length * 6.6, D = 6, C = 18, PH = 132, B = C + PH, H = B + 24;
+  const banda = (W - E - D) / n, lw = Math.max(1, Math.min(24, banda - 2));
+  const y = v => B - v / T * PH;
+  let g = "";
+  for (const t of ticks) g += `<line class="${t ? "gr" : "bs"}" x1="${E}" x2="${W - D}" y1="${y(t)}" y2="${y(t)}"/><text x="${E - 6}" y="${y(t) + 4}" text-anchor="end">${num(t)}</text>`;
+  const iMax = mx ? itens.findIndex(i => i.v === mx) : -1, iUlt = n - 1;
+  const rot = new Set(iMax >= 0 ? [iMax] : []);
+  if (itens[iUlt].v && iUlt !== iMax && banda >= 30) rot.add(iUlt);
+  itens.forEach((it, k) => {
+    const cx = E + banda * k + banda / 2, x = cx - lw / 2, yy = y(it.v), h = B - yy, r = Math.min(4, lw / 2, h);
+    const forma = it.v ? `<path class="m${it.p ? " p" : ""}" d="M${x},${B}V${yy + r}Q${x},${yy} ${x + r},${yy}H${x + lw - r}Q${x + lw},${yy} ${x + lw},${yy + r}V${B}Z"/>` : "";
+    const val = rot.has(k) ? `<text class="v" x="${Math.max(E + 10, Math.min(W - D - 10, cx))}" y="${yy - 5}" text-anchor="middle">${num(it.v)}</text>` : "";
+    const eixo = it.r ? `<text x="${Math.max(E + 12, Math.min(W - D - 12, cx))}" y="${B + 17}" text-anchor="middle">${esc(it.r)}</text>` : "";
+    g += `<g class="c" tabindex="0" role="img" aria-label="${esc(it.d + ": " + num(it.v) + " " + pl(it.v, um, muitos))}" data-v="${esc(num(it.v) + " " + pl(it.v, um, muitos))}" data-l="${esc(it.d)}"><rect class="hit" x="${E + banda * k}" y="${C - 14}" width="${banda}" height="${PH + 14}" fill="transparent"/>${forma}${val}${eixo}</g>`;
+  });
+  return `<svg class="col" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(nome)}">${g}</svg>`;
+}
+function tabela(cab, linhas) {
+  return `<div class="rol"><table class="tb"><tr>${cab.map(c => `<th>${esc(c)}</th>`).join("")}</tr>${linhas.map(l => `<tr>${l.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+}
+/* barras em fila, da maior para a menor */
+function fila(itens, um, muitos, total) {
+  const mx = Math.max(1, ...itens.map(i => i.v));
+  return `<div class="rk">${itens.map(i => `<div class="ln" tabindex="0" role="img" aria-label="${esc(i.n + ": " + num(i.v) + " " + pl(i.v, um, muitos))}" data-v="${esc(num(i.v) + " " + pl(i.v, um, muitos))}" data-l="${esc(i.n + " · " + pct(i.v, total) + " do total")}"><span class="nm">${esc(i.n)}</span><span class="tr"><i style="width:${Math.max(1, i.v / mx * 100)}%"></i></span><span class="vl">${num(i.v)}</span></div>`).join("")}</div>`;
+}
+function cartao(id, titulo, sub, corpo, tab, lado = "") {
+  const t = !!TAB[id];
+  return `<section class="cx" id="c-${id}"><div class="cab"><div><h2>${esc(titulo)}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}</div>${tab ? `<button class="lk lado" data-tab="${id}" aria-pressed="${t}">${t ? "Ver gráfico" : "Ver tabela"}</button>` : ""}</div>${lado}${t && tab ? tab : corpo}</section>`;
+}
+
+/* ---------- tela ---------- */
+function desenha() {
+  const hoje = diaBR(), umDia = PER === 1;
+  const L = dias(PER), Lant = dias(PER, PER);
+  const v = soma(L, "v"), pg = soma(L, "pg"), ct = soma(L, "ct"), mc = soma(L, "mc");
+  const perTxt = umDia ? "" : "os " + PER + " dias anteriores";
+  const d1 = Object.keys(DIAS).filter(d => TIPOS.some(([k]) => DIAS[d][k])).sort()[0];
+  /* so compara com o periodo anterior quando ele tem numeros desde o comeco */
+  const temAntes = !umDia && Lant.slice(0, 3).some(d => (DIAS[d] || {}).v);
+  const comp = { v: temAntes, pg: temAntes, ct: temAntes, mc: temAntes && !!d1 && d1 <= Lant[0] };
+  const d0 = Object.keys(DIAS).filter(d => ORIG.some(([k]) => DIAS[d][k])).sort()[0];
+  const desde = d0 && d0 > L[0] && !umDia ? `Essa parte começou a contar em ${ddmm(d0)}.` : "";
+  const NOVO = "Essa parte começa a contar quando a versão nova do site entrar no ar.";
+  let h = "";
+
+  h += `<div class="seg" role="group" aria-label="Período">${PERS.map(([n, t]) => `<button data-per="${n}" aria-pressed="${PER === n}">${t}</button>`).join("")}</div>`;
+  h += `<section class="heroi"><small>${umDia ? "Visitas hoje" : "Visitas nos últimos " + PER + " dias"}</small><b>${num(v)}</b>${umDia ? `<span class="delta">${ontemTxt()}</span>` : (comp.v ? varia(v, soma(Lant, "v"), perTxt) : "")}</section>`;
+  const tile = (nome, valor, k) => `<div class="tile"><small>${nome}</small><b>${valor}</b>${k && comp[k] ? varia(soma(L, k), soma(Lant, k), "antes") : ""}</div>`;
+  h += `<div class="tiles">${tile("Páginas vistas", num(pg), "pg")}${tile("Cliques no WhatsApp", num(ct), "ct")}${tile("Cliques no WhatsApp a cada 100 visitas", v ? (ct / v * 100).toLocaleString("pt-BR", { maximumFractionDigits: ct / v < 0.1 ? 1 : 0 }) : "0")}${tile("Simulações enviadas", num(mc), "mc")}</div>`;
+  const ex = [["an", "pedido de anúncio", "pedidos de anúncio"], ["pr", "visita na vitrine Prime", "visitas na vitrine Prime"], ["dm", "visita na vitrine Diamante", "visitas na vitrine Diamante"]].map(([k, a, b]) => [soma(L, k), a, b]).filter(x => x[0]);
+  if (ex.length) h += `<p class="mais">${ex.map(([n, a, b]) => `<span><b>${num(n)}</b> ${pl(n, a, b)}</span>`).join("")}</p>`;
+
+  /* por dia, ou por hora quando o periodo e hoje */
+  const [mNome, mUm, mMuitos] = MED[MEDIDA];
+  if (umDia) {
+    const hs = Array.from({ length: 24 }, (_, k) => (DIAS[hoje] || {})["h" + k] || 0);
+    h += cartao("hora", "Visitas de hoje, hora a hora", "", hs.some(Boolean) ? colunas(hs.map((x, k) => ({ r: k % 6 === 0 || k === 23 ? k + "h" : "", v: x, d: "Das " + k + "h às " + (k + 1) + "h" })), "visita", "visitas", "Visitas de hoje por hora") : `<p class="vazio">${d0 ? "Ainda sem visitas hoje." : NOVO}</p>`,
+      tabela(["Hora", "Visitas"], hs.map((x, k) => [k + "h", num(x)])));
+  } else {
+    const passo = PER <= 7 ? 1 : PER <= 31 ? 7 : 15;
+    const it = L.map((d, k) => ({ r: (L.length - 1 - k) % passo === 0 ? (d === hoje ? "hoje" : PER <= 7 ? sem(d) : ddmm(d)) : "", v: (DIAS[d] || {})[MEDIDA] || 0, d: (d === hoje ? "Hoje, até agora" : sem(d) + ", " + ddmm(d)), p: d === hoje }));
+    h += cartao("dia", mNome + " por dia", "A última coluna é hoje e ainda está contando.", colunas(it, mUm, mMuitos, mNome + " por dia"),
+      tabela(["Dia", "Visitas", "Páginas", "WhatsApp"], [...L].reverse().map(d => [sem(d) + ", " + ddmm(d), num((DIAS[d] || {}).v || 0), num((DIAS[d] || {}).pg || 0), num((DIAS[d] || {}).ct || 0)])),
+      `<div class="ctl"><div class="seg p" role="group" aria-label="O que mostrar">${Object.keys(MED).map(k => `<button data-med="${k}" aria-pressed="${MEDIDA === k}">${MED[k][0]}</button>`).join("")}</div></div>`);
+  }
+
+  /* de onde vieram */
+  const og = ORIG.map(([k, n]) => ({ n, v: soma(L, k) })).filter(x => x.v).sort((a, b) => b.v - a.v), ogT = og.reduce((t, x) => t + x.v, 0);
+  h += cartao("orig", "De onde as visitas vieram", "", og.length ? fila(og, "visita", "visitas", ogT) + `<p class="nota">Direto é quem digitou o endereço, abriu pelos favoritos ou clicou num link no WhatsApp do celular, que não avisa de onde veio. ${desde}</p>` : `<p class="vazio">${d0 ? "Sem visitas contadas nesse período. " + desde : NOVO}</p>`,
+    og.length ? tabela(["Origem", "Visitas", "Parte"], og.map(x => [x.n, num(x.v), pct(x.v, ogT)])) : "");
+
+  /* imoveis */
+  h += `<section class="cx" id="c-im"><div class="cab"><div><h2>Imóveis mais vistos</h2></div></div><div id="im"><p class="vazio">Carregando...</p></div></section>`;
+
+  /* celular ou computador */
+  const mob = soma(L, "mob"), desk = soma(L, "desk"), ap = mob + desk;
+  if (ap) h += cartao("ap", "Celular ou computador", "", `<div class="sgb" role="img" aria-label="${esc("Celular " + pct(mob, ap) + ", computador " + pct(desk, ap))}">${mob ? `<i style="flex:${mob};background:var(--s1)"></i>` : ""}${desk ? `<i style="flex:${desk};background:var(--s2)"></i>` : ""}</div><div class="lg"><div><em style="background:var(--s1)"></em>Celular<b>${num(mob)}</b><span>${pct(mob, ap)}</span></div><div><em style="background:var(--s2)"></em>Computador<b>${num(desk)}</b><span>${pct(desk, ap)}</span></div></div>`, "");
+
+  /* horario (so quando o periodo tem mais de um dia) */
+  if (!umDia) {
+    const hs = Array.from({ length: 24 }, (_, k) => soma(L, "h" + k));
+    if (hs.some(Boolean)) {
+      const pico = hs.indexOf(Math.max(...hs));
+      h += cartao("hor", "Horário em que mais entram", `O horário mais cheio é das ${pico}h às ${pico + 1}h.`, colunas(hs.map((x, k) => ({ r: k % 6 === 0 || k === 23 ? k + "h" : "", v: x, d: "Das " + k + "h às " + (k + 1) + "h" })), "visita", "visitas", "Visitas por hora do dia"),
+        tabela(["Hora", "Visitas"], hs.map((x, k) => [k + "h", num(x)])));
+    }
+  }
+
+  /* o que abriram */
+  const tp = TIPOS.map(([k, n]) => ({ n, v: soma(L, k) })).filter(x => x.v), tpS = tp.reduce((t, x) => t + x.v, 0);
+  if (tp.length) {
+    const resto = d1 ? soma(L.filter(d => d >= d1), "pg") - tpS : 0;
+    if (resto > 0) tp.push({ n: "Outras páginas", v: resto });
+    tp.sort((a, b) => b.v - a.v);
+    const tot = tp.reduce((t, x) => t + x.v, 0);
+    h += cartao("tipo", "O que abriram no site", "", fila(tp, "página", "páginas", tot), tabela(["Página", "Vezes", "Parte"], tp.map(x => [x.n, num(x.v), pct(x.v, tot)])));
+  }
+
+  h += `<section class="cx" id="c-inst" hidden><div class="inst"><img src="/acessos/icone-192.png" alt=""><p id="inst-t"></p></div><p style="margin:12px 0 0"><button class="bt" id="inst-b" hidden>Instalar no celular</button></p></section>`;
+  h += `<div class="pe"><span>${ULT ? "Atualizado às " + ULT + ". " : ""}Os seus acessos neste aparelho e os robôs conhecidos ficam fora da conta.</span><div class="ac"><a class="bt c" href="/novo/painel/">Abrir o painel</a><a class="bt c" href="/" target="_blank" rel="noopener">Ver o site</a><button class="bt c" id="sair">Sair</button></div></div>`;
+
+  const m = $("main"); m.innerHTML = h; m.classList.remove("esp");
+  $$("[data-per]").forEach(b => b.onclick = () => { PER = +b.dataset.per; MAIS = false; try { localStorage.setItem("jpa_per", PER); } catch (e) {} atualiza(false); });
+  $$("[data-med]").forEach(b => b.onclick = () => { MEDIDA = b.dataset.med; desenha(); });
+  $$("[data-tab]").forEach(b => b.onclick = () => { TAB[b.dataset.tab] = !TAB[b.dataset.tab]; desenha(); });
+  $("#sair").onclick = () => sai();
+  instalar(); imoveis(L);
+}
+
+async function imoveis(L) {
+  const cx = $("#im"); if (!cx) return;
+  const chave = PER + "|" + diaBR();
+  const T = {};
+  for (const d of L) for (const [c, a] of Object.entries(IMS[d] || {})) { const o = T[c] || (T[c] = [0, 0]); o[0] += a[0] || 0; o[1] += a[1] || 0; }
+  let lista = Object.entries(T).map(([c, a]) => ({ c, n: a[0], z: a[1] }));
+  if (!lista.length) {
+    const d0 = Object.keys(DIAS).filter(d => DIAS[d].pi).sort()[0];
+    cx.innerHTML = `<p class="vazio">${d0 ? "Nenhum imóvel aberto nesse período." : "Essa parte começa a contar quando a versão nova do site entrar no ar."}</p>`; return;
+  }
+  const temZ = lista.some(x => x.z);
+  lista.sort((a, b) => ORDEM === "z" ? (b.z - a.z) || (b.n - a.n) : (b.n - a.n) || (b.z - a.z));
+  const top = lista.slice(0, MAIS ? 30 : 8);
+  await fichas(top.map(x => x.c));
+  if (chave !== PER + "|" + diaBR() || !$("#im")) return;
+  const linhas = top.map(x => { const f = (PARTES[parte(x.c)] || {})[x.c]; return { ...x, t: f ? String(f[0]).replace(/ (à venda|para alugar)/, "") : "Imóvel " + x.c + " (já saiu do site)", p: f ? "R$ " + int(f[1]).toLocaleString("pt-BR") + (f[4] ? " por mês" : "") : "", foto: f ? f[2] : "", url: f ? f[3] : "/#/imovel/" + encodeURIComponent(x.c) }; });
+  const ctl = temZ ? `<div class="ctl"><div class="seg p" role="group" aria-label="Ordem">${[["n", "Mais vistos"], ["z", "Mais WhatsApp"]].map(([k, t]) => `<button data-ord="${k}" aria-pressed="${ORDEM === k}">${t}</button>`).join("")}</div></div>` : "";
+  cx.innerHTML = ctl + `<div class="im">${linhas.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${x.foto && /^https:\/\//.test(x.foto) ? `<img src="${esc(x.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" width="64" height="48">` : `<span class="sf"></span>`}<span><span class="t">${esc(x.t)}</span>${x.p ? `<span class="p">${esc(x.p)}</span>` : ""}</span><span class="n"><b>${num(x.n)}</b>${pl(x.n, "vez", "vezes")}${x.z ? `<br>${num(x.z)} no WhatsApp` : ""}</span></a>`).join("")}</div>`
+    + (lista.length > top.length ? `<p style="margin:10px 0 0"><button class="lk" id="im-mais">Ver mais imóveis</button></p>` : "")
+    + `<p class="nota">Cada pessoa conta uma vez por imóvel em cada visita.</p>`;
+  $$("#im img").forEach(g => g.addEventListener("error", () => { const v = document.createElement("span"); v.className = "sf"; g.replaceWith(v); }, { once: true }));
+  $$("[data-ord]").forEach(b => b.onclick = () => { ORDEM = b.dataset.ord; imoveis(L); });
+  const mm = $("#im-mais"); if (mm) mm.onclick = () => { MAIS = true; imoveis(L); };
+}
+
+/* ---------- instalar na tela inicial ---------- */
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); INSTALAR = e; instalar(); });
+addEventListener("appinstalled", () => { INSTALAR = null; try { localStorage.setItem("jpa_inst", "1"); } catch (e) {} instalar(); });
+function instalar() {
+  const cx = $("#c-inst"); if (!cx) return;
+  let ja = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  try { if (localStorage.getItem("jpa_inst") === "1" && !INSTALAR) ja = true; } catch (e) {}
+  if (ja) { cx.hidden = true; return; }
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  $("#inst-t").textContent = INSTALAR ? "Coloque este app na tela inicial do celular para abrir com um toque." : ios ? "Para ter este app na tela inicial: toque no botão de compartilhar do Safari e depois em Adicionar à Tela de Início." : "Para ter este app na tela inicial: abra o menu do navegador (os três pontinhos) e toque em Adicionar à tela inicial.";
+  const b = $("#inst-b"); b.hidden = !INSTALAR;
+  b.onclick = async () => { if (!INSTALAR) return; INSTALAR.prompt(); try { await INSTALAR.userChoice; } catch (e) {} INSTALAR = null; instalar(); };
+  cx.hidden = false;
+}
+
+/* ---------- dica ao passar o dedo ou o mouse ---------- */
+let dica = null, alvo = null;
+function mostra(el) {
+  if (alvo && alvo !== el) alvo.classList.remove("on");
+  alvo = el; el.classList.add("on");
+  if (!dica) { dica = document.createElement("div"); dica.id = "dica"; dica.setAttribute("role", "status"); document.body.appendChild(dica); }
+  dica.textContent = ""; const b = document.createElement("b"); b.textContent = el.dataset.v; dica.append(b, el.dataset.l || ""); dica.hidden = false;
+  const r = el.getBoundingClientRect(), w = dica.offsetWidth, hh = dica.offsetHeight;
+  let x = r.left + r.width / 2 - w / 2, y = r.top - hh - 8;
+  if (el.closest("svg")) { const m = el.querySelector(".m"); if (m) y = m.getBoundingClientRect().top - hh - 22; }
+  x = Math.max(8, Math.min(innerWidth - w - 8, x)); if (y < 8) y = r.bottom + 8;
+  dica.style.left = x + "px"; dica.style.top = y + "px";
+}
+function some() { if (alvo) alvo.classList.remove("on"); alvo = null; if (dica) dica.hidden = true; }
+const comDica = e => e.target && e.target.closest && e.target.closest("[data-v]");
+document.addEventListener("pointerover", e => { const a = comDica(e); if (a) mostra(a); else if (e.pointerType === "mouse") some(); });
+document.addEventListener("focusin", e => { const a = comDica(e); if (a) mostra(a); else some(); });
+document.addEventListener("pointerdown", e => { const a = comDica(e); if (a) mostra(a); else some(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") some(); });
+addEventListener("scroll", () => { if (alvo && alvo === document.activeElement && !dica.hidden) mostra(alvo); else some(); }, { passive: true });
+
+/* ---------- carregar e atualizar ---------- */
+async function atualiza(tudo) {
+  const m = $("main"), bt = $("#at"); if (!m) return;
+  m.classList.add("esp"); if (bt) bt.classList.add("gira"); some();
+  try {
+    await carregaDias(Math.max(2, PER * 2));
+    await carregaIms(dias(PER), tudo);
+    ULT = new Date(Date.now() - BR).toISOString().slice(11, 16);
+    desenha();
+  } catch (e) {
+    m.classList.remove("esp");
+    if (!m.innerHTML) m.innerHTML = `<p class="aviso">Não consegui carregar os números agora. Confira a internet e toque em atualizar.</p>`;
+  }
+  if (bt) bt.classList.remove("gira");
+}
+function casca() {
+  R.innerHTML = `<header class="topo"><div class="in"><img src="/acessos/icone-192.png" alt=""><b>Acessos</b><span>jacksonpires.com</span><button id="at" aria-label="Atualizar agora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg></button></div></header><main></main>`;
+  $("#at").onclick = () => atualiza(true);
+  clearInterval(timer);
+  timer = setInterval(() => { if (document.visibilityState === "visible" && auth && auth.currentUser) atualiza(false); }, 120000);
+  atualiza(true);
+}
+let larg = innerWidth;
+addEventListener("resize", () => { if (Math.abs(innerWidth - larg) > 40 && $("main") && $("main").innerHTML) { larg = innerWidth; desenha(); } });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && auth && auth.currentUser && $("main")) atualiza(false); });
+
+/* ---------- entrar ---------- */
+function telaLogin() {
+  clearInterval(timer);
+  const m = MSG; MSG = "";
+  R.innerHTML = `<div class="login"><img src="/acessos/icone-192.png" alt=""><h1>Acessos do site</h1><p>Entre com o mesmo e-mail e senha do painel do site.</p>
+    <form id="lf" autocomplete="on"><label for="l-e">E-mail</label><input id="l-e" type="email" name="username" autocomplete="username" inputmode="email" required>
+    <label for="l-s">Senha</label><input id="l-s" type="password" name="password" autocomplete="current-password" required>
+    <button class="bt" type="submit">Entrar</button></form>
+    <div class="msg ${m ? "e" : ""}" id="l-m" role="status">${esc(m)}</div>
+    <button class="lk" id="l-r">Esqueci a senha</button><br><a class="lk" href="/novo/painel/">Primeiro acesso? Abra o painel</a></div>`;
+  const msg = (t, erro) => { const e = $("#l-m"); e.className = "msg" + (erro ? " e" : ""); e.textContent = t; };
+  $("#lf").onsubmit = async ev => { ev.preventDefault(); msg("Entrando...");
+    try { await fb.signInWithEmailAndPassword(auth, $("#l-e").value.trim(), $("#l-s").value); } catch (e) { msg(e.code === "auth/network-request-failed" ? "Sem internet agora. Tente de novo." : e.code === "auth/too-many-requests" ? "Muitas tentativas. Espere alguns minutos." : "E-mail ou senha não conferem.", true); } };
+  $("#l-r").onclick = async () => { const em = $("#l-e").value.trim(); if (!em) return msg("Digite o seu e-mail acima.", true);
+    try { await fb.sendPasswordResetEmail(auth, em); msg("Enviei um link para o seu e-mail. Abra e crie a senha."); } catch (e) { msg("Não consegui enviar. Confira o e-mail.", true); } };
+}
+async function sai() { try { await fb.signOut(auth); } catch (e) {} }
+
+async function comeca() {
+  try {
+    const [a, b, c] = await Promise.all([import(GS + "firebase-app.js"), import(GS + "firebase-auth.js"), import(GS + "firebase-firestore-lite.js")]);
+    fb = { ...a, ...b, ...c };
+  } catch (e) { R.innerHTML = `<p class="aviso">Sem internet agora. Abra de novo quando tiver sinal.</p>`; return; }
+  const app = fb.initializeApp(FB); auth = fb.getAuth(app); db = fb.getFirestore(app);
+  if (EMU) { fb.connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true }); fb.connectFirestoreEmulator(db, "127.0.0.1", 8085); }
+  fb.onAuthStateChanged(auth, async u => {
+    if (!u) return telaLogin();
+    let a = null; try { a = await fb.getDoc(fb.doc(db, "admins", u.uid)); } catch (e) {}
+    if (!a || !a.exists() || a.data().site !== SITE) { MSG = "Este e-mail não tem acesso aos números deste site."; return sai(); }
+    try { localStorage.setItem("jp_admin", "1"); } catch (e) {}
+    casca();
+  });
+}
+comeca();
+if ("serviceWorker" in navigator && !LOCAL) navigator.serviceWorker.register("/acessos/sw.js", { scope: "/acessos/" }).catch(() => {});
+</script>
+</body>
+</html>
