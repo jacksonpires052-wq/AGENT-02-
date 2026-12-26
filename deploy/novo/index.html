@@ -1322,7 +1322,7 @@ async function detalhe(id){
   const [fl,inf,ds]=await Promise.all([shard("fotos",i.c),shard("info",i.c),shard("desc",i.c)]);
   if(!location.hash.includes(i.id)) return;
   if(fl&&(fl.length>GAL.length||i.fc)){ GAL=fl.map(pfoto); GALC=Infinity; galeria(); }
-  if(inf&&inf.fe&&(GALC===0||GAL.length<5)){ const n=GALC===0?0:GAL.length, x=inf.fe.map(pfoto).filter(f=>n===0||!GAL.includes(f)); if(x.length){ GAL=GAL.slice(0,n).concat(x); GALC=n; galeria(); } }
+  if(inf&&inf.fe){ const n=GALC===0?0:GAL.length, x=inf.fe.map(pfoto).filter(f=>n===0||!GAL.includes(f)); if(x.length){ GAL=GAL.slice(0,n).concat(x); GALC=n; galeria(); } }
   if(ds){ $("#d-desc").textContent=ds; $("#d-descb").hidden=false; const t=$("#d-desc"),b=$("#d-mais"); if(t.scrollHeight>t.clientHeight+30){ b.hidden=false; b.onclick=()=>{ const c=t.classList.toggle("corta"); b.textContent=c?"Ler mais":"Ler menos"; }; } else t.classList.remove("corta"); }
   if(inf){ const v=$("#d-vals"); const set=(rot,val)=>{ const s=[...v.querySelectorAll("span")].find(x=>x.textContent===rot); if(s) s.nextElementSibling.textContent=val; else v.insertAdjacentHTML("beforeend",`<span>${rot}</span><b>${esc(val)}</b>`); };
     if(inf.cond){ set("Condomínio",reais(inf.cond)); $("#d-cond").textContent="Condomínio "+reais(inf.cond); } if(inf.iptu) set("IPTU",reais(inf.iptu)+(inf.im?" por mês":""));

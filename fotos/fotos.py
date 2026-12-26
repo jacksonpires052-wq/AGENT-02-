@@ -82,11 +82,11 @@ def mh1(c):
     for _, f in sorted(F):
         f = f[len(MB):] if f.startswith(MB) else f
         if f not in L: L.append(f)
-    # fotos do condominio que a propria imobiliaria mostra no anuncio: so entram quando o imovel tem menos de 5 fotos,
+    # fotos do condominio que a propria imobiliaria mostra no anuncio: entram todas, depois das fotos do imovel,
     # e o site avisa que sao do condominio
     FE = []
     me = re.search(r'"fotoEmpreendimento":(\[.*?\])', h)
-    if len(L) < 5 and me:
+    if me:
         for b in re.findall(r'\{[^{}]*\}', me.group(1)):
             f = re.search(r'"Foto":"([^"]+)"', b)
             if f and not re.search(r'"ExibirNoSite":"n', b, re.I):
@@ -97,7 +97,7 @@ def mh1(c):
     vid = [v for v in re.findall(r'https?://[^"\s]+', vids[0])] if vids else []
     val = lambda k: num((re.search(r'"%s":"?([\d.]+)' % k, h) or [0, 0])[1])
     inf = {'at': num(o.get('AreaTotal')), 'ap': num(o.get('AreaPrivativa')), 'bh': int(num(o.get('TotalBanheiros'))),
-           'constr': o.get('Construtora') or '', 'vid': vid[:3], 'cond': val('valorCondominio'), 'iptu': val('valorIptu'), 'fe': FE[:12]}
+           'constr': o.get('Construtora') or '', 'vid': vid[:3], 'cond': val('valorCondominio'), 'iptu': val('valorIptu'), 'fe': FE}
     d = re.search(r'>Descri[cç][aã]o</h\d>\s*<div[^>]*>\s*<p[^>]*>(.*?)</p>', bruto, re.S)
     return c, L, inf, d.group(1) if d else ''
 DESC_MH = {}
@@ -142,5 +142,5 @@ for n in ('mundo.json', 'aluguel.json'):
         elif (INFO.get(c) or {}).get('fe'): i['f'] = INFO[c]['fe'][:5]; i['fc'] = 1; k += 1
     if k: json.dump(J, open(PUB+n, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('sem foto que ganharam foto em', n, ':', k, flush=True)
-print('fotos do condominio em', sum(1 for v in INFO.values() if v.get('fe')), 'imoveis com menos de 5 fotos', flush=True)
+print('fotos do condominio em', sum(1 for v in INFO.values() if v.get('fe')), 'imoveis', flush=True)
 print('FIM_FOTOS')
