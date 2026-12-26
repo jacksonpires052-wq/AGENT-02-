@@ -5,6 +5,11 @@ name: Montar post de luxo (sem postar)
 # Depois do sim, quem posta e o publicar-aprovado.yml.
 on:
   workflow_call:
+    inputs:
+      prime:
+        type: string
+        required: false
+        default: ''
     outputs:
       codigo:
         value: ${{ jobs.montar.outputs.codigo }}
@@ -31,6 +36,8 @@ jobs:
       - run: npm install --omit=dev --no-audit --no-fund
       - name: Montar o post (sem postar)
         id: montar
+        env:
+          LUXO_PRIME: ${{ inputs.prime == 'sim' && '1' || '' }}
         run: |
           set -o pipefail
           mkdir -p aprovacao

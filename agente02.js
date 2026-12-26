@@ -9,7 +9,7 @@ const path = require('path');
 const { capa, capaSeta, foto, quadroVertical } = require('./capa');
 const { montarReel } = require('./reel');
 const { fachadaPrimeiro, fachadaOuNada, notaFachada } = require('./fachada');
-const { capaLuxo, capaLuxoV2, fotoLuxo, fechoLuxo } = require('./luxo');
+const { capaLuxo, capaLuxoV2, fotoLuxo, fechoLuxo, capaPrime, fotoPrime, fechoPrime, gradeLuxo } = require('./luxo');
 
 const DIR = __dirname;
 const CONFIG = path.join(DIR, 'config.json');
@@ -526,7 +526,7 @@ async function publicarPronto() {
   log('Imagens no ar no GitHub. Mandando pro Instagram...');
   await esperar(5000);
   const res = await publicar(urls, texto);
-  postados.push({ codigo, ...(dados.luxo ? { luxo: true } : {}), data: new Date().toISOString(), preco: dados.preco, titulo: dados.titulo, post: res.id, link: res.link });
+  postados.push({ codigo, ...(dados.luxo ? { luxo: true } : {}), ...(dados.prime ? { prime: true } : {}), data: new Date().toISOString(), preco: dados.preco, titulo: dados.titulo, post: res.id, link: res.link });
   salvarJson(POSTADOS, postados);
   log(`POSTADO em @${res.usuario || cfg.instagram.usuario}: ${res.link || res.id}`);
   // story sincronizado (13/12): se falhar, o post do feed ja saiu, entao so avisa. 26/12: desligado (so com COM_STORY=1)
@@ -544,7 +544,9 @@ async function publicarPronto() {
 async function mainLuxo() {
   // 3 por dia (8h, 12h e 18h, pedido de 15/12): se ja sairam 4 hoje (horario de Brasilia), nao posta outro
   const hojeBR = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
-  if (!process.env.AMOSTRA && postados.filter(p => p.luxo && new Date(new Date(p.data).getTime() - 3 * 3600e3).toISOString().slice(0, 10) === hojeBR).length >= 13) { log('[LUXO] Ja sairam os 13 posts de hoje. Nada a fazer.'); return; }
+  const PRIME = !!process.env.LUXO_PRIME;
+  if (PRIME && postados.filter(p => p.prime && new Date(new Date(p.data).getTime() - 3 * 3600e3).toISOString().slice(0, 10) === hojeBR).length >= 3) { log('[PRIME] Ja sairam os 3 posts prime de hoje. Nada a fazer.'); return; }
+  if (!PRIME && !process.env.AMOSTRA && postados.filter(p => p.luxo && !p.prime && new Date(new Date(p.data).getTime() - 3 * 3600e3).toISOString().slice(0, 10) === hojeBR).length >= 13) { log('[LUXO] Ja sairam os 13 posts de hoje. Nada a fazer.'); return; }
   log(`[LUXO] Procurando a casa mais bonita de até ${real(LUXO_MAX)} (de preferência em condomínio)${TESTE ? ' (TESTE, sem postar)' : ''}`);
   const montados = fs.readdirSync(POSTS).filter(d => fs.statSync(path.join(POSTS, d)).isDirectory());
   const ja = new Set([...postados.map(p => p.codigo), ...(NUVEM ? montados : [])]);
@@ -562,10 +564,11 @@ async function mainLuxo() {
     for (const x of lista) {
       const codigo = WD ? String(x.c) : 'MH' + x.c;
       // 26/12/2026: Jackson pediu "tudo do meu site", todo imovel de ate R$ 600 mil, 1 post por hora das 7h as 19h
-      if (!x.t || !(x.v >= LUXO_MIN && x.v <= LUXO_MAX) || !x.f || x.f.length < 5 || ja.has(codigo)) continue;
+      // PRIME (26/12): imovel acima de R$ 1 milhao, 3 vezes ao dia, com a linha dourada
+      if (!x.t || !(PRIME ? x.v >= 1000000 && /^(Casa|Sobrado|Apartamento|Casa em Condomínio|Sobrado em Condomínio)$/.test(x.t) && x.f && x.f.length >= 8 : x.v >= LUXO_MIN && x.v <= LUXO_MAX) || !x.f || x.f.length < 5 || ja.has(codigo)) continue;
       const im = { codigo, titulo: `${x.t}${x.d ? ' ' + x.d + ' quartos' : ''} ${x.br}`, tipo: x.t, preco: x.v, bairro: x.br || '', cidade: x.ci || 'Sorocaba',
-        condo: (x.e || '').replace(/^Condom[ií]nio:\s*/i, '').trim(), area: x.a || 0, quartos: x.d || 0, suites: x.s || 0, vagas: x.g || 0, condominio: 0, descricao: '',
-        fotos: x.f.slice(0, 10).map(f => MH + f), doCondo: /condom/i.test(x.t), data: x.dt };
+        condo: (x.e || '').replace(/^Condom[ií]nio:\s*/i, '').trim(), area: (x.a > 0 && x.a <= (/terreno|ch[aá]cara|fazenda|s[ií]tio|galp/i.test(x.t) ? 5000000 : 2000)) ? x.a : 0 /* 26/12: area absurda no cadastro (ex.: casa com 443000 m2) fica de fora */, quartos: x.d || 0, suites: x.s || 0, vagas: x.g || 0, condominio: 0, descricao: '',
+        fotos: x.f.slice(0, 49).map(f => MH + f) /* 26/12: todas as fotos (ate 49: capa + 8 slides de ate 6 fotos) */, doCondo: /condom/i.test(x.t), data: x.dt };
       im.nota = notaBeleza(im); candidatos.push(im);
     }
     // vitrine: grade com a 1a e a 2a foto de cada candidata, para o Claude escolher a mais bonita olhando
@@ -622,7 +625,7 @@ async function mainLuxo() {
     // 15/12: casa escolhida a olho na vitrine (escolha.txt) ja tem a fachada como 1a foto; o detector recusava casas boas
     let escolhidas = []; try { escolhidas = fs.readFileSync(path.join(__dirname, 'aprovacao', 'escolha.txt'), 'utf8').split(/\s+/); } catch {}
     // 26/12: fachada na frente so vale para casa e sobrado; apartamento, terreno e os outros saem na ordem do anuncio
-    const o = escolhidas.includes(c.codigo) ? c.fotos : /^(casa|sobrado)/i.test(c.tipo) ? await fachadaOuNada(c.fotos, baixar) : c.fotos;
+    const o = escolhidas.includes(c.codigo) ? c.fotos : /^(casa|sobrado)/i.test(c.tipo) ? await (async () => { const r = await fachadaOuNada(c.fotos.slice(0, 12), baixar); return r ? [...r, ...c.fotos.filter(f => !r.includes(f))] : null; })() : c.fotos;
     if (o) { im = c; ordem = o; break; }
     log(`Pulei ${c.codigo} (${c.doCondo ? 'condominio' : 'casa comum'}, nota ${c.nota}): nenhuma foto da casa por fora`);
   }
@@ -631,29 +634,36 @@ async function mainLuxo() {
 
   const pasta = path.join(POSTS, im.codigo); fs.mkdirSync(pasta, { recursive: true });
   const temPiscina = /piscina/i.test(im.descricao || '');
-  const esc = await escolherFotosLuxo(ordem, baixar, temPiscina, 9); // 13/12: 10 fotos (fachada + as 9 mais bonitas)
-  const sel = esc.fotos; // fachada + 9 = 10 fotos
-  const bufs = []; for (const u of sel) bufs.push(await baixar(u));
+  // 26/12: TODAS as fotos do imovel, na ordem (fachada na frente). Foto que nao baixar fica de fora.
+  const esc = { piscina: false };
+  const sel = [], bufs = []; for (const u of ordem.slice(0, 49)) { try { bufs.push(await baixar(u)); sel.push(u); } catch (e) { log('Foto não baixou:', e.message); } }
+  if (bufs.length < 3) { log(`${im.codigo}: menos de 3 fotos baixaram. Nada montado.`); return; }
+  // miolo: ate 8 slides. Se sobram mais de 8 fotos, cada slide leva de 2 a 6 fotos em grade.
+  const restoB = bufs.slice(1); const porSlide = Math.max(1, Math.ceil(restoB.length / 8)); const grupos = [];
+  for (let i = 0; i < restoB.length; i += porSlide) grupos.push(restoB.slice(i, i + porSlide));
   const emCondo = /condom/i.test(im.tipo) || im.condominio > 0;
   const cidade = cidadeCerta(im.cidade);
   const dest = destaquesLuxo(im);
   const condoOk = im.condo && im.condo.toLowerCase() !== im.bairro.toLowerCase();
   const ficha = [im.suites ? plural(im.suites, 'suíte', 'suítes') : im.quartos ? plural(im.quartos, 'quarto', 'quartos') : '', im.area ? `${im.area} m²` : '', im.vagas ? plural(im.vagas, 'vaga', 'vagas') : ''].filter(Boolean).join(' · ');
-  const total = sel.length + 1; // 10 fotos + o slide do preço
+  const total = grupos.length + 2; // capa + miolo + o slide do preço
   const ds = esc.piscina ? dest : dest.filter(x => x.destaque !== 'Piscina');
   const dPisc = ds.find(x => x.destaque === 'Piscina'); // 11/12: fotos sem texto (texto generico em cima de quarto confundia). So a piscina ganha o destaque na foto dela.
   // 17/12: Jackson escolheu a capa com o preco na cara (modelo 'preco')
-  const imagens = [await capaLuxoV2({ ...im, modelo: 'preco', cidade, foto: bufs[0], total, etiqueta: `${im.tipo} · ${cidade}`, linha2: /condom/i.test(im.tipo) ? 'EM CONDOMÍNIO' : im.tipo.toUpperCase(), bairroCurto: im.bairro })];
-  for (let i = 1; i < sel.length; i++) {
-    const d = { destaque: '', sub: '' }; // 11/12: sem destaque em foto (o detector de piscina leu colcha azul como piscina)
-    imagens.push(await fotoLuxo({ foto: bufs[i], n: i, total, ...d }));
+  const fichaP = [im.suites ? plural(im.suites, 'suíte', 'suítes') : im.quartos ? plural(im.quartos, 'quarto', 'quartos') : '', im.area ? `${Math.round(im.area)} m²` : '', im.vagas ? plural(im.vagas, 'vaga', 'vagas') : ''].filter(Boolean).join(' · ');
+  const dPrime = { tipo: im.tipo, condo: condoOk ? im.condo : '', bairro: im.bairro, cidade, precoTxt: real(im.preco), ficha: fichaP, codigo: im.codigo, corretor: cfg.corretor, creci: cfg.creci, local: `${condoOk ? im.condo : im.bairro} · ${cidade}` };
+  const imagens = [PRIME ? await capaPrime({ ...dPrime, foto: bufs[0] }) : await capaLuxoV2({ ...im, modelo: 'preco', cidade, foto: bufs[0], total, etiqueta: `${im.tipo} · ${cidade}`, linha2: /condom/i.test(im.tipo) ? 'EM CONDOMÍNIO' : im.tipo.toUpperCase(), bairroCurto: im.bairro })];
+  for (let i = 0; i < grupos.length; i++) {
+    if (grupos[i].length === 1 && !PRIME) imagens.push(await fotoLuxo({ foto: grupos[i][0], n: i + 1, total, destaque: '', sub: '' }));
+    else if (grupos[i].length === 1) imagens.push(await fotoPrime({ foto: grupos[i][0], n: i + 1, total }));
+    else imagens.push(await gradeLuxo({ fotos: grupos[i], n: i + 1, total, prime: PRIME }));
   }
-  imagens.push(await fechoLuxo({ foto: bufs[0], total, preco: real(im.preco), ficha, local: condoOk ? `${im.condo} · ${im.bairro}` : `${im.bairro} · ${cidade}`, codigo: im.codigo, corretor: cfg.corretor, creci: cfg.creci }));
+  imagens.push(PRIME ? await fechoPrime({ ...dPrime, foto: bufs[0] }) : await fechoLuxo({ foto: bufs[0], total, preco: real(im.preco), ficha, local: condoOk ? `${im.condo} · ${im.bairro}` : `${im.bairro} · ${cidade}`, codigo: im.codigo, corretor: cfg.corretor, creci: cfg.creci }));
   const nomes = imagens.map((_, i) => `${im.codigo}-${i + 1}${i === 0 ? '-capa' : ''}.jpg`);
   imagens.forEach((b, i) => fs.writeFileSync(path.join(pasta, nomes[i]), b));
   const texto = legendaLuxo(im);
   fs.writeFileSync(path.join(pasta, `${im.codigo}-legenda.txt`), texto);
-  salvarJson(path.join(pasta, `${im.codigo}-dados.json`), { ...im, descricao: undefined, formato: 'post', luxo: true, fotosUsadas: sel });
+  salvarJson(path.join(pasta, `${im.codigo}-dados.json`), { ...im, descricao: undefined, formato: 'post', luxo: true, ...(PRIME ? { prime: true } : {}), fotosUsadas: sel });
   // 26/12/2026: Jackson pediu "nao iremos mais subir nada nos stories". COM_STORY=1 volta a montar e publicar o story.
   if (process.env.COM_STORY) try { fs.writeFileSync(path.join(pasta, `${im.codigo}-story.jpeg`), await storyDaCapa(imagens[0], 'jacksonpires.com')); } catch (e) { log('Não consegui montar o story:', e.message); }
   log('Post de luxo montado em', pasta);

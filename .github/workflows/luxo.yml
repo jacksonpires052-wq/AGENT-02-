@@ -10,6 +10,10 @@ on:
         description: 'Nao usado desde 11/12 (o post espera aprovacao)'
         required: false
         default: ''
+      prime:
+        description: 'sim = post da linha PRIME (acima de R$ 1 milhao)'
+        required: false
+        default: ''
       teste:
         description: 'sim = so testa o disparo, nao monta'
         required: false
@@ -27,6 +31,8 @@ jobs:
   luxo:
     if: inputs.teste != 'sim'
     uses: ./.github/workflows/luxo-montar.yml
+    with:
+      prime: ${{ inputs.prime }}
     secrets: inherit
   postar:
     needs: luxo

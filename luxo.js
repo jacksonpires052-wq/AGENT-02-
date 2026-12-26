@@ -225,4 +225,22 @@ async function fechoPrime(d) {
   espacado(x, `${d.corretor} · CRECI ${d.creci}`.toUpperCase(), 20, 'rgba(255,255,255,0.85)', 4, W / 2, H - 92, 'center');
   return c.encode('jpeg', 92);
 }
-module.exports = { capaLuxo, capaLuxoV2, fotoLuxo, fechoLuxo, capaPrime, fotoPrime, fechoPrime };
+// 26/12/2026: Jackson quer TODAS as fotos do imovel. O Instagram aceita 10 imagens por carrossel pela postagem automatica,
+// entao quando o imovel tem mais fotos, cada slide do miolo vira uma grade com 2 a 6 fotos.
+async function gradeLuxo(d) {
+  const c = createCanvas(W, H); const x = c.getContext('2d'); const n = d.fotos.length, g = 6;
+  x.fillStyle = d.prime ? '#0a0c10' : '#ffffff'; x.fillRect(0, 0, W, H);
+  const linhas = n === 1 ? [1] : n === 2 ? [1, 1] : n === 3 ? [1, 2] : n === 4 ? [2, 2] : n === 5 ? [1, 2, 2] : [2, 2, 2];
+  const hl = (H - g * (linhas.length - 1)) / linhas.length; let k = 0;
+  for (let r = 0; r < linhas.length; r++) {
+    const wc = (W - g * (linhas[r] - 1)) / linhas[r];
+    for (let col = 0; col < linhas[r]; col++) { try { cover(x, await loadImage(d.fotos[k]), col * (wc + g), r * (hl + g), wc, hl); } catch {} k++; }
+  }
+  if (d.prime) {
+    const gb = x.createLinearGradient(0, H - 200, 0, H); gb.addColorStop(0, 'rgba(6,8,12,0)'); gb.addColorStop(1, 'rgba(6,8,12,0.8)'); x.fillStyle = gb; x.fillRect(0, H - 200, W, 200);
+    molduraPrime(x); espacado(x, 'PRIME', 20, PRIME, 12, 70, H - 82, 'left', 'InterAGX');
+    x.textAlign = 'right'; x.fillStyle = '#fff'; x.font = '26px LoraAG'; x.fillText(`${d.n + 1} / ${d.total}`, W - 70, H - 80);
+  } else { sombraTopo(x); progresso(x, d.n, d.total || 5); }
+  return c.encode('jpeg', 92);
+}
+module.exports = { capaLuxo, capaLuxoV2, fotoLuxo, fechoLuxo, capaPrime, fotoPrime, fechoPrime, gradeLuxo };
