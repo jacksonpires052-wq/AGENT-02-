@@ -634,13 +634,12 @@ async function mainLuxo() {
 
   const pasta = path.join(POSTS, im.codigo); fs.mkdirSync(pasta, { recursive: true });
   const temPiscina = /piscina/i.test(im.descricao || '');
-  // 26/12: TODAS as fotos do imovel, na ordem (fachada na frente). Foto que nao baixar fica de fora.
-  const esc = { piscina: false };
-  const sel = [], bufs = []; for (const u of ordem.slice(0, 49)) { try { bufs.push(await baixar(u)); sel.push(u); } catch (e) { log('Foto não baixou:', e.message); } }
-  if (bufs.length < 3) { log(`${im.codigo}: menos de 3 fotos baixaram. Nada montado.`); return; }
-  // miolo: ate 8 slides. Se sobram mais de 8 fotos, cada slide leva de 2 a 6 fotos em grade.
-  const restoB = bufs.slice(1); const porSlide = Math.max(1, Math.ceil(restoB.length / 8)); const grupos = [];
-  for (let i = 0; i < restoB.length; i += porSlide) grupos.push(restoB.slice(i, i + porSlide));
+  // 26/12 (14h59): Jackson fechou em 10 fotos por imovel, uma por slide (fachada + as 9 mais bonitas), como ja era.
+  // A grade com varias fotos por slide (gradeLuxo) fica guardada, sem uso.
+  const esc = await escolherFotosLuxo(ordem, baixar, temPiscina, 9);
+  const sel = esc.fotos;
+  const bufs = []; for (const u of sel) bufs.push(await baixar(u));
+  const grupos = bufs.slice(1).map(f => [f]);
   const emCondo = /condom/i.test(im.tipo) || im.condominio > 0;
   const cidade = cidadeCerta(im.cidade);
   const dest = destaquesLuxo(im);
