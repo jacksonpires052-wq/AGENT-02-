@@ -1,0 +1,34 @@
+{
+  "codigo": "WD3049",
+  "titulo": "Terreno em Condomínio Jardim Vila São Domingos",
+  "tipo": "Terreno em Condomínio",
+  "preco": 480000,
+  "bairro": "Jardim Vila São Domingos",
+  "cidade": "Sorocaba",
+  "condo": "Pampulha Jardim Residencial",
+  "area": 452,
+  "quartos": 0,
+  "suites": 0,
+  "vagas": 0,
+  "condominio": 0,
+  "fotos": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/3049/media/789c33373231343432333230323630302ec92c342bcb494e0600397005ee.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/3049/media/789c33343633343432333230323630304e2d49cb2f28362a0100398505f6.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/3049/media/789cb3303231343432333230323630304ecfcd4b4bab2aca04003a260626.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/3049/media/789c3336363334343233323032363030ae4cad2aae4c293307003ab60616.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/3049/media/789c3330363134343233323032363030ceb0343436caaeb000003498050e.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-03-31",
+  "nota": 7.5,
+  "_o": 11.453136374958415,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/3049/media/789c33373231343432333230323630302ec92c342bcb494e0600397005ee.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/3049/media/789c33343633343432333230323630304e2d49cb2f28362a0100398505f6.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/3049/media/789cb3303231343432333230323630304ecfcd4b4bab2aca04003a260626.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/3049/media/789c3336363334343233323032363030ae4cad2aae4c293307003ab60616.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/3049/media/789c3330363134343233323032363030ceb0343436caaeb000003498050e.jpg"
+  ]
+}
