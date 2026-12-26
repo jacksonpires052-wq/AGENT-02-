@@ -1,0 +1,36 @@
+{
+  "codigo": "WD5550",
+  "titulo": "Terreno em Condomínio Parque Reserva Fazenda Imperial",
+  "tipo": "Terreno em Condomínio",
+  "preco": 550000,
+  "bairro": "Parque Reserva Fazenda Imperial",
+  "cidade": "Sorocaba",
+  "condo": "UP Residencial",
+  "area": 1018,
+  "quartos": 0,
+  "suites": 0,
+  "vagas": 0,
+  "condominio": 0,
+  "fotos": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5550/media/lote--terreno-parque-reserva-fazenda-imperial-sorocaba-sp--1f324f88.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5550/media/lote--terreno-parque-reserva-fazenda-imperial-sorocaba-sp--e3cb56f3.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5550/media/lote--terreno-parque-reserva-fazenda-imperial-sorocaba-sp--6fc0cfe8.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5550/media/lote--terreno-parque-reserva-fazenda-imperial-sorocaba-sp--57e0306e.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5550/media/lote--terreno-parque-reserva-fazenda-imperial-sorocaba-sp--b9c8f0bd.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5550/media/lote--terreno-parque-reserva-fazenda-imperial-sorocaba-sp--bcd836e9.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-06-17",
+  "nota": 8,
+  "_o": 11.985629962989371,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5550/media/lote--terreno-parque-reserva-fazenda-imperial-sorocaba-sp--1f324f88.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5550/media/lote--terreno-parque-reserva-fazenda-imperial-sorocaba-sp--e3cb56f3.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5550/media/lote--terreno-parque-reserva-fazenda-imperial-sorocaba-sp--6fc0cfe8.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5550/media/lote--terreno-parque-reserva-fazenda-imperial-sorocaba-sp--57e0306e.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5550/media/lote--terreno-parque-reserva-fazenda-imperial-sorocaba-sp--b9c8f0bd.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5550/media/lote--terreno-parque-reserva-fazenda-imperial-sorocaba-sp--bcd836e9.jpg"
+  ]
+}
