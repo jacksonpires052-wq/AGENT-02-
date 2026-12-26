@@ -1,0 +1,43 @@
+{
+  "codigo": "WD6578",
+  "titulo": "Casa em condomínio 3 quartos Jardim Residencial Villa Amato",
+  "tipo": "Casa em Condomínio",
+  "preco": 495000,
+  "bairro": "Jardim Residencial Villa Amato",
+  "cidade": "Sorocaba",
+  "condo": "Residencial Villa Allegro",
+  "area": 120,
+  "quartos": 3,
+  "suites": 0,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--9a9732ca.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--0942e826.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--f348cd3f.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--4a8d6b57.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--f6d0aafb.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--e8ba972a.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--b714eb3e.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--8e3a54c8.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--062fd78f.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--a1560a37.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-08-27",
+  "nota": 4.8,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--9a9732ca.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--0942e826.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--f348cd3f.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--4a8d6b57.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--f6d0aafb.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--e8ba972a.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--b714eb3e.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--8e3a54c8.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--062fd78f.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6578/media/casa-3-quartos-jardim-residencial-villa-amato-sorocaba-sp--a1560a37.jpg"
+  ]
+}
