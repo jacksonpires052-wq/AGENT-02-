@@ -167,4 +167,62 @@ async function capaLuxoV2(d) {
   }
   return c.encode('jpeg', 92);
 }
-module.exports = { capaLuxo, capaLuxoV2, fotoLuxo, fechoLuxo };
+
+// 26/12/2026: LINHA PRIME (pedido do Jackson: 3 vezes ao dia, produtos prime "com linhas prime"). Dourado, serifada e moldura fina.
+const PRIME = '#d8b56a';
+function molduraPrime(x) {
+  x.strokeStyle = PRIME; x.lineWidth = 2; x.strokeRect(30, 30, W - 60, H - 60);
+  x.lineWidth = 1; x.globalAlpha = 0.55; x.strokeRect(42, 42, W - 84, H - 84); x.globalAlpha = 1;
+  for (const [cx, cy] of [[30, 30], [W - 30, 30], [30, H - 30], [W - 30, H - 30]]) { x.fillStyle = PRIME; x.beginPath(); x.arc(cx, cy, 5, 0, 7); x.fill(); }
+}
+function seloPrime(x, y) {
+  x.textAlign = 'center'; espacado(x, 'PRIME', 30, PRIME, 16, W / 2, y, 'center', 'InterAGX');
+  x.fillStyle = PRIME; x.fillRect(W / 2 - 300, y - 11, 170, 2); x.fillRect(W / 2 + 130, y - 11, 170, 2);
+}
+async function capaPrime(d) {
+  const c = createCanvas(W, H); const x = c.getContext('2d');
+  cover(x, await loadImage(d.foto), 0, 0, W, H);
+  const gt = x.createLinearGradient(0, 0, 0, 300); gt.addColorStop(0, 'rgba(6,8,12,0.78)'); gt.addColorStop(1, 'rgba(6,8,12,0)'); x.fillStyle = gt; x.fillRect(0, 0, W, 300);
+  const gb = x.createLinearGradient(0, H * 0.42, 0, H); gb.addColorStop(0, 'rgba(6,8,12,0)'); gb.addColorStop(0.55, 'rgba(6,8,12,0.82)'); gb.addColorStop(1, 'rgba(6,8,12,0.96)'); x.fillStyle = gb; x.fillRect(0, H * 0.42, W, H * 0.58);
+  molduraPrime(x); seloPrime(x, 118);
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#fff'; x.font = caber(x, d.tipo, 'LoraAG', 900, 76, 44) + 'px LoraAG'; x.fillText(d.tipo, W / 2, H - 440);
+  espacado(x, `${d.condo || d.bairro} · ${d.cidade}`.toUpperCase(), 24, 'rgba(255,255,255,0.9)', 5, W / 2, H - 384, 'center');
+  x.fillStyle = PRIME; x.fillRect(W / 2 - 60, H - 350, 120, 2);
+  x.textAlign = 'center';
+  x.fillStyle = PRIME; x.font = caber(x, d.precoTxt, 'LoraAG', 900, 118, 70) + 'px LoraAG';
+  x.save(); x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 20; x.fillText(d.precoTxt, W / 2, H - 228); x.restore();
+  espacado(x, d.ficha.toUpperCase(), 24, '#fff', 5, W / 2, H - 160, 'center');
+  espacado(x, 'ARRASTE E VEJA POR DENTRO  →', 20, PRIME, 6, W / 2, H - 92, 'center', 'InterAGX');
+  return c.encode('jpeg', 92);
+}
+async function fotoPrime(d) {
+  const c = createCanvas(W, H); const x = c.getContext('2d');
+  cover(x, await loadImage(d.foto), 0, 0, W, H);
+  const gb = x.createLinearGradient(0, H - 260, 0, H); gb.addColorStop(0, 'rgba(6,8,12,0)'); gb.addColorStop(1, 'rgba(6,8,12,0.8)'); x.fillStyle = gb; x.fillRect(0, H - 260, W, 260);
+  molduraPrime(x);
+  espacado(x, 'PRIME', 20, PRIME, 12, 70, H - 82, 'left', 'InterAGX');
+  x.textAlign = 'right'; x.fillStyle = '#fff'; x.font = '26px LoraAG'; x.fillText(`${d.n + 1} / ${d.total}`, W - 70, H - 80);
+  return c.encode('jpeg', 92);
+}
+async function fechoPrime(d) {
+  const c = createCanvas(W, H); const x = c.getContext('2d');
+  const img = await loadImage(d.foto);
+  x.save(); x.filter = 'blur(26px)'; cover(x, img, -50, -50, W + 100, H + 100); x.restore();
+  x.fillStyle = 'rgba(6,8,12,0.78)'; x.fillRect(0, 0, W, H);
+  molduraPrime(x); seloPrime(x, 190);
+  x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = caber(x, d.tipo, 'LoraAG', 900, 64, 40) + 'px LoraAG'; x.fillText(d.tipo, W / 2, 360);
+  espacado(x, d.local.toUpperCase(), 24, 'rgba(255,255,255,0.9)', 5, W / 2, 420, 'center');
+  x.textAlign = 'center';
+  x.fillStyle = PRIME; x.font = caber(x, d.precoTxt, 'LoraAG', 900, 120, 70) + 'px LoraAG'; x.fillText(d.precoTxt, W / 2, 610);
+  espacado(x, d.ficha.toUpperCase(), 26, '#fff', 5, W / 2, 700, 'center');
+  x.fillStyle = PRIME; x.fillRect(W / 2 - 60, 770, 120, 2);
+  x.textAlign = 'center';
+  x.fillStyle = '#fff'; x.font = '44px LoraAG'; x.fillText('Agende a sua visita', W / 2, 880);
+  espacado(x, 'CHAME NO DIRECT', 26, PRIME, 6, W / 2, 950, 'center', 'InterAGX');
+  espacado(x, 'WWW.JACKSONPIRES.COM', 22, '#fff', 5, W / 2, 1010, 'center');
+  espacado(x, `CÓDIGO ${d.codigo}`, 20, 'rgba(255,255,255,0.7)', 5, W / 2, 1130, 'center');
+  espacado(x, `${d.corretor} · CRECI ${d.creci}`.toUpperCase(), 20, 'rgba(255,255,255,0.85)', 4, W / 2, H - 92, 'center');
+  return c.encode('jpeg', 92);
+}
+module.exports = { capaLuxo, capaLuxoV2, fotoLuxo, fechoLuxo, capaPrime, fotoPrime, fechoPrime };
