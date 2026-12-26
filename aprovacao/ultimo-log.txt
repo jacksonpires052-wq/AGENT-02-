@@ -1,6 +1,6 @@
-[25/12/2026, 17:40:33] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[25/12/2026, 17:40:33] Site (WD): 2259 imoveis lidos
-[25/12/2026, 17:40:37] Candidatas: 4 (4 em condominio)
-[25/12/2026, 17:40:37] Escolhida WD7017 (nota 4.9): Casa em condomínio 2 quartos Cidade Jardim | R$ 430.000 | 10 fotos
-[25/12/2026, 17:40:46] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD7017
-[25/12/2026, 17:40:46] Post de luxo WD7017 MONTADO. Nada foi postado.
+[26/12/2026, 07:40:34] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[26/12/2026, 07:40:35] Site (WD): 2259 imoveis lidos
+[26/12/2026, 07:40:36] Candidatas: 3 (3 em condominio)
+[26/12/2026, 07:40:36] Escolhida WD2460 (nota 5.9): Casa em condomínio 3 quartos Horto Florestal | R$ 560.000 | 8 fotos
+[26/12/2026, 07:40:42] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD2460
+[26/12/2026, 07:40:42] Post de luxo WD2460 MONTADO. Nada foi postado.

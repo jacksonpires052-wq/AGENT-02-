@@ -1,0 +1,39 @@
+{
+  "codigo": "WD2460",
+  "titulo": "Casa em condomínio 3 quartos Horto Florestal",
+  "tipo": "Casa em Condomínio",
+  "preco": 560000,
+  "bairro": "Horto Florestal",
+  "cidade": "Sorocaba",
+  "condo": "Residencial Horto Florestal I",
+  "area": 80,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789cb334b534b4343433323032363030ae2ac9aaa84a2ab500003c46062c.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789c33303132b23434333230323630302ecd2dc8a9284dce04003abf063a.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789c33343030b23434333230323630304e4bce49332eccca0400385305d0.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789c33343132b234343332303236303036282dabb44cceca0000382505c6.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789c33363030b23434333230323630303636312a33cc3737070033ec04dd.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789c33363132b234343332303236303036b33049313749490100343c04ff.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789c33353030b2343433323032363030364a4d33b5482d28040036040572.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789c33353132b2343433323032363030ce34b3484f2e342b030037360586.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-03-30",
+  "nota": 5.9,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789cb334b534b4343433323032363030ae2ac9aaa84a2ab500003c46062c.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789c33303132b23434333230323630302ecd2dc8a9284dce04003abf063a.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789c33343030b23434333230323630304e4bce49332eccca0400385305d0.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789c33343132b234343332303236303036282dabb44cceca0000382505c6.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789c33363030b23434333230323630303636312a33cc3737070033ec04dd.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789c33363132b234343332303236303036b33049313749490100343c04ff.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789c33353030b2343433323032363030364a4d33b5482d28040036040572.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/2460/media/789c33353132b2343433323032363030ce34b3484f2e342b030037360586.jpg"
+  ]
+}
