@@ -129,7 +129,7 @@ def parceiro(i, fin):
     ca = EXTRA["carac"].get(cod) or [0, 0, 0, []]
     itens = [EXTRA["nomes"][k] for k in (ca[3] if len(ca) > 3 and isinstance(ca[3], list) else []) if isinstance(k, int) and 0 <= k < len(EXTRA["nomes"])]
     IMOVEIS.append(dict(
-        cod=cod, spa=("al-" if fin == "aluguel" else "") + cod, fin=fin, tipo=t, titulo=titulo,
+        cod=cod, spa=("al-" if fin == "aluguel" else "") + cod, fin=fin, tipo=t, titulo=titulo, fc=bool(i.get("fc")),
         cidade=cid, bairro=br, cond=cond, preco=preco, a_partir=False, d=d, s=i.get("s") or 0,
         g=i.get("g") or 0, area=i.get("a") or 0, fotos=fotos[:8], capa=foto_p((i.get("f") or [""])[0]),
         desc=EXTRA["desc"].get(cod) or "", bh=int(ca[0] or i.get("b") or 0), condv=ca[1] or 0, iptu=ca[2] or 0, itens=itens,
@@ -221,7 +221,7 @@ def pg_imovel(i, vizinhos):
     if i["g"]: fatos.append(f"{i['g']} vaga{'s' if i['g'] > 1 else ''}")
     if i["area"] and i["area"] > 5: fatos.append(f"{'a partir de ' if i.get('lanc') else ''}{round(i['area'])} m²")
     chips = "".join(f"<li>{e(x)}</li>" for x in fatos)
-    gal = "".join(f'<img src="{e(u)}" alt="{e(i["titulo"])}, foto {n + 1}"{" loading=\"lazy\"" if n else ""} width="640" height="480">' for n, u in enumerate(i["fotos"]))
+    gal = "".join(f'<img src="{e(u)}" alt="{e(i["titulo"])}, foto {n + 1}{" do condomínio" if i.get("fc") else ""}"{" loading=\"lazy\"" if n else ""} width="640" height="480">' for n, u in enumerate(i["fotos"]))
     msg = f"Olá, Jackson! Vi no seu site o imóvel {i['cod'].upper() if not i.get('lanc') else i['cond']} ({i['titulo']}) e quero saber mais."
     zap = f"https://wa.me/{WHATS}?text=" + __import__("urllib.parse").parse.quote(msg)
     if i.get("lanc"):
@@ -256,7 +256,7 @@ def pg_imovel(i, vizinhos):
 <p class="pr">{'<small>a partir de </small>' if i['a_partir'] else ''}{e(reais(i['preco']))}{'<small> por mês</small>' if aluguel else ''}</p>
 <ul class="ch">{chips}<li>{e(onde)}</li></ul>
 <div class="acoes"><a class="zap" href="{e(zap)}" target="_blank" rel="noopener">Falar com o Jackson no WhatsApp</a><a class="bt" href="/#/imovel/{e(i['spa'])}">Ver todas as fotos e simular a parcela</a></div>
-<div class="gal">{gal}</div>
+<div class="gal">{gal}</div>{'<p style="color:#6b717a;font-size:14px">Fotos do condomínio. Para conhecer este imóvel, me chama no WhatsApp.</p>' if i.get('fc') else ''}
 <section class="cx"><h2>Sobre o imóvel</h2><p>{e(texto)}</p>{f'<p><b>{e(mes)}</b></p>' if mes else ''}<p style="color:#6b717a;font-size:14px">Código {e(i['cod'].upper() if not i.get('lanc') else i['cond'])}. Atendimento de Jackson Pires, corretor de imóveis CRECI-SP 323400.</p></section>
 {descricao}{itens}{plantas}{viz}"""
     cod_txt = i["cod"].upper() if not i.get("lanc") else ""

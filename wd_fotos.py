@@ -66,19 +66,24 @@ def pega(cod):
                     continue
                 fotos.append(u)
             cond = re.search(r'imovel--condominio"\s*>\s*Cond\.\s*<b>([^<]+)</b>', h)
-            return cod, {"f": fotos[:40], "cond": html.unescape(cond.group(1)).strip() if cond else "", "v": 2, **detalhes(h)}
+            return cod, {"f": fotos[:100], "todas": 1, "cond": html.unescape(cond.group(1)).strip() if cond else "", "v": 2, **detalhes(h)}
         except Exception:
             time.sleep(2 + 3 * t)
     return cod, None
 
 # quem esta no cache sem os detalhes (versao antiga) e buscado de novo uma vez
-falta = [i["c"][2:] for i in dados if cache.get(i["c"][2:], {}).get("v") != 2]
+# e quem tem poucas fotos (menos de 6) e olhado de novo toda vez, porque a imobiliaria costuma completar depois;
+# quem parou no limite antigo de 40 fotos e buscado mais uma vez
+def precisa(c):
+    return c.get("v") != 2 or len(c.get("f") or []) < 6 or (len(c["f"]) == 40 and not c.get("todas"))
+falta = [i["c"][2:] for i in dados if precisa(cache.get(i["c"][2:], {}))]
 print("no cache:", len(cache), "| buscar agora:", len(falta), flush=True)
 feitos = 0
 with cf.ThreadPoolExecutor(4) as ex:
     for cod, r in ex.map(pega, falta):
         feitos += 1
-        if r:
+        # pagina que voltou com menos fotos do que ja tinhamos nao apaga as que temos
+        if r and len(r["f"]) >= len((cache.get(cod) or {}).get("f") or []):
             cache[cod] = r
         if feitos % 50 == 0:
             json.dump(cache, open(cache_arq, "w")); print("  ", feitos, "de", len(falta), flush=True)

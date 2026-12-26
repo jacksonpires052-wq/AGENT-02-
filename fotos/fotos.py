@@ -70,7 +70,7 @@ with cf.ThreadPoolExecutor(12) as ex:
 print('slugs', len(slug), '| no site', len(mh), '| achados', sum(1 for c in mh if c in slug), flush=True)
 def mh1(c):
     s = slug.get(c)
-    bruto = get(f'https://mundohouse.com.br/imovel/{s}') if s else ''
+    bruto = get(f'https://mundohouse.com.br/imovel/{s or "x-" + c}')   # o site de origem abre so pelo codigo
     h = bruto and bruto.replace('\\"', '"').replace('\\/', '/')
     F = []
     # cada foto e um bloco {...} com Foto, Ordem, Codigo e ExibirNoSite, em qualquer ordem
@@ -82,12 +82,22 @@ def mh1(c):
     for _, f in sorted(F):
         f = f[len(MB):] if f.startswith(MB) else f
         if f not in L: L.append(f)
+    # fotos do condominio que a propria imobiliaria mostra no anuncio: so entram quando o imovel tem menos de 5 fotos,
+    # e o site avisa que sao do condominio
+    FE = []
+    me = re.search(r'"fotoEmpreendimento":(\[.*?\])', h)
+    if len(L) < 5 and me:
+        for b in re.findall(r'\{[^{}]*\}', me.group(1)):
+            f = re.search(r'"Foto":"([^"]+)"', b)
+            if f and not re.search(r'"ExibirNoSite":"n', b, re.I):
+                f = f.group(1); f = f[len(MB):] if f.startswith(MB) else f
+                if f not in L and f not in FE: FE.append(f)
     o = DADOS.get(c) or {}
     vids = re.findall(r'"videos":\[(.*?)\]', h)
     vid = [v for v in re.findall(r'https?://[^"\s]+', vids[0])] if vids else []
     val = lambda k: num((re.search(r'"%s":"?([\d.]+)' % k, h) or [0, 0])[1])
     inf = {'at': num(o.get('AreaTotal')), 'ap': num(o.get('AreaPrivativa')), 'bh': int(num(o.get('TotalBanheiros'))),
-           'constr': o.get('Construtora') or '', 'vid': vid[:3], 'cond': val('valorCondominio'), 'iptu': val('valorIptu')}
+           'constr': o.get('Construtora') or '', 'vid': vid[:3], 'cond': val('valorCondominio'), 'iptu': val('valorIptu'), 'fe': FE[:12]}
     d = re.search(r'>Descri[cç][aã]o</h\d>\s*<div[^>]*>\s*<p[^>]*>(.*?)</p>', bruto, re.S)
     return c, L, inf, d.group(1) if d else ''
 DESC_MH = {}
@@ -122,4 +132,15 @@ if velho and novo < 0.6 * velho:
 else:
     grava('fotos', FOTOS)
 grava('info', INFO)
+# imovel sem nenhuma foto propria nao aparecia no site: entra com as fotos do condominio, marcado com fc=1
+for n in ('mundo.json', 'aluguel.json'):
+    J, k = ler(n), 0
+    for i in J:
+        c = str(i['c'])
+        if i.get('f') and not i.get('fc'): continue
+        if FOTOS.get(c): i['f'] = FOTOS[c][:5]; i.pop('fc', None); k += 1
+        elif (INFO.get(c) or {}).get('fe'): i['f'] = INFO[c]['fe'][:5]; i['fc'] = 1; k += 1
+    if k: json.dump(J, open(PUB+n, 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('sem foto que ganharam foto em', n, ':', k, flush=True)
+print('fotos do condominio em', sum(1 for v in INFO.values() if v.get('fe')), 'imoveis com menos de 5 fotos', flush=True)
 print('FIM_FOTOS')
