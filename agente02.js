@@ -29,7 +29,7 @@ const formatoBruto = args.includes('--formato') ? args[args.indexOf('--formato')
 // POST DE LUXO: casas de 400 a 600 mil, carrossel de 9 imagens (8 fotos + preco). Desde 11/12/2026 so MONTA: o Jackson aprova antes de postar
 const LUXO = args.includes('--luxo') || formatoBruto === 'luxo';
 const formatoArg = LUXO ? 'post' : formatoBruto;
-const LUXO_MIN = 400000; // 13/12/2026: ate R$ 700 mil (Jackson). Piso baixou de 500 para 400 mil porque so restavam 2 casas na faixa 500-700
+const LUXO_MIN = 80000; // 26/12/2026: tudo do site ate R$ 600 mil (piso so para nao pegar aluguel). Antes 400000; // 13/12/2026: ate R$ 700 mil (Jackson). Piso baixou de 500 para 400 mil porque so restavam 2 casas na faixa 500-700
 const LUXO_MAX = 600000; // 23/12/2026: Jackson pediu casas lindas ate R$ 600 mil, da WD
 const faixaArg = args.includes('--faixa') ? parseInt(args[args.indexOf('--faixa') + 1], 10) : null;
 
@@ -271,11 +271,12 @@ function legendaLuxo(im) {
   if (comodos.length) itens.push('✅ ' + lista(comodos));
   if (lazer.length) itens.push('✅ ' + lista(lazer).replace(/^./, c => c.toUpperCase()));
   if (im.condominio > 0) itens.push(`✅ Condomínio de ${real(im.condominio)}`);
-  const g = `${im.quartos ? im.quartos + ' quartos em condomínio' : 'Casa em condomínio'} em ${cidade} por ${real(im.preco)} 👀`;
-  const tags = [emCondo ? '#casaemcondominio' : '#casaavenda', '#casapropria', hashtag(cidadeCerta(im.cidade)), hashtag(im.bairro), '#imoveissorocaba'] // 11/12: cidade do imovel (antes sempre #sorocaba)
+  const tipoTxt = im.tipo || 'Casa';
+  const g = /condom/i.test(tipoTxt) ? `${im.quartos ? im.quartos + ' quartos em condomínio' : tipoTxt} em ${cidade} por ${real(im.preco)} 👀` : `${tipoTxt}${im.quartos ? ' de ' + plural(im.quartos, 'quarto', 'quartos') : ''} em ${cidade} por ${real(im.preco)} 👀`;
+  const tags = [emCondo ? '#casaemcondominio' : /apart/i.test(tipoTxt) ? '#apartamentoavenda' : /terreno/i.test(tipoTxt) ? '#terrenoavenda' : '#casaavenda', '#casapropria', hashtag(cidadeCerta(im.cidade)), hashtag(im.bairro), '#imoveissorocaba'] // 11/12: cidade do imovel (antes sempre #sorocaba)
     .filter((t, i, a) => t.length > 2 && a.indexOf(t) === i).slice(0, 5);
   return [
-    g, '', `${emCondo ? 'Casa em condomínio' : 'Casa'} com ${lista(comodos) || 'acabamento caprichado'}. ${onde}`, '',
+    g, '', comodos.length ? `${tipoTxt} com ${lista(comodos)}. ${onde}` : `${tipoTxt}. ${onde}`, '',
     ...itens, '',
     'Arraste até o fim para ver o preço.', '',
     `💰 ${real(im.preco)}`, `📌 Código ${im.codigo}`, '',
@@ -528,8 +529,8 @@ async function publicarPronto() {
   postados.push({ codigo, ...(dados.luxo ? { luxo: true } : {}), data: new Date().toISOString(), preco: dados.preco, titulo: dados.titulo, post: res.id, link: res.link });
   salvarJson(POSTADOS, postados);
   log(`POSTADO em @${res.usuario || cfg.instagram.usuario}: ${res.link || res.id}`);
-  // story sincronizado (13/12): se falhar, o post do feed ja saiu, entao so avisa
-  try {
+  // story sincronizado (13/12): se falhar, o post do feed ja saiu, entao so avisa. 26/12: desligado (so com COM_STORY=1)
+  if (process.env.COM_STORY) try {
     // o story e montado junto com o post (fica no repositorio, entao o link publico ja existe)
     let nome = `${codigo}-story.jpeg`;
     if (!fs.existsSync(path.join(pasta, nome))) throw new Error('story não foi montado junto com o post');
@@ -543,7 +544,7 @@ async function publicarPronto() {
 async function mainLuxo() {
   // 3 por dia (8h, 12h e 18h, pedido de 15/12): se ja sairam 4 hoje (horario de Brasilia), nao posta outro
   const hojeBR = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
-  if (!process.env.AMOSTRA && postados.filter(p => p.luxo && new Date(new Date(p.data).getTime() - 3 * 3600e3).toISOString().slice(0, 10) === hojeBR).length >= 3) { log('[LUXO] Ja sairam os 3 posts de luxo de hoje. Nada a fazer.'); return; }
+  if (!process.env.AMOSTRA && postados.filter(p => p.luxo && new Date(new Date(p.data).getTime() - 3 * 3600e3).toISOString().slice(0, 10) === hojeBR).length >= 13) { log('[LUXO] Ja sairam os 13 posts de hoje. Nada a fazer.'); return; }
   log(`[LUXO] Procurando a casa mais bonita de até ${real(LUXO_MAX)} (de preferência em condomínio)${TESTE ? ' (TESTE, sem postar)' : ''}`);
   const montados = fs.readdirSync(POSTS).filter(d => fs.statSync(path.join(POSTS, d)).isDirectory());
   const ja = new Set([...postados.map(p => p.codigo), ...(NUVEM ? montados : [])]);
@@ -560,10 +561,11 @@ async function mainLuxo() {
     log(`Site (${WD ? 'WD' : 'MH'}): ${lista.length} imoveis lidos`);
     for (const x of lista) {
       const codigo = WD ? String(x.c) : 'MH' + x.c;
-      if (!/^(Casa|Sobrado) em Condomínio$/.test(x.t) || !(x.v >= LUXO_MIN && x.v <= LUXO_MAX) || !x.f || x.f.length < 5 || ja.has(codigo) || (x.a && (x.a < 70 || x.a > 2000))) continue;
-      const im = { codigo, titulo: `Casa em condomínio ${x.d || ''} quartos ${x.br}`, tipo: x.t, preco: x.v, bairro: x.br || '', cidade: x.ci || 'Sorocaba',
+      // 26/12/2026: Jackson pediu "tudo do meu site", todo imovel de ate R$ 600 mil, 1 post por hora das 7h as 19h
+      if (!x.t || !(x.v >= LUXO_MIN && x.v <= LUXO_MAX) || !x.f || x.f.length < 5 || ja.has(codigo)) continue;
+      const im = { codigo, titulo: `${x.t}${x.d ? ' ' + x.d + ' quartos' : ''} ${x.br}`, tipo: x.t, preco: x.v, bairro: x.br || '', cidade: x.ci || 'Sorocaba',
         condo: (x.e || '').replace(/^Condom[ií]nio:\s*/i, '').trim(), area: x.a || 0, quartos: x.d || 0, suites: x.s || 0, vagas: x.g || 0, condominio: 0, descricao: '',
-        fotos: x.f.slice(0, 10).map(f => MH + f), doCondo: true, data: x.dt };
+        fotos: x.f.slice(0, 10).map(f => MH + f), doCondo: /condom/i.test(x.t), data: x.dt };
       im.nota = notaBeleza(im); candidatos.push(im);
     }
     // vitrine: grade com a 1a e a 2a foto de cada candidata, para o Claude escolher a mais bonita olhando
@@ -608,7 +610,10 @@ async function mainLuxo() {
   log(`Candidatas: ${candidatos.length} (${nCondo()} em condominio)`);
   if (!candidatos.length) { log('Nenhuma casa nova de até R$ 700 mil. Nada postado.'); return; }
   // 11/12: condominio SEMPRE na frente (pedido do Jackson); casa comum so se nenhuma de condominio tiver foto de fachada
-  if (!SITE || !fs.existsSync(path.join(__dirname, 'aprovacao', 'escolha.txt'))) candidatos.sort((a, b) => (b.doCondo - a.doCondo) || (b.nota - a.nota));
+  let escLista = []; try { escLista = fs.readFileSync(path.join(__dirname, 'aprovacao', 'escolha.txt'), 'utf8').split(/\s+/).filter(Boolean); } catch {}
+  if (!SITE) candidatos.sort((a, b) => (b.doCondo - a.doCondo) || (b.nota - a.nota));
+  // 26/12: sem casa escolhida a olho, mistura os tipos: as mais bonitas na frente, com sorteio para variar
+  else if (!candidatos.some(c => escLista.includes(c.codigo))) { for (const c of candidatos) c._o = c.nota + Math.random() * 4; candidatos.sort((a, b) => b._o - a._o); }
   const cache = new Map();
   const baixar = async u => { if (!cache.has(u)) cache.set(u, await pegar(u, 'buffer')); return cache.get(u); };
   // a primeira foto TEM que ser a casa por fora: pula quem nao tem foto de fachada
@@ -616,11 +621,12 @@ async function mainLuxo() {
   for (const c of candidatos.slice(0, 14)) {
     // 15/12: casa escolhida a olho na vitrine (escolha.txt) ja tem a fachada como 1a foto; o detector recusava casas boas
     let escolhidas = []; try { escolhidas = fs.readFileSync(path.join(__dirname, 'aprovacao', 'escolha.txt'), 'utf8').split(/\s+/); } catch {}
-    const o = escolhidas.includes(c.codigo) ? c.fotos : await fachadaOuNada(c.fotos, baixar);
+    // 26/12: fachada na frente so vale para casa e sobrado; apartamento, terreno e os outros saem na ordem do anuncio
+    const o = escolhidas.includes(c.codigo) ? c.fotos : /^(casa|sobrado)/i.test(c.tipo) ? await fachadaOuNada(c.fotos, baixar) : c.fotos;
     if (o) { im = c; ordem = o; break; }
     log(`Pulei ${c.codigo} (${c.doCondo ? 'condominio' : 'casa comum'}, nota ${c.nota}): nenhuma foto da casa por fora`);
   }
-  if (!im) { log('Nenhuma casa em condomínio com foto de fachada. Nada montado.'); return; }
+  if (!im) { im = candidatos[0]; ordem = im.fotos; log(`Nenhuma das 14 primeiras tinha fachada clara: sai ${im.codigo} na ordem do anuncio (o horario nao fica vazio).`); }
   log(`Escolhida ${im.codigo} (nota ${im.nota}): ${im.titulo} | ${real(im.preco)} | ${im.fotos.length} fotos`);
 
   const pasta = path.join(POSTS, im.codigo); fs.mkdirSync(pasta, { recursive: true });
@@ -637,7 +643,7 @@ async function mainLuxo() {
   const ds = esc.piscina ? dest : dest.filter(x => x.destaque !== 'Piscina');
   const dPisc = ds.find(x => x.destaque === 'Piscina'); // 11/12: fotos sem texto (texto generico em cima de quarto confundia). So a piscina ganha o destaque na foto dela.
   // 17/12: Jackson escolheu a capa com o preco na cara (modelo 'preco')
-  const imagens = [await capaLuxoV2({ ...im, modelo: 'preco', cidade, foto: bufs[0], total, etiqueta: `${emCondo ? 'Casa em condomínio' : 'Casa'} · ${cidade}`, bairroCurto: im.bairro })];
+  const imagens = [await capaLuxoV2({ ...im, modelo: 'preco', cidade, foto: bufs[0], total, etiqueta: `${im.tipo} · ${cidade}`, linha2: /condom/i.test(im.tipo) ? 'EM CONDOMÍNIO' : im.tipo.toUpperCase(), bairroCurto: im.bairro })];
   for (let i = 1; i < sel.length; i++) {
     const d = { destaque: '', sub: '' }; // 11/12: sem destaque em foto (o detector de piscina leu colcha azul como piscina)
     imagens.push(await fotoLuxo({ foto: bufs[i], n: i, total, ...d }));
@@ -648,7 +654,8 @@ async function mainLuxo() {
   const texto = legendaLuxo(im);
   fs.writeFileSync(path.join(pasta, `${im.codigo}-legenda.txt`), texto);
   salvarJson(path.join(pasta, `${im.codigo}-dados.json`), { ...im, descricao: undefined, formato: 'post', luxo: true, fotosUsadas: sel });
-  try { fs.writeFileSync(path.join(pasta, `${im.codigo}-story.jpeg`), await storyDaCapa(imagens[0], 'jacksonpires.com')); } catch (e) { log('Não consegui montar o story:', e.message); }
+  // 26/12/2026: Jackson pediu "nao iremos mais subir nada nos stories". COM_STORY=1 volta a montar e publicar o story.
+  if (process.env.COM_STORY) try { fs.writeFileSync(path.join(pasta, `${im.codigo}-story.jpeg`), await storyDaCapa(imagens[0], 'jacksonpires.com')); } catch (e) { log('Não consegui montar o story:', e.message); }
   log('Post de luxo montado em', pasta);
   saida('codigo', im.codigo); saida('formato', 'post');
   resumo([`## 💎 Post de luxo: ${im.titulo}`, `**${real(im.preco)}** · código ${im.codigo} · nota ${im.nota} · [ver no site da AE](${im.url})`, '',

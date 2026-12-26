@@ -160,7 +160,7 @@ async function capaLuxoV2(d) {
     espacado(x, `${d.condo || d.bairroCurto} · ${d.cidade}`.toUpperCase(), 22, '#fff', 3, 58, H - 112);
     espacado(x, 'ARRASTE E DESCUBRA  →', 22, OURO, 5, 58, H - 70, 'left', 'InterAGX');
   } else {
-    branco(`${det}`, H - 470, 58); branco('EM CONDOMÍNIO', H - 360, 112);
+    branco(`${det.replace(/^ · /, '')}`, H - 470, 58); branco(d.linha2 || 'EM CONDOMÍNIO', H - 360, 112);
     bloco(milhar(d.preco), H - 215, 150);
     espacado(x, `${d.condo || d.bairroCurto} · ${d.cidade}`.toUpperCase(), 22, '#fff', 3, 58, H - 112);
     espacado(x, 'ARRASTE E VEJA POR DENTRO  →', 22, OURO, 5, 58, H - 70, 'left', 'InterAGX');
