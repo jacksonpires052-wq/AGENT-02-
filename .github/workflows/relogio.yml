@@ -12,6 +12,11 @@ name: Relogio do Agente 02
 # Pra mudar os horarios, mude as listas abaixo (horario de Brasilia).
 on:
   workflow_dispatch:
+  # 26/12/2026: ao mudar este arquivo o relogio religa na hora com os horarios novos
+  # (em 26/12 o relogio antigo ficou rodando com a lista velha e o post das 16h nao saiu)
+  push:
+    branches: [main]
+    paths: ['.github/workflows/relogio.yml']
   schedule:
     - cron: '33 * * * *'
 
