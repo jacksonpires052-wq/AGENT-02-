@@ -1,6 +1,6 @@
-[26/12/2026, 16:13:42] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[26/12/2026, 16:13:43] Site (WD): 2259 imoveis lidos
-[26/12/2026, 16:13:49] Candidatas: 1343 (76 em condominio)
-[26/12/2026, 16:13:49] Escolhida WD2242 (nota 10.1): Chácara 4 quartos Bosque dos Eucaliptos | R$ 570.000 | 18 fotos
-[26/12/2026, 16:14:02] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD2242
-[26/12/2026, 16:14:02] Post de luxo WD2242 MONTADO. Nada foi postado.
+[26/12/2026, 16:40:31] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[26/12/2026, 16:40:32] Site (WD): 2259 imoveis lidos
+[26/12/2026, 16:41:08] Candidatas: 1342 (76 em condominio)
+[26/12/2026, 16:41:08] Escolhida WD6710 (nota 8): Terreno em Condomínio Jardim São Lucas | R$ 549.000 | 5 fotos
+[26/12/2026, 16:41:14] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD6710
+[26/12/2026, 16:41:14] Post de luxo WD6710 MONTADO. Nada foi postado.
