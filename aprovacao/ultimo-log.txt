@@ -1,6 +1,6 @@
-[26/12/2026, 11:40:31] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[26/12/2026, 11:40:32] Site (WD): 2259 imoveis lidos
-[26/12/2026, 11:40:34] Candidatas: 2 (2 em condominio)
-[26/12/2026, 11:40:34] Escolhida WD6578 (nota 4.8): Casa em condomínio 3 quartos Jardim Residencial Villa Amato | R$ 495.000 | 10 fotos
-[26/12/2026, 11:40:39] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD6578
-[26/12/2026, 11:40:39] Post de luxo WD6578 MONTADO. Nada foi postado.
+[26/12/2026, 15:10:04] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[26/12/2026, 15:10:05] Site (WD): 2259 imoveis lidos
+[26/12/2026, 15:10:42] Candidatas: 1 (1 em condominio)
+[26/12/2026, 15:10:42] Escolhida WD6598 (nota 5.3): Casa em Condomínio Conjunto Habitacional Júlio de Mesquita Filho | R$ 570.000 | 11 fotos
+[26/12/2026, 15:10:51] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD6598
+[26/12/2026, 15:10:51] Post de luxo WD6598 MONTADO. Nada foi postado.
