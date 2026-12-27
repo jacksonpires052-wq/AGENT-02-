@@ -1,6 +1,6 @@
-[27/12/2026, 15:40:33] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[27/12/2026, 15:40:34] Site (WD): 2259 imoveis lidos
-[27/12/2026, 15:40:58] Candidatas: 1330 (66 em condominio)
-[27/12/2026, 15:40:58] Escolhida WD5502 (nota 7): Chácara 3 quartos Figueiras | R$ 550.000 | 18 fotos
-[27/12/2026, 15:41:13] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD5502
-[27/12/2026, 15:41:13] Post de luxo WD5502 MONTADO. Nada foi postado.
+[27/12/2026, 16:40:37] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[27/12/2026, 16:40:37] Site (WD): 2259 imoveis lidos
+[27/12/2026, 16:40:41] Candidatas: 1329 (66 em condominio)
+[27/12/2026, 16:40:41] Escolhida WD8033 (nota 7.2): Terreno em Condomínio Araçoiaba da Serra | R$ 430.000 | 5 fotos
+[27/12/2026, 16:40:45] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD8033
+[27/12/2026, 16:40:45] Post de luxo WD8033 MONTADO. Nada foi postado.
