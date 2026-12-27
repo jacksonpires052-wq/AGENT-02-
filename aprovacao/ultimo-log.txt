@@ -1,6 +1,6 @@
-[27/12/2026, 13:40:34] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[27/12/2026, 13:40:34] Site (WD): 2259 imoveis lidos
-[27/12/2026, 13:41:45] Candidatas: 1332 (66 em condominio)
-[27/12/2026, 13:41:56] Escolhida WD5606 (nota 7.1): Sobrado 3 quartos Vila Jardini | R$ 600.000 | 23 fotos
-[27/12/2026, 13:42:03] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD5606
-[27/12/2026, 13:42:03] Post de luxo WD5606 MONTADO. Nada foi postado.
+[27/12/2026, 14:40:33] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[27/12/2026, 14:40:33] Site (WD): 2259 imoveis lidos
+[27/12/2026, 14:40:35] Candidatas: 1331 (66 em condominio)
+[27/12/2026, 14:40:35] Escolhida WD5980 (nota 6.3): Chácara 3 quartos Rua Barão | R$ 450.000 | 21 fotos
+[27/12/2026, 14:40:53] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD5980
+[27/12/2026, 14:40:53] Post de luxo WD5980 MONTADO. Nada foi postado.
