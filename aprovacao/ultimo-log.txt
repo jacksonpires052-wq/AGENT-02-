@@ -1,6 +1,6 @@
-[27/12/2026, 07:40:27] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[27/12/2026, 07:40:28] Site (WD): 2259 imoveis lidos
-[27/12/2026, 07:40:31] Candidatas: 6 (6 em condominio)
-[27/12/2026, 07:40:31] Escolhida WD7843 (nota 5.2): Casa em Condomínio 2 quartos Iporanga | R$ 489.000 | 11 fotos
-[27/12/2026, 07:40:38] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD7843
-[27/12/2026, 07:40:38] Post de luxo WD7843 MONTADO. Nada foi postado.
+[27/12/2026, 08:40:31] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[27/12/2026, 08:40:32] Site (WD): 2259 imoveis lidos
+[27/12/2026, 08:40:45] Candidatas: 5 (5 em condominio)
+[27/12/2026, 08:40:45] Escolhida WD7380 (nota 4.4): Casa em Condomínio 2 quartos Iporanga | R$ 530.000 | 11 fotos
+[27/12/2026, 08:40:54] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD7380
+[27/12/2026, 08:40:54] Post de luxo WD7380 MONTADO. Nada foi postado.
