@@ -1,6 +1,6 @@
-[27/12/2026, 06:40:29] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[27/12/2026, 06:40:29] Site (WD): 2259 imoveis lidos
-[27/12/2026, 06:40:53] Candidatas: 1339 (73 em condominio)
-[27/12/2026, 06:41:00] Escolhida WD5387 (nota 7.2): Casa em Condomínio 3 quartos Vila Barcelona | R$ 540.000 | 21 fotos
-[27/12/2026, 06:41:06] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD5387
-[27/12/2026, 06:41:06] Post de luxo WD5387 MONTADO. Nada foi postado.
+[27/12/2026, 07:40:27] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[27/12/2026, 07:40:28] Site (WD): 2259 imoveis lidos
+[27/12/2026, 07:40:31] Candidatas: 6 (6 em condominio)
+[27/12/2026, 07:40:31] Escolhida WD7843 (nota 5.2): Casa em Condomínio 2 quartos Iporanga | R$ 489.000 | 11 fotos
+[27/12/2026, 07:40:38] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD7843
+[27/12/2026, 07:40:38] Post de luxo WD7843 MONTADO. Nada foi postado.
