@@ -1,6 +1,8 @@
-[27/12/2026, 16:40:37] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[27/12/2026, 16:40:37] Site (WD): 2259 imoveis lidos
-[27/12/2026, 16:40:41] Candidatas: 1329 (66 em condominio)
-[27/12/2026, 16:40:41] Escolhida WD8033 (nota 7.2): Terreno em Condomínio Araçoiaba da Serra | R$ 430.000 | 5 fotos
-[27/12/2026, 16:40:45] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD8033
-[27/12/2026, 16:40:45] Post de luxo WD8033 MONTADO. Nada foi postado.
+[27/12/2026, 17:40:34] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[27/12/2026, 17:40:35] Site (WD): 2259 imoveis lidos
+[27/12/2026, 17:40:41] Candidatas: 1328 (65 em condominio)
+[27/12/2026, 17:40:55] Pulei WD6024 (condominio, nota 5.7): nenhuma foto da casa por fora
+[27/12/2026, 17:41:04] Pulei WD7098 (casa comum, nota 6.2): nenhuma foto da casa por fora
+[27/12/2026, 17:41:15] Escolhida WD5488 (nota 6.3): Sobrado 2 quartos Jardim Prestes de Barros | R$ 570.000 | 28 fotos
+[27/12/2026, 17:41:24] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD5488
+[27/12/2026, 17:41:24] Post de luxo WD5488 MONTADO. Nada foi postado.
