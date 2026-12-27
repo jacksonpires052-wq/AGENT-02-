@@ -2195,7 +2195,7 @@
     "fonte": "Banco Central (Boletim Focus), via Canal Rural e A Crítica",
     "link": "https://acritica.net/economia/focus-inflacao-2027-5-38-selic-12-75-pib-0-6/",
     "data_noticia": "2026-12-21",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261222-aluguel-ate-1500-688",
@@ -2223,7 +2223,7 @@
     "fonte": "Ministério das Cidades, via ND+",
     "link": "https://ndmais.com.br/cidadania/governo-autoriza-10-2-mil-moradias-minha-casa-minha-vida-18-estados/",
     "data_noticia": "2026-12-21",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261223-intencao-aluguel-16",
@@ -2321,7 +2321,7 @@
     "fonte": "NestOrderly / Mortgage Bankers Association",
     "link": "https://www.nestorderly.com/new-home-applications-fall-16-6-percent-december-2026",
     "data_noticia": "2026-12-21",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261224-distratos-45",
@@ -2349,6 +2349,76 @@
     "fonte": "The Mortgage Reports (dados CNBC e Freddie Mac), confirmado por Admiral Markets",
     "link": "https://themortgagereports.com/mortgage-rates-now/mortgage-rates-today-december-22-2026",
     "data_noticia": "2026-12-22",
+    "usada": false
+  },
+  {
+    "id": "20261227-incc-2026-678",
+    "coletada_em": "2026-12-27 04:55",
+    "categoria": "Brasil",
+    "titulo": "Custo da obra fecha 2026 com alta de 6,78%",
+    "fato": "O INCC-M, índice da FGV que mede o custo da construção, fechou 2026 com alta de 6,78%, acima dos 6,10% de 2025. Em dezembro subiu 0,22%, a menor alta do ano. A mão de obra subiu 7,59% e os materiais 6,44%.",
+    "numero": "6,78%",
+    "detalhe": "O ritmo diminuiu no fim do ano (0,30% em novembro e 0,22% em dezembro), mas isso não quer dizer que o custo caiu, só que subiu mais devagar. São Paulo teve a maior alta entre as capitais, 7,26%.",
+    "pra_voce": "Quem compra na planta tem as parcelas e o saldo corrigidos pelo INCC durante a obra. Vale conferir no contrato qual índice e qual período valem antes de assinar.",
+    "fonte": "FGV Ibre, via Portas",
+    "link": "https://portas.com.br/noticias/incc-m-2026-imovel-na-planta/",
+    "data_noticia": "2026-12-23",
+    "usada": false
+  },
+  {
+    "id": "20261227-aluguel-desacelera-791",
+    "coletada_em": "2026-12-27 04:55",
+    "categoria": "Brasil",
+    "titulo": "Aluguel sobe 7,91% em 2026, menos que em 2025",
+    "fato": "O aluguel residencial subiu 7,91% de janeiro a novembro de 2026 no índice FipeZap, contra 9,44% em todo o ano de 2025. Aracaju lidera com 15,04%, e seis capitais do Nordeste estão entre as dez maiores altas.",
+    "numero": "7,91%",
+    "detalhe": "Mesmo desacelerando, o aluguel ainda sobe mais que a inflação (IPCA de 4,47% em 2026). A alta mensal já perde força há sete meses seguidos e foi de 0,25% em novembro.",
+    "pra_voce": "Quem aluga ainda vê o reajuste acima da inflação. Para quem pensa em comprar, comparar a parcela do financiamento com o aluguel continua sendo uma boa conta.",
+    "fonte": "FipeZap, via Portas",
+    "link": "https://portas.com.br/noticias/valorizacao-aluguel-residencial-nordeste-2026/",
+    "data_noticia": "2026-12-24",
+    "usada": false
+  },
+  {
+    "id": "20261227-eua-pedidos-caem-6",
+    "coletada_em": "2026-12-27 04:55",
+    "categoria": "Crédito e juros",
+    "titulo": "EUA: pedidos de financiamento caem 6% na semana",
+    "fato": "Os pedidos de financiamento imobiliário nos EUA caíram 6% na semana até 18 de dezembro e chegaram ao menor nível em dois meses, segundo a MBA. O juro médio de 30 anos foi de 7,32% para 7,30%.",
+    "numero": "6%",
+    "detalhe": "O juro caiu pela segunda semana seguida, mas os pedidos de refinanciamento estão 56% abaixo de um ano antes e os de compra 18% menores. O título de 10 anos americano está perto de 5%.",
+    "pra_voce": "Juro alto lá fora também segura os juros aqui. Quem vai financiar no Brasil deve simular agora e comparar bancos, porque a taxa muda de um banco para outro.",
+    "fonte": "Mortgage Bankers Association (MBA), via StockAnalysis",
+    "link": "https://stockanalysis.com/news/mortgage-rate-falls-third-week-december-2026/",
+    "data_noticia": "2026-12-23",
+    "usada": false
+  },
+  {
+    "id": "20261227-eua-casa-nova-562mil",
+    "coletada_em": "2026-12-27 04:55",
+    "categoria": "Mundo",
+    "titulo": "EUA: venda de casa nova cai ao menor nível desde 2022",
+    "fato": "Os EUA venderam casas novas num ritmo de 562 mil por ano em novembro, queda de 11,1% sobre outubro e de 25,8% sobre novembro de 2025. É o menor nível desde setembro de 2022.",
+    "numero": "562 mil",
+    "detalhe": "Mesmo com venda fraca, o preço mediano subiu 2,3% em um ano, para US$ 411.800. E o estoque já dá para 10,1 meses de venda, quando o normal é de 5 a 6 meses.",
+    "pra_voce": "Com juro de 7% ao ano lá fora, o comprador some, mas o preço não cai na mesma hora. Aqui vale a mesma lógica: esperar o preço cair nem sempre compensa.",
+    "fonte": "Census Bureau, via NAHB (Eye on Housing)",
+    "link": "https://eyeonhousing.org/2026/12/new-home-sales-fall-to-lowest-level-since-september-2022/",
+    "data_noticia": "2026-12-23",
+    "usada": false
+  },
+  {
+    "id": "20261227-ifix-semana-456",
+    "coletada_em": "2026-12-27 04:55",
+    "categoria": "Investimento/FII",
+    "titulo": "Fundos imobiliários sobem 4,56% na semana do Natal",
+    "fato": "O IFIX, índice dos fundos imobiliários, subiu 1,85% na quarta (23/12) e fechou em 3.626,87 pontos. Na semana, a alta foi de 4,56%.",
+    "numero": "4,56%",
+    "detalhe": "Na semana anterior o índice tinha caído 1,08%, e dezembro teve duas semanas seguidas de queda antes da recuperação.",
+    "pra_voce": "Fundo imobiliário é um jeito de investir em imóvel com pouco dinheiro, mas oscila bastante de uma semana para outra. Para quem quer morar, o imóvel próprio é outra conta.",
+    "fonte": "Funds Explorer",
+    "link": "https://www.fundsexplorer.com.br/noticias/ifix-sobe-vespera-natal-alta-semanal",
+    "data_noticia": "2026-12-23",
     "usada": false
   }
 ]
