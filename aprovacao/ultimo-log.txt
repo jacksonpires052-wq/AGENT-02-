@@ -1,6 +1,6 @@
-[27/12/2026, 14:40:33] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[27/12/2026, 14:40:33] Site (WD): 2259 imoveis lidos
-[27/12/2026, 14:40:35] Candidatas: 1331 (66 em condominio)
-[27/12/2026, 14:40:35] Escolhida WD5980 (nota 6.3): Chácara 3 quartos Rua Barão | R$ 450.000 | 21 fotos
-[27/12/2026, 14:40:53] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD5980
-[27/12/2026, 14:40:53] Post de luxo WD5980 MONTADO. Nada foi postado.
+[27/12/2026, 15:40:33] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[27/12/2026, 15:40:34] Site (WD): 2259 imoveis lidos
+[27/12/2026, 15:40:58] Candidatas: 1330 (66 em condominio)
+[27/12/2026, 15:40:58] Escolhida WD5502 (nota 7): Chácara 3 quartos Figueiras | R$ 550.000 | 18 fotos
+[27/12/2026, 15:41:13] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD5502
+[27/12/2026, 15:41:13] Post de luxo WD5502 MONTADO. Nada foi postado.
