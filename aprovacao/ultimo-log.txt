@@ -1,6 +1,6 @@
-[27/12/2026, 09:40:29] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[27/12/2026, 09:40:29] Site (WD): 2259 imoveis lidos
-[27/12/2026, 09:40:32] Candidatas: 4 (4 em condominio)
-[27/12/2026, 09:40:32] Escolhida WD8089 (nota 3.8): Casa em Condomínio 2 quartos Éden | R$ 430.000 | 12 fotos
-[27/12/2026, 09:40:39] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD8089
-[27/12/2026, 09:40:39] Post de luxo WD8089 MONTADO. Nada foi postado.
+[27/12/2026, 10:40:32] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[27/12/2026, 10:40:32] Site (WD): 2259 imoveis lidos
+[27/12/2026, 10:40:38] Candidatas: 3 (3 em condominio)
+[27/12/2026, 10:40:38] Escolhida WD874 (nota 6.6): Casa em Condomínio 3 quartos Wanel Ville | R$ 500.000 | 25 fotos
+[27/12/2026, 10:40:57] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD874
+[27/12/2026, 10:40:57] Post de luxo WD874 MONTADO. Nada foi postado.
