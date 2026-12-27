@@ -1,8 +1,6 @@
-[27/12/2026, 17:40:34] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[27/12/2026, 17:40:35] Site (WD): 2259 imoveis lidos
-[27/12/2026, 17:40:41] Candidatas: 1328 (65 em condominio)
-[27/12/2026, 17:40:55] Pulei WD6024 (condominio, nota 5.7): nenhuma foto da casa por fora
-[27/12/2026, 17:41:04] Pulei WD7098 (casa comum, nota 6.2): nenhuma foto da casa por fora
-[27/12/2026, 17:41:15] Escolhida WD5488 (nota 6.3): Sobrado 2 quartos Jardim Prestes de Barros | R$ 570.000 | 28 fotos
-[27/12/2026, 17:41:24] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD5488
-[27/12/2026, 17:41:24] Post de luxo WD5488 MONTADO. Nada foi postado.
+[27/12/2026, 18:40:32] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[27/12/2026, 18:40:33] Site (WD): 2259 imoveis lidos
+[27/12/2026, 18:41:14] Candidatas: 1327 (65 em condominio)
+[27/12/2026, 18:41:14] Escolhida WD6949 (nota 6.9): Chácara 3 quartos Colonia I | R$ 540.000 | 19 fotos
+[27/12/2026, 18:41:27] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD6949
+[27/12/2026, 18:41:27] Post de luxo WD6949 MONTADO. Nada foi postado.
