@@ -1,6 +1,6 @@
-[27/12/2026, 11:40:30] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[27/12/2026, 11:40:30] Site (WD): 2259 imoveis lidos
-[27/12/2026, 11:40:34] Candidatas: 2 (2 em condominio)
-[27/12/2026, 11:40:34] Escolhida WD6711 (nota 5.7): Casa em Condomínio 3 quartos Jardim São Lucas II | R$ 405.000 | 17 fotos
-[27/12/2026, 11:40:51] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD6711
-[27/12/2026, 11:40:51] Post de luxo WD6711 MONTADO. Nada foi postado.
+[27/12/2026, 12:40:33] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[27/12/2026, 12:40:34] Site (WD): 2259 imoveis lidos
+[27/12/2026, 12:40:38] Candidatas: 1 (1 em condominio)
+[27/12/2026, 12:40:38] Escolhida WD7147 (nota 5.2): Casa em Condomínio 3 quartos Salto de Pirapora | R$ 480.000 | 11 fotos
+[27/12/2026, 12:40:43] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD7147
+[27/12/2026, 12:40:43] Post de luxo WD7147 MONTADO. Nada foi postado.
