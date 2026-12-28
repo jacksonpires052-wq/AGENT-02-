@@ -44,7 +44,7 @@ jobs:
           REPO = os.environ["REPO"]; TOKEN = os.environ["GH_TOKEN"]
           HORARIOS = []  # imoveis da AE SUSPENSOS em 11/11/2026 a pedido do Jackson (antes: 06:07 07:07 08:07 11:07 12:07 13:07 18:27 19:27 20:27 21:07)
           NOTICIAS = []  # Reels de noticia DESLIGADOS em 13/11/2026: as noticias agora saem so como story (STORIES)
-          LUXO = [f"{h:02d}:00" for h in range(7, 20)]  # 26/12/2026: 1 post por hora das 7h as 19h, todo imovel do site ate R$ 600 mil (pedido do Jackson). Antes: ["08:00", "12:00", "18:00"]
+          LUXO = ["08:17", "12:17", "18:17"]  # 28/12/2026: 3 por dia (pedido do Jackson). Dispara 20 min antes e leva uns 3 min: sai no feed as 8h, 12h e 18h. Antes: 1 por hora das 7h as 19h
           # antes, POST DE LUXO: 3 por dia (8h, 12h e 18h), monta e ja posta feed + story (15/12/2026)
           PRIME = []  # 27/12/2026: linha PRIME DESLIGADA a pedido do Jackson. Antes (26/12): 09:30 13:30 20:00
           STORIES = []  # 26/12/2026: Jackson pediu "nao iremos mais subir nada nos stories". Antes: "07:07 19:37".split()
