@@ -46,7 +46,7 @@ jobs:
           NOTICIAS = []  # Reels de noticia DESLIGADOS em 13/11/2026: as noticias agora saem so como story (STORIES)
           LUXO = [f"{h:02d}:00" for h in range(7, 20)]  # 26/12/2026: 1 post por hora das 7h as 19h, todo imovel do site ate R$ 600 mil (pedido do Jackson). Antes: ["08:00", "12:00", "18:00"]
           # antes, POST DE LUXO: 3 por dia (8h, 12h e 18h), monta e ja posta feed + story (15/12/2026)
-          PRIME = ["09:30", "13:30", "20:00"]  # 26/12/2026: linha PRIME (acima de R$ 1 milhao), 3 por dia
+          PRIME = []  # 27/12/2026: linha PRIME DESLIGADA a pedido do Jackson. Antes (26/12): 09:30 13:30 20:00
           STORIES = []  # 26/12/2026: Jackson pediu "nao iremos mais subir nada nos stories". Antes: "07:07 19:37".split()
           _ANTES_STORIES = "07:07 19:37".split()  # 2 stories por dia desde 28/11/2026 (pedido do Jackson): 1 boletim (07:07) e 1 imovel (19:37). Antes: 8 (27/11) e 10 por dia
           FISCAL_STORY = 10  # 10 min antes de cada story o fiscal confere se tem story pronto na fila
