@@ -1,0 +1,34 @@
+{
+  "codigo": "WD5086",
+  "titulo": "Terreno em Condomínio Parque 3 meninos",
+  "tipo": "Terreno em Condomínio",
+  "preco": 470000,
+  "bairro": "Parque 3 meninos",
+  "cidade": "Sorocaba",
+  "condo": "Pampulha Jardim Residencial",
+  "area": 468,
+  "quartos": 0,
+  "suites": 0,
+  "vagas": 0,
+  "condominio": 0,
+  "fotos": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5086/media/lote--terreno-parque-3-meninos-sorocaba-sp--946385c6.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5086/media/lote--terreno-parque-3-meninos-sorocaba-sp--a43b9466.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5086/media/lote--terreno-parque-3-meninos-sorocaba-sp--d6acb2a8.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5086/media/lote--terreno-parque-3-meninos-sorocaba-sp--6fb990a6.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5086/media/lote--terreno-parque-3-meninos-sorocaba-sp--c2fd7f79.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-04-29",
+  "nota": 7.5,
+  "_o": 10.41863248210322,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5086/media/lote--terreno-parque-3-meninos-sorocaba-sp--946385c6.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5086/media/lote--terreno-parque-3-meninos-sorocaba-sp--a43b9466.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5086/media/lote--terreno-parque-3-meninos-sorocaba-sp--d6acb2a8.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5086/media/lote--terreno-parque-3-meninos-sorocaba-sp--6fb990a6.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/5086/media/lote--terreno-parque-3-meninos-sorocaba-sp--c2fd7f79.jpg"
+  ]
+}
