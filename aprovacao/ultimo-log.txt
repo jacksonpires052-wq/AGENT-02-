@@ -1,6 +1,7 @@
-[28/12/2026, 12:41:00] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[28/12/2026, 12:41:00] Site (WD): 2259 imoveis lidos
-[28/12/2026, 12:41:03] Candidatas: 1320 (60 em condominio)
-[28/12/2026, 12:41:03] Escolhida WD5086 (nota 7.5): Terreno em Condomínio Parque 3 meninos | R$ 470.000 | 5 fotos
-[28/12/2026, 12:41:08] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD5086
-[28/12/2026, 12:41:08] Post de luxo WD5086 MONTADO. Nada foi postado.
+[28/12/2026, 13:40:39] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[28/12/2026, 13:40:40] Site (WD): 2259 imoveis lidos
+[28/12/2026, 13:40:43] Candidatas: 1319 (59 em condominio)
+[28/12/2026, 13:40:52] Pulei WD6362 (casa comum, nota 6.9): nenhuma foto da casa por fora
+[28/12/2026, 13:41:01] Escolhida WD6015 (nota 7): Casa em Condomínio 3 quartos Jardim Paraíso II | R$ 270.000 | 26 fotos
+[28/12/2026, 13:41:11] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD6015
+[28/12/2026, 13:41:11] Post de luxo WD6015 MONTADO. Nada foi postado.
