@@ -1,6 +1,6 @@
-[28/12/2026, 06:40:42] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[28/12/2026, 06:40:42] Site (WD): 2259 imoveis lidos
-[28/12/2026, 06:40:49] Candidatas: 1326 (65 em condominio)
-[28/12/2026, 06:40:49] Escolhida WD3965 (nota 6.7): Chácara 4 quartos Centro | R$ 300.000 | 15 fotos
-[28/12/2026, 06:41:03] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD3965
-[28/12/2026, 06:41:03] Post de luxo WD3965 MONTADO. Nada foi postado.
+[28/12/2026, 07:40:54] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[28/12/2026, 07:40:55] Site (WD): 2259 imoveis lidos
+[28/12/2026, 07:41:53] Candidatas: 5 (5 em condominio)
+[28/12/2026, 07:41:53] Escolhida WD7311 (nota 3.6): Casa em Condomínio 2 quartos Quintais do Imperador | R$ 420.000 | 7 fotos
+[28/12/2026, 07:42:01] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD7311
+[28/12/2026, 07:42:01] Post de luxo WD7311 MONTADO. Nada foi postado.

@@ -1,0 +1,37 @@
+{
+  "codigo": "WD7311",
+  "titulo": "Casa em Condomínio 2 quartos Quintais do Imperador",
+  "tipo": "Casa em Condomínio",
+  "preco": 420000,
+  "bairro": "Quintais do Imperador",
+  "cidade": "Sorocaba",
+  "condo": "Residencial Villa del Rey",
+  "area": 48,
+  "quartos": 2,
+  "suites": 0,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7311/media/casa-2-quartos-quintais-do-imperador-sorocaba-sp--c85dda05.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7311/media/casa-2-quartos-quintais-do-imperador-sorocaba-sp--5d3c2ac6.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7311/media/casa-2-quartos-quintais-do-imperador-sorocaba-sp--f0b15fd1.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7311/media/casa-2-quartos-quintais-do-imperador-sorocaba-sp--c529110c.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7311/media/casa-2-quartos-quintais-do-imperador-sorocaba-sp--a91ebf24.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7311/media/casa-2-quartos-quintais-do-imperador-sorocaba-sp--aa1db72d.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7311/media/casa-2-quartos-quintais-do-imperador-sorocaba-sp--c4ccf5f8.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-10-19",
+  "nota": 3.6,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7311/media/casa-2-quartos-quintais-do-imperador-sorocaba-sp--c85dda05.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7311/media/casa-2-quartos-quintais-do-imperador-sorocaba-sp--5d3c2ac6.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7311/media/casa-2-quartos-quintais-do-imperador-sorocaba-sp--f0b15fd1.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7311/media/casa-2-quartos-quintais-do-imperador-sorocaba-sp--c529110c.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7311/media/casa-2-quartos-quintais-do-imperador-sorocaba-sp--a91ebf24.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7311/media/casa-2-quartos-quintais-do-imperador-sorocaba-sp--aa1db72d.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7311/media/casa-2-quartos-quintais-do-imperador-sorocaba-sp--c4ccf5f8.jpg"
+  ]
+}
