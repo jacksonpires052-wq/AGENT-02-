@@ -1,6 +1,6 @@
-[28/12/2026, 09:40:35] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[28/12/2026, 09:40:36] Site (WD): 2259 imoveis lidos
-[28/12/2026, 09:41:00] Candidatas: 3 (3 em condominio)
-[28/12/2026, 09:41:00] Escolhida WD6887 (nota 5.4): Casa em Condomínio 2 quartos Quintais do Imperador | R$ 500.000 | 16 fotos
-[28/12/2026, 09:41:10] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD6887
-[28/12/2026, 09:41:10] Post de luxo WD6887 MONTADO. Nada foi postado.
+[28/12/2026, 10:40:32] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[28/12/2026, 10:40:33] Site (WD): 2259 imoveis lidos
+[28/12/2026, 10:40:43] Candidatas: 2 (2 em condominio)
+[28/12/2026, 10:40:43] Escolhida WD4556 (nota 5.6): Casa em Condomínio 2 quartos Jardim Residencial das Dálias | R$ 480.000 | 9 fotos
+[28/12/2026, 10:40:47] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD4556
+[28/12/2026, 10:40:47] Post de luxo WD4556 MONTADO. Nada foi postado.

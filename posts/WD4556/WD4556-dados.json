@@ -1,0 +1,41 @@
+{
+  "codigo": "WD4556",
+  "titulo": "Casa em Condomínio 2 quartos Jardim Residencial das Dálias",
+  "tipo": "Casa em Condomínio",
+  "preco": 480000,
+  "bairro": "Jardim Residencial das Dálias",
+  "cidade": "Sorocaba",
+  "condo": "Jardim Residencial das Dálias",
+  "area": 110,
+  "quartos": 2,
+  "suites": 1,
+  "vagas": 2,
+  "condominio": 0,
+  "fotos": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c33303237343230333230323630344e49334e352a4c36000036ba0556.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c3332313534323033323032363034ce344eb4284f31340600366a0534.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c33323237343230333230323630342e2d31352d4c343405003759054b.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c3336313534323033323032363034ce37ccacc8aeb42c0300387405d5.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c3336323734323033323032363034ce4a3133c84e4c2e0400371c0595.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c3335313534323033323032363034362e31342fcacc33050036150550.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c3335323734323033323032363034ae2a2832292e2d31070039dc05e6.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c33373135343230333230323630342ec84e37b628aecc0300389f05cc.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c3337323734323033323032363034cececbc9cc34c9490200399705de.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-03-31",
+  "nota": 5.6,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c33303237343230333230323630344e49334e352a4c36000036ba0556.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c3332313534323033323032363034ce344eb4284f31340600366a0534.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c33323237343230333230323630342e2d31352d4c343405003759054b.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c3336313534323033323032363034ce37ccacc8aeb42c0300387405d5.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c3336323734323033323032363034ce4a3133c84e4c2e0400371c0595.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c3335313534323033323032363034362e31342fcacc33050036150550.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c3335323734323033323032363034ae2a2832292e2d31070039dc05e6.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c33373135343230333230323630342ec84e37b628aecc0300389f05cc.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/4556/media/789c3337323734323033323032363034cececbc9cc34c9490200399705de.jpg"
+  ]
+}
