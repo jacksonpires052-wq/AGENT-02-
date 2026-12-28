@@ -2237,7 +2237,7 @@
     "fonte": "Exame / Brain Inteligência Estratégica",
     "link": "https://exame.com/mercado-imobiliario/intencao-de-alugar-imovel-cai-de-26-para-16-e-compra-nao-absorve-a-demanda",
     "data_noticia": "2026-12-22",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261223-mcmv-faixa5-12mi",
@@ -2251,7 +2251,7 @@
     "fonte": "Valor Econômico (via Abecip)",
     "link": "https://abecip.org.br/p/setor-imobiliario-defende-faixa-5-para-minha-casa-minha-vida-valor-economico",
     "data_noticia": "2026-12-22",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261223-economico-vgv-23",
@@ -2265,7 +2265,7 @@
     "fonte": "Valor Econômico / Abrainc",
     "link": "https://valor.globo.com/publicacoes/especiais/tendencias-do-futuro/noticia/2026/12/22/mercado-imobiliario-passa-a-priorizar-as-habitacoes-economicas.ghtml",
     "data_noticia": "2026-12-22",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261223-lci-lig-58",
@@ -2279,7 +2279,7 @@
     "fonte": "Valor Econômico / Abrainc",
     "link": "https://valor.globo.com/publicacoes/especiais/tendencias-do-futuro/noticia/2026/12/22/mercado-imobiliario-passa-a-priorizar-as-habitacoes-economicas.ghtml",
     "data_noticia": "2026-12-22",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261223-canada-casa-nova-2",
@@ -2293,7 +2293,7 @@
     "fonte": "Canadian Mortgage Trends / Statistics Canada",
     "link": "https://www.canadianmortgagetrends.com/newsdesk/2026/12/22/new-home-prices-fall-2-annually-led-by-toronto",
     "data_noticia": "2026-12-22",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261223-uk-venda-30-dias-96",
@@ -2307,7 +2307,7 @@
     "fonte": "Mortgage Solutions / TwentyCi",
     "link": "https://www.mortgagesolutions.co.uk/mortgage-news/2026/12/22/fewer-than-one-in-10-uk-homes-sell-within-30-days-in-record-november-low",
     "data_noticia": "2026-12-22",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261223-eua-pedido-casa-nova-166",
@@ -2349,7 +2349,7 @@
     "fonte": "The Mortgage Reports (dados CNBC e Freddie Mac), confirmado por Admiral Markets",
     "link": "https://themortgagereports.com/mortgage-rates-now/mortgage-rates-today-december-22-2026",
     "data_noticia": "2026-12-22",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261227-incc-2026-678",
@@ -2419,6 +2419,90 @@
     "fonte": "Funds Explorer",
     "link": "https://www.fundsexplorer.com.br/noticias/ifix-sobe-vespera-natal-alta-semanal",
     "data_noticia": "2026-12-23",
+    "usada": false
+  },
+  {
+    "id": "20261228-sbpe-novembro-1569",
+    "coletada_em": "2026-12-28 04:55",
+    "categoria": "Crédito e juros",
+    "titulo": "Financiamento com poupança sobe 26,9% em novembro",
+    "fato": "Os bancos emprestaram R$ 15,69 bilhões com dinheiro da poupança (SBPE) para compra e construção de imóveis em novembro, alta de 26,9% sobre novembro de 2025. Foi o segundo melhor novembro em 25 anos, com 40,7 mil imóveis financiados. De janeiro a novembro já são R$ 176,9 bilhões, 27% a mais que no mesmo período do ano passado.",
+    "numero": "R$ 15,69 bi",
+    "detalhe": "O dinheiro que banca esse crédito está saindo da poupança: só em novembro os saques superaram os depósitos em R$ 10,9 bilhões, contra R$ 519 milhões um ano antes. Com menos poupança, os bancos dependem mais de LCI e LIG, que custam mais caro.",
+    "pra_voce": "O crédito para comprar imóvel segue andando mesmo com juro alto. Quem está com a renda e a documentação em dia consegue aprovação, mas vale simular em mais de um banco, porque a taxa varia bastante.",
+    "fonte": "Abecip (via Let's Money e Folha)",
+    "link": "https://www.letsmoney.com.br/credito/abecip-credito-imobiliario-poupanca-novembro-2026/",
+    "data_noticia": "2026-12-23",
+    "usada": false
+  },
+  {
+    "id": "20261228-eua-juro-721-14-semanas",
+    "coletada_em": "2026-12-28 04:55",
+    "categoria": "Mundo",
+    "titulo": "EUA: juro da casa sobe a 7,21% e segue acima de 7%",
+    "fato": "A taxa média do financiamento de 30 anos nos EUA subiu de 7,15% para 7,21% na semana do Natal, segundo a Freddie Mac. É a 14ª semana seguida acima de 7%. Há um ano a taxa estava em 6,18%.",
+    "numero": "7,21%",
+    "detalhe": "O Fed subiu os juros duas vezes em 2026 e sinalizou que pode subir de novo em 2027. Mesmo assim, a taxa ainda está abaixo do pico do ano, de 7,4% no começo de outubro.",
+    "pra_voce": "Juro alto lá fora segura o dólar forte e dificulta a queda da Selic aqui. Na prática, o financiamento no Brasil deve continuar caro por mais tempo, então quem vai comprar precisa planejar a parcela com folga.",
+    "fonte": "Freddie Mac (via Bloomberg e MarketWatch)",
+    "link": "https://www.bloomberg.com/news/articles/2026-12-24/us-mortgage-rates-rise-staying-above-7-for-14th-straight-week",
+    "data_noticia": "2026-12-24",
+    "usada": false
+  },
+  {
+    "id": "20261228-ipca15-508-habitacao",
+    "coletada_em": "2026-12-28 04:55",
+    "categoria": "Brasil",
+    "titulo": "Prévia da inflação fecha o ano em 5,08%",
+    "fato": "O IPCA-15, a prévia da inflação oficial, subiu 0,67% em dezembro e acumulou 5,08% em 12 meses, acima do teto da meta (4,5%). O grupo Habitação subiu 0,65% no mês, puxado pela conta de luz, que ficou 1,39% mais cara.",
+    "numero": "5,08%",
+    "detalhe": "O número veio dentro do esperado pelo mercado (0,66%), e o único grupo que caiu foi Artigos de Residência. Mas a inflação acima do teto é justamente o motivo que o Banco Central dá para manter a Selic alta.",
+    "pra_voce": "Inflação estourando o teto adia o corte dos juros. Para quem quer financiar, isso significa parcela ainda pesada no começo de 2027; para quem aluga, os contratos corrigidos por IPCA vão subir perto de 5%.",
+    "fonte": "IBGE (via InfoMoney e O Povo)",
+    "link": "https://infomoney.com.br/economia/ipca-15-previa-inflacao-ibge-dezembro-ano-2026",
+    "data_noticia": "2026-12-23",
+    "usada": false
+  },
+  {
+    "id": "20261228-rio-oferta-aluguel-36",
+    "coletada_em": "2026-12-28 04:55",
+    "categoria": "Brasil",
+    "titulo": "Rio: oferta de apartamento para alugar cai 36%",
+    "fato": "A oferta de apartamentos para locação residencial na cidade do Rio caiu de 10,5 mil em julho de 2023 para 6.713 em outubro de 2026, queda de 36%, segundo o Secovi Rio. A redução aparece em 4 das 5 zonas da cidade, com a zona oeste perdendo 64,8% dos anúncios.",
+    "numero": "36%",
+    "detalhe": "Parte dos donos trocou o aluguel tradicional pela temporada (Airbnb), mas as plataformas dizem que não há prova de que isso aumente o aluguel. E o aluguel no Rio até desacelerou: subiu 4,94% em 2026 até novembro no índice Ivar da FGV, menos que em Belo Horizonte (5,93%).",
+    "pra_voce": "Quando sobra pouco imóvel para alugar, o inquilino perde poder de negociação. Para quem paga aluguel caro, comparar com a parcela de um financiamento pode mostrar que comprar já faz sentido.",
+    "fonte": "Secovi Rio e FGV (via Folha de S.Paulo)",
+    "link": "https://c-level.folha.uol.com.br/negocios/2026/12/aluguel-caro-no-rio-afasta-morador-de-perto-da-praia.shtml",
+    "data_noticia": "2026-12-25",
+    "usada": false
+  },
+  {
+    "id": "20261228-portugal-152-desacelera",
+    "coletada_em": "2026-12-28 04:55",
+    "categoria": "Mundo",
+    "titulo": "Portugal: casa sobe 15,2%, mas ritmo cai de novo",
+    "fato": "O preço das casas em Portugal subiu 15,2% no terceiro trimestre de 2026 em relação a um ano antes, segundo o INE. É o terceiro trimestre seguido de desaceleração: a alta era de 18,9% no fim de 2025, 17,8% no primeiro trimestre e 16,5% no segundo.",
+    "numero": "15,2%",
+    "detalhe": "As vendas caíram 2,1% (41.575 casas no trimestre) e há donos aceitando de 5% a 6% de desconto para fechar negócio. Mesmo assim, o preço continua subindo, só que mais devagar.",
+    "pra_voce": "Mercado que só sobe uma hora cansa: menos venda vem antes de preço mais negociável. No Brasil, o médio e alto padrão já dá sinais parecidos, o que abre espaço para quem compra pedir desconto.",
+    "fonte": "INE Portugal (via Lisbohemian e Hora H)",
+    "link": "https://lisbohemian.com/pt/preco-casas-2027-subida-abranda-ine",
+    "data_noticia": "2026-12-23",
+    "usada": false
+  },
+  {
+    "id": "20261228-luxo-toquio-menos-10",
+    "coletada_em": "2026-12-28 04:55",
+    "categoria": "Mundo",
+    "titulo": "Imóvel de luxo: Tóquio pode cair 10% em 2027",
+    "fato": "A Knight Frank prevê que o preço dos imóveis de luxo suba em média só 0,8% em 20 grandes cidades do mundo em 2027, abaixo dos 2,2% que previa no meio do ano. Tóquio tem a pior previsão (queda de 10%), seguida por Pequim e Xangai (-2%) e Londres (-3%). Mônaco e Nova York lideram com alta de 5%.",
+    "numero": "-10%",
+    "detalhe": "Os números não descontam a inflação. Com inflação perto de 3% na Europa, até cidades com alta prevista, como Paris (2%) e Frankfurt (1%), vão ficar mais baratas em termos reais.",
+    "pra_voce": "O mercado de alto padrão no mundo esfriou com juro alto. Para quem investe, o recado vale aqui também: imóvel bom em lugar com pouca oferta segura valor; o resto depende de preço de compra bem negociado.",
+    "fonte": "Knight Frank (via Euronews)",
+    "link": "https://www.euronews.com/2026/12/25/expensive-homes-in-europe-which-cities-will-see-prices-rise-or-fall-in-2027",
+    "data_noticia": "2026-12-25",
     "usada": false
   }
 ]
