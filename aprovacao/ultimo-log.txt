@@ -1,6 +1,6 @@
-[27/12/2026, 19:50:37] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[27/12/2026, 19:50:38] Site (WD): 2259 imoveis lidos
-[27/12/2026, 19:50:45] Candidatas: 315 (191 em condominio)
-[27/12/2026, 19:50:59] Escolhida WD6565 (nota 14): Casa em Condomínio Alphaville Nova Esplanada 2 | R$ 5.700.000 | 15 fotos
-[27/12/2026, 19:51:03] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD6565
-[27/12/2026, 19:51:03] Post de luxo WD6565 MONTADO. Nada foi postado.
+[28/12/2026, 06:40:42] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[28/12/2026, 06:40:42] Site (WD): 2259 imoveis lidos
+[28/12/2026, 06:40:49] Candidatas: 1326 (65 em condominio)
+[28/12/2026, 06:40:49] Escolhida WD3965 (nota 6.7): Chácara 4 quartos Centro | R$ 300.000 | 15 fotos
+[28/12/2026, 06:41:03] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD3965
+[28/12/2026, 06:41:03] Post de luxo WD3965 MONTADO. Nada foi postado.
