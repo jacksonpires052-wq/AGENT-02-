@@ -1,25 +1,3 @@
-WD6042-01 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--3354cc91.jpg
-WD6042-02 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--ecc0e739.jpg
-WD6042-03 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--6492693f.jpg
-WD6042-04 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--26dd5e64.jpg
-WD6042-05 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--168a7567.jpg
-WD6042-06 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--4873894d.jpg
-WD6042-07 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--2decee9b.jpg
-WD6042-08 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--e0034621.jpg
-WD6042-09 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--1a5f91ac.jpg
-WD6042-10 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--bbda5f4a.jpg
-WD6042-11 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--c1e87a61.jpg
-WD6042-12 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--22ce06fc.jpg
-WD6042-13 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--ff2ff7b5.jpg
-WD6042-14 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--8f11179c.jpg
-WD6042-15 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--f1655ac4.jpg
-WD6042-16 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--b3ca98af.jpg
-WD6042-17 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--eb8c108f.jpg
-WD6042-18 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--6a289275.jpg
-WD6042-19 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--973af33a.jpg
-WD6042-20 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--b5fac495.jpg
-WD6042-21 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--5373aabc.jpg
-WD6042-22 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--f74ee8ce.jpg
-WD6042-23 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--20c83215.jpg
-WD6042-24 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--c63eb75e.jpg
-WD6042-25 https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/6042/media/casa-jardim-alegria-sorocaba-sp--b9f4a3f5.jpg
+WD6080
+WD8056
+WD8076

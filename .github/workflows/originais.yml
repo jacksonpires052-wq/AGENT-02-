@@ -1,5 +1,5 @@
 name: Fotos originais para tratar no Flow (sem postar)
-# Baixa as fotos de amostras/cinema/lista.txt (linha: nome url) para amostras/cinema/orig/. NAO posta nada.
+# Baixa as fotos de amostras/cinema/lista.txt (linha: codigo WD, pega todas as fotos do site; ou: nome url) para amostras/cinema/orig/. NAO posta nada.
 on:
   workflow_dispatch:
   push:
@@ -15,9 +15,15 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           rm -rf amostras/cinema/orig; mkdir -p amostras/cinema/orig
+          curl -sfL https://www.jacksonpires.com/wd.json -o /tmp/wd.json
+          node -e '
+            const fs=require("fs"); let w=JSON.parse(fs.readFileSync("/tmp/wd.json")); if(!Array.isArray(w)) w=Object.values(w)[0];
+            const out=[]; for (const l of fs.readFileSync("amostras/cinema/lista.txt","utf8").split("\n").map(x=>x.trim()).filter(Boolean)) {
+              if (/^WD\d+$/.test(l)) { const x=w.find(i=>String(i.c)===l); if(!x){console.log("nao achei",l);continue} (x.f||[]).slice(0,25).forEach((u,i)=>out.push(l+"-"+String(i+1).padStart(2,"0")+" "+u)); } else out.push(l); }
+            fs.writeFileSync("/tmp/lista.txt",out.join("\n")+"\n"); console.log(out.length,"fotos");'
           while read -r nome url; do
             case "$url" in https://storage.robustcrm.com.br/*) curl -sfL --max-time 40 -o "amostras/cinema/orig/$nome.jpg" "$url" || echo "falhou $nome";; esac
-          done < amostras/cinema/lista.txt
+          done < /tmp/lista.txt
           sudo apt-get install -y -q imagemagick >/dev/null
           mogrify -auto-orient -resize '1600x1600>' -quality 90 amostras/cinema/orig/*.jpg
           du -sh amostras/cinema/orig
