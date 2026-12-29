@@ -1,0 +1,16 @@
+{
+  "codigo": "WD6042",
+  "titulo": "Casa 3 quartos Jardim Alegria",
+  "tipo": "Casa",
+  "preco": 450000,
+  "bairro": "Jardim Alegria",
+  "cidade": "Sorocaba",
+  "condo": "",
+  "area": 137,
+  "quartos": 3,
+  "suites": 0,
+  "vagas": 5,
+  "formato": "post",
+  "luxo": true,
+  "tratado": true
+}

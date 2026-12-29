@@ -95,6 +95,8 @@ async function capaLuxo(d) {
 async function fotoLuxo(d) {
   const c = createCanvas(W, H); const x = c.getContext('2d');
   cover(x, await loadImage(d.foto), 0, 0, W, H);
+  // foto tratada (d.limpa): sem sombra nem barra por cima, para nao apagar a cor
+  if (d.limpa) return c.encode('jpeg', 95);
   sombraTopo(x); sombraBaixo(x, H * 0.66, H, 0.7);
   progresso(x, d.n, d.total || 5);
   if (d.destaque) {
@@ -130,7 +132,7 @@ async function fechoLuxo(d) {
   // chamadas
   espacado(x, 'SALVE PARA MOSTRAR PARA QUEM', 30, '#fff', 3, W / 2, 820, 'center', 'InterAGX');
   espacado(x, 'VAI MORAR COM VOCÊ', 30, '#fff', 3, W / 2, 866, 'center', 'InterAGX');
-  pilula(x, 'QUER VISITAR? ME CHAMA NO DIRECT', W / 2, 950, { fundo: OURO, cor: '#fff', px: 30, alinhar: 'center' });
+  pilula(x, 'QUER VISITAR? ME CHAME NO DIRECT', W / 2, 950, { fundo: OURO, cor: '#fff', px: 30, alinhar: 'center' });
   espacado(x, `CÓDIGO ${d.codigo}`, 20, 'rgba(255,255,255,0.7)', 5, W / 2, 1110, 'center');
   rodape(x, d.corretor, d.creci);
   return c.encode('jpeg', 92);

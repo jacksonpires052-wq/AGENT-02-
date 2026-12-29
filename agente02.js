@@ -557,7 +557,7 @@ async function montarTratado(codigo) {
   const cidade = cidadeCerta(im.cidade), total = bufs.length + 1;
   const ficha = [im.quartos ? plural(im.quartos, 'quarto', 'quartos') : '', im.area ? `${im.area} m²` : '', im.vagas ? plural(im.vagas, 'vaga', 'vagas') : ''].filter(Boolean).join(' · ');
   const imagens = [await capaLuxoV2({ ...im, modelo: 'preco', cidade, foto: bufs[0], total, etiqueta: `${im.tipo} · ${cidade}`, linha2: /condom/i.test(im.tipo) ? 'EM CONDOMÍNIO' : im.tipo.toUpperCase(), bairroCurto: im.bairro })];
-  for (let i = 1; i < bufs.length; i++) imagens.push(await fotoLuxo({ foto: bufs[i], n: i, total, destaque: '', sub: '' }));
+  for (let i = 1; i < bufs.length; i++) imagens.push(await fotoLuxo({ foto: bufs[i], n: i, total, destaque: '', sub: '', limpa: true }));
   imagens.push(await fechoLuxo({ foto: bufs[0], total, preco: real(im.preco), ficha, local: im.condo ? `${im.condo} · ${im.bairro}` : `${im.bairro} · ${cidade}`, codigo: im.codigo, corretor: cfg.corretor, creci: cfg.creci }));
   const pasta = path.join(POSTS, codigo); fs.mkdirSync(pasta, { recursive: true });
   // 2 digitos: o publicar ordena por nome
