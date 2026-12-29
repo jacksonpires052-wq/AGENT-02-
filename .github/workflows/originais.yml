@@ -1,0 +1,26 @@
+name: Fotos originais para tratar no Flow (sem postar)
+# Baixa as fotos de amostras/cinema/lista.txt (linha: nome url) para amostras/cinema/orig/. NAO posta nada.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['amostras/cinema/lista.txt']
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          rm -rf amostras/cinema/orig; mkdir -p amostras/cinema/orig
+          while read -r nome url; do
+            case "$url" in https://storage.robustcrm.com.br/*) curl -sfL --max-time 40 -o "amostras/cinema/orig/$nome.jpg" "$url" || echo "falhou $nome";; esac
+          done < amostras/cinema/lista.txt
+          sudo apt-get install -y -q imagemagick >/dev/null
+          mogrify -auto-orient -resize '1600x1600>' -quality 90 amostras/cinema/orig/*.jpg
+          du -sh amostras/cinema/orig
+          git config user.name "Agente 02"; git config user.email "agente02@users.noreply.github.com"
+          git add -A amostras/cinema/orig; git commit -m "originais para tratar no Flow" || exit 0
+          git pull --rebase origin main; git push
