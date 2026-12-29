@@ -1,0 +1,34 @@
+{
+  "codigo": "WD7089",
+  "titulo": "Terreno em Condomínio Jardim São Lucas",
+  "tipo": "Terreno em Condomínio",
+  "preco": 250000,
+  "bairro": "Jardim São Lucas",
+  "cidade": "Salto de Pirapora",
+  "condo": "Jardim São Lucas Loteamento Planejado",
+  "area": 411,
+  "quartos": 0,
+  "suites": 0,
+  "vagas": 0,
+  "condominio": 0,
+  "fotos": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7089/media/lote--terreno-jardim-sao-lucas-salto-de-pirapora-sp--a86f80a0.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7089/media/lote--terreno-jardim-sao-lucas-salto-de-pirapora-sp--8e0fee21.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7089/media/lote--terreno-jardim-sao-lucas-salto-de-pirapora-sp--aaa4dc4c.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7089/media/lote--terreno-jardim-sao-lucas-salto-de-pirapora-sp--6d4a3645.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7089/media/lote--terreno-jardim-sao-lucas-salto-de-pirapora-sp--5e78d583.jpg"
+  ],
+  "doCondo": true,
+  "data": "2026-09-29",
+  "nota": 7,
+  "_o": 10.403641768706056,
+  "formato": "post",
+  "luxo": true,
+  "fotosUsadas": [
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7089/media/lote--terreno-jardim-sao-lucas-salto-de-pirapora-sp--a86f80a0.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7089/media/lote--terreno-jardim-sao-lucas-salto-de-pirapora-sp--8e0fee21.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7089/media/lote--terreno-jardim-sao-lucas-salto-de-pirapora-sp--aaa4dc4c.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7089/media/lote--terreno-jardim-sao-lucas-salto-de-pirapora-sp--6d4a3645.jpg",
+    "https://storage.robustcrm.com.br/imobiliariawd/files/imoveis/7089/media/lote--terreno-jardim-sao-lucas-salto-de-pirapora-sp--5e78d583.jpg"
+  ]
+}

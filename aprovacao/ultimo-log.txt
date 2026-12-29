@@ -1,6 +1,6 @@
-[29/12/2026, 11:57:47] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
-[29/12/2026, 11:57:48] Site (WD): 2259 imoveis lidos
-[29/12/2026, 11:58:08] Candidatas: 1 (1 em condominio)
-[29/12/2026, 11:58:08] Escolhida WD6927 (nota 5.9): Casa em Condomínio 2 quartos Green Valley | R$ 565.000 | 17 fotos
-[29/12/2026, 11:58:24] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD6927
-[29/12/2026, 11:58:24] Post de luxo WD6927 MONTADO. Nada foi postado.
+[29/12/2026, 17:57:37] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[29/12/2026, 17:57:37] Site (WD): 2259 imoveis lidos
+[29/12/2026, 17:58:05] Candidatas: 1316 (56 em condominio)
+[29/12/2026, 17:58:05] Escolhida WD7089 (nota 7): Terreno em Condomínio Jardim São Lucas | R$ 250.000 | 5 fotos
+[29/12/2026, 17:58:08] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD7089
+[29/12/2026, 17:58:08] Post de luxo WD7089 MONTADO. Nada foi postado.
