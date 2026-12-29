@@ -1,1 +1,6 @@
-[28/12/2026, 17:57:37] [LUXO] Ja sairam os 3 posts de hoje. Nada a fazer.
+[29/12/2026, 07:57:45] [LUXO] Procurando a casa mais bonita de até R$ 600.000 (de preferência em condomínio) (TESTE, sem postar)
+[29/12/2026, 07:57:45] Site (WD): 2259 imoveis lidos
+[29/12/2026, 07:58:20] Candidatas: 2 (2 em condominio)
+[29/12/2026, 07:58:20] Escolhida WD7529 (nota 3.7): Casa em Condomínio 2 quartos Conjunto Habitacional Júlio de Mesquita Filho | R$ 424.000 | 13 fotos
+[29/12/2026, 07:58:32] Post de luxo montado em /home/runner/work/AGENT-02-/AGENT-02-/posts/WD7529
+[29/12/2026, 07:58:32] Post de luxo WD7529 MONTADO. Nada foi postado.
