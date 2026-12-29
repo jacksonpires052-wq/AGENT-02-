@@ -2335,7 +2335,7 @@
     "fonte": "Abrainc/Fipe e CBIC, via JM Online",
     "link": "https://jmonline.com.br/geral/distratos-disparam-vendas-caem-e-mercado-imobiliario-acende-alerta-para-2027-1.696283",
     "data_noticia": "2026-12-23",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261224-eua-treasury-5",
@@ -2363,7 +2363,7 @@
     "fonte": "FGV Ibre, via Portas",
     "link": "https://portas.com.br/noticias/incc-m-2026-imovel-na-planta/",
     "data_noticia": "2026-12-23",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261227-aluguel-desacelera-791",
@@ -2391,7 +2391,7 @@
     "fonte": "Mortgage Bankers Association (MBA), via StockAnalysis",
     "link": "https://stockanalysis.com/news/mortgage-rate-falls-third-week-december-2026/",
     "data_noticia": "2026-12-23",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261227-eua-casa-nova-562mil",
@@ -2405,7 +2405,7 @@
     "fonte": "Census Bureau, via NAHB (Eye on Housing)",
     "link": "https://eyeonhousing.org/2026/12/new-home-sales-fall-to-lowest-level-since-september-2022/",
     "data_noticia": "2026-12-23",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261227-ifix-semana-456",
@@ -2419,7 +2419,7 @@
     "fonte": "Funds Explorer",
     "link": "https://www.fundsexplorer.com.br/noticias/ifix-sobe-vespera-natal-alta-semanal",
     "data_noticia": "2026-12-23",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261228-sbpe-novembro-1569",
@@ -2433,7 +2433,7 @@
     "fonte": "Abecip (via Let's Money e Folha)",
     "link": "https://www.letsmoney.com.br/credito/abecip-credito-imobiliario-poupanca-novembro-2026/",
     "data_noticia": "2026-12-23",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261228-eua-juro-721-14-semanas",
@@ -2461,7 +2461,7 @@
     "fonte": "IBGE (via InfoMoney e O Povo)",
     "link": "https://infomoney.com.br/economia/ipca-15-previa-inflacao-ibge-dezembro-ano-2026",
     "data_noticia": "2026-12-23",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261228-rio-oferta-aluguel-36",
@@ -2489,7 +2489,7 @@
     "fonte": "INE Portugal (via Lisbohemian e Hora H)",
     "link": "https://lisbohemian.com/pt/preco-casas-2027-subida-abranda-ine",
     "data_noticia": "2026-12-23",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261228-luxo-toquio-menos-10",
@@ -2503,6 +2503,62 @@
     "fonte": "Knight Frank (via Euronews)",
     "link": "https://www.euronews.com/2026/12/25/expensive-homes-in-europe-which-cities-will-see-prices-rise-or-fall-in-2027",
     "data_noticia": "2026-12-25",
+    "usada": false
+  },
+  {
+    "id": "20261229-sp-estoque-encalhado-36",
+    "coletada_em": "2026-12-29 04:55",
+    "categoria": "Brasil",
+    "titulo": "SP: imóvel novo encalhado sobe 36% em um ano",
+    "fato": "Em São Paulo, os imóveis lançados nos últimos 36 meses e ainda sem comprador chegaram a 102.420 unidades em outubro, alta de 36,1% em um ano, segundo o Secovi-SP. No país, o estoque bateu recorde de 382.292 unidades em setembro (CBIC).",
+    "numero": "36,1%",
+    "detalhe": "As vendas não caíram: de janeiro a setembro subiram 4,9% no país. O que encalha é o médio e alto padrão, enquanto o Minha Casa, Minha Vida segue vendendo bem. Os descontos aparecem em casos pontuais, não como queda geral de preço.",
+    "pra_voce": "Com muito estoque parado, quem compra no médio e alto padrão tem mais espaço para negociar preço e condição com a construtora. Vale pedir desconto antes de fechar.",
+    "fonte": "Secovi-SP e CBIC, via SpaceMoney",
+    "link": "https://www.spacemoney.com.br/credito/comprar-imovel-2027-negociacao-juros-financiamento/",
+    "data_noticia": "2026-12-26",
+    "usada": false
+  },
+  {
+    "id": "20261229-brain-intencao-12meses-29",
+    "coletada_em": "2026-12-29 04:55",
+    "categoria": "Crédito e juros",
+    "titulo": "Juro alto: menos gente quer comprar casa em 12 meses",
+    "fato": "A fatia de interessados que pretende fechar a compra de um imóvel em até 12 meses caiu de 33% em setembro para 29% em dezembro, segundo pesquisa da consultoria Brain. No período, Itaú subiu a taxa de 11,99% para 12,95% ao ano e Santander, de 11,69% para 12,49%.",
+    "numero": "29%",
+    "detalhe": "A vontade de comprar continua alta: 48% dos entrevistados dizem querer um imóvel. O que mudou foi o prazo, com muita gente adiando por causa da parcela mais cara. A pesquisa não divulgou o tamanho da amostra.",
+    "pra_voce": "Se menos gente está comprando agora, quem tem a parcela aprovada encontra menos concorrência e mais vendedor disposto a negociar. Compare o Custo Efetivo Total entre bancos, não só a taxa.",
+    "fonte": "Brain Inteligência Estratégica, via Revista Oeste",
+    "link": "https://revistaoeste.com/economia/credito-caro-adia-planos-de-compra-da-casa-propria-em-2027/",
+    "data_noticia": "2026-12-27",
+    "usada": false
+  },
+  {
+    "id": "20261229-inadimplencia-familias-63",
+    "coletada_em": "2026-12-29 04:55",
+    "categoria": "Crédito e juros",
+    "titulo": "Atraso nas dívidas das famílias bate recorde: 6,3%",
+    "fato": "A inadimplência das famílias (parcelas com mais de 90 dias de atraso) chegou a 6,3% em novembro, o maior nível da série do Banco Central, ante 6,1% em outubro e alta de 1,2 ponto em um ano. O endividamento das famílias está em 50,1% da renda de 12 meses, também recorde.",
+    "numero": "6,3%",
+    "detalhe": "Sem contar o financiamento da casa própria, o endividamento cai para 30,8%. Ou seja, boa parte da dívida das famílias é da casa, que é o crédito mais barato e de menor atraso. O peso maior vem de cartão, cheque especial e empréstimo pessoal, onde a inadimplência chega a 8,4%.",
+    "pra_voce": "Com os bancos mais rígidos na aprovação, quem quer financiar precisa chegar com o nome limpo e a renda bem comprovada. Quitar cartão e cheque especial antes de pedir o crédito aumenta a chance de aprovação.",
+    "fonte": "Banco Central, via Bahia Notícias",
+    "link": "https://www.bahianoticias.com.br/noticia/325120-inadimplencia-das-familias-brasileiras-bate-recorde-e-chega-a-63-em-novembro-aponta-banco-central",
+    "data_noticia": "2026-12-28",
+    "usada": false
+  },
+  {
+    "id": "20261229-eua-venda-usado-menor-1995",
+    "coletada_em": "2026-12-29 04:55",
+    "categoria": "Mundo",
+    "titulo": "EUA: venda de casa usada deve ter pior ano desde 1995",
+    "fato": "A venda de casas usadas nos EUA deve fechar 2026 abaixo de 4 milhões, o menor total desde 1995, depois de novembro ter o ritmo mais lento desde julho de 2010 (NAR). A venda de casa nova caiu quase 26% em um ano em novembro, e o juro de 30 anos está acima de 7% desde setembro.",
+    "numero": "menos de 4 milhões",
+    "detalhe": "Mesmo assim o preço não cai: o preço mediano da casa usada ficou estável em um ano e o da casa nova subiu pouco mais de 2%. Quem vende segura o preço, e a maioria dos economistas espera só alta leve em 2027.",
+    "pra_voce": "Lá como aqui, juro alto trava a venda, mas não derruba o preço de imóvel. Esperar uma grande queda de preço para comprar costuma não acontecer; o que muda é o poder de negociação.",
+    "fonte": "CNBC, com dados de NAR, Census e MBA (via Express Gazette)",
+    "link": "https://www.express-gazette.com/business-markets/falling-sales-and-higher-mortgage-rates-are-not-moving-us-home-prices-down-335343",
+    "data_noticia": "2026-12-28",
     "usada": false
   }
 ]
