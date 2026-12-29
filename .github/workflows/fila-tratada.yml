@@ -1,0 +1,53 @@
+name: Postar o proximo imovel tratado
+
+# 29/12/2026: disparado pelo relogio as 8h, 12h e 18h. Le aprovacao/fila-tratada.txt (um codigo por linha, so entra com o ok do Jackson)
+# e posta o primeiro que ainda nao saiu. Fila vazia: nao posta nada.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: agente02
+  cancel-in-progress: false
+jobs:
+  postar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: instagram
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Escolher o proximo
+        id: prox
+        run: |
+          node -e '
+            const fs=require("fs");
+            const ja=new Set(JSON.parse(fs.readFileSync("dados/postados.json","utf8")).map(p=>p.codigo));
+            const f=fs.existsSync("aprovacao/fila-tratada.txt")?fs.readFileSync("aprovacao/fila-tratada.txt","utf8").split(/\s+/).filter(c=>/^[A-Za-z0-9]+$/.test(c)):[];
+            const c=f.find(c=>!ja.has(c)&&fs.existsSync(`posts/${c}/${c}-legenda.txt`))||"";
+            console.log(c?"Proximo: "+c:"Fila vazia, nada para postar");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT,"codigo="+c+"\n");'
+      - name: Arrumar pastas
+        if: steps.prox.outputs.codigo != ''
+        run: |
+          mkdir -p fonts dados posts
+          for f in *.otf *.ttf LICENCA-*.txt; do [ -f "$f" ] && cp -n "$f" fonts/; done
+          npm install --omit=dev --no-audit --no-fund
+      - name: Postar no Instagram
+        if: steps.prox.outputs.codigo != ''
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: node agente02.js --publicar ${{ steps.prox.outputs.codigo }}
+      - name: Guardar na lista de postados
+        if: steps.prox.outputs.codigo != ''
+        run: |
+          git config user.name "Agente 02"
+          git config user.email "agente02@users.noreply.github.com"
+          git add dados/postados.json
+          git commit -m "postado (tratado no Flow) ${{ steps.prox.outputs.codigo }}" || exit 0
+          git pull --rebase origin main
+          git push

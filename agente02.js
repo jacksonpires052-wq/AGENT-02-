@@ -541,7 +541,35 @@ async function publicarPronto() {
   resumo(`## ✅ Postado\n${res.link || res.id}`);
 }
 
+// 29/12/2026: NOVO FORMATO (pedido do Jackson). Todo imovel sai com fotos tratadas no Google Flow e legenda detalhada.
+// Entrada: tratadas/<codigo>/ com 01.jpg, 02.jpg... (01 = capa), dados.json e legenda.txt. Monta posts/<codigo>/ e NAO posta.
+async function montarTratado(codigo) {
+  const origem = path.join(__dirname, 'tratadas', codigo);
+  const im = lerJson(path.join(origem, 'dados.json'), null);
+  if (!im) throw new Error('Falta tratadas/' + codigo + '/dados.json');
+  if (!(im.preco > 0 && im.preco <= LUXO_MAX)) throw new Error('Preco fora da regra (ate R$ 600 mil): ' + im.preco);
+  const texto = fs.readFileSync(path.join(origem, 'legenda.txt'), 'utf8').trim();
+  if (!texto.includes(String(cfg.creci)) || !/tratamento de imagem/i.test(texto)) throw new Error('A legenda precisa do CRECI e do aviso de tratamento de imagem');
+  if (texto.length > 2200) throw new Error('Legenda passou de 2200 caracteres: ' + texto.length);
+  const arqs = fs.readdirSync(origem).filter(f => /^\d\d\.jpg$/.test(f)).sort();
+  if (arqs.length < 4) throw new Error('Poucas fotos tratadas: ' + arqs.length);
+  const bufs = arqs.slice(0, 9).map(f => fs.readFileSync(path.join(origem, f)));
+  const cidade = cidadeCerta(im.cidade), total = bufs.length + 1;
+  const ficha = [im.quartos ? plural(im.quartos, 'quarto', 'quartos') : '', im.area ? `${im.area} m²` : '', im.vagas ? plural(im.vagas, 'vaga', 'vagas') : ''].filter(Boolean).join(' · ');
+  const imagens = [await capaLuxoV2({ ...im, modelo: 'preco', cidade, foto: bufs[0], total, etiqueta: `${im.tipo} · ${cidade}`, linha2: /condom/i.test(im.tipo) ? 'EM CONDOMÍNIO' : im.tipo.toUpperCase(), bairroCurto: im.bairro })];
+  for (let i = 1; i < bufs.length; i++) imagens.push(await fotoLuxo({ foto: bufs[i], n: i, total, destaque: '', sub: '' }));
+  imagens.push(await fechoLuxo({ foto: bufs[0], total, preco: real(im.preco), ficha, local: im.condo ? `${im.condo} · ${im.bairro}` : `${im.bairro} · ${cidade}`, codigo: im.codigo, corretor: cfg.corretor, creci: cfg.creci }));
+  const pasta = path.join(POSTS, codigo); fs.mkdirSync(pasta, { recursive: true });
+  // 2 digitos: o publicar ordena por nome
+  imagens.forEach((b, i) => fs.writeFileSync(path.join(pasta, `${codigo}-${String(i + 1).padStart(2, '0')}.jpg`), b));
+  fs.writeFileSync(path.join(pasta, `${codigo}-legenda.txt`), texto);
+  salvarJson(path.join(pasta, `${codigo}-dados.json`), { ...im, formato: 'post', luxo: true, tratado: true });
+  log(`Post tratado montado em ${pasta} (${imagens.length} imagens). Nada foi postado.`);
+}
+
 async function mainLuxo() {
+  // 29/12/2026: trava. Foto original nao vai mais para o Instagram (SEM_TRATAMENTO=1 volta ao formato antigo).
+  if (!process.env.SEM_TRATAMENTO) { log('[LUXO] Formato antigo desligado: so posta imovel com foto tratada no Flow (fila-tratada.txt).'); return; }
   // 3 por dia (8h, 12h e 18h, pedido de 15/12): se ja sairam 3 hoje (horario de Brasilia), nao posta outro
   const hojeBR = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
   const PRIME = !!process.env.LUXO_PRIME;
@@ -682,6 +710,7 @@ async function mainLuxo() {
 async function main() {
   if (CHECAR) return checar();
   if (args.includes('--publicar')) return publicarPronto();
+  if (args.includes('--tratado')) return montarTratado(args[args.indexOf('--tratado') + 1]);
   if (cfg.pedirAprovacao) TESTE = true; // monta e espera o ok do Jackson
   if (LUXO) return mainLuxo();
   const agora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
