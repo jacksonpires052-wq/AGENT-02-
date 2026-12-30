@@ -1,0 +1,23 @@
+{
+  "codigo": "WD7925",
+  "titulo": "Casa Parque São Bento",
+  "tipo": "Casa",
+  "preco": 329000,
+  "bairro": "Parque São Bento",
+  "cidade": "Sorocaba",
+  "condo": "",
+  "area": 64,
+  "quartos": 2,
+  "suites": 0,
+  "vagas": 0,
+  "banheiros": 1,
+  "condominio": 0,
+  "terreno": 125,
+  "iptu": 50,
+  "carac": [
+    "Churrasqueira",
+    "Quintal",
+    "Área de serviço",
+    "Aceita financiamento"
+  ]
+}

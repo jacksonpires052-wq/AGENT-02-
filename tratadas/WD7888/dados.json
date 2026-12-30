@@ -1,0 +1,24 @@
+{
+  "codigo": "WD7888",
+  "titulo": "Casa Conjunto Residencial Jardim Villagio Torino",
+  "tipo": "Casa",
+  "preco": 415000,
+  "bairro": "Conjunto Residencial Jardim Villagio Torino",
+  "cidade": "Sorocaba",
+  "condo": "",
+  "area": 111,
+  "quartos": 2,
+  "suites": 1,
+  "vagas": 2,
+  "banheiros": 1,
+  "condominio": 0,
+  "areaTipo": "construid",
+  "terreno": 150,
+  "medidas": "7,5 x 20 m",
+  "iptu": 330,
+  "carac": [
+    "Armários planejados",
+    "Closet",
+    "Lavanderia"
+  ]
+}

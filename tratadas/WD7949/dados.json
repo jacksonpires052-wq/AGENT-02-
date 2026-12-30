@@ -1,0 +1,21 @@
+{
+  "codigo": "WD7949",
+  "titulo": "Casa Jardim Wanel Ville V",
+  "tipo": "Casa",
+  "preco": 470000,
+  "bairro": "Jardim Wanel Ville V",
+  "cidade": "Sorocaba",
+  "condo": "",
+  "area": 0,
+  "quartos": 2,
+  "suites": 1,
+  "vagas": 2,
+  "banheiros": 3,
+  "condominio": 0,
+  "terreno": 140,
+  "iptu": 56,
+  "carac": [
+    "Espaço gourmet",
+    "Área de serviço"
+  ]
+}

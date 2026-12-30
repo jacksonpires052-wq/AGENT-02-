@@ -1,0 +1,22 @@
+{
+  "codigo": "WD7918",
+  "titulo": "Casa Jardim Topázio",
+  "tipo": "Casa",
+  "preco": 590000,
+  "bairro": "Jardim Topázio",
+  "cidade": "Sorocaba",
+  "condo": "",
+  "area": 174,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "banheiros": 1,
+  "condominio": 0,
+  "iptu": 1036,
+  "carac": [
+    "Churrasqueira",
+    "Espaço gourmet",
+    "Closet",
+    "Lavabo"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "codigo": "WD7641",
+  "titulo": "Apartamento Caguassu",
+  "tipo": "Apartamento",
+  "preco": 350000,
+  "bairro": "Caguassu",
+  "cidade": "Sorocaba",
+  "condo": "",
+  "area": 46.7,
+  "quartos": 2,
+  "suites": 0,
+  "vagas": 1,
+  "banheiros": 1,
+  "condominio": 320,
+  "areaTipo": "privativ",
+  "terreno": 55201,
+  "iptu": 30,
+  "carac": [
+    "Varanda",
+    "Lavanderia"
+  ]
+}

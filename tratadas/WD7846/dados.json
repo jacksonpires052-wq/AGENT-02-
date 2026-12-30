@@ -1,0 +1,24 @@
+{
+  "codigo": "WD7846",
+  "titulo": "Apartamento Rua Benedito Barbosa Filho,170 - Jardim Abatiá",
+  "tipo": "Apartamento",
+  "preco": 330000,
+  "bairro": "Rua Benedito Barbosa Filho,170 - Jardim Abatiá",
+  "cidade": "Sorocaba",
+  "condo": "Residencial Vale Verde Wanel Ville",
+  "area": 49,
+  "quartos": 2,
+  "suites": 0,
+  "vagas": 1,
+  "banheiros": 1,
+  "condominio": 360,
+  "iptu": 55,
+  "carac": [
+    "Armários planejados na cozinha",
+    "Cozinha convencional",
+    "Varanda gourmet",
+    "Varanda",
+    "Espaço gourmet",
+    "Armários planejados"
+  ]
+}

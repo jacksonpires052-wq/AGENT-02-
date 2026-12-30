@@ -1,0 +1,22 @@
+{
+  "codigo": "WD8021",
+  "titulo": "Casa Parque Vista Bárbara",
+  "tipo": "Casa",
+  "preco": 400000,
+  "bairro": "Parque Vista Bárbara",
+  "cidade": "Sorocaba",
+  "condo": "",
+  "area": 65,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "banheiros": 1,
+  "condominio": 0,
+  "terreno": 154,
+  "medidas": "7,00 x 22,00 m",
+  "iptu": 60,
+  "carac": [
+    "Quintal",
+    "Lavanderia"
+  ]
+}

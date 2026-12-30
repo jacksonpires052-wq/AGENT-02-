@@ -1,0 +1,21 @@
+{
+  "codigo": "WD7774",
+  "titulo": "Sobrado JARDIM MARIA EUGENIA",
+  "tipo": "Sobrado",
+  "preco": 390000,
+  "bairro": "JARDIM MARIA EUGENIA",
+  "cidade": "Sorocaba",
+  "condo": "",
+  "area": 70,
+  "quartos": 2,
+  "suites": 0,
+  "vagas": 1,
+  "banheiros": 1,
+  "condominio": 0,
+  "terreno": 66.97,
+  "iptu": 750,
+  "carac": [
+    "Churrasqueira",
+    "Lavabo"
+  ]
+}

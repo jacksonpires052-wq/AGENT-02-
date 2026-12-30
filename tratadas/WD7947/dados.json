@@ -1,0 +1,21 @@
+{
+  "codigo": "WD7947",
+  "titulo": "Apartamento Vila Helena",
+  "tipo": "Apartamento",
+  "preco": 280000,
+  "bairro": "Vila Helena",
+  "cidade": "Sorocaba",
+  "condo": "",
+  "area": 43,
+  "quartos": 2,
+  "suites": 0,
+  "vagas": 1,
+  "banheiros": 1,
+  "condominio": 377,
+  "iptu": 268,
+  "carac": [
+    "Armários planejados na cozinha",
+    "Armários planejados nos quartos",
+    "Armários planejados"
+  ]
+}

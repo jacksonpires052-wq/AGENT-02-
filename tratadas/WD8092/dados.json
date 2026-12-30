@@ -1,0 +1,22 @@
+{
+  "codigo": "WD8092",
+  "titulo": "Casa Jardim das Orquídeas",
+  "tipo": "Casa",
+  "preco": 330000,
+  "bairro": "Jardim das Orquídeas",
+  "cidade": "Sorocaba",
+  "condo": "",
+  "area": 62,
+  "quartos": 2,
+  "suites": 1,
+  "vagas": 2,
+  "banheiros": 1,
+  "condominio": 0,
+  "areaTipo": "util",
+  "terreno": 102,
+  "iptu": 40,
+  "carac": [
+    "Espaço gourmet",
+    "Área de serviço"
+  ]
+}

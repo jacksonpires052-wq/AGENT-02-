@@ -1,0 +1,21 @@
+{
+  "codigo": "WD8088",
+  "titulo": "Apartamento Jardim Saira",
+  "tipo": "Apartamento",
+  "preco": 485000,
+  "bairro": "Jardim Saira",
+  "cidade": "Sorocaba",
+  "condo": "Residencial Bromélia",
+  "area": 61,
+  "quartos": 2,
+  "suites": 1,
+  "vagas": 1,
+  "banheiros": 2,
+  "condominio": 400,
+  "iptu": 52,
+  "carac": [
+    "Mobiliado",
+    "Portaria 24 horas",
+    "Varanda"
+  ]
+}

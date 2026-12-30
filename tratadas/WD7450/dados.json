@@ -1,0 +1,24 @@
+{
+  "codigo": "WD7450",
+  "titulo": "Apartamento Vila Lucy",
+  "tipo": "Apartamento",
+  "preco": 450000,
+  "bairro": "Vila Lucy",
+  "cidade": "Sorocaba",
+  "condo": "Condomínio fosciana",
+  "area": 0,
+  "quartos": 2,
+  "suites": 1,
+  "vagas": 2,
+  "banheiros": 1,
+  "condominio": 600,
+  "terreno": 52,
+  "iptu": 90,
+  "carac": [
+    "Portaria 24 horas",
+    "Varanda",
+    "Churrasqueira",
+    "Espaço gourmet",
+    "Área de serviço"
+  ]
+}

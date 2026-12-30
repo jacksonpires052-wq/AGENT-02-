@@ -1,0 +1,21 @@
+{
+  "codigo": "WD7955",
+  "titulo": "Casa Jardim Residencial Villa Amato",
+  "tipo": "Casa",
+  "preco": 480000,
+  "bairro": "Jardim Residencial Villa Amato",
+  "cidade": "Sorocaba",
+  "condo": "",
+  "area": 89,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "banheiros": 2,
+  "condominio": 0,
+  "terreno": 132,
+  "iptu": 1000,
+  "carac": [
+    "Espaço gourmet",
+    "Área de serviço"
+  ]
+}
