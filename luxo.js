@@ -150,7 +150,7 @@ async function capaLuxoV2(d) {
   const sombra = () => { x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 18; };
   const bloco = (txt, y, px) => { x.font = `${px}px InterAGX`; const w = x.measureText(txt).width; x.fillStyle = OURO; x.fillRect(46, y - px * 0.86, w + 30, px * 1.05); x.fillStyle = '#fff'; x.fillText(txt, 61, y); };
   const branco = (txt, y, px, min = 44) => { x.save(); sombra(); caber(x, txt, 'InterAGX', W - 112, px, min); x.fillStyle = '#fff'; x.fillText(txt, 56, y); x.restore(); };
-  const det = `${d.quartos ? d.quartos + ' QUARTOS' : ''}${d.area ? ' · ' + Math.round(d.area) + ' M²' : ''}${d.vagas ? ' · ' + d.vagas + ' VAGAS' : ''}`;
+  const det = `${d.quartos ? d.quartos + (d.quartos > 1 ? ' QUARTOS' : ' QUARTO') : ''}${d.area ? ' · ' + Math.round(d.area) + ' M²' : ''}${d.vagas ? ' · ' + d.vagas + (d.vagas > 1 ? ' VAGAS' : ' VAGA') : ''}`;
   if (d.modelo === 'chute') {
     branco('QUANTO CUSTA', H - 430, 104); branco('ESSA CASA?', H - 300, 150);
     bloco('CHUTA NOS COMENTÁRIOS', H - 190, 56);
