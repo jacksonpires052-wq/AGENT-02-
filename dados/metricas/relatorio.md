@@ -1,19 +1,18 @@
-# Relatório do Agente 06 · 28/12/2026
+# Relatório do Agente 06 · 29/12/2026
 
 ## Conta
-- Seguidores agora: 6.435 (+25 no dia)
+- Seguidores agora: 6.451 (+16 no dia)
 - Alcance do perfil: 0 · views: 0 · contas que interagiram: 0
 - Cliques no link da bio: 0
 
 ## Reels de ontem
-- Publicados: 3
+- Publicados: 2
 - Alcance médio por Reels: 0 (semana anterior: 0, +0%)
 - Envios a cada mil alcançados: 0.0 · salvos a cada mil: 0.0
 
 **Os 3 melhores**
-- 7h · A conta de água sobe em 371 cidades no dia 1º. Sorocaba tá na lista? Não. Mas ca · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DhfSyfcqw5_/
-- 7h · Sua rua alaga? Então presta atenção no que vem até março em Sorocaba. · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DhfSq7bqWKv/
-- 7h · 90 centavos. Foi o que tirou quase R$ 40 do seu mês em Sorocaba. · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DhfSlGhK93p/
+- 22h · O juro do Brasil caiu 5 vezes esse ano. E financiar a casa ficou mais caro. 🤯 · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DhjdBmeKOTx/
+- 22h · Apartamento na planta ou pronto em Sorocaba? Depende de quem você é: Pedro, Luca · alcance 0 · views 0 · envios 0 · salvos 0 · https://www.instagram.com/reel/DhjbljiKuUW/
 
 ## Melhores horários (7 dias)
 - 7h: alcance médio 0 (3 Reels)
