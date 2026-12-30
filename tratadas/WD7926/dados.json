@@ -1,18 +1,22 @@
 {
-  "codigo": "WD7926",
-  "titulo": "Apartamento Jardim São Carlos",
-  "tipo": "Apartamento",
-  "preco": 530000,
-  "bairro": "Jardim São Carlos",
-  "cidade": "Sorocaba",
-  "condo": "CAMPOLIM II",
-  "area": 63,
-  "quartos": 2,
-  "suites": 1,
-  "vagas": 1,
-  "banheiros": 1,
-  "condominio": 400,
-  "carac": [
-    "Portaria 24 horas"
-  ]
+ "codigo": "WD7926",
+ "titulo": "Apartamento Jardim São Carlos",
+ "tipo": "Apartamento",
+ "preco": 530000,
+ "bairro": "Jardim São Carlos",
+ "cidade": "Sorocaba",
+ "condo": "Condomínio Campolim II",
+ "area": 63,
+ "quartos": 2,
+ "suites": 1,
+ "vagas": 1,
+ "banheiros": 1,
+ "condominio": 400,
+ "carac": [
+  "Portaria 24 horas"
+ ],
+ "extras": [
+  "Varanda envidraçada",
+  "Sala de estar com cozinha integrada"
+ ]
 }

@@ -1,21 +1,21 @@
 {
-  "codigo": "WD7646",
-  "titulo": "Apartamento Jardim Paulista",
-  "tipo": "Apartamento",
-  "preco": 298000,
-  "bairro": "Jardim Paulista",
-  "cidade": "Sorocaba",
-  "condo": "RESIDENCIAL TUCUNARÉ",
-  "area": 63,
-  "quartos": 2,
-  "suites": 0,
-  "vagas": 1,
-  "banheiros": 1,
-  "condominio": 350,
-  "iptu": 61.3,
-  "carac": [
-    "Armários planejados na cozinha",
-    "Portaria 24 horas",
-    "Armários planejados"
-  ]
+ "codigo": "WD7646",
+ "titulo": "Apartamento Jardim Paulista",
+ "tipo": "Apartamento",
+ "preco": 298000,
+ "bairro": "Jardim Paulista",
+ "cidade": "Sorocaba",
+ "condo": "Residencial Tucunaré",
+ "area": 63,
+ "quartos": 2,
+ "suites": 0,
+ "vagas": 1,
+ "banheiros": 1,
+ "condominio": 350,
+ "iptu": 61.3,
+ "carac": [
+  "Armários planejados na cozinha",
+  "Portaria 24 horas",
+  "Armários planejados"
+ ]
 }

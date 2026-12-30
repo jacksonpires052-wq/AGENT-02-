@@ -1,25 +1,28 @@
 {
-  "codigo": "WD7787",
-  "titulo": "Apartamento Jardim Vera Cruz",
-  "tipo": "Apartamento",
-  "preco": 250000,
-  "bairro": "Jardim Vera Cruz",
-  "cidade": "Sorocaba",
-  "condo": "Residencial Spazio Della Vita",
-  "area": 53,
-  "quartos": 2,
-  "suites": 0,
-  "vagas": 1,
-  "banheiros": 1,
-  "condominio": 350,
-  "iptu": 260,
-  "carac": [
-    "Armários planejados na cozinha",
-    "Churrasqueira",
-    "Espaço gourmet",
-    "Piscina",
-    "Portaria 24 horas",
-    "Armários planejados",
-    "Área de serviço"
-  ]
+ "codigo": "WD7787",
+ "titulo": "Apartamento Jardim Vera Cruz",
+ "tipo": "Apartamento",
+ "preco": 250000,
+ "bairro": "Jardim Vera Cruz",
+ "cidade": "Sorocaba",
+ "condo": "Residencial Spazio Della Vita",
+ "area": 53,
+ "quartos": 2,
+ "suites": 0,
+ "vagas": 1,
+ "banheiros": 1,
+ "condominio": 350,
+ "iptu": 260,
+ "carac": [
+  "Armários planejados na cozinha",
+  "Churrasqueira",
+  "Espaço gourmet",
+  "Piscina",
+  "Portaria 24 horas",
+  "Armários planejados",
+  "Área de serviço"
+ ],
+ "extras": [
+  "Quadra no condomínio"
+ ]
 }

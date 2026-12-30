@@ -1,19 +1,24 @@
 {
-  "codigo": "WD7727",
-  "titulo": "Apartamento Jardim São Carlos",
-  "tipo": "Apartamento",
-  "preco": 420000,
-  "bairro": "Jardim São Carlos",
-  "cidade": "Sorocaba",
-  "condo": "Condomínio: House Premium Sorocaba",
-  "area": 57,
-  "quartos": 2,
-  "suites": 1,
-  "vagas": 1,
-  "banheiros": 1,
-  "condominio": 530,
-  "iptu": 50,
-  "carac": [
-    "Remota"
-  ]
+ "codigo": "WD7727",
+ "titulo": "Apartamento Jardim São Carlos",
+ "tipo": "Apartamento",
+ "preco": 420000,
+ "bairro": "Jardim São Carlos",
+ "cidade": "Sorocaba",
+ "condo": "House Premium Sorocaba",
+ "area": 57,
+ "quartos": 2,
+ "suites": 1,
+ "vagas": 1,
+ "banheiros": 1,
+ "condominio": 530,
+ "iptu": 50,
+ "carac": [
+  "Remota"
+ ],
+ "extras": [
+  "Varanda com vista aberta",
+  "Piscina no condomínio",
+  "Academia no condomínio"
+ ]
 }

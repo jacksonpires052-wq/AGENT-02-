@@ -1,22 +1,29 @@
 {
-  "codigo": "WD8057",
-  "titulo": "Casa Julio de mesquita filho",
-  "tipo": "Casa",
-  "preco": 330000,
-  "bairro": "Julio de mesquita filho",
-  "cidade": "Sorocaba",
-  "condo": "",
-  "area": 46,
-  "quartos": 2,
-  "suites": 1,
-  "vagas": 1,
-  "banheiros": 1,
-  "condominio": 0,
-  "terreno": 170,
-  "iptu": 340,
-  "carac": [
-    "Armários planejados na cozinha",
-    "Armários planejados",
-    "Área de serviço"
-  ]
+ "codigo": "WD8057",
+ "titulo": "Casa Julio de mesquita filho",
+ "tipo": "Apartamento",
+ "preco": 330000,
+ "bairro": "Júlio de Mesquita Filho",
+ "cidade": "Sorocaba",
+ "condo": "",
+ "area": 46,
+ "quartos": 2,
+ "suites": 1,
+ "vagas": 1,
+ "banheiros": 1,
+ "condominio": 0,
+ "terreno": 170,
+ "iptu": 340,
+ "carac": [
+  "Armários planejados na cozinha",
+  "Armários planejados",
+  "Área de serviço"
+ ],
+ "extras": [
+  "Piscina",
+  "Academia",
+  "Playground",
+  "Quadra",
+  "Salão de festas"
+ ]
 }

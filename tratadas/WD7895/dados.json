@@ -1,22 +1,22 @@
 {
-  "codigo": "WD7895",
-  "titulo": "Apartamento Jardim Betânia",
-  "tipo": "Apartamento",
-  "preco": 266000,
-  "bairro": "Jardim Betânia",
-  "cidade": "Sorocaba",
-  "condo": "",
-  "area": 50,
-  "quartos": 2,
-  "suites": 0,
-  "vagas": 1,
-  "banheiros": 1,
-  "condominio": 210,
-  "terreno": 52,
-  "iptu": 50,
-  "carac": [
-    "Armários planejados",
-    "Área de serviço",
-    "Lavanderia"
-  ]
+ "codigo": "WD7895",
+ "titulo": "Apartamento Jardim Betânia",
+ "tipo": "Apartamento",
+ "preco": 266000,
+ "bairro": "Jardim Betânia",
+ "cidade": "Sorocaba",
+ "condo": "",
+ "area": 50,
+ "quartos": 2,
+ "suites": 0,
+ "vagas": 1,
+ "banheiros": 1,
+ "condominio": 210,
+ "terreno": 52,
+ "iptu": 50,
+ "carac": [
+  "Armários planejados",
+  "Área de serviço",
+  "Lavanderia"
+ ]
 }

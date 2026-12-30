@@ -1,22 +1,25 @@
 {
-  "codigo": "WD7733",
-  "titulo": "Apartamento vila rica",
-  "tipo": "Apartamento",
-  "preco": 426000,
-  "bairro": "vila rica",
-  "cidade": "Sorocaba",
-  "condo": "Residencial Lírios",
-  "area": 0,
-  "quartos": 2,
-  "suites": 1,
-  "vagas": 1,
-  "banheiros": 1,
-  "condominio": 430,
-  "terreno": 60,
-  "iptu": 47,
-  "carac": [
-    "Mobiliado",
-    "Varanda",
-    "Armários planejados"
-  ]
+ "codigo": "WD7733",
+ "titulo": "Apartamento vila rica",
+ "tipo": "Apartamento",
+ "preco": 426000,
+ "bairro": "Vila Rica",
+ "cidade": "Sorocaba",
+ "condo": "Residencial Lírios",
+ "area": 0,
+ "quartos": 2,
+ "suites": 1,
+ "vagas": 1,
+ "banheiros": 1,
+ "condominio": 430,
+ "terreno": 60,
+ "iptu": 47,
+ "carac": [
+  "Mobiliado",
+  "Varanda",
+  "Armários planejados"
+ ],
+ "extras": [
+  "Piscina no condomínio"
+ ]
 }
