@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          rm -rf amostras/cinema/orig; mkdir -p amostras/cinema/orig
+          mkdir -p amostras/cinema/orig
           curl -sfL https://www.jacksonpires.com/wd.json -o /tmp/wd.json
           node -e '
             const fs=require("fs"); let w=JSON.parse(fs.readFileSync("/tmp/wd.json")); if(!Array.isArray(w)) w=Object.values(w)[0];
