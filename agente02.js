@@ -586,6 +586,7 @@ async function escreverLegendas(cods) {
     const velha = fs.existsSync(arq) ? fs.readFileSync(arq, 'utf8').split('\n')[0].trim() : '';
     const antigo = lerJson(path.join(dir, 'dados.json'), {}) || {}; if (antigo.bairro) im.bairro = antigo.bairro; // grafia ja revisada
     if (antigo.condo) im.condo = antigo.condo;
+    if (antigo.extras) im.extras = antigo.extras; // itens conferidos nas fotos
     const texto = legendaTudo(im, { tratada: true, ...(velha ? { gancho: velha } : {}) });
     fs.writeFileSync(arq, texto); salvarJson(path.join(dir, 'dados.json'), { ...im, descricao: undefined });
     log(`${cod}: legenda completa com ${texto.length} caracteres`);

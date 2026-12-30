@@ -32,7 +32,7 @@ const NOMES = { '24 horas': 'Portaria 24 horas', 'infra ar condicionado': 'Infra
 
 function lerDescricao(texto) {
   const itens = [], frases = [];
-  for (const bruta of String(texto || '').replace(/\r/g, '').replace(/\\n/g, '\n').replace(/\s[*•]\s/g, '\n').split('\n')) {
+  for (const bruta of String(texto || '').replace(/[\u2060\u200B-\u200D\uFEFF]/g, '').replace(/\r/g, '').replace(/\\n/g, '\n').replace(/\s[*•]\s/g, '\n').split('\n')) {
     if (!bruta.trim() || /^[^:]{3,40}:\s*$/.test(bruta.trim()) || /^\W*(destaques|caracter[ií]sticas|detalhes|diferenciais|sobre|descri[cç][aã]o)\b.{0,20}$/i.test(bruta.trim())) continue;
     const partes = bruta.length > 110 ? bruta.split(/(?<=[.!?])\s+/) : [bruta];
     for (const p of partes) {
@@ -107,6 +107,7 @@ function legendaCompleta(im, o) {
   if (nomeCondo) ficha.push(`🏘 ${nomeCondo}`);
   ficha.push(`📍 ${im.bairro ? im.bairro + ', ' : ''}${cidade}/SP`);
   const { itens, frases } = lerDescricao(im.descricao);
+  for (const e of im.extras || []) if (!itens.some(y => sa(y) === sa(e))) itens.push(e); // visto nas fotos e anotado em dados.json
   const tem = itens.filter(x => sa(x) !== sa(im.bairro) && !(im.terreno && /^(area do |dimensoes do |tamanho do )?terreno\b/.test(sa(x)) && /\d/.test(x)) && !(im.medidas && /^terreno/i.test(x) && /\d\s*x\s*\d/.test(x)));
   const visto = x => { const s = sa(x).replace(/s\b/g, ''); return tem.some(y => { const z = sa(y).replace(/s\b/g, ''); return z.includes(s) || (z.length > 5 && s.includes(z) && z.length > s.length * 0.6) || (/gourmet/.test(s) && /gourmet/.test(z)) || (/planejad/.test(s) && /planejad/.test(z)) || (/ar.condicionado/.test(s) && /ar.condicionado/.test(z)) || (/permuta/.test(s) && /permuta/.test(z)); }); };
   const perto = [], car = [], bairroTem = (im.carac || []).filter(x => PERTO.test(sa(x))).length >= 2;
