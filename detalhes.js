@@ -32,8 +32,8 @@ const NOMES = { '24 horas': 'Portaria 24 horas', 'infra ar condicionado': 'Infra
 
 function lerDescricao(texto) {
   const itens = [], frases = [];
-  for (const bruta of String(texto || '').replace(/\r/g, '').replace(/\s[*•]\s/g, '\n').split('\n')) {
-    if (!bruta.trim()) continue;
+  for (const bruta of String(texto || '').replace(/\r/g, '').replace(/\\n/g, '\n').replace(/\s[*•]\s/g, '\n').split('\n')) {
+    if (!bruta.trim() || /^[^:]{3,40}:\s*$/.test(bruta.trim()) || /^\W*(destaques|caracter[ií]sticas|detalhes|diferenciais|sobre|descri[cç][aã]o)\b.{0,20}$/i.test(bruta.trim())) continue;
     const partes = bruta.length > 110 ? bruta.split(/(?<=[.!?])\s+/) : [bruta];
     for (const p of partes) {
       if (FORA.test(p)) continue;
@@ -48,7 +48,13 @@ function lerDescricao(texto) {
   return { itens, frases };
 }
 
-function completar(im, info = {}, desc = '') {
+// itens citados no meio de frase de propaganda (que nao entra na legenda). Ignora "possibilidade de piscina", "perto de academia" etc.
+const CHAVES = [['piscina', 'Piscina'], ['churrasqueira', 'Churrasqueira'], ['espaco gourmet|area gourmet|varanda gourmet', 'Espaço gourmet'], ['salao de festas', 'Salão de festas'], ['salao de jogos', 'Salão de jogos'], ['playground', 'Playground'], ['academia', 'Academia'], ['quadra', 'Quadra'], ['brinquedoteca', 'Brinquedoteca'], ['portaria (e seguranca )?24', 'Portaria 24 horas'], ['elevador', 'Elevador'], ['varanda|sacada', 'Varanda'], ['armarios planejados|moveis planejados', 'Armários planejados'], ['closet', 'Closet'], ['aceita financiamento|pode ser financiad', 'Aceita financiamento'], ['permuta', 'Estuda permuta']];
+function palavras(d) {
+  const fr = sa(d).split(/\n|(?<=[.!?])\s+/).filter(f => !/possib|futur|proxim|perto|preparad|projeto|sem |nao (tem|possui|aceita)|espaco para|regiao/.test(f));
+  return CHAVES.filter(([re]) => fr.some(f => new RegExp(re).test(f))).map(([, n]) => n);
+}
+function completar(im, info = {}, desc = '', extras = []) {
   const d = desc || im.descricao || '';
   const o = { ...im, descricao: d };
   const nSuite = contar(d, 'suites?'), nQ = contar(d, 'quartos?|dormitorios?|dorms?');
@@ -67,9 +73,12 @@ function completar(im, info = {}, desc = '') {
   } else if (!lote && ((info.at && o.area > info.at * 1.25) || (o.quartos >= 2 && o.area && o.area < 30))) { o.area = 0; }
   if (info.te >= 40 && info.te < 5e6 && Math.abs(info.te - (o.area || 0)) > 1) o.terreno = info.te;
   const mt = sa(d).match(/terreno[^\n]{0,20}?(\d{1,3}(?:[.,]\d+)?)\s*x\s*(\d{1,3}(?:[.,]\d+)?)/); if (mt) o.medidas = `${mt[1]} x ${mt[2]} m`;
+  const tt = sa(d).match(/terreno[^\n]{0,30}?(\d[\d.]*(?:,\d+)?)\s*m[²2]/); if (tt) { const n = parseFloat(tt[1].replace(/\.(?=\d{3})/g, '').replace(',', '.')); if (n >= 40 && n < 5e6 && n !== o.area) o.terreno = n; }
   const c = info.cond || o.condominio || 0; o.condominio = c >= 30 && c <= Math.min(20000, (o.preco || 1e9) * 0.015) ? c : 0;
   if (info.iptu >= 10 && info.iptu <= (o.preco || 1e9) * 0.015) o.iptu = info.iptu;
-  o.carac = (info.car || []).map(x => NOMES[sa(x)] || x);
+  // o cadastro marca "piscina" ate quando o texto diz "possibilidade de piscina": nesse caso vale o texto
+  const certas = palavras(d), confere = x => { const ch = CHAVES.find(([re]) => new RegExp(re).test(sa(x))); return !ch || !new RegExp(ch[0]).test(sa(d)) || certas.includes(ch[1]); };
+  o.carac = [...(info.car || []), ...(extras || [])].filter(confere).map(x => NOMES[sa(x)] || x).concat(certas).filter((x, i, l) => l.findIndex(y => sa(y) === sa(x)) === i);
   return o;
 }
 
@@ -78,7 +87,9 @@ async function enriquecer(im, pegar) {
   const cod = String(im.codigo).replace(/^MH/, ''), nn = cod.replace(/\D/g, '').slice(-2).padStart(2, '0');
   const ler = async pasta => { const u = `https://www.jacksonpires.com/${pasta}/${nn}.json`; if (!cache[u]) { try { cache[u] = JSON.parse(await pegar(u)); } catch { try { cache[u] = JSON.parse(await pegar(u)); } catch (e) { console.log(`Aviso: sem ${pasta} de ${cod}: ${e.message}`); return {}; } } } return cache[u]; };
   const [desc, info] = [await ler('desc'), await ler('info')];
-  return completar(im, info[cod] || {}, desc[cod] || '');
+  const u = 'https://www.jacksonpires.com/carac.json'; if (!cache[u]) { try { cache[u] = JSON.parse(await pegar(u)); } catch { cache[u] = { nomes: [], d: {} }; } }
+  const extras = (((cache[u].d || {})[cod] || [])[3] || []).map(i => cache[u].nomes[i]).filter(Boolean).map(x => x === 'Com piscina' ? 'Piscina' : x);
+  return completar(im, info[cod] || {}, desc[cod] || '', extras);
 }
 
 function legendaCompleta(im, o) {
@@ -87,7 +98,7 @@ function legendaCompleta(im, o) {
   const nomeCondo = im.condo && sa(im.condo) !== sa(im.bairro) ? (/^(condom|residencial|resid\.|edif|villag|villa)/i.test(im.condo) ? im.condo : 'Condomínio ' + im.condo) : '';
   const semQ = !im.quartos;
   const g = gancho || `${t}${semQ ? '' : ` de ${pl(im.quartos, 'quarto', 'quartos')}`} em ${cidade} por ${real(im.preco)} 👀`;
-  const ficha = [];
+  const ficha = [`🏠 ${t}`];
   if (im.area) ficha.push(`📐 ${m2(im.area)}${/constru/.test(im.areaTipo || '') ? ' de área construída' : /priv/.test(im.areaTipo || '') ? ' de área privativa' : lote ? ' de terreno' : ' de área útil'}`);
   if (im.terreno && !ap) ficha.push(`🌳 Terreno de ${m2(im.terreno)}${im.medidas ? ` (${im.medidas})` : ''}`); else if (im.medidas && !ap) ficha.push(`🌳 Terreno de ${im.medidas}`);
   if (im.quartos) ficha.push(`🛏 ${pl(im.quartos, 'quarto', 'quartos')}${im.suites ? `, sendo ${pl(im.suites, 'suíte', 'suítes')}` : ''}`); else if (im.suites) ficha.push(`🛏 ${pl(im.suites, 'suíte', 'suítes')}`);
@@ -96,10 +107,11 @@ function legendaCompleta(im, o) {
   if (nomeCondo) ficha.push(`🏘 ${nomeCondo}`);
   ficha.push(`📍 ${im.bairro ? im.bairro + ', ' : ''}${cidade}/SP`);
   const { itens, frases } = lerDescricao(im.descricao);
-  const tem = itens.filter(x => sa(x) !== sa(im.bairro) && !(im.medidas && /^terreno/i.test(x) && /\d\s*x\s*\d/.test(x)));
-  const visto = x => { const s = sa(x).replace(/s\b/g, ''); return tem.some(y => { const z = sa(y).replace(/s\b/g, ''); return z.includes(s) || (z.length > 5 && s.includes(z) && z.length > s.length * 0.6) || (/gourmet/.test(s) && /gourmet/.test(z)); }); };
+  const tem = itens.filter(x => sa(x) !== sa(im.bairro) && !(im.terreno && /^(area do |dimensoes do |tamanho do )?terreno\b/.test(sa(x)) && /\d/.test(x)) && !(im.medidas && /^terreno/i.test(x) && /\d\s*x\s*\d/.test(x)));
+  const visto = x => { const s = sa(x).replace(/s\b/g, ''); return tem.some(y => { const z = sa(y).replace(/s\b/g, ''); return z.includes(s) || (z.length > 5 && s.includes(z) && z.length > s.length * 0.6) || (/gourmet/.test(s) && /gourmet/.test(z)) || (/planejad/.test(s) && /planejad/.test(z)) || (/ar.condicionado/.test(s) && /ar.condicionado/.test(z)) || (/permuta/.test(s) && /permuta/.test(z)); }); };
   const perto = [], car = [], bairroTem = (im.carac || []).filter(x => PERTO.test(sa(x))).length >= 2;
   for (const x of im.carac || []) { if (PERTO.test(sa(x)) || (sa(x) === 'academia' && bairroTem && !nomeCondo && !ap)) perto.push(x); else if (!visto(x) && !(/lavabo/.test(sa(x)) && /lavabo/.test(sa(im.descricao)))) car.push(x); }
+  for (const re of [/planejad/, /gourmet/, /ar.condicionado/, /quadra/, /portaria/, /servico|lavanderia/]) { const ig = car.filter(x => re.test(sa(x))); if (ig.length > 1) { const curtos = ig.filter(x => /^(armarios planejados|espaco gourmet|ar-condicionado|quadra|portaria|area de servico|quadra de esporte)$/.test(sa(x))); for (const c of curtos.slice(0, ig.length - 1)) car.splice(car.indexOf(c), 1); } }
   const valores = [`💰 Venda: ${real(im.preco)}`]; if (im.condominio) valores.push(`🏢 Condomínio: ${real(im.condominio)}`); if (im.iptu) valores.push(`📄 IPTU informado: ${real(im.iptu)}`);
   const montar = (nT, nC, nP, fr) => [
     g, '', 'O IMÓVEL', ...ficha,
