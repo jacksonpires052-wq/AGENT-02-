@@ -1,0 +1,20 @@
+name: Vitrine para escolher (sem postar)
+# Monta folhas com a 1a, 2a e 3a foto dos imoveis candidatos. NAO posta nada.
+on:
+  push:
+    branches: [main]
+    paths: ['amostras/vitrine/pedido.txt']
+permissions:
+  contents: write
+jobs:
+  vitrine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q pillow requests
+          python3 amostras/vitrine/vitrine.py
+          git config user.name "Agente 02"; git config user.email "agente02@users.noreply.github.com"
+          git add -A amostras/vitrine; git commit -m "vitrine pronta" || exit 0
+          git pull --rebase origin main; git push
