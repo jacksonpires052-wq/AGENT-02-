@@ -1,1 +1,22 @@
-{"codigo": "WD8056", "titulo": "Apartamento 2 quartos Júlio de Mesquita", "tipo": "Apartamento", "preco": 320000, "bairro": "Júlio de Mesquita", "cidade": "Sorocaba", "condo": "", "area": 42, "quartos": 2, "suites": 0, "vagas": 1}
+{
+  "codigo": "WD8056",
+  "titulo": "Apartamento Julio de Mesquita",
+  "tipo": "Apartamento",
+  "preco": 320000,
+  "bairro": "Júlio de Mesquita",
+  "cidade": "Sorocaba",
+  "condo": "",
+  "area": 42,
+  "quartos": 2,
+  "suites": 0,
+  "vagas": 1,
+  "banheiros": 1,
+  "condominio": 295,
+  "iptu": 65,
+  "carac": [
+    "Aquecimento elétrico",
+    "Previsão para ar-condicionado",
+    "Cozinha americana",
+    "Varanda"
+  ]
+}
