@@ -116,6 +116,13 @@ async function buscarLuxo(pagina, tipoUrl) {
 }
 // 13/12: gancho escolhido pelo Jackson (opcao 2): "Casa com <destaque> por menos do que voce imagina"
 function linkSite(codigo) { return `www.jacksonpires.com/#/imovel/${String(codigo).replace(/^MH/, '')}`; }
+// 30/12/2026: toda legenda sai com todas as informacoes do anuncio (pedido do Jackson)
+const { enriquecer, legendaCompleta } = require('./detalhes');
+function tagsDe(im) {
+  const t = im.tipo || 'Casa';
+  return [/condom/i.test(t) ? '#casaemcondominio' : /apart/i.test(t) ? '#apartamentoavenda' : /terreno|lote/i.test(t) ? '#terrenoavenda' : '#casaavenda', '#casapropria', hashtag(cidadeCerta(im.cidade)), hashtag(im.bairro), '#imoveissorocaba'].filter((x, i, l) => x.length > 2 && l.indexOf(x) === i).slice(0, 5);
+}
+const legendaTudo = (im, extra = {}) => legendaCompleta(im, { cidade: cidadeCerta(im.cidade), link: linkSite(im.codigo), corretor: cfg.corretor, creci: cfg.creci, tags: tagsDe(im), ...extra });
 function destaqueGancho(im) {
   const d = ((im.descricao || '') + ' ' + (im.titulo || '')).toLowerCase();
   if (/piscina (privativa|na casa|no quintal)|com piscina privativa/.test(d)) return 'piscina';
@@ -550,6 +557,7 @@ async function montarTratado(codigo) {
   if (!(im.preco > 0 && im.preco <= LUXO_MAX)) throw new Error('Preco fora da regra (ate R$ 600 mil): ' + im.preco);
   const texto = fs.readFileSync(path.join(origem, 'legenda.txt'), 'utf8').trim();
   if (!texto.includes(String(cfg.creci)) || !/tratamento de imagem/i.test(texto)) throw new Error('A legenda precisa do CRECI e do aviso de tratamento de imagem');
+  if (!/O IMÓVEL/.test(texto) || !/VALORES/.test(texto)) throw new Error('Legenda incompleta: rode node agente02.js --legenda ' + codigo);
   if (texto.length > 2200) throw new Error('Legenda passou de 2200 caracteres: ' + texto.length);
   const arqs = fs.readdirSync(origem).filter(f => /^\d\d\.jpg$/.test(f)).sort();
   if (arqs.length < 4) throw new Error('Poucas fotos tratadas: ' + arqs.length);
@@ -565,6 +573,23 @@ async function montarTratado(codigo) {
   fs.writeFileSync(path.join(pasta, `${codigo}-legenda.txt`), texto);
   salvarJson(path.join(pasta, `${codigo}-dados.json`), { ...im, formato: 'post', luxo: true, tratado: true });
   log(`Post tratado montado em ${pasta} (${imagens.length} imagens). Nada foi postado.`);
+}
+
+// 30/12/2026: node agente02.js --legenda WD1234 WD5678 -> escreve tratadas/<codigo>/dados.json e legenda.txt com TODAS as informacoes do site. NAO posta.
+// Se ja existir legenda.txt, a primeira linha (gancho) e mantida.
+async function escreverLegendas(cods) {
+  let w = JSON.parse(await pegar('https://www.jacksonpires.com/wd.json')); if (!Array.isArray(w)) w = Object.values(w)[0];
+  for (const cod of cods) {
+    const x = w.find(i => String(i.c) === cod); if (!x) { log(`${cod}: nao esta mais no site (pode ter sido vendido). Nada mudou.`); continue; }
+    const im = await enriquecer({ codigo: cod, titulo: `${x.t} ${x.br || ''}`.trim(), tipo: x.t, preco: x.v, bairro: x.br || '', cidade: x.ci || 'Sorocaba', condo: (x.e || '').replace(/^Condom[ií]nio:\s*/i, '').trim(), area: x.a > 0 && x.a <= 2000 ? x.a : 0, quartos: x.d || 0, suites: x.s || 0, vagas: x.g || 0, banheiros: x.b || 0, condominio: 0, descricao: '' }, pegar);
+    const dir = path.join(__dirname, 'tratadas', cod), arq = path.join(dir, 'legenda.txt'); fs.mkdirSync(dir, { recursive: true });
+    const velha = fs.existsSync(arq) ? fs.readFileSync(arq, 'utf8').split('\n')[0].trim() : '';
+    const antigo = lerJson(path.join(dir, 'dados.json'), {}) || {}; if (antigo.bairro) im.bairro = antigo.bairro; // grafia ja revisada
+    if (antigo.condo) im.condo = antigo.condo;
+    const texto = legendaTudo(im, { tratada: true, ...(velha ? { gancho: velha } : {}) });
+    fs.writeFileSync(arq, texto); salvarJson(path.join(dir, 'dados.json'), { ...im, descricao: undefined });
+    log(`${cod}: legenda completa com ${texto.length} caracteres`);
+  }
 }
 
 async function mainLuxo() {
@@ -660,6 +685,7 @@ async function mainLuxo() {
   if (!im) { im = candidatos[0]; ordem = im.fotos; log(`Nenhuma das 14 primeiras tinha fachada clara: sai ${im.codigo} na ordem do anuncio (o horario nao fica vazio).`); }
   log(`Escolhida ${im.codigo} (nota ${im.nota}): ${im.titulo} | ${real(im.preco)} | ${im.fotos.length} fotos`);
 
+  if (SITE) { im = await enriquecer(im, pegar); log(`Detalhes: ${im.quartos} quartos, ${im.suites} suites, ${im.banheiros} banheiros, ${im.vagas} vagas, ${im.area} m2`); }
   const pasta = path.join(POSTS, im.codigo); fs.mkdirSync(pasta, { recursive: true });
   const temPiscina = /piscina/i.test(im.descricao || '');
   // 26/12 (14h59): Jackson fechou em 10 fotos por imovel, uma por slide (fachada + as 9 mais bonitas), como ja era.
@@ -688,7 +714,7 @@ async function mainLuxo() {
   imagens.push(PRIME ? await fechoPrime({ ...dPrime, foto: bufs[0] }) : await fechoLuxo({ foto: bufs[0], total, preco: real(im.preco), ficha, local: condoOk ? `${im.condo} · ${im.bairro}` : `${im.bairro} · ${cidade}`, codigo: im.codigo, corretor: cfg.corretor, creci: cfg.creci }));
   const nomes = imagens.map((_, i) => `${im.codigo}-${i + 1}${i === 0 ? '-capa' : ''}.jpg`);
   imagens.forEach((b, i) => fs.writeFileSync(path.join(pasta, nomes[i]), b));
-  const texto = legendaLuxo(im);
+  const texto = legendaTudo(im);
   fs.writeFileSync(path.join(pasta, `${im.codigo}-legenda.txt`), texto);
   salvarJson(path.join(pasta, `${im.codigo}-dados.json`), { ...im, descricao: undefined, formato: 'post', luxo: true, ...(PRIME ? { prime: true } : {}), fotosUsadas: sel });
   // 26/12/2026: Jackson pediu "nao iremos mais subir nada nos stories". COM_STORY=1 volta a montar e publicar o story.
@@ -770,7 +796,7 @@ async function main() {
     const arq = path.join(VIDEOS, `${im.codigo}.mp4`);
     montarReel(quadros, arq, path.join(DIR, 'trilha.mp3'), cfg.duracaoReel || 10);
     fs.copyFileSync(quadros[0], path.join(pasta, `${im.codigo}-reel-capa.jpg`));
-    const texto = legenda(im);
+    const texto = legendaTudo(im);
     fs.writeFileSync(path.join(pasta, `${im.codigo}-legenda.txt`), texto);
     salvarJson(path.join(pasta, `${im.codigo}-dados.json`), { ...im, descricao: undefined, formato: 'reel', fotosUsadas: sel });
     log('Reels montado em', arq);
@@ -798,7 +824,7 @@ async function main() {
   for (const b of bufs.slice(1)) imagens.push(await foto(b));
   const nomes = imagens.map((_, i) => `${im.codigo}-${i + 1}${i === 0 ? '-capa' : ''}.jpg`);
   imagens.forEach((b, i) => fs.writeFileSync(path.join(pasta, nomes[i]), b));
-  const texto = legenda(im);
+  const texto = legendaTudo(im);
   fs.writeFileSync(path.join(pasta, `${im.codigo}-legenda.txt`), texto);
   salvarJson(path.join(pasta, `${im.codigo}-dados.json`), { ...im, descricao: undefined, formato: 'post', fotosUsadas: sel });
   log('Imagens e legenda salvas em', pasta);
@@ -820,4 +846,4 @@ async function main() {
   log(`POSTADO em @${res.usuario}: ${res.link || res.id}`);
 }
 
-main().catch(e => { log('ERRO:', e.message + (e.cause ? ' | ' + (e.cause.code || e.cause.message) : '')); process.exit(1); });
+(args.includes('--legenda') ? escreverLegendas(args.filter(x => /^(WD)?\d+$/.test(x))) : main()).catch(e => { log('ERRO:', e.message + (e.cause ? ' | ' + (e.cause.code || e.cause.message) : '')); process.exit(1); });

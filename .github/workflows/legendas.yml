@@ -1,0 +1,29 @@
+name: Legendas completas (sem postar)
+# 30/12/2026: toda legenda sai com todas as informacoes do imovel. Codigos em tratadas/legendas.txt (um por linha). NAO posta nada.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tratadas/legendas.txt']
+permissions:
+  contents: write
+jobs:
+  escrever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p fonts dados posts
+          for f in *.otf *.ttf LICENCA-*.txt; do [ -f "$f" ] && cp -n "$f" fonts/; done
+          npm install --omit=dev --no-audit --no-fund
+      - run: |
+          CODS=$(grep -oE '^(WD)?[0-9]+$' tratadas/legendas.txt | tr '\n' ' ')
+          node agente02.js --legenda $CODS
+      - run: |
+          git config user.name "Agente 02"; git config user.email "agente02@users.noreply.github.com"
+          git add tratadas; git commit -m "Legendas completas" || exit 0
+          git pull --rebase origin main; git push
