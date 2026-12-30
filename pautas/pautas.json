@@ -2377,7 +2377,7 @@
     "fonte": "FipeZap, via Portas",
     "link": "https://portas.com.br/noticias/valorizacao-aluguel-residencial-nordeste-2026/",
     "data_noticia": "2026-12-24",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261227-eua-pedidos-caem-6",
@@ -2447,7 +2447,7 @@
     "fonte": "Freddie Mac (via Bloomberg e MarketWatch)",
     "link": "https://www.bloomberg.com/news/articles/2026-12-24/us-mortgage-rates-rise-staying-above-7-for-14th-straight-week",
     "data_noticia": "2026-12-24",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261228-ipca15-508-habitacao",
@@ -2559,6 +2559,62 @@
     "fonte": "CNBC, com dados de NAR, Census e MBA (via Express Gazette)",
     "link": "https://www.express-gazette.com/business-markets/falling-sales-and-higher-mortgage-rates-are-not-moving-us-home-prices-down-335343",
     "data_noticia": "2026-12-28",
+    "usada": false
+  },
+  {
+    "id": "20261230-igpm-2026-673",
+    "coletada_em": "2026-12-30 04:50",
+    "categoria": "Brasil",
+    "titulo": "Índice do aluguel fecha 2026 com alta de 6,73%",
+    "fato": "O IGP-M, índice que reajusta boa parte dos contratos de aluguel, subiu 0,43% em dezembro e fechou 2026 com alta de 6,73%, segundo a FGV. Em 2025 ele tinha caído 1,05%.",
+    "numero": "6,73%",
+    "detalhe": "Dezembro desacelerou bastante: em novembro a alta tinha sido de 1,24%. E o reajuste não é automático: depende do índice do contrato e pode ser negociado entre dono e inquilino.",
+    "pra_voce": "Quem tem contrato com aniversário em janeiro pode receber reajuste perto de 6,7%. Vale conferir o índice do contrato e negociar antes de assinar.",
+    "fonte": "FGV Ibre, via O Povo",
+    "link": "https://www.opovo.com.br/noticias/economia/2026/12/29/igp-m-sobe-043-em-dezembro-e-encerra-2026-com-alta-acumulada-de-673.html",
+    "data_noticia": "2026-12-29",
+    "usada": false
+  },
+  {
+    "id": "20261230-credito-casa-1476-tri",
+    "coletada_em": "2026-12-30 04:50",
+    "categoria": "Crédito e juros",
+    "titulo": "Crédito da casa própria chega a R$ 1,476 trilhão",
+    "fato": "O saldo do financiamento imobiliário das famílias chegou a R$ 1,476 trilhão em novembro, alta de 13,7% em 12 meses e de 1,1% no mês, segundo o Banco Central.",
+    "numero": "R$ 1,476 tri",
+    "detalhe": "O crédito total do país cresceu só 7,3% em 12 meses, e o BC prevê ritmo ainda menor em 2027, com Selic em 13,75%. A casa própria vai na contramão, mas o dinheiro está mais caro.",
+    "pra_voce": "Os bancos seguem emprestando para comprar imóvel. Quem quer financiar deve comparar a taxa em vários bancos, porque a diferença pesa na parcela.",
+    "fonte": "Banco Central, via O Povo e Portal IN",
+    "link": "https://www.opovo.com.br/noticias/economia/2026/12/28/estoque-total-de-credito-sobe-08-em-novembro-ante-outubro-a-rs-7517-trilhoes-diz-bc.html",
+    "data_noticia": "2026-12-28",
+    "usada": false
+  },
+  {
+    "id": "20261230-eua-case-shiller-19",
+    "coletada_em": "2026-12-30 04:50",
+    "categoria": "Mundo",
+    "titulo": "EUA: casa sobe só 1,9% e perde para a inflação",
+    "fato": "O índice Case-Shiller mostrou alta de 1,9% no preço das casas nos EUA em outubro, em 12 meses, abaixo dos 2,1% de setembro. Nas 20 maiores cidades, a alta foi de 2,4%.",
+    "numero": "1,9%",
+    "detalhe": "A inflação americana está em 3,7%, então o valor real da casa cai há 17 meses seguidos. E o país está dividido: Chicago sobe 6,5% e Seattle cai 2,8%.",
+    "pra_voce": "Com juro alto, até nos EUA o imóvel valoriza pouco. Localização faz toda a diferença: o mesmo vale para escolher bairro aqui.",
+    "fonte": "S&P Cotality Case-Shiller, via Advisor Perspectives",
+    "link": "https://www.advisorperspectives.com/dshort/updates/2026/12/29/case-shiller-home-price-index-october-2026",
+    "data_noticia": "2026-12-29",
+    "usada": false
+  },
+  {
+    "id": "20261230-fii-investidores-345mi",
+    "coletada_em": "2026-12-30 04:50",
+    "categoria": "Investimento/FII",
+    "titulo": "Fundos imobiliários ganham 553 mil investidores",
+    "fato": "Os fundos imobiliários chegaram a 3,455 milhões de investidores em novembro, 553 mil a mais que um ano antes. O volume negociado no ano foi de R$ 114,2 bilhões, 34,7% acima de todo 2025.",
+    "numero": "3,45 milhões",
+    "detalhe": "Mesmo com mais gente, o IFIX caiu 3,93% no ano até 23 de dezembro, porque a Selic em 13,75% deixou a renda fixa mais atraente. Muito fundo negocia abaixo do valor patrimonial.",
+    "pra_voce": "Cota barata pode ser oportunidade para quem investe em imóvel pela bolsa, mas desconto também pode esconder vacância ou dívida alta. Analise fundo a fundo.",
+    "fonte": "Exame, com dados da B3",
+    "link": "https://exame.com/invest/mercados/fundos-imobiliarios-giram-r-114-bilhoes-mas-caem-em-2026-o-que-pode-mudar-em-2027/",
+    "data_noticia": "2026-12-27",
     "usada": false
   }
 ]
