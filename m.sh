@@ -7,7 +7,7 @@ for f in index.html centro.json det.webp cat.webp cat.json; do curl -fsSL $U/$f 
 mkdir public/cidade; for f in index.html cidade.js cidade.json pred.json; do curl -fsSL $U/cidade/$f -o public/cidade/$f; done
 grep -q 'self.CHAVE=' public/index.html || { echo "sem chave"; exit 1; }
 cat > firebase.json <<'J'
-{"hosting":{"site":"jacksonpires","public":"public","headers":[{"source":"**","headers":[{"key":"X-Robots-Tag","value":"noindex"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]}]}}
+{"hosting":{"site":"jacksonpires","public":"public","headers":[{"source":"**","headers":[{"key":"X-Robots-Tag","value":"noindex"},{"key":"Cache-Control","value":"no-cache"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]}]}}
 J
 (command -v firebase >/dev/null && firebase hosting:channel:deploy mapa --project $P --expires 30d --non-interactive || npx -y firebase-tools hosting:channel:deploy mapa --project $P --expires 30d --non-interactive) | grep -iE "url|https|erro|error" 
 echo FIM-MAPA
