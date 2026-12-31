@@ -43,7 +43,7 @@ h1{margin:0;font-size:20px;line-height:1.1;font-weight:800}
 <div class="hora"><b id="hv">16:30</b><input id="hr" type="range" min="4.5" max="21" step="0.05" value="16.5" aria-label="Hora do dia"></div>
 <div class="bar" role="toolbar" aria-label="Controles do mapa">
 <button id="play">Play</button><button id="noite" aria-pressed="false">Noite</button><button id="tour" aria-pressed="false">Tour</button><button id="nom" aria-pressed="true">Nomes</button><button id="grava" hidden>Gravar</button></div>
-<div class="cred">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Google Open Buildings · SRTM/NASA<br>Foto: Powered by Esri · Esri, Maxar, Earthstar Geographics<br>Imagem ilustrativa: alturas e fachadas aproximadas</div>
+<div class="cred">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Google Open Buildings · SRTM/NASA<br>Foto: Powered by Esri · Esri, Vantor, Earthstar Geographics e outros<br>Imagem ilustrativa: alturas e fachadas aproximadas</div>
 <div id="car"><b>Levantando o Centro de Sorocaba</b><span id="ct">Baixando o mapa</span><i><u id="cp"></u></i></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -116,7 +116,7 @@ function monta(D,F){
   // foto dentro dos shaders: larga em tudo, detalhada no miolo
   if(F){ const mk=c=>{ const t=new THREE.CanvasTexture(c); t.anisotropy=8; t.flipY=false; return t; }; U.fA={value:mk(F.largo)}; U.fB={value:F.perto===F.largo?U.fA.value:mk(F.perto)}; U.fM={value:new V3(...F.pm)}; }
   const FT=F?`uniform sampler2D fA,fB;uniform vec3 fM;
-    vec3 fot(vec2 p){ vec3 a=texture2D(fA,p/3640.+.5).rgb; vec2 q=(p-fM.xy)/fM.z+.5; vec2 e=smoothstep(0.,.06,q)*smoothstep(0.,.06,1.-q); vec3 b=texture2D(fB,clamp(q,0.,1.)).rgb; vec3 c=mix(a,b,e.x*e.y); float l=dot(c,vec3(.3,.59,.11)); return mix(vec3(l),c,1.12)*1.12+.025; }
+    vec3 fot(vec2 p){ vec3 a=texture2D(fA,p/3640.+.5).rgb; vec2 q=(p-fM.xy)/fM.z+.5; vec2 e=smoothstep(0.,.06,q)*smoothstep(0.,.06,1.-q); vec3 b=texture2D(fB,clamp(q,0.,1.)).rgb; vec3 c=mix(a,b,e.x*e.y); float l=dot(c,vec3(.3,.59,.11)), so=smoothstep(.30,.04,l); c=mix(c,vec3(l)*vec3(1.02,1.,.96),so*.75); c=c*(1.+so*.9)+so*.075; l=dot(c,vec3(.3,.59,.11)); return min(mix(vec3(l),c,1.10)*1.06,vec3(.93)); }
 `:'';
   // base da maquete e chao: quarteirao, grama e calcada pintados numa imagem so
   { const pos=[],ix=[]; for(let i=0;i<=160;i++){ const a=i/160*Math.PI*2,x=Math.cos(a)*(R+8),z=Math.sin(a)*(R+8); pos.push(x,T(x,z)+.2,z,x,-45,z); if(i) ix.push(i*2-2,i*2,i*2-1,i*2-1,i*2,i*2+1); }
@@ -224,14 +224,14 @@ function monta(D,F){
       const n=1820, c=document.createElement('canvas'); c.width=c.height=n; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(F.largo,0,0,n,n); const d=g.getImageData(0,0,n,n).data, I=new Float64Array((n+1)*(n+1));
       for(let j=0;j<n;j++){ let s=0; for(let i=0;i<n;i++){ const k=(j*n+i)*4,r=d[k],v=d[k+1],b=d[k+2]; s+=(v>r*1.0&&v>b*1.06&&r+v+b<330&&r+v+b>45&&2*v-r-b>7)?1:0; I[(j+1)*(n+1)+i+1]=I[j*(n+1)+i+1]+s; } }
       const so=(x,z,r)=>{ const a=Math.max(0,Math.round((x-r+1820)/2)),b=Math.min(n,Math.round((x+r+1820)/2)),e=Math.max(0,Math.round((z-r+1820)/2)),f=Math.min(n,Math.round((z+r+1820)/2)),w=n+1; return (I[f*w+b]-I[e*w+b]-I[f*w+a]+I[e*w+a])/Math.max(1,(b-a)*(f-e)); };
-      const cx_=new Map(), kk=(x,z)=>((x+2000)>>3)*1000+((z+2000)>>3), lim=cel?5000:14000;
-      for(const [rr,mn] of [[5.5,.72],[4,.7],[2.8,.62],[2,.75]]) for(let z=-R;z<R&&L.length<lim;z+=rr*.9) for(let x=-R;x<R;x+=rr*.9){ const X=x+(rnd()-.5)*rr*.6,Z=z+(rnd()-.5)*rr*.6; if(X*X+Z*Z>(R-8)**2||so(X,Z,rr)<mn) continue; let ok=1; for(let a=-1;a<2&&ok;a++) for(let b=-1;b<2&&ok;b++) for(const o of cx_.get(kk(X+a*8,Z+b*8))||[]) if(Math.hypot(o[0]-X,o[1]-Z)<(o[2]+rr)*.62){ ok=0; break; } const mk=(((Z+1820)>>1)*1820+((X+1820)>>1))*4; if(!ok||MK[mk]&&(!MK[mk+1]||so(X,Z,rr)<.9)) continue; const o=[X,Z,rr*(.85+rnd()*.25)]; L.push(o); const q=kk(X,Z); cx_.has(q)?cx_.get(q).push(o):cx_.set(q,[o]); }
+      const cx_=new Map(), kk=(x,z)=>((x+2000)>>3)*1000+((z+2000)>>3), lim=cel?5000:16000;
+      for(const [rr,mn] of [[6,.7],[4.4,.7],[3.1,.62],[2.1,.75]]) for(let z=-R;z<R&&L.length<lim;z+=rr*.9) for(let x=-R;x<R;x+=rr*.9){ const X=x+(rnd()-.5)*rr*.6,Z=z+(rnd()-.5)*rr*.6; if(X*X+Z*Z>(R-8)**2||so(X,Z,rr)<mn) continue; let ok=1; for(let a=-1;a<2&&ok;a++) for(let b=-1;b<2&&ok;b++) for(const o of cx_.get(kk(X+a*8,Z+b*8))||[]) if(Math.hypot(o[0]-X,o[1]-Z)<(o[2]+rr)*.62){ ok=0; break; } const mk=(((Z+1820)>>1)*1820+((X+1820)>>1))*4; if(!ok||MK[mk]&&(!MK[mk+1]||so(X,Z,rr)<.9)) continue; const o=[X,Z,rr*(.74+rnd()*.24)]; L.push(o); const q=kk(X,Z); cx_.has(q)?cx_.get(q).push(o):cx_.set(q,[o]); }
       self.nArv=L.length;
     } else for(let i=0;i<D.n.length;i+=2) L.push([D.n[i],D.n[i+1],2.3+rnd()*2.4]); const q=F?0:cel?3000:11000; for(let i=0,k=0;i<60000&&k<q;i++){ const a=rnd()*6.283,r=Math.sqrt(rnd())*(R-12),x=Math.cos(a)*r,z=Math.sin(a)*r; if(livre(x,z)&&livre(x+3,z)&&livre(x,z+3)){ L.push([x,z,1.3+rnd()*1.7]); k++; } }
     const n=L.length, gt=new THREE.IcosahedronGeometry(1,1), P=gt.attributes.position, w=new V3(); for(let i=0;i<P.count;i++){ w.fromBufferAttribute(P,i); const k=1+.16*Math.sin(w.x*5+1)*Math.sin(w.y*6)*Math.sin(w.z*5+2)+.1*Math.sin(w.x*11+w.z*9); P.setXYZ(i,w.x*k,w.y*k*(w.y<0?.72:1.1),w.z*k); } { const n=gt.attributes.normal; for(let i=0;i<P.count;i++){ w.fromBufferAttribute(P,i).normalize(); n.setXYZ(i,w.x,w.y,w.z); } }
     const cr=[]; for(let i=0;i<P.count;i++){ const c=.68+.4*cl((P.getY(i)+.7)/1.7); cr.push(c,c,c*.92); } gt.setAttribute('color',new THREE.Float32BufferAttribute(cr,3));
     const im=new THREE.InstancedMesh(cel?gt:gt,new THREE.MeshLambertMaterial({vertexColors:true}),n), tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.09,.14,1,5),new THREE.MeshLambertMaterial({color:0x5c4634}),n), M=new THREE.Matrix4(), K=new THREE.Color(), Q=new THREE.Quaternion(), Y=new V3(0,1,0);
-    L.forEach(([x,z,s],i)=>{ const y=T(x,z); M.compose(new V3(x,y+s*1.35,z),Q.setFromAxisAngle(Y,rnd()*6),new V3(s,s*(.85+rnd()*.35),s)); im.setMatrixAt(i,M); im.setColorAt(i,K.setHSL(.22+rnd()*.1,.3+rnd()*.14,.27+rnd()*.12)); M.makeScale(s,s*1.1,s); M.setPosition(x,y+s*.45,z); tr.setMatrixAt(i,M); });
+    L.forEach(([x,z,s],i)=>{ const y=T(x,z); M.compose(new V3(x,y+s*1.35,z),Q.setFromAxisAngle(Y,rnd()*6),new V3(s,s*(.85+rnd()*.35),s)); im.setMatrixAt(i,M); im.setColorAt(i,F?K.setHSL(.24+rnd()*.07,.2+rnd()*.14,.17+rnd()*.1):K.setHSL(.22+rnd()*.1,.3+rnd()*.14,.27+rnd()*.12)); M.makeScale(s,s*1.1,s); M.setPosition(x,y+s*.45,z); tr.setMatrixAt(i,M); });
     im.castShadow=true; im.receiveShadow=true; cena.add(im,tr); }
 
   // Catedral e Mercado Municipal, modelados a mao olhando fotos
@@ -240,9 +240,9 @@ function monta(D,F){
   const prisma=(g,w,h,d,x,y,z,m)=>{ const s=new THREE.Shape(); s.moveTo(-w/2,0); s.lineTo(w/2,0); s.lineTo(0,h); s.closePath(); const o=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false}),m); o.position.set(x,y,z); o.castShadow=o.receiveShadow=true; g.add(o); return o; };
   const acesas=[], marcos=[];
   { // frente (+z do grupo) virada para a praca
-    const ocre=mm(0xdcab62), bra=mm(0xf1e9da), ped=mm(0x8d6a58), tel=mm(0x9a5a40), esc=new THREE.MeshLambertMaterial({color:0x33302e,emissive:0xffc070,emissiveIntensity:0}); acesas.push(esc);
+    const ocre=mm(0xdcab62), bra=mm(0xf1e9da), ped=mm(0x8d6a58), tel=mm(0xc9bda6), esc=new THREE.MeshLambertMaterial({color:0x33302e,emissive:0xffc070,emissiveIntensity:0}); acesas.push(esc);
     const g=marco(-210.8,36.9,Math.atan2(.795,-.607),14); marcos.push(g); const W=21,L=58,H=15;
-    cx(g,W+1,1.6,L+1,0,0,0,ped); cx(g,W,H,L-2,0,1.4,-1,ocre); prisma(g,W+1.2,4.6,L-3,0,H+1.4,-L/2+.6,tel);
+    cx(g,W+1,1.6,L+1,0,0,0,ped); cx(g,W,H,L-2,0,1.4,-1,ocre); prisma(g,W+1.2,2.6,L-3,0,H+1.4,-L/2+.6,tel); cil(g,5.6,5.6,0,H+2.2,-14,ocre,5.6,8); cil(g,6.1,.7,0,H+7.6,-14,bra,6.1,8); cil(g,5.7,3.2,0,H+8.3,-14,tel,3.4,8); cil(g,3.4,1.5,0,H+11.5,-14,tel,1,8); cil(g,.9,1.6,0,H+13,-14,bra,.7,8); cx(g,.25,2,.25,0,H+14.6,-14,bra); cx(g,1.1,.25,.25,0,H+15.7,-14,bra);
     for(let i=0;i<9;i++) for(const s of [-1,1]){ cx(g,.5,H,1.1,s*W/2,1.4,-L/2+4+i*6,bra); if(i<8) cx(g,.3,3.6,1.7,s*(W/2+.05),9,-L/2+7+i*6,esc); }
     const F=L/2-1; cx(g,W+.6,H+.6,1.6,0,1.2,F,ocre); for(const x of [-9.6,-7.2,-3.4,3.4,7.2,9.6]) cx(g,1.1,H-1.6,.7,x,2.2,F+1,bra); cx(g,W+1.6,1.4,2.6,0,H,F+.2,bra); prisma(g,W+1.6,4.4,2.2,0,H+1.4,F-.9,bra); prisma(g,W-3,3.1,.5,0,H+1.7,F+1.1,ocre); cx(g,3.2,6.4,.4,0,1.6,F+1,esc); cx(g,.35,2.6,.35,0,H+5.6,F,bra); cx(g,1.5,.35,.35,0,H+7.1,F,bra);
     for(const x of [-5.3,5.3]) cx(g,1.5,3.6,.4,x,6.5,F+.9,bra); for(let i=0;i<3;i++) cx(g,9-i,.5,1.2,0,i*.5,F+3.4-i*.9,ped);
