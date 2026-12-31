@@ -18,7 +18,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     w,h=(1280,720) if tela=='d' else (390,780)
     g=b.new_page(viewport={'width':w,'height':h},reduced_motion='reduce',**({'is_mobile':True,'has_touch':True} if tela=='m' else {})); g.on('console',lambda m:m.type in('error','warning') and 'GPU stall' not in m.text and print(m.text[:900])); g.on('pageerror',lambda e:print('ERR',str(e)[:600]))
-    g.add_init_script("self.CHAVE='x'")
+    g.add_init_script("self.CHAVE='x';self.webkitSpeechRecognition=self.webkitSpeechRecognition||function(){}")
     g.route('**/three.min.js',lambda r:r.fulfill(path=nm+'build/three.min.js')); g.route('**/OrbitControls.js',lambda r:r.fulfill(path=nm+'examples/js/controls/OrbitControls.js')); g.route('**/terrarium/**',ter); g.route('**/World_Imagery/**',sat)
     g.goto('http://127.0.0.1:8833/cidade/'); g.wait_for_function('self.jc',timeout=240000); g.wait_for_timeout(3000)
     c=g.context.new_cdp_session(g); tt=lambda t,P:c.send('Input.dispatchTouchEvent',{'type':t,'touchPoints':[{'x':x,'y':y,'id':k} for k,(x,y) in enumerate(P)]})
@@ -26,6 +26,6 @@ with sync_playwright() as p:
     g.wait_for_timeout(4000)
     V="JSON.stringify([...document.querySelectorAll('#nomes button')].filter(e=>e.style.visibility==='visible').map(e=>e.textContent))"
     S="[document.querySelector('#card h2')?.textContent,'cartao '+!document.getElementById('card').hidden,'zona '+document.getElementById('fz').value,'volta '+!document.getElementById('volta').hidden,Math.round(jc.cam.position.distanceTo(jc.ctl.target))].join(' | ')"
-    P=[("jc.lanca(jc.LANC.find(l=>l.k==='creta'))",16000,'c0'),("jc.fecha();jc.voa(-3966,3882,90,30,8)",9000,'c1'),("jc.voa(-3992,3876,330,230)",9000,'c2'),("jc.poeHora(21,1);jc.lanca(jc.LANC.find(l=>l.k==='creta'))",9000,'c3'),("jc.lanca(jc.LANC.find(l=>l.k==='zafira'))",16000,'c4'),("jc.poeHora(16.5,1)",6000,'c5')]
+    P=[("0",1500,'c0'),("document.querySelector('#flt [data-m=com]').click()",7000,'c1'),("document.getElementById('hb').click();jc.poeHora(20.5,1)",4000,'c2'),("document.getElementById('hx').click();__ouviu('Mostra o Campolim.')",11000,'c3'),("jc.poeHora(12,1);jc.fecha();__ouviu('furtos')",7000,'c4'),("__ouviu('Vila Creta')",14000,'c5')]
     if len(sys.argv)>3: P=[q for q in P if q[2] in sys.argv[3].split(',')]
     for e,t,n in P: g.evaluate(e); g.wait_for_timeout(t); g.screenshot(path=f'/tmp/{n}{tela}.png',timeout=120000)

@@ -45,3 +45,7 @@ Repositório jacksonpires052-wq/AGENT-02-, ramo `site-jackson-imagens`.
 
 ## Desempenho (não piorar)
 O notebook do Jackson tem Radeon 610M. Alvo: 30 quadros por segundo ou mais no Centro, visto do alto. Medir com `requestAnimationFrame` no Chrome dele. Em 31/12/2026 uma sombra pesada custava 68 ms por quadro.
+
+## Tela do mapa (v42)
+
+Ordem para gerar: cine.py, depois layout.py, depois monta.py. O layout.py põe a régua da hora e os botões de girar embaixo (#base), os filtros Furtos, Alagou, Lugares e Comércio no topo (#flt) e a busca por voz (#voz). A barra da direita fica só com Onde estou, Passear, Tour, Imóveis, Lançamentos e Tempo.
