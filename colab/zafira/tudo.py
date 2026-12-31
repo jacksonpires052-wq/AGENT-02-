@@ -1,9 +1,9 @@
 # assa tudo. uso: python3 tudo.py RES_AP AM_AP RES_FORA AM_FORA [quais...]
-import sys,os,json,warnings; sys.path[:0]=[os.getcwd()+'/lib',os.getcwd()]; import numpy as np; warnings.filterwarnings('ignore')
+import sys,os,json,warnings; os.environ['MPLBACKEND']='Agg'; sys.path[:0]=[os.getcwd()+'/lib',os.getcwd()]; import numpy as np; warnings.filterwarnings('ignore')
 from motor import *; import assa as A, aptos, nav, fora
 AR=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]; ra,aa,rf,af=map(int,AR[:4]); Q=AR[4:]; quer=lambda n:not Q or n in Q
 for k in aptos.P:
-    if not quer(k): continue
+    if not quer(k) or os.path.exists('ap_'+k+'.png') and os.path.exists('ap_'+k+'.bin'): continue
     c,i=aptos.monta(k); r=A.assa('ap_'+k,c,ra,aa); grava('ap_'+k+'.bin',c,*r,extra=dict(luz=2.6,nav=nav.nav(k,i)))
 SOL=(26,307,4.2,2.5); CE=dict(sol=SOL,ceu=.85,cor_ceu=(.80,.86,1.0),escala=4.5,fora=())
 def simples(c): UV=[np.zeros(r[0].shape[:2]+(2,)) for r in c.R]; return malha(c,UV)
