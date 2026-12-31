@@ -6,7 +6,7 @@
   var API = window.JP_API || "https://firestore.googleapis.com/v1/";
   var ua = navigator.userAgent || "", eu = document.currentScript;
   /* nao conta: copia do site em outro endereco, robos e o proprio Jackson (quem ja entrou no painel) */
-  var off = !/^(www\.)?jacksonpires\.com$|^jacksonpires\.(web\.app|firebaseapp\.com)$/.test(location.hostname) ||
+  var off = !/^(www\.)?jacksonpires\.com$|^jacksonpires(--mapa-[a-z0-9]+)?\.(web\.app|firebaseapp\.com)$/.test(location.hostname) ||
     navigator.webdriver === true ||
     /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|prerender|phantom|facebookexternalhit|whatsapp\/|preview/i.test(ua.replace(/cubot/ig, ""));
   if (window.JP_TESTE) off = false;
@@ -53,7 +53,7 @@
   var JP = {
     /* soma chaves no dia de hoje */
     c: function (ks) { ks = limpa(ks); if (ks.length) manda([soma(D + hoje(), ks)]); },
-    /* uma pagina foi aberta: tipo = ph (inicio), pb (busca), pi (imovel), ps (simulador), pe (guias e listas), pl (links, Cacau Park, Isabelle), p4 (nao encontrada) */
+    /* uma pagina foi aberta: tipo = ph (inicio), pb (busca), pi (imovel), ps (simulador), pe (guias e listas), pl (links, Cacau Park, Isabelle), pm (mapa 3D), p4 (nao encontrada) */
     pagina: function (tipo, im) {
       var ks = ["pg"], ws = [], dia = hoje();
       if (tipo) ks.push(tipo);
@@ -75,6 +75,17 @@
       }
       ws.unshift(soma(D + dia, limpa(ks)));
       manda(ws);
+    },
+    /* mapa 3D: b bairro aberto, l lancamento, v video, t bairro do trabalho. Conta uma vez por visita */
+    mapa: function (t, nome) {
+      var s = String(nome || ""); if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      s = s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
+      if (!/^[blvt]$/.test(t) || !s) return;
+      var c = t + "_" + s, L = [];
+      try { L = JSON.parse(sessionStorage.getItem("jp_mp") || "[]"); } catch (e) {}
+      if (L.indexOf(c) >= 0) return; L.push(c);
+      try { sessionStorage.setItem("jp_mp", JSON.stringify(L.slice(-300))); } catch (e) {}
+      manda([soma(D + hoje() + "/mapa/" + c, ["n"])]);
     },
     /* a pessoa clicou para falar no WhatsApp */
     zap: function () {

@@ -114,6 +114,7 @@ table.tb td:not(:first-child),table.tb th:not(:first-child){text-align:right;fon
 .bt.c{background:none;color:var(--tx);border:1px solid var(--borda)}
 .pe{color:var(--tx2);font-size:13px;margin-top:22px;padding:0 4px;display:flex;flex-direction:column;gap:10px}
 .pe .ac{display:flex;gap:10px;flex-wrap:wrap}
+.mp-c{border-top:1px solid var(--grade);padding:12px 0}.mp-c:first-child{border-top:0}.mp-c p{margin:0;font-size:15px;line-height:1.4;overflow-wrap:anywhere}.mp-c small{display:block;color:var(--tx2);font-size:13px;margin-top:3px}.mp-c .ac{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.mp-f{display:grid;gap:10px;margin-top:10px}.mp-f select,.mp-f input{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--eixo);background:var(--sup);color:var(--tx);font:inherit;padding:0 12px}.mp-m{min-height:20px;font-size:13.5px;color:var(--tx2);margin:8px 0 0}.cx h3{font-size:15px;margin:16px 0 4px}
 .login{max-width:380px;margin:0 auto;padding:44px 20px}
 .login img{width:64px;height:64px;border-radius:16px}
 .login h1{font-size:24px;letter-spacing:-.02em;margin:16px 0 4px}
@@ -143,7 +144,7 @@ const pl = (n, um, muitos) => n === 1 ? um : muitos;
 
 /* ---------- nomes ---------- */
 const ORIG = [["og", "Google (busca)"], ["om", "Google Maps e perfil"], ["op", "Anúncio do Google"], ["oi", "Instagram"], ["ot", "TikTok"], ["of", "Facebook"], ["ow", "WhatsApp"], ["oy", "YouTube"], ["ol", "LinkedIn"], ["oa", "ChatGPT e outras IAs"], ["ob", "Outros buscadores"], ["oo", "Outros sites"], ["od", "Direto ou link sem identificação"]];
-const TIPOS = [["pi", "Página de imóvel"], ["pb", "Busca"], ["ph", "Página inicial"], ["ps", "Simulador"], ["pe", "Guias e listas por bairro"], ["pl", "Links, Cacau Park e Isabelle"], ["p4", "Endereço que não existe mais"]];
+const TIPOS = [["pi", "Página de imóvel"], ["pb", "Busca"], ["ph", "Página inicial"], ["ps", "Simulador"], ["pe", "Guias e listas por bairro"], ["pl", "Links, Cacau Park e Isabelle"], ["pm", "Mapa 3D"], ["p4", "Endereço que não existe mais"]];
 const MED = { v: ["Visitas", "visita", "visitas"], ct: ["WhatsApp", "clique no WhatsApp", "cliques no WhatsApp"], pg: ["Páginas", "página vista", "páginas vistas"] };
 const PERS = [[1, "Hoje"], [7, "7 dias"], [30, "30 dias"], [90, "90 dias"]];
 
@@ -338,6 +339,7 @@ function desenha() {
     h += cartao("tipo", "O que abriram no site", "", fila(tp, "página", "páginas", tot), tabela(["Página", "Vezes", "Parte"], tp.map(x => [x.n, num(x.v), pct(x.v, tot)])));
   }
 
+  h += `<section class="cx" id="c-mapa"><div class="cab"><div><h2>Mapa 3D</h2><p class="sub">O que mais abrem, comentários e vídeos.</p></div></div><div id="mp-t"><p class="vazio">Carregando...</p></div></section>`;
   h += `<section class="cx" id="c-inst" hidden><div class="inst"><img src="/acessos/icone-192.png" alt=""><p id="inst-t"></p></div><p style="margin:12px 0 0"><button class="bt" id="inst-b" hidden>Instalar no celular</button></p></section>`;
   h += `<div class="pe"><span>${ULT ? "Atualizado às " + ULT + ". " : ""}Os seus acessos neste aparelho e os robôs conhecidos ficam fora da conta.</span><div class="ac"><a class="bt c" href="/novo/painel/">Abrir o painel</a><a class="bt c" href="/" target="_blank" rel="noopener">Ver o site</a><button class="bt c" id="sair">Sair</button></div></div>`;
 
@@ -346,7 +348,7 @@ function desenha() {
   $$("[data-med]").forEach(b => b.onclick = () => { MEDIDA = b.dataset.med; desenha(); });
   $$("[data-tab]").forEach(b => b.onclick = () => { TAB[b.dataset.tab] = !TAB[b.dataset.tab]; desenha(); });
   $("#sair").onclick = () => sai();
-  instalar(); imoveis(L);
+  instalar(); imoveis(L); mapa3d(L);
 }
 
 async function imoveis(L) {
@@ -372,6 +374,44 @@ async function imoveis(L) {
   $$("#im img").forEach(g => g.addEventListener("error", () => { const v = document.createElement("span"); v.className = "sf"; g.replaceWith(v); }, { once: true }));
   $$("[data-ord]").forEach(b => b.onclick = () => { ORDEM = b.dataset.ord; imoveis(L); });
   const mm = $("#im-mais"); if (mm) mm.onclick = () => { MAIS = true; imoveis(L); };
+}
+
+/* ---------- mapa 3D: mais abertos, comentarios e videos ---------- */
+const VIN = { m: "mora no bairro", t: "trabalha no bairro", j: "já morou", v: "conhece", c: "é seu cliente" };
+let BAI = null, MPD = {};
+const lista = async (...p) => { const o = []; (await fb.getDocs(fb.collection(db, ...p))).forEach(x => o.push({ id: x.id, ...x.data() })); return o; };
+const tq = q => { try { return ddmm(new Date(q.toMillis() - BR).toISOString().slice(0, 10)); } catch (e) { return ""; } };
+async function mapa3d(L) {
+  const cx = $("#mp-t"); if (!cx) return; const per = PER;
+  let pend = [], pub = [], vids = [], T = {}, erro = false;
+  try {
+    [pend, pub, vids] = await Promise.all([lista("privado", SITE, "mural"), lista("sites", SITE, "mural"), lista("sites", SITE, "mapavideos")]);
+    await Promise.all(L.slice(-30).map(async d => {
+      if (!(d in MPD) || !fixo(d)) { const o = {}; (await fb.getDocs(fb.query(fb.collection(db, "sites", SITE, "acessos", d, "mapa"), fb.orderBy("n", "desc"), fb.limit(60)))).forEach(x => { o[x.id] = int(x.data().n); }); MPD[d] = o; }
+      for (const k in MPD[d]) T[k] = (T[k] || 0) + MPD[d][k];
+    }));
+  } catch (e) { erro = true; }
+  if (!BAI) { try { BAI = await (await fetch("/acessos/bairros.json")).json(); } catch (e) { BAI = []; } }
+  if (per !== PER || !$("#mp-t")) return;
+  const sl = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
+  const NO = {}; for (const n of [...BAI, "Zona Norte", "Zona Sul", "Zona Leste", "Zona Oeste", "Zona Industrial", "Centro", "Cacau Park", "Villa Creta", "Zafira"]) NO[sl(n)] = n;
+  const top = (t, n) => Object.entries(T).filter(([k]) => k[0] === t && k[1] === "_").map(([k, v]) => ({ n: NO[k.slice(2)] || k.slice(2), v })).sort((a, b) => b.v - a.v).slice(0, n);
+  const bl = (tit, L, u, m) => L.length ? `<h3>${tit}</h3>` + fila(L, u, m, L.reduce((t, x) => t + x.v, 0)) : "";
+  pend.sort((a, b) => (b.q?.toMillis?.() || 0) - (a.q?.toMillis?.() || 0)); pub.sort((a, b) => (b.q?.toMillis?.() || 0) - (a.q?.toMillis?.() || 0)); vids.sort((a, b) => String(a.alvo).localeCompare(String(b.alvo), "pt-BR"));
+  const cm = (c, bts) => `<div class="mp-c"><p>${esc(c.t)}</p><small>${esc(c.n)}, ${esc(VIN[c.v] || "")} · ${esc(c.b)}${tq(c.q) ? " · " + tq(c.q) : ""}</small><div class="ac">${bts}</div></div>`;
+  cx.innerHTML = (erro ? `<p class="vazio">Não consegui carregar tudo agora. Toque em atualizar.</p>` : "")
+    + `<h3>Comentários esperando você (${pend.length})</h3>` + (pend.length ? pend.map(c => cm(c, `<button class="bt" data-ok="${esc(c.id)}">Publicar no mapa</button><button class="bt c" data-no="${esc(c.id)}">Apagar</button>`)).join("") : `<p class="vazio">Nenhum comentário novo.</p>`)
+    + (pub.length ? `<h3>Já publicados (${pub.length})</h3>` + pub.map(c => cm(c, `<button class="bt c" data-tira="${esc(c.id)}">Tirar do mapa</button>`)).join("") : "")
+    + `<h3>Colocar vídeo num bairro</h3><form class="mp-f" id="mp-f"><select id="mp-b" aria-label="Bairro ou zona"><option value="">Escolha o bairro ou a zona</option><optgroup label="Zonas e lançamentos">${["Centro", "Zona Norte", "Zona Sul", "Zona Leste", "Zona Oeste", "Zona Industrial", "Cacau Park", "Villa Creta", "Zafira"].map(n => `<option>${n}</option>`).join("")}</optgroup><optgroup label="Bairros">${BAI.filter(n => n !== "Centro").map(n => `<option>${esc(n)}</option>`).join("")}</optgroup></select><input id="mp-u" type="url" inputmode="url" placeholder="Cole o link do Instagram" aria-label="Link do vídeo"><button class="bt" type="submit">Salvar vídeo</button></form><p class="mp-m" id="mp-m" role="status"></p>`
+    + vids.map(v => `<div class="mp-c"><p>${esc(v.alvo)}</p><small>${esc(v.url)}</small><div class="ac"><button class="bt c" data-vx="${esc(v.id)}">Tirar vídeo</button></div></div>`).join("")
+    + bl("Bairros mais abertos", top("b", 8), "vez", "vezes") + bl("Onde as pessoas trabalham", top("t", 6), "vez", "vezes") + bl("Vídeos mais clicados", top("v", 6), "clique", "cliques") + bl("Lançamentos mais abertos", top("l", 4), "vez", "vezes")
+    + (Object.keys(T).length ? `<p class="nota">Cada pessoa conta uma vez por item em cada visita.</p>` : `<p class="nota">A contagem do mapa começa quando alguém abrir um bairro.</p>`);
+  const faz = (at, f) => $$("[" + at + "]").forEach(b => b.onclick = async () => { b.disabled = true; try { await f(b.getAttribute(at)); mapa3d(L); } catch (e) { b.disabled = false; b.textContent = "Não deu, tente de novo"; } });
+  faz("data-ok", async id => { const c = pend.find(x => x.id === id), w = fb.writeBatch(db); w.set(fb.doc(db, "sites", SITE, "mural", id), { n: c.n, b: c.b, v: c.v, t: c.t, q: c.q }); w.delete(fb.doc(db, "privado", SITE, "mural", id)); await w.commit(); });
+  faz("data-no", id => fb.deleteDoc(fb.doc(db, "privado", SITE, "mural", id)));
+  faz("data-tira", id => fb.deleteDoc(fb.doc(db, "sites", SITE, "mural", id)));
+  faz("data-vx", id => fb.deleteDoc(fb.doc(db, "sites", SITE, "mapavideos", id)));
+  $("#mp-f").onsubmit = async e => { e.preventDefault(); const m = t => { $("#mp-m").textContent = t; }, n = $("#mp-b").value, u = $("#mp-u").value.trim().split(/[?#]/)[0]; if (!n) return m("Escolha o bairro."); if (!/^https:\/\/(www\.)?(instagram\.com|tiktok\.com|vm\.tiktok\.com|youtube\.com|youtu\.be)\/./.test(u)) return m("Cole o link completo, que começa com https://www.instagram.com"); try { await fb.setDoc(fb.doc(db, "sites", SITE, "mapavideos", sl(n)), { alvo: n, url: u }); mapa3d(L); } catch (x) { m("Não consegui salvar agora."); } };
 }
 
 /* ---------- instalar na tela inicial ---------- */

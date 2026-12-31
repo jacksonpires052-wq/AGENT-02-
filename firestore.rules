@@ -15,7 +15,7 @@ service cloud.firestore {
     // v visitas, pg paginas, ct WhatsApp, an anuncio, pr Prime, dm Diamante, mc simulacao enviada, sh imovel compartilhado
     // p* tipo de pagina, mob/desk aparelho, o* de onde veio, h* hora (Brasilia)
     function chavesAcesso() {
-      return ['v','pg','ct','an','pr','dm','mc','sh','ph','pb','pi','ps','pe','pl','p4','mob','desk',
+      return ['v','pg','ct','an','pr','dm','mc','sh','ph','pb','pi','ps','pe','pl','pm','p4','mob','desk',
               'og','om','op','oi','ot','ow','of','oy','ol','oa','ob','oo','od',
               'h0','h1','h2','h3','h4','h5','h6','h7','h8','h9','h10','h11','h12','h13','h14','h15','h16','h17','h18','h19','h20','h21','h22','h23'];
     }
@@ -46,6 +46,26 @@ service cloud.firestore {
                       && request.resource.data.keys().hasOnly(['n','z'])
                       && sobe('n') && sobe('z');
       }
+    }
+    // mapa 3D: quantas vezes cada bairro, lancamento, video ou trabalho foi escolhido
+    match /sites/{site}/acessos/{dia}/mapa/{cod} {
+      allow read, delete: if dono(site);
+      allow create: if dia.matches('20[0-9][0-9]-[01][0-9]-[0-3][0-9]') && diaValido(dia)
+                    && cod.matches('[blvt]_[a-z0-9-]{1,70}')
+                    && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if dia.matches('20[0-9][0-9]-[01][0-9]-[0-3][0-9]') && diaValido(dia)
+                    && request.resource.data.keys().hasOnly(['n']) && sobe('n');
+    }
+    // comentarios do mapa: o visitante so envia. Ficam escondidos ate o dono aprovar (ai vao para sites/{site}/mural)
+    match /privado/{site}/mural/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['n','b','v','t','q'])
+                    && request.resource.data.keys().hasAll(['n','b','v','t','q'])
+                    && request.resource.data.n is string && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 30
+                    && request.resource.data.b is string && request.resource.data.b.size() >= 1 && request.resource.data.b.size() <= 80
+                    && request.resource.data.v in ['m','t','j','v','c']
+                    && request.resource.data.t is string && request.resource.data.t.size() >= 8 && request.resource.data.t.size() <= 240
+                    && request.resource.data.q == request.time;
+      allow read, delete: if dono(site);
     }
     // visitas das paginas de clientes: o visitante so soma, todos podem ler
     match /sites/{site}/paginas/{pag} {
