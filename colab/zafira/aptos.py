@@ -19,28 +19,33 @@ def cama(c,W,D,cor,dupla=1):
     M=min(W,1.42 if dupla else .9); x=W/2
     with em(c,x,0):
         lat(c,-M/2-.03,M/2+.03,.0,.06,0,1.05,MDE if dupla else CL,MOVEL,.02); c.fofo(-M/2,M/2,.06,D-.02,.08,.3,CL,TEC,.03); c.fofo(-M/2+.01,M/2-.01,.07,D-.02,.3,.52,LOU,TEC,.07)
-        lencol(c,M-.04,D*.42,D+.0,.52,cor,.26,int(W*99)); lencol(c,M-.02,D*.27,D*.47,.535,BR,.2,7,.008)
+        lencol(c,M-.02,D*.42,D+.015,.565,cor,.30,int(W*99),.007); lencol(c,M,D*.27,D*.47,.59,BR,.26,7,.004)
         n=2 if dupla else 1
         for i in range(n):
             q=(i-.5)*M*.48 if n==2 else 0; travesseiro(c,q,.27,.62 if dupla else .66,.38,.52,LOU,.04*(1-2*i)); travesseiro(c,q,.40,.5,.3,.60,cor,.1*(1-2*i))
 def abajur(c,x,y,z):
     c.cil(x,y,.06,z,z+.02,LOU,n=14); c.cil(x,y,.012,z+.02,z+.16,INOXC,INOX,8,topo=False); c.torno(x,y,[(.10,z+.15),(.075,z+.32),(0,z+.325)],(1,.94,.80),TEC,16)
 INOXC=(.72,.72,.73)
-def vaso_planta(c,x,y,z,r,h,sem=0,n=22):
+def vaso_planta(c,x,y,z,r,h,sem=0,n=22,lim=None):
     rd=random.Random(sem+int(x*99)); c.torno(x,y,[(r*.55,z),(r*.75,z+h*.32),(r*.72,z+h*.34),(r*.6,z+h*.30),(0,z+h*.30)],LOU if sem%2 else CZE,LISO,14)
     for i in range(n):
         a=i*2.4+rd.random(); e=.25+1.0*(i/n); k=rd.uniform(.75,1.15); c.folha((x,y,z+h*.3),(math.cos(a)*math.cos(e),math.sin(a)*math.cos(e),math.sin(e)),h*.85*k,r*.42,.45*math.cos(e),(VD[0]*k,VD[1]*k,VD[2]*k))
-def cadeira(c,cor=(.42,.38,.35)):                       # origem no assento, encosto em -y
+        if lim: P_=c.R[-1][0]; P_[...,0]=np.clip(P_[...,0],lim[0],lim[1]); P_[...,1]=np.clip(P_[...,1],lim[2],lim[3])
+def cadeira(c,cor=(.50,.46,.42)):                       # origem no assento, encosto em -y
     for x in (-.17,.17):
         for y in (-.17,.17): c.tubo([(x*.85,y*.85,.42),(x*1.15,y*1.15,0)],.013,MDE,MOVEL,6)
     c.fofo(-.22,.22,-.21,.21,.42,.49,cor,TEC,.035)
-    a=np.linspace(-1.15,1.15,11); L=[[(math.sin(t)*.235,-math.cos(t)*.23+.03,z) for z in (.47,.62,.78+.06*math.cos(t))] for t in a]; c.ret(L,cor,TEC); c.ret([[(p[0]*1.1,p[1]*1.1-.004,p[2]) for p in l] for l in L][::-1],cor,TEC); c.ret([[l[2],(l[2][0]*1.1,l[2][1]*1.1-.004,l[2][2])] for l in L],cor,TEC)
+    a=np.linspace(-1.15,1.15,11); L=[[(math.sin(t)*.235,-math.cos(t)*.23+.03,z) for z in (.47,.62,.78+.06*math.cos(t))] for t in a]; c.ret(L[::-1],cor,TEC); c.ret([[(p[0]*1.1,p[1]*1.1-.004,p[2]) for p in l] for l in L],cor,TEC); c.ret([[l[2],(l[2][0]*1.1,l[2][1]*1.1-.004,l[2][2])] for l in L],cor,TEC)
 def movel(c,t,W,D,cor,k):
     if t in('cama','camas'): cama(c,W,D,cor,t=='cama')
     elif t=='criado': lat(c,.01,W-.01,.01,D-.01,.08,.46,LOU,LISO,.02); lat(c,.03,W-.03,D-.015,D+.002,.27,.44,CL,LISO,.008); abajur(c,W*.5,D*.42,.46)
     elif t=='arm':
-        z=2.35; c.cx(0,W,0,D-.03,.0,z,CL,LISO); n=2 if W<1.3 else 3
-        for i in range(n): a,b=W*i/n+.006,W*(i+1)/n-.006; lat(c,a,b,D-.03+.0*(i%2),D,.05,z-.03,(MD if i%2 else LOU),MOVEL if i%2 else LISO,.006); lat(c,b-.05 if i==0 else a+.03,b-.03 if i==0 else a+.05,D,D+.015,.9,1.2,INOXC,INOX,.004)
+        n=2 if W<1.3 else 3
+        for cam,z0,z in ((0,0,HC),(1,HC,2.35)):
+            c.cam=cam; c.cx(0,W,0,D-.03,z0,z,CL,LISO,'xXyY'); c.quad((0,0,z),(W,0,z),(W,D,z),(0,D,z),(.80,.72,.62) if cam==0 else CL,CAPA if cam==0 else LISO)
+            for i in range(n): a,b=W*i/n+.006,W*(i+1)/n-.006; c.cx(a,b,D-.03,D,z0+(.05 if cam==0 else 0),z-(.03 if cam else 0),(MD if i%2 else LOU),MOVEL if i%2 else LISO,'xXY')
+        c.cam=0
+        for i in range(n): a,b=W*i/n+.006,W*(i+1)/n-.006; lat(c,b-.05 if i==0 else a+.03,b-.03 if i==0 else a+.05,D,D+.015,.9,1.2,INOXC,INOX,.004)
     elif t=='tv': 
         lat(c,0,W,.0,D,.18,.52,MD,MOVEL,.012)
         for i in range(3): lat(c,W*i/3+.008,W*(i+1)/3-.008,D-.004,D+.008,.2,.5,MDE,MOVEL,.004)
@@ -72,7 +77,7 @@ def movel(c,t,W,D,cor,k):
     elif t=='vaso':
         c.torno(W/2,D*.62,[(.11,0),(.12,.14),(.17,.33),(.185,.39),(.18,.41),(.0,.415)],LOU,LISO,22,1.28); c.fofo(W/2-.18,W/2+.18,.02,.2,.36,.76,LOU,LISO,.035); lat(c,W/2-.03,W/2+.03,.08,.12,.76,.77,INOXC,INOX,.006); c.fofo(W/2-.1,W/2+.1,.1,.35,0,.36,LOU,LISO,.03)
     elif t=='pia':
-        lat(c,.0,W,.02,D-.02,.5,.8,MD,MOVEL,.008); lat(c,-.0,W,0,D,.8,.84,GR,GRAN,.006); c.fofo(W/2-.17,W/2+.17,D*.24,D*.86,.84,.93,LOU,LISO,.02); c.cx(W/2-.14,W/2+.14,D*.3,D*.8,.9305,.931,(.72,.73,.74),LISO,'Z'); c.tubo([(W/2,D*.13,.84),(W/2,D*.13,1.02),(W/2,D*.35,1.03)],.011,INOXC); c.cx(W/2-.25,W/2+.25,.005,.02,1.05,1.75,(.75,.82,.85),ESP)
+        lat(c,.0,W,.02,D-.02,.5,.8,MD,MOVEL,.008); lat(c,-.0,W,0,D,.8,.84,GR,GRAN,.006); c.fofo(W/2-.17,W/2+.17,D*.24,D*.86,.84,.93,LOU,LISO,.02); c.cx(W/2-.14,W/2+.14,D*.3,D*.8,.9305,.931,(.72,.73,.74),LISO,'Z'); c.tubo([(W/2,D*.13,.84),(W/2,D*.13,1.02),(W/2,D*.35,1.03)],.011,INOXC); c.cam=1; c.cx(W/2-.25,W/2+.25,.005,.02,1.27,1.95,(.75,.82,.85),ESP); c.cam=0
     elif t=='mesaL':                                     # escrivaninha em L: laterais oeste e sul
         z=.74; lat(c,0,.5,0,D,z,z+.035,(.72,.60,.46),MOVEL,.006); lat(c,.5,W,D-.5,D,z,z+.035,(.72,.60,.46),MOVEL,.006); lat(c,W-.04,W,D-.48,D-.02,0,z,LOU); lat(c,.02,.48,0,.04,0,z,LOU); lat(c,.02,.3,D-.35,D-.02,0,z,LOU)
         lat(c,.10,.13,D*.36,D*.36+.55,z+.12,z+.46,PT,INOX,.006); lat(c,.09,.22,D*.36+.22,D*.36+.33,z+.035,z+.05,CZE); lat(c,.26,.40,D*.36+.08,D*.36+.47,z+.035,z+.05,LOU); abajur(c,W-.18,D-.2,z+.035); vaso_planta(c,.2,.16,z+.035,.05,.25,2,10)
@@ -160,7 +165,9 @@ def monta(nome):
     ka=[]; cor=COR[nome]
     for m in p['mo']:
         k,a,b,d,f=m[:5]; la=m[5] if len(m)>5 else 'N'; x0,x1,y0,y1=X(a),X(d),Y(b),Y(f)
-        if k=='planta': vaso_planta(c,X(a),Y(b),0,.17,.95,int(a)%2,26); continue
+        if k=='planta': 
+            px,py=X(a),Y(b); vx=[s[0] for s in seg if abs(s[0]-s[2])<.01 and min(s[1],s[3])-.4<py<max(s[1],s[3])+.4]; vy=[s[1] for s in seg if abs(s[1]-s[3])<.01 and min(s[0],s[2])-.4<px<max(s[0],s[2])+.4]; q=t+.03
+            vaso_planta(c,px,py,0,.16,.82,int(a)%2,26,(max([-99]+[v+q for v in vx if v<px]),min([99]+[v-q for v in vx if v>px]),max([-99]+[v+q for v in vy if v<py]),min([99]+[v-q for v in vy if v>py]))); continue
         if k=='shaft': continue
         if k=='tapr': c.disco((x0+x1)/2,(y0+y1)/2,(x1-x0)/2,.012,(.25,.32,.38),TAPR,40); continue
         if k in('tapq','tapc'): c.cx(x0,x1,y0,y1,0,.012,(.46,.42,.42) if k=='tapq' else (.48,.47,.46),TAPR); continue

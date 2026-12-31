@@ -34,9 +34,9 @@ class Cena:
         P=np.stack([np.stack([x+r*ca,y+r*sa*ey,z0+0*a],-1),np.stack([x+r1*ca,y+r1*sa*ey,z1+0*a],-1)],1); N=np.repeat(np.stack([ca,sa,0*a+(r-r1)/max(z1-z0,.01)],-1)[:,None],2,1); s.ret(P,cor,mat,N/np.linalg.norm(N,axis=-1,keepdims=True))
         if topo: s.disco(x,y,r1,z1,cor,mat,n,ey)
     def disco(s,x,y,r,z,cor,mat=LISO,n=20,ey=1,ri=0):
-        a=np.linspace(0,2*np.pi,n+1); P=np.stack([np.stack([x+q*np.cos(a),y+q*np.sin(a)*ey,z+0*a],-1) for q in (ri,r)],1); s.ret(P,cor,mat,np.broadcast_to([0,0,1.],P.shape))
+        a=np.linspace(0,2*np.pi,n+1); P=np.stack([np.stack([x+q*np.cos(a),y+q*np.sin(a)*ey,z+0*a],-1) for q in (max(ri,r*.03),r)],1); s.ret(P,cor,mat,np.broadcast_to([0,0,1.],P.shape))
     def torno(s,x,y,perfil,cor,mat=LISO,n=20,ey=1):     # perfil [(r,z)]
-        a=np.linspace(0,2*np.pi,n+1); p=np.array(perfil,float); P=np.stack([np.stack([x+r*np.cos(a),y+r*np.sin(a)*ey,z+0*a],-1) for r,z in p],1); d=np.gradient(p,axis=0); N=np.stack([np.stack([np.cos(a)*dz,np.sin(a)*dz,-dr+0*a],-1) for dr,dz in d],1); s.ret(P,cor,mat,N/np.maximum(np.linalg.norm(N,axis=-1,keepdims=True),1e-6))
+        a=np.linspace(0,2*np.pi,n+1); p=np.array(perfil,float); p[:,0]=np.maximum(p[:,0],p[:,0].max()*.03); P=np.stack([np.stack([x+r*np.cos(a),y+r*np.sin(a)*ey,z+0*a],-1) for r,z in p],1); d=np.gradient(p,axis=0); N=np.stack([np.stack([np.cos(a)*dz,np.sin(a)*dz,-dr+0*a],-1) for dr,dz in d],1); s.ret(P,cor,mat,N/np.maximum(np.linalg.norm(N,axis=-1,keepdims=True),1e-6))
     def tubo(s,p,r,cor,mat=INOX,n=8):
         p=np.array(p,float); a=np.linspace(0,2*np.pi,n+1); T=np.gradient(p,axis=0); T/=np.linalg.norm(T,axis=1,keepdims=True); L=[];Ns=[]; u=np.cross(T[0],[0,0,1.] if abs(T[0][2])<.9 else [1.,0,0])
         for q,t in zip(p,T): u=u-t*(u@t); u/=np.linalg.norm(u); w=np.cross(t,u); nn=np.outer(np.cos(a),u)+np.outer(np.sin(a),w); L.append(q+nn*r); Ns.append(nn)
