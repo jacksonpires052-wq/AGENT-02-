@@ -36,7 +36,7 @@ a.acao{text-decoration:none}#card a.acao{color:#2a1d00}#card .acao.b{background:
 @media(prefers-reduced-motion:reduce){#chv{animation:none}*{transition:none!important}}
 </style></head><body>
 <canvas id="c" tabindex="0" aria-label="Mapa 3D de Sorocaba por bairro. Arraste para girar e toque num bairro para abrir."></canvas><div id="vin"></div><div id="clima"></div><div id="chv"></div><div id="raio"></div><div id="nomes"></div>
-<div id="topo" class="pn"><h1>Sorocaba em 3D</h1><p id="sub">Toque num bairro para ele subir</p><div class="fil"><label>Zona<select id="fz"></select></label><label>Bairro<input id="q" type="text" placeholder="Todos os bairros" autocomplete="off" enterkeyhint="search"></label></div><ul id="lista" hidden></ul></div>
+<div id="topo" class="pn"><h1>Sorocaba em 3D</h1><p id="sub">Toque num bairro para ele subir</p><div class="fil"><label>Zona<select id="fz"></select></label><label>Bairro ou lugar<input id="q" type="text" placeholder="Bairro, shopping, parque..." autocomplete="off" enterkeyhint="search"></label></div><ul id="lista" hidden></ul></div>
 <section id="card" class="pn" hidden aria-live="polite"></section><div id="leg" class="pn" hidden aria-live="polite"></div>
 <div id="doca" class="pn" role="toolbar" aria-label="Bandeiras do mapa">
 <button id="gps" style="color:#7fbcff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11zM12 2.500v4M12 17.500v4M2.500 12h4M17.500 12h4"/></svg>Onde estou</button>
@@ -50,7 +50,7 @@ a.acao{text-decoration:none}#card a.acao{color:#2a1d00}#card .acao.b{background:
 <button id="tempo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17.500a4 4 0 0 1-.6-7.950 5.500 5.500 0 0 1 10.700 1.250A3.400 3.400 0 0 1 16.600 17.500zM9 21.500l.8-1.800M13.500 21.500l.8-1.800"/></svg>Tempo</button>
 <button data-v="parque"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M12 11a8 8 0 0 1 8-1M12 11a8 8 0 0 0-8-1M12 3v3M12 11l5.500-5.500M12 11 6.500 5.500M12 11V6M7 21h10"/></svg>Cacau Park</button>
 <button id="geral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Cidade</button></div>
-<div id="tp" class="pn mn" hidden></div><div id="pas" class="pn mn" hidden><b>Como você quer passear?</b><button data-t="pe">Andar a pé<small>Você escolhe o caminho</small></button><button data-t="carro">De carro<small>Pelas ruas da cidade</small></button><button data-t="trem">De trem<small>De carona na linha</small></button><button data-t="rio">Voar pelo rio<small>Do sul ao norte de Sorocaba</small></button><button class="f">Fechar</button></div>
+<div id="tp" class="pn mn" hidden></div><div id="pas" class="pn mn" hidden><b>Como você quer passear?</b><button data-t="pe">Andar a pé<small>Você escolhe o caminho</small></button><button data-t="trem">De trem<small>De carona na linha</small></button><button data-t="rio">Voar pelo rio<small>Do sul ao norte de Sorocaba</small></button><button class="f">Fechar</button></div>
 <div id="sair" class="pn" hidden><span id="dica"></span><b id="vel"></b><button id="parar">Parar</button></div><div id="joy" hidden><i></i></div>
 <div class="cred"><span id="ce"></span>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Google Open Buildings · Árvores Poly Haven · Bairros e alturas aproximados</div>
 <div id="aviso" class="pn" role="status" hidden></div>
@@ -58,4 +58,4 @@ a.acao{text-decoration:none}#card a.acao{color:#2a1d00}#card .acao.b{background:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>self.CHAVE="AAPTaXdmzU0ZMKU5pBw4op-vv5A..LoY_0_VjhYpjHjk7jPanMun9k8x8__WfntOerodi_Ra70vD4PvvhwOx2IOlKM6bTdqOtLz8Bp4GRXOo4RmCUKUN1OXpK_gMI4JQawhpgSMFNpt1EEs9lwm4HXoiito6c1mShGJH1Am2B4QnSs1rXok5bf0L6zjWW7pSK4D1Tr42UNbFqqUWg05iwrFwX2oDVQaFHzz3YSkeaaO7xEBbG-tNLoM8fSqaWnCNbNBBppaUi3b6MaL-ZKuDB2Pv3gA..AT1_RFnX66eU"</script>
-<script src="cidade.js?v=16"></script></body></html>
+<script src="cidade.js?v=17"></script></body></html>
