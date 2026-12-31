@@ -18,6 +18,8 @@ class E: # uma parede: s ao longo, y altura, d para fora
     def p(s,t,y,d=0): q=s.a+s.u*t+s.n*d; return (q[0],y,q[1])
     def q(s,t0,t1,y0,y1,d,c): f([s.p(t1,y0,d),s.p(t0,y0,d),s.p(t0,y1,d),s.p(t1,y1,d)],c)
     def cx(s,t0,t1,y0,y1,d0,d1,c,topo=None):
+        J=lambda k:((math.sin(len(V)*12.9898+k*78.233)*43758.5)%1)*.02-.01
+        t0-=J(1);t1+=J(2);y0-=J(3);y1+=J(4);d1+=J(5)
         s.q(t0,t1,y0,y1,d1,c); t=topo or c
         f([s.p(t0,y0,d1),s.p(t0,y0,d0),s.p(t0,y1,d0),s.p(t0,y1,d1)],c); f([s.p(t1,y0,d0),s.p(t1,y0,d1),s.p(t1,y1,d1),s.p(t1,y1,d0)],c)
         f([s.p(t1,y1,d1),s.p(t0,y1,d1),s.p(t0,y1,d0),s.p(t1,y1,d0)],t); f([s.p(t0,y0,d1),s.p(t1,y0,d1),s.p(t1,y0,d0),s.p(t0,y0,d0)],c)
