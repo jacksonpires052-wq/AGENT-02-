@@ -7,6 +7,15 @@ Nada vai para jacksonpires.com sem o "pode publicar" do Jackson no chat. Este ti
 - https://jacksonpires--mapa-e4bn49wv.web.app/cidade/ (o canal vence em 30/01/2027; cada publicação renova por 30 dias)
 - /zafira/ e /lancamentos/ no mesmo endereço.
 
+## O time (a Maia junta TODOS os ramos desta lista, mesmo que o texto dela cite menos)
+- Tião (segunda): testes e velocidade, ramo `mapa-tiao`
+- Bia (terça): imóveis por bairro, ramo `mapa-bia`
+- Nando (terça): traçado de pistas, rodovias, alças e viadutos, ramo `mapa-nando`
+- Zeca (quarta): comércios, ramo `mapa-zeca`
+- Duda (quarta): lançamentos e obras, ramo `mapa-duda`
+- Léo (quinta): texturas, ramo `mapa-leo`. O traçado da pista é do Nando, a textura do asfalto é do Léo.
+- Maia (sexta): junta, testa e publica no link de teste
+
 ## Outras regras
 - 100% gratuito: não cadastrar cartão, não assinar, não comprar unidades do Colab.
 - Só fato com fonte e data. Nunca inventar preço, nota, avaliação, prazo ou obra.
