@@ -7,7 +7,7 @@ const ZN=[['Centro','#f6c445'],['Zona Norte','#6cb8ff'],['Zona Sul','#7fd88f'],[
 const CT=[['Escolas','#4a93ff'],['Farmácias','#2fc277'],['Academias','#b06bff'],['Shoppings','#ff62a6'],['Mercados','#ff9440'],['Saúde','#f25555'],['Padarias','#d9a066'],['Restaurantes','#ffd24d'],['Bancos','#5ad1d1'],['Postos','#a7b3c2']], WPP='5515988432387', SITE='https://jacksonpires.com/';
 let ren; try{ ren=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'}); }catch(e){ falha('Este aparelho não conseguiu abrir o 3D.'); }
 if(ren) (async()=>{ let D,PR; const baixa=async(u,a,b,t)=>{ const r=await fetch(u); if(!r.ok) throw 0; const rd=r.body.getReader(), ps=[]; let n=0; for(;;){ const {done,value}=await rd.read(); if(done) break; ps.push(value); n+=value.length; $('cp').style.width=cl(a+n/t*(b-a),a,b)+'%'; } return JSON.parse(await new Blob(ps).text()); };
-  try{ D=await baixa('cidade.json?v=11',3,20,1.2e6); PR=await baixa('pred.json?v=11',20,86,4.3e6); }catch(e){ return falha('A cidade não baixou. Confira a internet e abra de novo.'); }
+  try{ D=await baixa('cidade.json?v=12',3,20,1.2e6); PR=await baixa('pred.json?v=12',20,86,4.3e6); }catch(e){ return falha('A cidade não baixou. Confira a internet e abra de novo.'); }
   $('ct').textContent='Montando os bairros'; await new Promise(r=>setTimeout(r,30)); try{ await monta(D,PR); }catch(e){ console.error(e); falha('Não consegui montar a cidade neste aparelho.'); } })();
 const abre=(a,i)=>{ const p=[]; let x=0,z=0; for(;i<a.length;i+=2){ x+=a[i]; z+=a[i+1]; p.push([x,z]); } return p; };
 const dentro=(x,z,P)=>{ let d=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const a=P[i],b=P[j]; if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0]) d=!d; } return d; };
