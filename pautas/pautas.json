@@ -2475,7 +2475,7 @@
     "fonte": "Secovi Rio e FGV (via Folha de S.Paulo)",
     "link": "https://c-level.folha.uol.com.br/negocios/2026/12/aluguel-caro-no-rio-afasta-morador-de-perto-da-praia.shtml",
     "data_noticia": "2026-12-25",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261228-portugal-152-desacelera",
@@ -2503,7 +2503,7 @@
     "fonte": "Knight Frank (via Euronews)",
     "link": "https://www.euronews.com/2026/12/25/expensive-homes-in-europe-which-cities-will-see-prices-rise-or-fall-in-2027",
     "data_noticia": "2026-12-25",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261229-sp-estoque-encalhado-36",
@@ -2615,6 +2615,48 @@
     "fonte": "Exame, com dados da B3",
     "link": "https://exame.com/invest/mercados/fundos-imobiliarios-giram-r-114-bilhoes-mas-caem-em-2026-o-que-pode-mudar-em-2027/",
     "data_noticia": "2026-12-27",
+    "usada": false
+  },
+  {
+    "id": "20261231-juro-credito-livre-504",
+    "coletada_em": "2026-12-31 04:41",
+    "categoria": "Crédito e juros",
+    "titulo": "Juro do crédito livre sobe para 50,4% ao ano",
+    "fato": "O juro médio do crédito livre subiu para 50,4% ao ano em novembro, ante 49,3% em outubro, segundo o Banco Central. Para pessoa física chegou a 63,9%, e o cheque especial foi a 138,8% ao ano.",
+    "numero": "50,4%",
+    "detalhe": "O calote também bateu recorde: a inadimplência no crédito livre das pessoas físicas foi a 8,4%. Já o crédito direcionado, onde entra o financiamento da casa, tem atraso bem menor, de 3,1%.",
+    "pra_voce": "Dívida cara de cartão e cheque especial come a renda que o banco olha para aprovar o financiamento. Quem quer comprar casa em 2027 deve quitar essas dívidas antes de pedir o crédito imobiliário, que custa bem menos.",
+    "fonte": "Banco Central (via Agência Estado)",
+    "link": "https://www.opovo.com.br/noticias/economia/2026/12/28/juro-medio-no-credito-livre-sobe-a-504-em-novembro-diz-bc-cheque-especial-vai-a-1388.html",
+    "data_noticia": "2026-12-28",
+    "usada": false
+  },
+  {
+    "id": "20261231-igmir-nov-1112",
+    "coletada_em": "2026-12-31 04:41",
+    "categoria": "Brasil",
+    "titulo": "Imóveis sobem 11,12% em 12 meses, mas ritmo cai",
+    "fato": "O preço dos imóveis residenciais subiu 1,03% em novembro e acumula alta de 11,12% em 12 meses, segundo o IGMI-R da Abecip. Descontada a inflação (IPCA de 4,82%), o ganho real fica perto de 6%.",
+    "numero": "11,12%",
+    "detalhe": "A valorização perde força pelo oitavo mês seguido: no ano até novembro a alta é de 9,46%, contra 16,87% no mesmo período de 2025. Brasília foi a única capital com queda no mês (-0,17%).",
+    "pra_voce": "O imóvel continua subindo bem acima da inflação e do aluguel (IVAR de 4,68%). Quem espera o preço cair para comprar pode acabar pagando mais; o ritmo menor abre espaço para negociar.",
+    "fonte": "Abecip (IGMI-R)",
+    "link": "https://www.opovo.com.br/noticias/economia/2026/12/28/abecip-precos-de-imoveis-sobem-103-em-novembro-e-acumulam-alta-de-1112-em-12-meses.html",
+    "data_noticia": "2026-12-28",
+    "usada": false
+  },
+  {
+    "id": "20261231-uk-nationwide-dez-01",
+    "coletada_em": "2026-12-31 04:41",
+    "categoria": "Mundo",
+    "titulo": "Reino Unido: casa fecha 2026 mais barata que em 2025",
+    "fato": "O preço médio da casa no Reino Unido caiu 0,1% em 12 meses até dezembro, para £ 270.693, a primeira queda anual desde 2024, segundo o banco Nationwide. Em novembro o preço médio era £ 273.104.",
+    "numero": "-0,1%",
+    "detalhe": "Mesmo com a queda, o Nationwide prevê alta de 1% em 2027. O freio veio do juro alto: as aprovações de financiamento caíram cerca de 16% em um ano em outubro.",
+    "pra_voce": "Lá fora, juro alto já fez a casa parar de subir. Aqui o imóvel ainda sobe acima da inflação, mesmo com Selic alta, porque falta moradia e o Minha Casa, Minha Vida segura a demanda.",
+    "fonte": "Nationwide (via Financial Reporter)",
+    "link": "https://www.financialreporter.co.uk/house-prices-end-2026-in-decline-as-higher-mortgage-rates-weigh-on-demand-nationwide.html",
+    "data_noticia": "2026-12-30",
     "usada": false
   }
 ]
