@@ -206,6 +206,135 @@ def rodo():
     for i in range(7): # baias com faixas
         e=E((-20-i*1.6,40-i*11),(-20-i*1.6+.01,40-i*11-.3)); caixa(-27-i*1.6,38-i*10.5,9,.35,.1,.16,(1,.12),AMA)
     return [P]
+OCR=(.93,.74,.42);OCR2=(.88,.67,.36);MAR=(.96,.93,.86);MAR2=(.86,.82,.74);GRA=(.60,.42,.36);GRA2=(.50,.34,.29);AZE=(.10,.16,.26);TELC=(.72,.62,.50)
+def bx(x0,x1,y0,y1,z0,z1,c,t=None):
+    for a,b in(((x1,z1),(x0,z1)),((x0,z1),(x0,z0)),((x0,z0),(x1,z0)),((x1,z0),(x1,z1))): e=E(a,b); e.q(0,e.L,y0,y1,0,c)
+    f([(x0,y1,z1),(x1,y1,z1),(x1,y1,z0),(x0,y1,z0)],t or c); f([(x0,y0,z0),(x1,y0,z0),(x1,y0,z1),(x0,y0,z1)],c)
+def torno(x,z,pf,c,n=16): # perfil torneado
+    for (r0,y0),(r1,y1) in zip(pf,pf[1:]): 
+        A=[2*math.pi*i/n for i in range(n+1)]; P=lambda r,a,y:(x+r*math.sin(a),y,z+r*math.cos(a))
+        for a,b in zip(A,A[1:]):
+            if r1<.02: f([P(r0,a,y0),P(r0,b,y0),(x,y1,z)],c)
+            elif r0<.02: f([(x,y0,z),P(r1,b,y1),P(r1,a,y1)],c)
+            else: f([P(r0,a,y0),P(r0,b,y0),P(r1,b,y1),P(r1,a,y1)],c)
+def coluna(e,t,y0,y1,w=1.15,d=.55): # pilastra canelada com base e capitel
+    e.cx(t-w*.68,t+w*.68,y0,y0+.28,0,d+.26,MAR); e.cx(t-w*.6,t+w*.6,y0+.28,y0+.6,0,d+.14,MAR); h=y1-1.25; m=(.95,.89,.74)
+    n=10; A=[math.pi*i/n for i in range(n+1)]
+    for a,b in zip(A,A[1:]): f([e.p(t-w/2*math.cos(a)*-1,y0+.6,d*math.sin(a)+.05),e.p(t+w/2*math.cos(b),y0+.6,d*math.sin(b)+.05),e.p(t+w*.45*math.cos(b),h,d*.9*math.sin(b)+.05),e.p(t+w*.45*math.cos(a),h,d*.9*math.sin(a)+.05)],m)
+    for i in range(1,n,2): a=A[i]; e.cx(t+w/2*math.cos(a)-.03,t+w/2*math.cos(a)+.03,y0+.9,h-.1,d*math.sin(a),d*math.sin(a)+.07,MAR2)
+    for k,(a,b,g) in enumerate(((0,.14,.56),(.14,.5,.55),(.5,.86,.62),(.86,1.05,.72))): e.cx(t-w*g,t+w*g,h+a,h+b,0,d*(.95+g*.5),MAR)
+    for q in(-.4,-.13,.13,.4): e.cx(t+q*w-.07,t+q*w+.07,h+.18,h+.55,0,d*1.38,MAR2); e.cx(t+q*w*1.15-.09,t+q*w*1.15+.09,h+.55,h+.82,0,d*1.5,MAR2)
+    e.cx(t-w*.78,t+w*.78,h+1.05,y1,0,d*1.5,MAR)
+def santo(p,y,h=2.1):
+    x,z=p; torno(x,z,[(.34*h/2,y),(.36*h/2,y+.1*h),(.27*h/2,y+.45*h),(.33*h/2,y+.7*h),(.13*h/2,y+.82*h),(.16*h/2,y+.86*h),(.17*h/2,y+.93*h),(.0,y+h)],BRA,10)
+def moldura(e,t,y0,y1,w,d=.12,c=MAR,esp=.24): e.arco(t,y0-.05,y1+esp,w+2*esp,d,c)
+def nicho(e,t,y0,y1,w=1.5):
+    e.arco(t,y0,y1+.35,w+.75,.14,MAR); e.arco(t,y0+.1,y1,w,.17,(.80,.66,.44)); e.cx(t-w*.78,t+w*.78,y0-.35,y0,0,.62,MAR); e.cx(t-w*.62,t+w*.62,y0-.85,y0-.35,0,.42,MAR); e.cx(t-w*.8,t+w*.8,y0-1.05,y0-.85,0,.5,MAR)
+    for q in(-.4,-.2,0,.2,.4): e.cx(t+q*w-.07,t+q*w+.07,y0-.8,y0-.4,.42,.5,MAR2)
+    e.cx(t-.22,t+.22,y1+.2,y1+.65,0,.32,MAR); q=e.p(t,0,.42); santo((q[0],q[2]),y0+.02,(y1-y0)*.86); e.cx(t-.6,t+.6,y0-2.5,y0-1.95,0,.1,MAR); e.cx(t-.5,t+.5,y0-2.4,y0-2.05,.1,.13,OCR2)
+def cornija(e,y,h=1.9,sai=.9,ext=.0):
+    a,b=-ext,e.L+ext; e.cx(a,b,y,y+h*.22,0,sai*.28,MAR); e.cx(a,b,y+h*.22,y+h*.5,0,sai*.2,MAR2); e.cx(a,b,y+h*.5,y+h*.6,0,sai*.45,MAR); e.cx(a,b,y+h*.76,y+h*.9,-.1,sai*.9,MAR); e.cx(a,b,y+h*.9,y+h,-.1,sai,MAR)
+    n=max(2,round((b-a)/.55))
+    for i in range(n): t=a+(b-a)*(i+.5)/n; e.cx(t-.14,t+.14,y+h*.6,y+h*.76,0,sai*.8,MAR)
+def quatro(x,z,s): return arestas([(x-s/2,z-s/2),(x+s/2,z-s/2),(x+s/2,z+s/2),(x-s/2,z+s/2)])
+def lanterna(x,z,y,r,k=1.): # cupula redonda com colunas e pinaculo
+    torno(x,z,[(r*1.18,y),(r*1.18,y+.35*k),(r,y+.35*k),(r,y+.7*k)],MAR,20); torno(x,z,[(r*.62,y+.7*k),(r*.62,y+2.9*k)],OCR,16)
+    for i in range(8): a=i*math.pi/4+.39; X,Z=x+r*.86*math.sin(a),z+r*.86*math.cos(a); torno(X,Z,[(.17*k,y+.7*k),(.14*k,y+2.7*k),(.22*k,y+2.75*k),(.22*k,y+2.95*k)],MAR,8)
+    for i in range(8):
+        a=i*math.pi/4; u=np.array([math.sin(a),math.cos(a)]); v=np.array([u[1],-u[0]]); q=np.array([x,z])+u*(r*.62+.04); w=.26*r
+        f([(q[0]+v[0]*-w,y+.95*k,q[1]+v[1]*-w),(q[0]+v[0]*w,y+.95*k,q[1]+v[1]*w),(q[0]+v[0]*w,y+2.2*k,q[1]+v[1]*w),(q[0],y+2.6*k,q[1]),(q[0]-v[0]*w,y+2.2*k,q[1]-v[1]*w)],AZE)
+    torno(x,z,[(r*1.12,y+2.95*k),(r*1.22,y+3.15*k),(r*1.22,y+3.35*k),(r*1.0,y+3.4*k),(r*.98,y+3.7*k),(r*.86,y+4.3*k),(r*.62,y+4.85*k),(r*.34,y+5.2*k),(r*.3,y+5.3*k),(r*.3,y+5.9*k),(r*.4,y+6.0*k),(r*.34,y+6.15*k),(r*.12,y+6.6*k),(.07,y+7.6*k),(0,y+7.8*k)],MAR,20)
+    for i in range(8): a=i*math.pi/4; torno(x+r*1.05*math.sin(a),z+r*1.05*math.cos(a),[(.13*k,y+3.35*k),(.16*k,y+3.6*k),(.03,y+4.1*k)],MAR,6)
+def relogio(e,y,r):
+    t=e.L/2; D=lambda R,d,c,n=32:f([e.p(t+R*math.sin(a),y+R*math.cos(a),d) for a in np.linspace(0,2*math.pi,n+1)[:-1]],c)
+    D(r*1.2,.12,MAR); D(r*1.06,.2,MAR2); D(r,.24,(.12,.20,.34)); D(r*.62,.26,(.16,.26,.42))
+    def barra(a,r0,r1,w,c,d):
+        u=np.array([math.sin(a),math.cos(a)]);v=np.array([u[1],-u[0]]); f([e.p(t+p[0],y+p[1],d) for p in(u*r0-v*w,u*r1-v*w,u*r1+v*w,u*r0+v*w)],c)
+    for i in range(12): barra(i*math.pi/6,r*.68,r*.94,.09 if i%3 else .15,BRA,.28)
+    barra(math.radians(305),-.2,r*.52,.10,BRA,.31); barra(math.radians(60),-.25,r*.8,.07,BRA,.33); D(.16,.35,BRA,10)
+def texto3(s,x,y,z,t,c):
+    q=bpy.data.curves.new('t','FONT'); q.body=s; q.size=t; q.extrude=.05; q.align_x='CENTER'; q.resolution_u=2; o=bpy.data.objects.new('t',q); bpy.context.collection.objects.link(o); bpy.context.view_layer.update(); m=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    for p in m.polygons: f([(x+m.vertices[i].co.x,y+m.vertices[i].co.y,z+m.vertices[i].co.z) for i in p.vertices],c)
+    bpy.data.objects.remove(o)
+def catedral():
+    W=20.6; L=58; Z1=L/2; ZF=Z1-6.2; hb=3.0; hc=12.9; W2=18.4 # frente em +z
+    # escadaria e base de granito
+    for i in range(5): bx(-W/2-1.6+i*.0,W/2+1.6,0,.17*(5-i),Z1,Z1+3.4-(4-(4-i))*.42,GRA2 if i%2 else GRA)
+    bx(-W/2-.35,W/2+.35,0,hb,ZF-.3,Z1+.12,GRA); bx(-W2/2-.3,W2/2+.3,0,2.6,-L/2,ZF,GRA)
+    F4=[E((W/2,Z1),(-W/2,Z1)),E((-W/2,Z1),(-W/2,ZF)),E((W/2,ZF),(W/2,Z1)),E((-W/2,ZF),(W/2,ZF))]
+    for e in F4: e.q(0,e.L,hb,hc+4.2,0,OCR); e.cx(-.35,e.L+.35,hb,hb+.3,0,.42,MAR); e.cx(0,e.L,2.6,hb,0,.5,GRA2)
+    fr=F4[0]; T=lambda x:W/2-x
+    for x in(-9.6,-5.9,-2.75,2.75,5.75,7.25,9.6):
+        k=.02*(x>7 and x<9); g=.72 if x in(5.75,7.25) else .85; fr.cx(T(x)-g,T(x)+g,.0,hb-.02,0,.85+k,GRA); fr.cx(T(x)-g-.02,T(x)+g+.02,hb-.35,hb-.01,0,.95+k,GRA2); coluna(fr,T(x),hb+.0,hc,1.0 if x in(5.75,7.25) else 1.2,.6)
+    for x in(-7.75,-4.32,4.32,8.3): nicho(fr,T(x),6.4,10.0,1.35 if abs(x)>5 else 1.25)
+    for e in F4[1:3]: 
+        for t in(.75,e.L-.75): coluna(e,t,hb,hc,1.2,.5); e.cx(t-.85,t+.85,0,hb,0,.7,GRA)
+        moldura(e,e.L/2,6,10,1.3); e.arco(e.L/2,6,10,1.3,.16,AZE); e.cx(e.L/2-1.1,e.L/2+1.1,5.5,5.9,0,.5,MAR); e.cx(e.L/2-.6,e.L/2+.6,3.9,4.5,0,.1,MAR)
+    # porta com frontaozinho, brasao
+    fr.cx(T(0)-1.95,T(0)+1.95,0,7.0,0,.72,MAR); fr.q(T(0)-1.35,T(0)+1.35,.85,6.3,.76,ESC); fr.cx(T(0)-2.3,T(0)+2.3,6.8,7.3,0,1.15,MAR)
+    for s in(-1,1): fr.cx(T(s*1.62)-.16,T(s*1.62)+.16,.85,6.5,.72,.9,MAR2)
+    f([fr.p(T(2.4),7.3,1.1),fr.p(T(-2.4),7.3,1.1),fr.p(T(0),8.6,1.1)][::-1],MAR2); f([fr.p(T(1.7),7.45,1.14),fr.p(T(-1.7),7.45,1.14),fr.p(T(0),8.35,1.14)][::-1],GRA)
+    for s in(-1,1): f([fr.p(T(s*2.45),7.3,0),fr.p(T(s*2.45),7.3,1.15),fr.p(T(0),8.7,1.15),fr.p(T(0),8.7,0)],MAR)
+    q=[(0,-1.25),(.8,-.8),(1.45,.1),(1.7,.85),(.9,.8),(.45,1.2),(0,1.05)]; q=q+[(-a,b) for a,b in q[-2:0:-1]]; f([fr.p(T(a),10.2+b,.14) for a,b in q],BRA); f([fr.p(T(a*.68),10.2+b*.68,.2) for a,b in q],MAR2); p=fr.p(T(0),0,.3); santo((p[0],p[2]),9.6,1.2)
+    # entablamento e frontao com D.O.M.
+    for e in F4[:3]: cornija(e,hc,2.3,1.05,.95)
+    fr.cx(1.2,fr.L-1.2,hc+.46,hc+1.2,.2,.3,(.93,.88,.76)); texto3('CATEDRAL METROPOLITANA DE SOROCABA',0,hc+.6,Z1+.33,.66,(.20,.14,.11))
+    y=hc+2.3; f([(-6.9,y,Z1+1.05),(6.9,y,Z1+1.05),(0,y+3.0,Z1+1.05)],MAR); f([(-5.3,y+.28,Z1+1.09),(5.3,y+.28,Z1+1.09),(0,y+2.55,Z1+1.09)],OCR2)
+    for s in(-1,1):
+        n=11
+        for i in range(n): a,b=i/n,(i+1)/n; g=[(s*6.9*(1-a),y+3.0*a),(s*6.9*(1-b),y+3.0*b)]; f([(g[0][0],g[0][1]+.42,Z1+1.35),(g[1][0],g[1][1]+.42,Z1+1.35),(g[1][0],g[1][1]+.42,Z1-1),(g[0][0],g[0][1]+.42,Z1-1)],MAR); f([(g[0][0],g[0][1]-.05,Z1+1.35),(g[1][0],g[1][1]-.05,Z1+1.35),(g[1][0],g[1][1]+.42,Z1+1.35),(g[0][0],g[0][1]+.42,Z1+1.35)],MAR); m=(g[0][0]+g[1][0])/2; k=(g[0][1]+g[1][1])/2; bx(m-.14,m+.14,k-.42,k-.05,Z1+1.05,Z1+1.27,MAR2)
+    texto3('D.O.M.',0,y+.5,Z1+1.13,1.15,(.22,.15,.12))
+    # aticos, santos e cruz
+    bx(-W/2+.45,W/2-.52,y-.05,y+2.7,ZF+.4,Z1-.5,OCR); at=[E((W/2-.52,Z1-.5),(-W/2+.45,Z1-.5)),E((-W/2+.45,Z1-.5),(-W/2+.45,ZF+.4))]
+    for e in at:
+        cornija(e,y+2.5,.8,.4,.2); n=round(e.L/2.5)
+        for i in range(n): t=e.L*(i+.5)/n; e.cx(t-.75,t+.75,y+.7,y+2.1,0,.1,MAR); e.cx(t-.5,t+.5,y+.95,y+1.85,.1,.14,OCR2)
+    for x in(-3.3,3.3): bx(x-.45,x+.45,y+3.3,y+4,Z1-1.6,Z1-.7,MAR); santo((x,Z1-1.15),y+4,2.3)
+    bx(-.55,.55,y+3.3,y+4.2,Z1-1.7,Z1-.6,MAR); bx(-.1,.1,y+4.2,y+7,Z1-1.25,Z1-1.05,CHU); bx(-.85,.85,y+5.8,y+6,Z1-1.25,Z1-1.05,CHU)
+    # torrinha da esquerda
+    bx(-9.9,-5.5,y+2.7,y+4.2,ZF+1.2,ZF+5.6,OCR)
+    for e in quatro(-7.7,ZF+3.4,4.4): cornija(e,y+3.9,.8,.4,.3); e.cx(e.L/2-.8,e.L/2+.8,y+2.9,y+3.8,0,.1,MAR); [e.cx(t-.3,t+.3,y+2.7,y+3.9,0,.15,MAR) for t in(.3,e.L-.3)]
+    lanterna(-7.7,ZF+3.4,y+4.7,1.75,1.0)
+    for a in(-9.6,-5.8):
+        for b in(1.5,5.3): torno(a,ZF+b,[(.26,y+4.7),(.32,y+5.1),(.05,y+5.9)],MAR,8)
+    # torre do relogio
+    X,Z,S=7.0,ZF+3.2,6.0
+    def andar(y0,y1,s,k):
+        for e in quatro(X,Z,s):
+            e.q(0,e.L,y0-.3,y1,0,OCR); e.cx(-.27,.75,y0-.2,y1,.01,.28,MAR); e.cx(e.L-.75,e.L+.27,y0-.2,y1,.01,.28,MAR); cornija(e,y1-.1,1.2,.75,.65); e.cx(-.38,e.L+.38,y0-.15,y0+.45,.01,.4,MAR); m=e.L/2
+            if k==0: e.arco(m,y0+1.1,y1-.5,2.9,.1,MAR); e.arco(m,y0+1.2,y1-.8,2.3,.13,OCR2); moldura(e,m,y0+1.5,y0+4.0,.95,.2); e.arco(m,y0+1.5,y0+4.0,.95,.24,ESC); e.cx(m-.9,m+.9,y0+1.15,y0+1.45,0,.45,MAR)
+            if k==1:
+                e.arco(m,y0+2.4,y1-.3,3.6,.08,MAR); e.arco(m,y0+2.6,y1-.6,3.0,.11,OCR2)
+                for d in(-1.1,0,1.1): moldura(e,m+d,y0+1.0,y0+3.3,.68,.16,MAR,.15); e.arco(m+d,y0+1.0,y0+3.3,.68,.2,ESC)
+                e.cx(m-1.8,m+1.8,y0+.65,y0+.95,0,.4,MAR)
+            if k==2: relogio(e,(y0+y1)/2+.1,1.75)
+    andar(y,y+6.2,S,0); andar(y+7.3,y+12.2,5.5,1); andar(y+13.3,y+18.2,5.1,2); laje(ori([(X-3,Z-3),(X+3,Z-3),(X+3,Z+3),(X-3,Z+3)]),y+19.3,MAR)
+    for a in(-1,1):
+        for b in(-1,1): torno(X+a*2.6,Z+b*2.6,[(.35,y+19.3),(.42,y+19.9),(.22,y+20.2),(.05,y+21.2)],MAR,8)
+    lanterna(X,Z,y+19.3,2.05,1.15)
+    # nave: parede com janelas em arco, pilastras, telhado e cupula
+    H2=13.6
+    for s in(-1,1):
+        a,b=(s*W2/2,ZF),(s*W2/2,-L/2); e=E(a,b) if s==1 else E(b,a); e=e if e.n[0]*s>0 else E(e.p(e.L,0)[::2],e.p(0,0)[::2]); e.q(0,e.L,2.6,H2,0,OCR); e.cx(0,e.L,2.4,2.8,0,.35,MAR); e.cx(0,e.L,7.6,8.0,0,.3,MAR); cornija(e,H2-.3,1.3,.7,.2); n=9
+        for i in range(n+1): t=min(max(e.L*i/n,.5),e.L-.5); e.cx(t-.42,t+.42,2.8,H2-.3,0,.32,MAR); e.cx(t-.5,t+.5,0,2.55,0,.46,GRA2)
+        for i in range(n):
+            t=e.L*(i+.5)/n
+            for d in(-1.15,1.15): moldura(e,t+d,8.8,12.2,1.05,.1,MAR,.2); e.arco(t+d,8.8,12.2,1.05,.14,AZE); e.cx(t+d-.04,t+d+.04,8.8,12,.14,.2,MAR2)
+            if i in(2,6): moldura(e,t,2.8,6.6,1.7,.14); e.arco(t,2.8,6.6,1.7,.18,ESC)
+            else: e.cx(t-1.5,t+1.5,3.6,6.8,0,.07,MAR); e.cx(t-1.3,t+1.3,3.8,6.6,.07,.1,OCR2)
+    fu=E((-W2/2,-L/2),(W2/2,-L/2)); fu=fu if fu.n[1]<0 else E((W2/2,-L/2),(-W2/2,-L/2)); fu.q(0,fu.L,2.6,H2,0,OCR); cornija(fu,H2-.3,1.3,.7,.2); [fu.cx(t-.42,t+.42,2.8,H2-.3,0,.32,MAR) for t in np.linspace(.5,fu.L-.5,5)]
+    yr=H2+1; n=46
+    for s in(-1,1):
+        for i in range(n): z0,z1=-L/2+(ZF+.4+L/2)*i/n,-L/2+(ZF+.4+L/2)*(i+1)/n; g=[(s*W2/2,yr,z1),(s*W2/2,yr,z0+.08),(0,yr+3.1,z0+.08),(0,yr+3.1,z1)]; f(g if s==1 else g[::-1],TELC if i%2 else (.68,.58,.46))
+    f([(-W2/2,yr,-L/2),(W2/2,yr,-L/2),(0,yr+3.1,-L/2)][::-1],OCR); bx(-.3,.3,yr+2.9,yr+3.35,-L/2,ZF,MAR2)
+    cz=-14.; torno(0,cz,[(5.9,yr),(5.9,yr+4.2)],OCR,8)
+    for i in range(8):
+        a=(i+.5)*math.pi/4; u=np.array([math.sin(a),math.cos(a)]); v=np.array([u[1],-u[0]]); r=5.9*math.cos(math.pi/8); c=np.array([0,cz])+u*r; e=E(tuple(c+v*2.2),tuple(c-v*2.2)); e=e if e.n@u>0 else E(tuple(c-v*2.2),tuple(c+v*2.2)); moldura(e,e.L/2,yr+1.7,yr+3.6,1.0,.08); e.arco(e.L/2,yr+1.7,yr+3.6,1.0,.12,AZE); e.cx(-.1,.35,yr,yr+4.2,0,.15,MAR); e.cx(e.L-.35,e.L+.1,yr,yr+4.2,0,.15,MAR)
+    torno(0,cz,[(6.3,yr+4.2),(6.5,yr+4.5),(6.5,yr+4.8),(5.9,yr+4.9),(5.5,yr+6.2),(4.5,yr+7.6),(3.1,yr+8.6),(1.5,yr+9.1)],TELC,8); torno(0,cz,[(1.5,yr+9.0),(1.5,yr+9.3),(1.1,yr+9.4),(1.1,yr+10.7),(1.4,yr+10.8),(1.2,yr+11.1),(.3,yr+11.9),(0,yr+12)],MAR,12); bx(-.08,.08,yr+11.8,yr+13.6,cz-.08,cz+.08,CHU); bx(-.5,.5,yr+12.8,yr+12.96,cz-.08,cz+.08,CHU)
+    # grade amarela do lado
+    for i in range(40): z=ZF-1-i*.9; bx(W2/2+3.2,W2/2+3.32,0,1.9,z-.05,z+.05,AMA)
+    bx(W2/2+3.2,W2/2+3.3,1.4,1.5,ZF-37,ZF-1,AMA); bx(W2/2+3.2,W2/2+3.3,.4,.5,ZF-37,ZF-1,AMA)
+    return []
 for nome in NOMES:
     bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; V.clear();F.clear();K.clear(); pl=globals()[nome]()
     me=bpy.data.meshes.new('m'); me.from_pydata([(x,-z,y) for x,y,z in V],[],F); me.update(); ca=me.color_attributes.new('cor','FLOAT_COLOR','CORNER')
@@ -225,7 +354,7 @@ for nome in NOMES:
         L.new(s,r.inputs[0]); return r.outputs[0]
     def mul(a,b): m=N.new('ShaderNodeMix'); m.data_type='RGBA'; m.blend_type='MULTIPLY'; m.inputs[0].default_value=1; L.new(a,m.inputs[6]); L.new(b,m.inputs[7]); return m.outputs[2]
     ao=N.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value=6; ao.samples=max(8,SP)
-    c=mul(mul(mul(at.outputs[0],fx(ruido(.35,8),.3,.7,.86,1.08)),fx(ruido(1.3,6,(1.6,1.6,.12)),.35,.7,.86,1.05)),fx(ao.outputs['AO'],0,1,.30,1.06)); em=N.new('ShaderNodeEmission'); L.new(c,em.inputs[0]); L.new(em.outputs[0],N['Material Output'].inputs[0])
+    c=mul(mul(mul(at.outputs[0],fx(ruido(.35,8),.3,.7,.86,1.08)),fx(ruido(1.3,6,(1.6,1.6,.12)),.35,.7,.86,1.05)),fx(ao.outputs['AO'],0,1,.36,1.06)); em=N.new('ShaderNodeEmission'); L.new(c,em.inputs[0]); L.new(em.outputs[0],N['Material Output'].inputs[0])
     sc.render.engine='CYCLES'; sc.cycles.samples=SP; sc.cycles.use_denoising=False; bpy.ops.preferences.addon_enable(module='cycles'); pr=bpy.context.preferences.addons['cycles'].preferences
     for tp in('OPTIX','CUDA'):
         try:
