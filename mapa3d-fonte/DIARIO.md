@@ -14,3 +14,9 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Comentários: visitante grava em `privado/jacksonpires/mural`; só aparece no mapa depois que o Jackson publica (`sites/jacksonpires/mural`). Nunca inventar comentário.
 - Contador: `JP.mapa(tipo, nome)` em `jp.js`, lido no app /acessos.
 - Teste: `gt.py x d|m` com emulador do Firestore na 8085.
+
+## 31/12/2026 · v45 · temas por cor, casa e trabalho, tour dos empreendimentos
+- Pedido do Jackson: saíram os botões Lugares e Comércio. `temas.py` (depois do `gente.py`) mostra 17 temas, cada um com sua cor, em todo bairro, zona ou lugar aberto, com legenda e total. Tocar num tema isola e lista os nomes.
+- Meu trabalho: primeiro o bairro onde mora, depois o trabalho, de carro ou ônibus. Ônibus: 3 pontos mais perto (OpenStreetMap); linha e horário abrem no Google Maps, porque não há fonte aberta da Urbes.
+- Tour só passa pelo que está em `LANC` (hoje Zafira e Villa Creta). Empreendimento novo em `LANC` entra sozinho.
+- Ordem: cine, layout, gente, temas, monta. Teste: `ver.sh`.
