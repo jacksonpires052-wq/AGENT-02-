@@ -5,6 +5,8 @@ P=fernandabrandao-ab276; U=https://raw.githubusercontent.com/jacksonpires052-wq/
 D=$(mktemp -d); mkdir $D/public; cd $D
 for f in index.html centro.json det.webp cat.webp cat.json; do curl -fsSL $U/$f -o public/$f; done
 mkdir public/cidade; for f in index.html cidade.js cidade.json pred.json arv.webp arvm.webp nomes.json mer.json mer.webp cated.json cated.webp ciane.json ciane.webp iguatemi.json iguatemi.webp scid.json scid.webp sshop.json sshop.webp rodo.json rodo.webp; do curl -fsSL $U/cidade/$f -o public/cidade/$f; done
+mkdir public/zafira public/lancamentos; for f in index.html planta.js zafira.js cena.json torre.bin lazer.bin t1.webp t2.webp lazer.webp chao.webp chao_luz.webp ap_A.bin ap_A.webp ap_B.bin ap_B.webp ap_C.bin ap_C.webp ap_D.bin ap_D.webp ap_E1.bin ap_E1.webp ap_E2.bin ap_E2.webp ap_F1.bin ap_F1.webp ap_F2.bin ap_F2.webp m_arb.bin m_arv.bin m_palma.bin m_car0.bin m_car1.bin m_car2.bin m_car3.bin; do curl -fsSL $U/zafira/$f -o public/zafira/$f; done
+for f in index.html zafira.webp; do curl -fsSL $U/lancamentos/$f -o public/lancamentos/$f; done
 grep -q 'self.CHAVE=' public/index.html || { echo "sem chave"; exit 1; }
 cat > firebase.json <<'J'
 {"hosting":{"site":"jacksonpires","public":"public","headers":[{"source":"**","headers":[{"key":"X-Robots-Tag","value":"noindex"},{"key":"Cache-Control","value":"no-cache"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]}]}}
