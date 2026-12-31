@@ -36,7 +36,7 @@ img{max-width:100%;display:block}
 .btz{display:inline-flex;align-items:center;gap:8px;background:#1faa59;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 16px;font-size:14px;box-shadow:0 6px 18px rgba(31,170,89,.35)}
 .btz svg{width:18px;height:18px}
 /* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#000}
+.hero{position:relative;min-height:86svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#000}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.05) 35%,rgba(20,10,4,.85) 72%,#1c0f07 100%)}
 .hero .w{position:relative;z-index:2;padding-bottom:42px;padding-top:120px}
@@ -105,6 +105,8 @@ img{max-width:100%;display:block}
 .abas button small{font-weight:600;opacity:.7;margin-left:3px}
 .abas button[aria-pressed=true]{background:var(--ch2);color:var(--ouro);border-color:var(--ch2)}
 .grade{display:grid;gap:14px}
+#terrenos{scroll-margin-top:64px;padding-top:40px}
+@media(max-width:639px){.abas{flex-wrap:nowrap;overflow-x:auto;margin:14px -20px;padding:2px 20px;scrollbar-width:none}.abas::-webkit-scrollbar{display:none}.abas button{flex:none;min-height:44px}}
 @media(min-width:640px){.grade{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:960px){.grade{grid-template-columns:repeat(3,1fr)}}
 .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(59,35,20,.1);text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s}
@@ -155,10 +157,22 @@ img{max-width:100%;display:block}
     <span class="etq">Km 85 da Castello · Itu e Sorocaba</span>
     <h1 class="an">O Cacau Park<br>está saindo do chão.<br><span>A terra em volta, ainda não subiu.</span></h1>
     <p>Eu separei terrenos, casas e apartamentos perto do parque, para quem quer entrar agora e não depois que todo mundo perceber.</p>
-    <a class="btz zap" href="#" target="_blank" rel="noopener">Quero ver os imóveis</a><a class="desce" href="#c1">Ler a história ↓</a>
+    <a class="btz" href="#terrenos">Quero ver os imóveis</a><a class="desce" href="#c1">Ler a história ↓</a>
   </div>
   <span class="credito">Obras do parque · vídeo @alecacaushow e @cacaupark</span>
 </section>
+
+<section class="cap" id="terrenos" style="background:#f3eadc"><div class="w">
+  <span class="num">PRA ENTRAR AGORA</span>
+  <h2 class="an">Imóveis <em>perto do parque</em></h2>
+  <p class="l">Terreno para construir, casa ou apartamento para morar ou alugar para quem vai trabalhar no parque.</p>
+  <div class="abas" id="abas"></div>
+  <div class="grade" id="grade"><div class="esp"></div><div class="esp"></div><div class="esp"></div></div>
+  <button class="mais" id="mais" hidden>Ver mais</button>
+  <p class="l" style="margin-top:22px">Em condomínio você tem portaria, lazer e revenda mais fácil. Fora de condomínio o metro quadrado costuma ser menor e você tem mais liberdade. Escolha pelo seu plano.</p>
+  <p class="fonte">Distância em linha reta até o parque, pelo centro do bairro. Valores e disponibilidade sujeitos a confirmação. O endereço exato eu passo na conversa.</p>
+  <div class="aviso"><b>Papo reto:</b> ninguém pode garantir valorização. O parque ainda está em obra e prazo pode mudar. Por isso eu só indico terreno que já faz sentido pelo bairro, pelo acesso e pelo preço, mesmo que o parque demorasse. O parque é o empurrão a mais.</div>
+</div></section>
 
 <section class="cap esc" id="c1"><div class="w">
   <div class="dois">
@@ -267,17 +281,6 @@ img{max-width:100%;display:block}
   </div>
 </div></section>
 
-<section class="cap" id="terrenos" style="background:#f3eadc"><div class="w">
-  <span class="num">PRA ENTRAR AGORA</span>
-  <h2 class="an">Imóveis <em>perto do parque</em></h2>
-  <p class="l">Terreno para construir, casa ou apartamento para morar ou alugar para quem vai trabalhar no parque. Em condomínio você tem portaria, lazer e revenda mais fácil. Fora de condomínio o metro quadrado costuma ser menor e você tem mais liberdade. Escolha pelo seu plano.</p>
-  <div class="abas" id="abas"></div>
-  <div class="grade" id="grade"><div class="esp"></div><div class="esp"></div><div class="esp"></div></div>
-  <button class="mais" id="mais" hidden>Ver mais</button>
-  <p class="fonte">Distância em linha reta até o parque, pelo centro do bairro. Valores e disponibilidade sujeitos a confirmação. O endereço exato eu passo na conversa.</p>
-  <div class="aviso"><b>Papo reto:</b> ninguém pode garantir valorização. O parque ainda está em obra e prazo pode mudar. Por isso eu só indico terreno que já faz sentido pelo bairro, pelo acesso e pelo preço, mesmo que o parque demorasse. O parque é o empurrão a mais.</div>
-</div></section>
-
 <section class="fim"><div class="w">
   <h2 class="an">E aí, vai virar<br><span>o novo Campolim?</span></h2>
   <p>Quem compra agora compra antes disso acontecer. Me chama que eu te mostro os imóveis, levo você até lá e a gente faz a conta juntos.</p>
@@ -314,7 +317,7 @@ const nk=t=>(t||"").normalize("NFD").replace(/[^\x00-\x7f]/g,"").toLowerCase().t
 const km=(a,b,c,d)=>{const R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
 const brl=v=>v>=1e6?"R$ "+(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+" mi":"R$ "+Math.round(v).toLocaleString("pt-BR");
 const ok=q=>q&&Math.abs(q[0]+23.45)<0.5&&Math.abs(q[1]+47.4)<0.5;
-let L=[],aba="todos",lim=12;
+let L=[],aba="todos",N0=innerWidth<640?8:12,lim=N0;
 async function carrega(){
   const pj=u=>fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
   const [m,g,w,al]=await Promise.all([pj("/mundo.json"),pj("/geo.json"),pj("/wd.json"),pj("/aluguel.json")]); const G=g||{};
@@ -333,7 +336,7 @@ function desenha(){
   const ab=[["todos","Todos à venda"],["tcond","Terrenos em condomínio"],["tfora","Terrenos fora de condomínio"],["casa","Casas"],["apto","Apartamentos"],["outro","Chácaras e outros"],["alug","Para alugar"]].map(([k,t])=>[k,t,nn(F[k])]).filter(x=>x[2]>0||x[0]===aba);
   const A=document.getElementById("abas");
   A.innerHTML=ab.map(([k,t,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===aba}">${t}<small>(${n})</small></button>`).join("");
-  A.querySelectorAll("button").forEach(b=>b.onclick=()=>{aba=b.dataset.k;lim=12;desenha();});
+  A.querySelectorAll("button").forEach(b=>b.onclick=()=>{aba=b.dataset.k;lim=N0;desenha();});
   const V=L.filter(F[aba]||F.todos);
   const G=document.getElementById("grade");
   if(!V.length){G.innerHTML=`<div class="vazio">Agora não tenho imóvel desse tipo publicado nesse raio. Me chama que eu procuro com os parceiros: <a href="${zap("Olá, Jackson! Procuro imóvel perto do Cacau Park.")}" target="_blank" rel="noopener">falar no WhatsApp</a>.</div>`;document.getElementById("mais").hidden=true;return;}
