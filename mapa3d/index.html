@@ -70,8 +70,9 @@ async function comeca(){
   }catch(e){ return falha('O mapa não baixou. Confira a internet e abra de novo.'); }
   $('ct').textContent='Montando os prédios'; await new Promise(r=>setTimeout(r,30));
   let F=null; try{ F=await foto(); }catch(e){}
-  const pega=async(u,b)=>{ try{ const r=await fetch(u); return r.ok?await(b?r.arrayBuffer():r.blob().then(createImageBitmap_)):null; }catch(e){ return null; } }, createImageBitmap_=b=>new Promise((k,n)=>{ const i=new Image(); i.onload=()=>k(i); i.onerror=n; i.src=URL.createObjectURL(b); });
-  [D.det,D.catI,D.catB]=await Promise.all([pega('det.webp'),pega('cat.webp'),pega('cat.bin',1)]);
+  const pega=u=>new Promise(k=>{ const i=new Image(); i.onload=()=>k(i); i.onerror=()=>k(null); i.src=u; });
+  [D.det,D.catI]=await Promise.all([pega('det.webp'),pega('cat.webp')]);
+  try{ const j=await(await fetch('cat.json')).json(), b=atob(j.d), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); D.catB=u.buffer; }catch(e){ D.catB=null; }
   monta(D,F);
 }
 const abre=(a,i)=>{ const p=[]; let x=0,z=0; for(;i<a.length;i+=2){ x+=a[i]; z+=a[i+1]; p.push(new THREE.Vector2(x/10,z/10)); } return p; };
@@ -243,6 +244,7 @@ function monta(D,F){
       for(const [rr,mn] of [[6,.7],[4.4,.7],[3.1,.62],[2.1,.75]]) for(let z=-R;z<R&&L.length<lim;z+=rr*.9) for(let x=-R;x<R;x+=rr*.9){ const X=x+(rnd()-.5)*rr*.6,Z=z+(rnd()-.5)*rr*.6; if(X*X+Z*Z>(R-8)**2||naPq(X,Z)||so(X,Z,rr)<mn) continue; let ok=1; for(let a=-1;a<2&&ok;a++) for(let b=-1;b<2&&ok;b++) for(const o of cx_.get(kk(X+a*8,Z+b*8))||[]) if(Math.hypot(o[0]-X,o[1]-Z)<(o[2]+rr)*.62){ ok=0; break; } const mk=(((Z+1820)>>1)*1820+((X+1820)>>1))*4; if(!ok||MK[mk]&&(!MK[mk+1]||so(X,Z,rr)<.9)) continue; const o=[X,Z,rr*(.74+rnd()*.24)]; L.push(o); const q=kk(X,Z); cx_.has(q)?cx_.get(q).push(o):cx_.set(q,[o]); }
       self.nArv=L.length;
     } else for(let i=0;i<D.n.length;i+=2) L.push([D.n[i],D.n[i+1],2.3+rnd()*2.4]); const q=F?0:cel?3000:11000; for(let i=0,k=0;i<60000&&k<q;i++){ const a=rnd()*6.283,r=Math.sqrt(rnd())*(R-12),x=Math.cos(a)*r,z=Math.sin(a)*r; if(livre(x,z)&&livre(x+3,z)&&livre(x,z+3)){ L.push([x,z,1.3+rnd()*1.7]); k++; } }
+    if(!F){ const PQ=[[-176,38],[-196,10],[-172,-10],[-122,-19],[-105,4],[-90,22],[-94,32],[-130,58],[-146,65],[-158,53]], na=(x,z)=>{ let d=false; for(let i=0,j=9;i<10;j=i++){ const a=PQ[i],b=PQ[j]; if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0]) d=!d; } return d; }; for(let i=L.length;i--;) if(na(L[i][0],L[i][1])) L.splice(i,1); L.push([-109,10,4.6],[-104,19,4.4],[-114,21,4.8],[-108,28,3.6],[-153,39,4.6],[-156,49,4.2],[-152,9,3.4],[-120,27,3.4]); }
     const w=new V3(), copa=d=>{ const gt=new THREE.IcosahedronGeometry(1,d), P=gt.attributes.position, n=gt.attributes.normal, cr=[]; for(let i=0;i<P.count;i++){ w.fromBufferAttribute(P,i); const k=1+.17*Math.sin(w.x*5+1)*Math.sin(w.y*6)*Math.sin(w.z*5+2)+.11*Math.sin(w.x*11+w.z*9)*Math.cos(w.y*8); P.setXYZ(i,w.x*k,w.y*k*(w.y<0?.72:1.1),w.z*k); w.normalize(); n.setXYZ(i,w.x,w.y,w.z); const c=.62+.46*cl((P.getY(i)+.7)/1.7); cr.push(c,c,c*.92); } gt.setAttribute('color',new THREE.Float32BufferAttribute(cr,3)); return gt; };
     const niv=[copa(cel?2:4),copa(1),copa(0)], tg=new THREE.CylinderGeometry(.035,.06,1,6), mt=new THREE.MeshLambertMaterial({color:0x6d6157}), mf=new THREE.MeshLambertMaterial({vertexColors:true});
     mf.onBeforeCompile=s=>{ s.vertexShader='varying vec3 vF,vFn;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvF=(instanceMatrix*vec4(position,1.)).xyz;vFn=normalize(mat3(instanceMatrix)*normal);');
