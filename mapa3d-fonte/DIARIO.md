@@ -20,3 +20,5 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Meu trabalho: primeiro o bairro onde mora, depois o trabalho, de carro ou ônibus. Ônibus: 3 pontos mais perto (OpenStreetMap); linha e horário abrem no Google Maps, porque não há fonte aberta da Urbes.
 - Tour só passa pelo que está em `LANC` (hoje Zafira e Villa Creta). Empreendimento novo em `LANC` entra sozinho.
 - Ordem: cine, layout, gente, temas, monta. Teste: `ver.sh`.
+- Ônibus de verdade (31/12/2026): `urbes.txt` tem as 134 linhas da consulta oficial de itinerários da Urbes (rua por rua). `urbes.py` cruza com as ruas e os 2.017 pontos do OpenStreetMap e gera `cid/linhas.json` (1.840 pontos com linha). O mapa mostra linha direta ou uma troca, onde pegar e onde descer.
+- Conferido no Google Maps: São Bento (160), Wanel Ville (250 e 63), Éden (31), Vitória Régia (110 e 200). Nada foi copiado do Google. Refazer a coleta quando a Urbes mudar linhas.
