@@ -102,6 +102,28 @@ tr("if(r[0]===k) abre(r,1).forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[
 # protecao contra pixel invalido (quadro preto)
 tr("vec3 c=texture2D(t,v+o*p).rgb; float l=","vec3 c=texture2D(t,v+o*p).rgb; if(!(c.r+c.g+c.b<30.)) c=vec3(0.); float l=")
 tr("b=texture2D(g,v).rgb; c+=b*mix(.42,.95,n);","b=texture2D(g,v).rgb; if(!(b.r+b.g+b.b<30.)) b=vec3(0.); c+=b*mix(.42,.95,n);")
+
+# predios de lancamento: Zafira e Villa Creta, com luz de noite assada
+s=s.replace("let zfOn=0; const zaf=()=>{ if(zfOn||cam.position.distanceTo(ctl.target)>5200||Math.hypot(ctl.target.x-D.zf.o[0],ctl.target.z-D.zf.o[1])>2600) return; zfOn=1; (async()=>{ try{ const U_='../zafira/', V_='?v=2',","const PD=[{u:'../zafira/',v:'?v=3',d:D.zf},{u:'../creta/',v:'?v=1',d:D.cr}]; let furo=null; const zaf=()=>{ const dd=q=>Math.hypot(ctl.target.x-q.d.o[0],ctl.target.z-q.d.o[1]), pr=PD.filter(q=>q.f).sort((a,b)=>dd(a)-dd(b))[0]; if(pr&&pr!==furo){ furo=pr; pr.f(); } PD.forEach(Zq=>{ if(Zq.on||cam.position.distanceTo(ctl.target)>5200||dd(Zq)>2600) return; Zq.on=1; (async()=>{ try{ const U_=Zq.u, V_=Zq.v,")
+tr("zfOn=0; console.warn('zafira',e); setTimeout(()=>{},0); zfOn=1; } })(); };","console.warn(Zq.u,e); } })(); }); };")
+tr("const T=D.zf.t, S_=new THREE.Shape","const T=Zq.d.t, S_=new THREE.Shape"); tr("const [x,z]=D.zf.o, gi=-D.zf.g*Math.PI/180","const [x,z]=Zq.d.o, gi=-Zq.d.g*Math.PI/180")
+tr("const [j,to,la,t1,t2,ll,ch,E,et]=await Promise.all([fetch(U_+'cena.json'+V_).then(r=>r.json()),","const j=await fetch(U_+'cena.json'+V_).then(r=>r.json()), [to,la,t1,t2,ll,ch,E,et,n1,n2,nl,nc]=await Promise.all([")
+tr("tx('t1.webp'),tx('t2.webp'),","tx('t1.webp'),j.t[1]?tx('t2.webp'):null,"); tr("tx('entorno.webp')]), G=new","tx('entorno.webp'),tx('t1n.webp'),j.t[1]?tx('t2n.webp'):null,tx('lazern.webp'),tx('chao_luzn.webp')]), G=new")
+tr("mt=t=>{ const m=new THREE.MeshBasicMaterial","mt=(t,tn)=>{ const m=new THREE.MeshBasicMaterial"); tr("s.uniforms.noite=U0; for(const k of ['gT','sol','cSol','nv','zen'])","s.uniforms.noite=U0; s.uniforms.tN={value:tn}; for(const k of ['gT','sol','cSol','nv','zen'])")
+tr("s.fragmentShader='uniform float noite;uniform sampler2D gT;uniform vec3 sol","s.fragmentShader='uniform float noite;uniform sampler2D gT,tN;uniform vec3 sol")
+tr("'#include <fog_fragment>','float v=1.-smoothstep(.02,.06,distance(vColor","'#include <fog_fragment>','if(noite>.01) gl_FragColor.rgb=mix(gl_FragColor.rgb,vColor*texture2D(tN,vUv).rgb*1.12,noite*.92); float v=1.-smoothstep(.02,.06,distance(vColor")
+tr("mt(i?t2:t1)","mt(i?t2:t1,i?n2:n1)"); tr("mt(ll)","mt(ll,nl)")
+tr("const gra=(m,e)=>{ m.onBeforeCompile=s=>{ s.uniforms.gT=U.gT;","const gra=(m,e)=>{ m.onBeforeCompile=s=>{ s.uniforms.gT=U.gT; s.uniforms.noite=U0; s.uniforms.tN={value:nc};")
+tr("s.fragmentShader='uniform sampler2D gT;varying vec2 vG_;\\n'+s.fragmentShader.replace(","s.fragmentShader='uniform float noite;uniform sampler2D gT,tN;varying vec2 vG_;\\n'+s.fragmentShader.replace('#include <fog_fragment>',`if(noite>.01){ vec2 un=(vG_+${j.w.toFixed(2)})/${(j.w*2).toFixed(2)}; vec2 bo=smoothstep(.5,.40,abs(un-.5)); gl_FragColor.rgb=mix(gl_FragColor.rgb,diffuseColor.rgb/max(diffuse,vec3(.02))*texture2D(tN,clamp(un,.004,.996)).rgb*1.12,noite*.92*bo.x*bo.y); }\\n#include <fog_fragment>`).replace(")
+tr("m.customProgramCacheKey=()=>'gra'+e;","m.customProgramCacheKey=()=>'gra'+e+j.w;")
+tr("U.zT.value=et; U.zM.value.set(x,z,co,si); U.zB.value.set(E.x,E.z,E.t,1); const M=","Zq.f=()=>{ U.zT.value=et; U.zM.value.set(x,z,co,si); U.zB.value.set(E.x,E.z,E.t,1); }; const M=")
+# ficha do Creta
+i=s.index("{k:'creta'"); j_=s.index("}]",i); fc=s[i:j_]; import re as _r
+fc=fc.replace('x:-3961,z:3986,alt:60,d:[420,260]','x:D.cr.o[0],z:D.cr.o[1],alt:74,d:[200,105],o:[.5,-.87]').replace('O pino marca a rua, não o lote exato.','Imagens ilustrativas. Posição pela implantação do projeto.'); fc=fc.replace("b:[[","b:[['../creta/','Entrar nas plantas em 3D'],[",1); s=s[:i]+fc+s[j_:]
+tr("t:['2 dormitórios, com opção de suíte',","t:['1 torre, 215 apartamentos','2 dormitórios, com opção de suíte',")
+i=s.index("const z_=l.k==='zafira'"); j_=s.index("; const C=$('card')",i)
+s=s[:i]+"const o=l.o||[-.93,.36], f=innerWidth<760?62:70; voa(l.x+o[0]*f,l.z+o[1]*f,l.d[0]*m,l.d[1]*m,24,new V3(o[0],0,o[1]))"+s[j_:]
+s=s.replace("../zafira/','Entrar","../zafira/','Entrar")
 open('/home/claude/s3d/cid/cidade.js','w').write(s)
 h=open('/home/claude/s3d/ind_v38.html').read()
 i=h.index('<button id="noite"'); j=h.index('</button>',i); h=h[:i]+'<button id="noite" aria-pressed="false" style="--k:#ffd98a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.500a4.500 4.500 0 1 0 0 9M9 2.500v2M9 19.500v2M2.500 12h2M4.400 6.400l1.300 1.300M4.400 17.600l1.300-1.300M20.500 15.500A5.500 5.500 0 0 1 14 7.500a5.500 5.500 0 1 0 6.500 8z"/></svg>Dia e noite'+h[j:]

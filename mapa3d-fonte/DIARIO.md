@@ -4,3 +4,4 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 
 - 31/12/2026: time criado. Mapa na v40 (dia e noite, viadutos, Zafira ligado à avenida).
 - 31/12/2026: Nando entrou no time. Velocidade no notebook do Jackson na v40: viaduto da Raposo 40 quadros por segundo de dia; Centro 26 de dia e 20 de noite, com o brilho de cinema desligado sozinho. Fresta vista na emenda do chão com a rampa da Raposo.
+- 31/12/2026: Villa Creta em 3D no lugar do terreno (Rua Affonso Celso Dias), com 4 plantas para andar por dentro. Luz da noite calculada na placa para o Creta e o Zafira. Página dos prédios virou uma só (predio.js).

@@ -28,11 +28,13 @@ Nada vai para jacksonpires.com sem o "pode publicar" do Jackson no chat. Este ti
 ## Onde está cada coisa
 Repositório jacksonpires052-wq/AGENT-02-, ramo `site-jackson-imagens`.
 - `mapa3d/cidade/cidade.js`: o mapa (three.js r128). É a fonte: editar direto aqui. `index.html` tem os botões e a chave da Esri (não divulgar nem trocar).
-- `mapa3d/cidade/cidade.json`: `b` = 628 bairros, cada um [nome, x, z, zona, contorno, IMÓVEIS, furtos, furtos do ano, imóveis em ponto]; `im` = [imóveis no mapa, fora dele]; `r` ruas; `vd` e `vp` viadutos; `lg` lugares; `bu` ônibus; `zp` zonas; `mp` áreas sem árvore; `zf` Zafira.
+- `mapa3d/cidade/cidade.json`: `b` = 628 bairros, cada um [nome, x, z, zona, contorno, IMÓVEIS, furtos, furtos do ano, imóveis em ponto]; `im` = [imóveis no mapa, fora dele]; `r` ruas; `vd` e `vp` viadutos; `lg` lugares; `bu` ônibus; `zp` zonas; `mp` áreas sem árvore; `zf` Zafira; `cr` Villa Creta (o centro, g giro, t contorno do terreno).
 - `mapa3d/cidade/nomes.json`: `n` nomes, `r` ruas, `c` comércios [tipo, nome, x, z]. Tipos em CC no cidade.js.
 - `mapa3d/cidade/pred.json`: construções (caixas).
 - Coordenadas: x = (lon + 47.445) * 111320 * cos(23.4925°) * 1.0012; z = -(lat + 23.4925) * 110750. Metros, x leste, z sul. Relevo ampliado 2x.
 - `mapa3d-fonte/`: programas que geraram os dados e a base do OpenStreetMap em `dados/` (gzip).
+- `colab/creta` e `colab/creta.ipynb`: Villa Creta inteiro (plantas, torre, clube) e a luz da noite do Creta e do Zafira. `mapa3d-fonte/villa-creta`: entorno.py (encaixe na rua) e foto.py (teste).
+- Página dos prédios: `predio.js` e `planta.js` são os MESMOS em /zafira/ e /creta/. O que muda de um prédio para outro fica no `self.PREDIO` do index.html. No mapa, a lista de prédios é o `PD` do cine.py: para um novo, somar uma linha em `PD`, a ficha em `LANC` e o contorno no cidade.json.
 - `colab/zafira` e `colab/zafira.ipynb`: modelagem em Python e luz calculada no Blender com a placa do Colab.
 
 ## Como propor e publicar no teste

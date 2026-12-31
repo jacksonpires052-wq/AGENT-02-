@@ -26,6 +26,6 @@ with sync_playwright() as p:
     g.wait_for_timeout(4000)
     V="JSON.stringify([...document.querySelectorAll('#nomes button')].filter(e=>e.style.visibility==='visible').map(e=>e.textContent))"
     S="[document.querySelector('#card h2')?.textContent,'cartao '+!document.getElementById('card').hidden,'zona '+document.getElementById('fz').value,'volta '+!document.getElementById('volta').hidden,Math.round(jc.cam.position.distanceTo(jc.ctl.target))].join(' | ')"
-    P=[("jc.voa(-540,3785,150,70)",13000,'c0'),("jc.voa(-540,3785,60,26,0,jc.cam.position.clone().sub(jc.ctl.target).setY(0).applyAxisAngle({x:0,y:1,z:0},1.2))",9000,'c1'),("jc.voa(7340,1020,260,150)",12000,'c2'),("jc.voa(-6130,4700,170,80)",12000,'c3'),("jc.poeHora(21,1)",5000,'c4'),("jc.poeHora(17,1);jc.voa(-400,3500,420,240)",12000,'c5')]
+    P=[("jc.lanca(jc.LANC.find(l=>l.k==='creta'))",16000,'c0'),("jc.fecha();jc.voa(-3966,3882,90,30,8)",9000,'c1'),("jc.voa(-3992,3876,330,230)",9000,'c2'),("jc.poeHora(21,1);jc.lanca(jc.LANC.find(l=>l.k==='creta'))",9000,'c3'),("jc.lanca(jc.LANC.find(l=>l.k==='zafira'))",16000,'c4'),("jc.poeHora(16.5,1)",6000,'c5')]
     if len(sys.argv)>3: P=[q for q in P if q[2] in sys.argv[3].split(',')]
     for e,t,n in P: g.evaluate(e); g.wait_for_timeout(t); g.screenshot(path=f'/tmp/{n}{tela}.png',timeout=120000)
