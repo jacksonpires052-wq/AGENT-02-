@@ -264,7 +264,7 @@ def catedral():
     for i in range(5): bx(-W/2-1.6+i*.0,W/2+1.6,0,.17*(5-i),Z1,Z1+3.4-(4-(4-i))*.42,GRA2 if i%2 else GRA)
     bx(-W/2-.35,W/2+.35,0,hb,ZF-.3,Z1+.12,GRA); bx(-W2/2-.3,W2/2+.3,0,2.6,-L/2,ZF,GRA)
     F4=[E((W/2,Z1),(-W/2,Z1)),E((-W/2,Z1),(-W/2,ZF)),E((W/2,ZF),(W/2,Z1)),E((-W/2,ZF),(W/2,ZF))]
-    for e in F4: e.q(0,e.L,hb,hc+4.2,0,OCR); e.cx(-.35,e.L+.35,hb,hb+.3,0,.42,MAR); e.cx(0,e.L,2.6,hb,0,.5,GRA2)
+    for e in F4: e.q(0,e.L,hb,hc+2.1,0,OCR); e.cx(-.35,e.L+.35,hb,hb+.3,0,.42,MAR); e.cx(0,e.L,2.6,hb,0,.5,GRA2)
     fr=F4[0]; T=lambda x:W/2-x
     for x in(-9.6,-5.9,-2.75,2.75,5.75,7.25,9.6):
         k=.02*(x>7 and x<9); g=.72 if x in(5.75,7.25) else .85; fr.cx(T(x)-g,T(x)+g,.0,hb-.02,0,.85+k,GRA); fr.cx(T(x)-g-.02,T(x)+g+.02,hb-.35,hb-.01,0,.95+k,GRA2); coluna(fr,T(x),hb+.0,hc,1.0 if x in(5.75,7.25) else 1.2,.6)
@@ -279,7 +279,7 @@ def catedral():
     for s in(-1,1): f([fr.p(T(s*2.45),7.3,0),fr.p(T(s*2.45),7.3,1.15),fr.p(T(0),8.7,1.15),fr.p(T(0),8.7,0)],MAR)
     q=[(0,-1.25),(.8,-.8),(1.45,.1),(1.7,.85),(.9,.8),(.45,1.2),(0,1.05)]; q=q+[(-a,b) for a,b in q[-2:0:-1]]; f([fr.p(T(a),10.2+b,.14) for a,b in q],BRA); f([fr.p(T(a*.68),10.2+b*.68,.2) for a,b in q],MAR2); p=fr.p(T(0),0,.3); santo((p[0],p[2]),9.6,1.2)
     # entablamento e frontao com D.O.M.
-    for e in F4[:3]: cornija(e,hc,2.3,1.05,.95)
+    for q_,e in enumerate(F4[:3]): cornija(e,hc-.03*(q_>0),2.3,1.05,.9-.12*(q_>0))
     fr.cx(1.2,fr.L-1.2,hc+.46,hc+1.2,.2,.3,(.93,.88,.76)); texto3('CATEDRAL METROPOLITANA DE SOROCABA',0,hc+.6,Z1+.33,.66,(.20,.14,.11))
     y=hc+2.3; f([(-6.9,y,Z1+1.05),(6.9,y,Z1+1.05),(0,y+3.0,Z1+1.05)],MAR); f([(-5.3,y+.28,Z1+1.09),(5.3,y+.28,Z1+1.09),(0,y+2.55,Z1+1.09)],OCR2)
     for s in(-1,1):
@@ -300,10 +300,10 @@ def catedral():
     for a in(-9.6,-5.8):
         for b in(1.5,5.3): torno(a,ZF+b,[(.26,y+4.7),(.32,y+5.1),(.05,y+5.9)],MAR,8)
     # torre do relogio
-    X,Z,S=7.0,ZF+3.2,6.0
+    X,Z,S=6.95,ZF+2.85,6.0
     def andar(y0,y1,s,k):
         for e in quatro(X,Z,s):
-            e.q(0,e.L,y0-.3,y1,0,OCR); e.cx(-.27,.75,y0-.2,y1,.01,.28,MAR); e.cx(e.L-.75,e.L+.27,y0-.2,y1,.01,.28,MAR); cornija(e,y1-.1,1.2,.75,.65); e.cx(-.38,e.L+.38,y0-.15,y0+.45,.01,.4,MAR); m=e.L/2
+            e.q(0,e.L,y0-.3,y1,0,OCR); e.cx(-.19,.75,y0-.2,y1,.01,.28,MAR); e.cx(e.L-.75,e.L+.19,y0-.2,y1,.01,.28,MAR); cornija(e,y1-.1,1.2,.75,.65); e.cx(-.28,e.L+.28,y0-.15,y0+.45,.01,.4,MAR); m=e.L/2
             if k==0: e.arco(m,y0+1.1,y1-.5,2.9,.1,MAR); e.arco(m,y0+1.2,y1-.8,2.3,.13,OCR2); moldura(e,m,y0+1.5,y0+4.0,.95,.2); e.arco(m,y0+1.5,y0+4.0,.95,.24,ESC); e.cx(m-.9,m+.9,y0+1.15,y0+1.45,0,.45,MAR)
             if k==1:
                 e.arco(m,y0+2.4,y1-.3,3.6,.08,MAR); e.arco(m,y0+2.6,y1-.6,3.0,.11,OCR2)
