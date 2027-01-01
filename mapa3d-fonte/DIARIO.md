@@ -28,3 +28,5 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Saiu o Tempo (previsao).
 - Abertura mais rapida (leve.py, roda depois do temas.py): pred.bin enxuto (1,9 MB no lugar de 4), tudo baixa junto, foto Z13 no celular, webp e bin guardados 7 dias. Mudou um .bin ou .webp? Suba o ?v= dele no codigo.
 - Ordem: cine, layout, gente, temas, leve, monta.
+
+- 01/01/2027: Bia: imóveis por bairro refeitos com a regra do cid.py, de 3.792 para 3.667 (3.452 em bairros do mapa + 215 fora). Dados do site baixados em 01/01/2027 (mundo.json até 29/12/2026, wd.json até 30/12/2026). Aluguel não entra na regra. O resid.json não está no repositório: 65 imóveis foram casados pelos nomes já guardados no cid_k.json. Imóvel em ponto não existe no cidade.json (a última coluna é de lugares), nada mudou nela. Ramo `mapa-bia`.
