@@ -73,3 +73,10 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Sombra das torres caindo na rua e nos vizinhos: uma malha leve por lançamento, na direção do sol da luz assada (`sol` no `cena.json`, 32 graus, Itavuvu 62). Some à noite.
 - Botão "Passeio de cinema: do dia até a noite" no cartão de cada lançamento: a câmera dá a volta em 6 pontos e a hora vai de 15h24 até 20h18. Volta a hora de antes ao terminar. Vinheta escura nas bordas durante qualquer tour.
 - Testado no computador (sem erro de shader). Falta: medir fps no celular de verdade, e a parte de deixar a cidade mais leve para abrir.
+
+## v53 (01/01/2027, 18h) leve, sem bolinhas e com trava
+- `limpa.py`: alfinete colorido so aparece ao tocar num tema. Em obra sem ponto e so com as 17 obras confirmadas (as marcadas `o` no obras.json, so do OpenStreetMap, ficam escondidas).
+- `leve2.py`: celulas de 750 m (1000 no celular) com esfera justa, casa de longe com 19 pontos, ao rarear ficam as maiores. Celular: satelite Z12, relevo Z11, mascaras de 1024. Pedidos na abertura: 93 para 38.
+- `protege.py` (roda por ULTIMO, sempre que mudar qualquer .js): trava de dominio do site, avisos de direitos, pagina /direitos/ e `.pub.js` embaralhado. O m.sh publica o `.pub.js` no lugar do `.js`. Precisa do terser em /home/claude/nmt (npm i terser).
+- Ordem: git checkout do cidade.js limpo (9fdcef2), limpa.py, leve2.py, protege.py.
+- ATENCAO: o travas_firebase.py do site manda microphone=(). Quando o mapa for para o site, liberar o microfone em /cidade/ ou a busca por voz para.

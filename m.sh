@@ -5,7 +5,8 @@ P=fernandabrandao-ab276; U=https://raw.githubusercontent.com/jacksonpires052-wq/
 D=$(mktemp -d); mkdir $D/public; cd $D
 for f in index.html centro.json det.webp cat.webp cat.json; do curl -fsSL $U/$f -o public/$f; done
 mkdir public/cidade; for f in index.html cidade.js cidade.json pred.json arv.webp arvm.webp nomes.json mer.json mer.webp cated.json cated.webp ciane.json ciane.webp iguatemi.json iguatemi.webp scid.json scid.webp sshop.json sshop.webp rodo.json rodo.webp videos.json tempo.bin linhas.json malha.bin malha.json pred.bin obras.json imoveis.json escolas.json; do curl -fsSL $U/cidade/$f -o public/cidade/$f; done
-curl -fsSL ${U%/mapa3d}/deploy/jp.js -o public/jp.js
+curl -fsSL ${U%/mapa3d}/deploy/jp.js -o public/jp.js; curl -fsSL ${U%/mapa3d}/deploy/robots.txt -o public/robots.txt
+mkdir public/direitos; curl -fsSL $U/direitos/index.html -o public/direitos/index.html
 mkdir public/zafira public/lancamentos public/creta; for f in index.html planta.js predio.js t1n.webp t2n.webp lazern.webp chao_luzn.webp cena.json torre.bin lazer.bin t1.webp t2.webp lazer.webp chao.webp chao_luz.webp entorno.webp entorno.json ap_A.bin ap_A.webp ap_B.bin ap_B.webp ap_C.bin ap_C.webp ap_D.bin ap_D.webp ap_E1.bin ap_E1.webp ap_E2.bin ap_E2.webp ap_F1.bin ap_F1.webp ap_F2.bin ap_F2.webp m_arb.bin m_arv.bin m_palma.bin m_car0.bin m_car1.bin m_car2.bin m_car3.bin; do curl -fsSL $U/zafira/$f -o public/zafira/$f; done
 for f in index.html planta.js predio.js cena.json torre.bin lazer.bin t1.webp t1n.webp lazer.webp lazern.webp chao.webp chao_luz.webp chao_luzn.webp entorno.webp entorno.json ap_A.bin ap_A.webp ap_B.bin ap_B.webp ap_C.bin ap_C.webp ap_D.bin ap_D.webp m_arb.bin m_arv.bin m_palma.bin m_car0.bin m_car1.bin m_car2.bin m_car3.bin; do curl -fsSL $U/creta/$f -o public/creta/$f; done
 for f in index.html zafira.webp creta.webp itav.webp camp.webp apoe.webp hort.webp boav.webp dour.webp davo.webp alte.webp; do curl -fsSL $U/lancamentos/$f -o public/lancamentos/$f; done
@@ -13,9 +14,11 @@ mkdir -p public/lanc; for f in m_arl m_kh0 m_kh1 m_kh2 m_kl0 m_kl1 m_kp; do curl
 lc(){ k=$1; shift; mkdir -p public/lanc/$k; for f in cena.json ent.json lazer.bin lazer.webp lazern.webp chao.webp chaon.webp $*; do curl -fsSL $U/lanc/$k/$f -o public/lanc/$k/$f; done; }
 T2="torre.bin t1.webp t1n.webp t2.webp t2n.webp"; T1="torre.bin t1.webp t1n.webp"; lc itav $T2; lc hort $T2; lc boav $T2; lc camp $T2 t3.webp t3n.webp; lc apoe $T1; lc dour $T1; lc davo $T1; lc alte
 for k in zafira creta; do mkdir -p public/lanc/$k; curl -fsSL $U/lanc/$k/ent.json -o public/lanc/$k/ent.json; done
+# codigo embaralhado, com aviso e trava (protege.py)
+for f in cidade/cidade creta/planta creta/predio zafira/planta zafira/predio; do curl -fsSL $U/$f.pub.js -o public/$f.js; done
 grep -q 'self.CHAVE=' public/index.html || { echo "sem chave"; exit 1; }
 cat > firebase.json <<'J'
-{"hosting":{"site":"jacksonpires","public":"public","headers":[{"source":"**","headers":[{"key":"X-Robots-Tag","value":"noindex"},{"key":"Cache-Control","value":"no-cache"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]},{"source":"**/*.@(webp|bin)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}}
+{"hosting":{"site":"jacksonpires","public":"public","headers":[{"source":"**","headers":[{"key":"X-Robots-Tag","value":"noindex, noai, noimageai"},{"key":"tdm-reservation","value":"1"},{"key":"X-Frame-Options","value":"SAMEORIGIN"},{"key":"Content-Security-Policy","value":"frame-ancestors 'self'"},{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Permissions-Policy","value":"camera=(), payment=(), usb=()"},{"key":"Cache-Control","value":"no-cache"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]},{"source":"**/*.@(webp|bin)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}}
 J
 (command -v firebase >/dev/null && firebase hosting:channel:deploy mapa --project $P --expires 30d --non-interactive || npx -y firebase-tools hosting:channel:deploy mapa --project $P --expires 30d --non-interactive) | grep -iE "url|https|erro|error" 
 echo FIM-MAPA
