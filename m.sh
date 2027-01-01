@@ -12,6 +12,7 @@ for f in index.html zafira.webp creta.webp itav.webp camp.webp apoe.webp hort.we
 mkdir -p public/lanc; for f in m_arl m_kh0 m_kh1 m_kh2 m_kl0 m_kl1 m_kp; do curl -fsSL $U/lanc/$f.bin -o public/lanc/$f.bin; done
 lc(){ k=$1; shift; mkdir -p public/lanc/$k; for f in cena.json ent.json lazer.bin lazer.webp lazern.webp chao.webp chaon.webp $*; do curl -fsSL $U/lanc/$k/$f -o public/lanc/$k/$f; done; }
 T2="torre.bin t1.webp t1n.webp t2.webp t2n.webp"; T1="torre.bin t1.webp t1n.webp"; lc itav $T2; lc hort $T2; lc boav $T2; lc camp $T2 t3.webp t3n.webp; lc apoe $T1; lc dour $T1; lc davo $T1; lc alte
+for k in zafira creta; do mkdir -p public/lanc/$k; curl -fsSL $U/lanc/$k/ent.json -o public/lanc/$k/ent.json; done
 grep -q 'self.CHAVE=' public/index.html || { echo "sem chave"; exit 1; }
 cat > firebase.json <<'J'
 {"hosting":{"site":"jacksonpires","public":"public","headers":[{"source":"**","headers":[{"key":"X-Robots-Tag","value":"noindex"},{"key":"Cache-Control","value":"no-cache"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]},{"source":"**/*.@(webp|bin)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}}

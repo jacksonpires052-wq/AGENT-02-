@@ -22,8 +22,9 @@ LUG=dict(camp=[('campo',s_(.489,1320,-1020,[(266,15),(376,5),(390,195),(282,207)
  apoe=[('agua',s_(.357,-2501,1374,[(282,605),(365,552),(376,600),(292,638)])),('agua',s_(.357,-2501,1374,[(292,655),(342,640),(356,680),(306,696)])),('agua',s_(.357,-2501,1374,[(262,545),(282,540),(288,560),(268,566)])),('piso',s_(.357,-2501,1374,[(255,530),(460,535),(415,640),(365,710),(300,705),(255,620)])),('campo',s_(.357,-2501,1374,[(405,750),(560,845),(500,900),(345,900)])),('grama',s_(.357,-2501,1374,[(480,550),(640,620),(600,780),(430,650)]))])
 for k in LUG: LUG[k].sort(key=lambda q:q[0]=='agua')
 COR=dict(campo=VD,areia=AR_,grama=(.36,.47,.22),agua=AZ,piso=(.66,.61,.53))
+EX={'zafira':'zf','creta':'cr'}                                # os dois primeiros ja tem um entorno proprio ate uns 16 m
 def faz(k):
-    j=D['lz'][k]; T=Polygon([mundo(j,p) for p in j['t']]).buffer(0); A=T.buffer(R0 if k!='alte' else 120); rd=random.Random(5); ox,oz=j['o']; casas=[]
+    j=D[EX[k]] if k in EX else D['lz'][k]; T=Polygon([mundo(j,p) for p in j['t']]).buffer(0).buffer(16 if k in EX else 0); A=T.buffer(R0 if k!='alte' else 120); rd=random.Random(5); ox,oz=j['o']; casas=[]
     x0,y0,x1,y1=A.bounds
     for i in np.where((X>x0-30)&(X<x1+30)&(Z>y0-30)&(Z<y1+30))[0]: casas.append(affinity.rotate(box(X[i]-W[i]/2,Z[i]-Lg[i]/2,X[i]+W[i]/2,Z[i]+Lg[i]/2),GI[i],origin='center'))
     cs=unary_union(casas) if casas else Polygon(); ru=[(RU[i][0].intersection(A.buffer(30)),RU[i][1]) for i in AR.query(A)]; ru=[(h,c) for g_,c in ru for h in getattr(g_,'geoms',[g_]) if h.geom_type=='LineString' and h.length>4]
@@ -65,11 +66,11 @@ def faz(k):
         for s in (-1,1):
             linha(h,c,m+1.15,15,9+4*(s>0),.38 if c<2 else .55,'arl',esc=(.5,.85),r=1.6,de=s)
             if c==0: linha(h,c,m-1.05,9.5,12,.24,'car',r=.2,de=s)
-    json.dump(dict(m=mal_(mal),i={q:v for q,v in I.items() if v}),open(M+'lanc/'+k+'/ent.json','w'),separators=(',',':')); import os; print(k,'casas',len(casas),'ruas',len(ru),'calcada m2',round(cal.area),'tri',len(mal),{q:len(v) for q,v in I.items()},'faixas',len(zeb),os.path.getsize(M+'lanc/'+k+'/ent.json')//1024,'KB')
+    import os; os.makedirs(M+'lanc/'+k,exist_ok=True); json.dump(dict(m=mal_(mal),i={q:v for q,v in I.items() if v}),open(M+'lanc/'+k+'/ent.json','w'),separators=(',',':')); print(k,'casas',len(casas),'ruas',len(ru),'calcada m2',round(cal.area),'tri',len(mal),{q:len(v) for q,v in I.items()},'faixas',len(zeb),os.path.getsize(M+'lanc/'+k+'/ent.json')//1024,'KB')
 def mal_(L):
     o={}
     for c,t,p in L: o.setdefault((c,t),[]).extend(p)
     return [[*[round(v,3) for v in c],t,p] for (c,t),p in o.items()]
 if __name__=='__main__':
     print('exemplo',X[:3],W[:3],Lg[:3],ANG[:3],ALT[:3])
-    for k in sys.argv[1:] or D['lz']: faz(k)
+    for k in sys.argv[1:] or [*D['lz'],*EX]: faz(k)
