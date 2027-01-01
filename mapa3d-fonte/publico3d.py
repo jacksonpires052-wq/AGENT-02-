@@ -1,7 +1,7 @@
 # nova rodoviaria e IFSP em 3D (colab/lanc/publico.py) e capricho no viaduto do Itangua. Roda depois do dentro.py e antes do protege.py. Idempotente.
 import json,re,os,gzip,numpy as np
 from shapely.geometry import Polygon,Point
-M='../mapa3d/'; C=M+'cidade/'; KS=('rodo','ifsp','auti'); V='55'
+M='../mapa3d/'; C=M+'cidade/'; KS=('rodo','ifsp'); V='56'
 cj=json.load(open(C+'cidade.json')); LZ=cj['lz']
 for k in KS: LZ[k]=json.load(open(M+'lanc/'+k+'/lugar.json'))
 def mundo(j,p): a=np.radians(j['g']); return (j['o'][0]+p[0]*np.cos(a)-p[1]*np.sin(a),j['o'][1]+p[0]*np.sin(a)+p[1]*np.cos(a))
@@ -10,7 +10,7 @@ for k,t in T.items():
     q=[[round(a),round(b)] for a,b in t.buffer(4).simplify(1).exterior.coords][:-1]
     if k in marca: cj['mp'][marca[k]]=q
     else: marca[k]=len(cj['mp']); cj['mp'].append(q)
-for n,k in (('Nova Rodoviária de Sorocaba','rodo'),('Cidade dos Autistas','auti')):
+for n,k in (('Nova Rodoviária de Sorocaba','rodo'),):
     if not any(l[1]==n for l in cj['lg']): cj['lg'].append([cj['lg'][6][0],n,round(LZ[k]['o'][0]),round(LZ[k]['o'][1])])
 json.dump(cj,open(C+'cidade.json','w'),ensure_ascii=False,separators=(',',':'))
 b=gzip.decompress(open(C+'pred.bin','rb').read()); N=int(np.frombuffer(b,np.uint32,1)[0]); g=np.frombuffer(b,np.uint8,offset=4); o=[]
@@ -28,9 +28,7 @@ print('construcoes tiradas',int((~kk).sum()),'de',N)
 ob=json.load(open(C+'obras.json'))
 for x in ob['o']:
     if x['n']=='Nova rodoviária' and 'ilustrativo' not in x['s']: x['s']+=' O prédio no mapa é um desenho ilustrativo, feito a partir do projeto que a Prefeitura divulgou.'
-if not any(x['n'].startswith('Cidade dos Autistas') for x in ob['o']):
-    P=[round(v) for p in LZ['auti']['t'] for v in mundo(LZ['auti'],p)]; P+=P[:2]; i=next(i for i,x in enumerate(ob['o']) if x['n']=='Nova rodoviária')
-    ob['o'].insert(i+1,dict(n='Cidade dos Autistas',g='c',x=581,z=-3070,s='No Jardim Botânico. A Prefeitura assinou a ordem de serviço em 23/09/2026, com prazo de 12 meses. Cerca de 1,3 mil m², com parque sensorial, minicidade do trânsito, salas de atendimento e de leitura. O desenho no mapa é ilustrativo e o lugar é aproximado: o projeto ainda não foi divulgado.',f='Prefeitura de Sorocaba',u='https://noticias.sorocaba.sp.gov.br/prefeitura-de-sorocaba-anuncia-o-inicio-da-construcao-do-parque-sensorial-da-cidade-dos-autistas-no-jardim-botanico/',d='23/09/2026',P=[P]))
+ob['o']=[x for x in ob['o'] if x['n']!='Cidade dos Autistas']   # fora ate sair o projeto oficial (pedido do Jackson, 01/01/2027)
 json.dump(ob,open(C+'obras.json','w'),ensure_ascii=False,separators=(',',':'))
 s=open(C+'cidade.js').read()
 # agua mal lida no satelite (telhado azul) nao vira lagoa
@@ -57,13 +55,37 @@ if '/*itg*/' not in s:
       """
     s=s.replace(a,n+a)
 s=s.replace('pred.bin?v=2','pred.bin?v=3').replace('obras.json?v=1','obras.json?v=2').replace('cidade.json?v=4','cidade.json?v=5')
+a='<button class="acao" data-g_="p|${o.x}'
+if 'dentro/?p=rodo' not in s: assert s.count(a)==1; s=s.replace(a,"${o.n==='Nova rodoviária'&&self.RODO3D?'<a class=\"acao\" href=\"../dentro/?p=rodo\">Andar na rodoviária em 3D</a>':''}"+a)
 # tour: todos os lancamentos e as obras da cidade, do mais perto para o mais perto
 if 'LANC.concat(PUB' not in s:
     i=s.index("  const rota=()=>{"); j=s.index("\n",i)
-    s=s[:i]+"""  const PUB=[['Nova rodoviária','rodo',-7437,4045,[-.5,-.87],'Em obra, no km 106 da Raposo. Desenho a partir do projeto da Prefeitura','18 plataformas e 20 mil m² de construção',210,120],['Instituto Federal, o IFSP','ifsp',-7371,3838,[-.93,.36],'Campus novo, aberto em abril de 2026','Do lado da nova rodoviária',190,110],['Cidade dos Autistas','auti',590,-3069,[-.25,.97],'No Jardim Botânico. Desenho ilustrativo','Parque sensorial, minicidade do trânsito e salas de atendimento',150,85],['Viaduto do Itanguá','vd',-5557,1106,[-.4,.9],'Eng. Eraldo Couto Campelo','Av. Américo Figueiredo por cima da marginal',210,80]].map(p=>({n:p[0],k:p[1],x:p[2],z:p[3],o:p[4],a:p[5],b:p[6],d:[p[7],p[8]],pub:1}));
+    s=s[:i]+"""  const PUB=[['Nova rodoviária','rodo',-7437,4045,[-.5,-.87],'Em obra, no km 106 da Raposo. Desenho a partir do projeto da Prefeitura','18 plataformas e 20 mil m² de construção',210,120],['Instituto Federal, o IFSP','ifsp',-7371,3838,[-.93,.36],'Campus novo, aberto em abril de 2026','Do lado da nova rodoviária',190,110],['Viaduto do Itanguá','vd',-5557,1106,[-.4,.9],'Eng. Eraldo Couto Campelo','Av. Américo Figueiredo por cima da marginal',210,80]].map(p=>({n:p[0],k:p[1],x:p[2],z:p[3],o:p[4],a:p[5],b:p[6],d:[p[7],p[8]],pub:1}));
   const rota=()=>{ const m=innerWidth<760?1.35:1, K=[['Tour: lançamentos e obras de Sorocaba',-1373,886,4600,3300]], F=LANC.concat(PUB); let p=[-1373,886]; while(F.length){ let b=0,q=1e9; F.forEach((l,i)=>{ const e=Math.hypot(l.x-p[0],l.z-p[1]); if(e<q){ q=e; b=i; } }); const l=F.splice(b,1)[0], o=l.o||[-.93,.36], g=Math.atan2(o[0],o[1]), G=l.k==='alte'?2.1:l.k==='davo'||l.k==='dour'?1.35:1; p=[l.x,l.z]; if(l.pub) K.push([l.n+' · '+l.a,l.x,l.z,l.d[0]*1.5*m,l.d[1]*1.5*m,g-.5],[l.n+' · '+l.b,l.x,l.z,l.d[0]*.8*m,l.d[1]*.7*m,g+.35]); else K.push([l.n+' · '+l.e,l.x,l.z,400*m*G,230*m*G,g-.45],[l.n+' · '+l.t[0]+'. '+l.t[1],l.x,l.z,190*m*G,90*m*G,g+.3]); } K[0].push(K[1][5]-.5); { const q=K[K.length-1].slice(); q[5]+=.2; K.push(q); } return K; };"""+s[j:]
     a="$('tour').onclick=tour;"; assert s.count(a)==1; s=s.replace(a,a+" { const b=document.createElement('button'); b.id='prox'; b.textContent='Próximo';  $('grava').after(b); b.onclick=()=>{ const i=Math.floor(TU.t/7), n=TU.K[i+1]&&TU.K[i+1][0].split(' · ')[0]; let j=i+2; while(TU.K[j]&&TU.K[j][0].split(' · ')[0]===n) j++; TU.t=Math.max(TU.t,(j-1)*7+.01); }; }")
 open(C+'cidade.js','w').write(s)
 h=open(C+'index.html').read()
 if '/*tour2*/' not in h: h=h.replace('</style>','/*tour2*/@media(max-width:760px){#sair{flex-wrap:wrap;width:auto;gap:8px;padding:11px 12px}#sair #dica{flex:1 0 100%}#sair button{flex:1;padding:0 8px}}</style>',1)
 h=h.replace('pred.bin?v=2','pred.bin?v=3').replace('cidade.json?v=4','cidade.json?v=5'); open(C+'index.html','w').write(re.sub(r'(cidade\.js\?v=)\d+',r'\g<1>'+V,h))
+# ligacao de cada projeto com a pista de verdade: ponta da rua interna -> ponto da rua do mapa (rua local, 0)
+from shapely.geometry import LineString
+from shapely.ops import nearest_points
+cj=json.load(open(C+'cidade.json')); base=cj['r'] if 'lig' not in cj else cj['r'][:cj['lig']]; cj['lig']=len(base); RR=[]
+for r_ in base:
+    p=[];x=z=0.
+    for i in range(1,len(r_)-1,2): x+=r_[i]; z+=r_[i+1]; p.append((x,z))
+    if len(p)>1: RR.append(LineString(p))
+rod=lambda a,b_:mundo(LZ['rodo'],(a,b_))
+LG_=[[rod(-74,-66)],[rod(-66,-95)],[rod(62,-62),rod(62,-118)],[(-7429,3808)],[(-5663,-4878)],[(-5671,-4928)],[(1623,-840)],[(-5666,364)]]
+LG_.append([mundo(LZ['itav'],(57,2))])
+for k in ('boav',):                                             # da beira do lote, entrando um pouco, ate a pista
+    T_=Polygon([mundo(LZ[k],q) for q in LZ[k]['t']]).buffer(0); g=min(RR,key=lambda g:g.distance(T_)); a_,b_=nearest_points(T_,g); d_=max(a_.distance(b_),.1); c_=T_.centroid; n_=((a_.x-b_.x)/d_,(a_.y-b_.y)/d_); LG_.append([(a_.x+n_[0]*7,a_.y+n_[1]*7)])
+nv=[]
+for P in LG_:
+    e=P[-1]; g=min(RR,key=lambda g:g.distance(Point(e))); q=nearest_points(Point(e),g)[1]; P=P+[(q.x,q.y)]; f=[0]; X0=Z0=0
+    for x,z in P: a_,b_=round(x-X0,1),round(z-Z0,1); f+=[a_,b_]; X0+=a_; Z0+=b_
+    nv.append(f); print('liga',[tuple(map(round,p)) for p in P])
+cj['r']=base+nv; json.dump(cj,open(C+'cidade.json','w'),ensure_ascii=False,separators=(',',':'))
+s=open(C+'cidade.js').read(); h=open(C+'index.html').read()
+for a in ('cidade.json?v=5',): s=s.replace(a,'cidade.json?v=6'); h=h.replace(a,'cidade.json?v=6')
+s=s.replace('obras.json?v=2','obras.json?v=3'); open(C+'cidade.js','w').write(s); open(C+'index.html','w').write(h)

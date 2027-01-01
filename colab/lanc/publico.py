@@ -4,8 +4,19 @@ import math,random,numpy as np
 import lanc as L
 from lanc import *
 BR_=(.90,.89,.86); CC_=(.66,.65,.63); BG=(.72,.67,.60); ESC=(.16,.17,.18)
-def vidraca(c,ax,ay,bx,by,z0,z1,mod=1.5,cor=(.86,.86,.84)):        # pele de vidro com montantes brancos
+AB=[0]                                                             # 1 = versao para andar por dentro
+def vidraca(c,ax,ay,bx,by,z0,z1,mod=1.5,cor=(.86,.86,.84),porta=()):        # pele de vidro com montantes brancos
     w=math.hypot(bx-ax,by-ay); ux,uy=(bx-ax)/w,(by-ay)/w; nx,ny=uy,-ux; N=np.broadcast_to([nx,ny,0.],(2,2,3)); P=lambda u,z,d=0:(ax+ux*u+nx*d,ay+uy*u+ny*d,z); m=max(1,round(w/9))
+    if AB[0]:                                                     # vidro de verdade, com vao de porta
+        C_=sorted({0.,w,*[v for p in porta for v in p]}); dp=lambda u:any(a<=u<=b for a,b in porta)
+        for a,b in zip(C_,C_[1:]):
+            d=dp((a+b)/2); zb=z0+2.7 if d else z0; c.vidro(P(a,zb),P(b,zb),P(b,z1),P(a,z1)); c.ret([[P(a,zb-.06,.02),P(b,zb-.06,.02)],[P(a,zb+.06,.02),P(b,zb+.06,.02)]],cor,LISO,N)
+            if not d: c.ret([[P(a,z0+1.05,.03),P(b,z0+1.05,.03)],[P(a,z0+1.15,.03),P(b,z0+1.15,.03)]],cor,LISO,N)
+        for i in range(round(w/3)+1):
+            u=min(max(w*i/round(w/3),.06),w-.06); zb=z0+2.7 if dp(u) else z0; c.ret([[P(u-.05,zb,.05),P(u+.05,zb,.05)],[P(u-.05,z1,.05),P(u+.05,z1,.05)]],cor,LISO,N)
+        for p in porta:
+            for u in p: c.ret([[P(u-.07,z0,.06),P(u+.07,z0,.06)],[P(u-.07,z0+2.7,.06),P(u+.07,z0+2.7,.06)]],(.20,.21,.22),LISO,N)
+        return
     for i in range(m): a,b=w*i/m,w*(i+1)/m; c.ret([[P(a,z0),P(b,z0)],[P(a,z1),P(b,z1)]],VID,ESP,N)
     n=max(1,round(w/mod))
     for i in range(n+1): u=min(max(w*i/n,.06),w-.06); c.ret([[P(u-.05,z0,.07),P(u+.05,z0,.07)],[P(u-.05,z1,.07),P(u+.05,z1,.07)]],cor,LISO,N)
@@ -17,7 +28,68 @@ def onibus(c,x,y,z,g,cor):
         for s in (-1,1): N=np.broadcast_to([s,0.,0.],(2,2,3)); c.ret([[(s*1.31,-5.9,1.55),(s*1.31,5.9,1.55)],[(s*1.31,-5.9,2.75),(s*1.31,5.9,2.75)]],VID,ESP,N)
         for s in (-1,1): N=np.broadcast_to([0.,s,0.],(2,2,3)); c.ret([[(-1.15,s*6.23,1.3),(1.15,s*6.23,1.3)],[(-1.15,s*6.23,2.9),(1.15,s*6.23,2.9)]],VID,ESP,N)
         for s in (-4.,3.6): c.cx(-1.3,1.3,s-.5,s+.5,0,.9,(.07,.07,.07),LISO,'xXyY')
-def rodo():
+def dentro_rodo(l,c,F_,S1,S2):
+    # por dentro: NAO ha projeto de interior divulgado. Saguao, bilheterias, lojas, praca de alimentacao e embarque em desenho ilustrativo.
+    PI_=(.84,.82,.78); MD=(.66,.48,.31); CZ=(.34,.36,.38); AZ1=(.16,.36,.60); LAR=(.90,.48,.16); VD_=(.30,.54,.38); cores=(AZ1,LAR,VD_,(.72,.24,.22),(.90,.74,.28),(.42,.34,.58)); rd=random.Random(7)
+    def banco(x,y,z,n=4,v=0):
+        for s in (-1,1):
+            for i in range(n):
+                u=(i-(n-1)/2)*.62
+                if v: a=(x+s*.05,x+s*.55,y+u-.27,y+u+.27); e=(x-.05,x+.05,y+u-.27,y+u+.27)
+                else: a=(x+u-.27,x+u+.27,y+s*.05,y+s*.55); e=(x+u-.27,x+u+.27,y-.05,y+.05)
+                c.cx(*(min(a[:2]),max(a[:2]),min(a[2:]),max(a[2:])),z+.40,z+.47,AZ1,LISO,'xXyYZ'); c.cx(*e,z+.5,z+.95,AZ1,LISO,'xXyYZ')
+        u=n*.31; c.cx(*((x-.04,x+.04,y-u,y+u) if v else (x-u,x+u,y-.04,y+.04)),z+.32,z+.38,CZ,INOX); [c.cx(*((x-.25,x+.25,y+s*u*.8-.03,y+s*u*.8+.03) if v else (x+s*u*.8-.03,x+s*u*.8+.03,y-.25,y+.25)),z,z+.34,CZ,INOX,'xXyY') for s in (-1,1)]
+    def planta_(x,y,z): c.torno(x,y,[(.34,z),(.44,z+.55),(.38,z+.55)],(.88,.86,.82),LISO,10); [c.folha((x,y,z+.5),(math.cos(a),math.sin(a),1.1),1.1+rd.random()*.5,.2,.35,(.22,.42,.18),3) for a in np.linspace(0,5.4,7)]
+    def loja(x0,x1,y0,y1,z,cor,lado):                               # box com balcao, prateleira e faixa de cor (sem nome nem marca)
+        s={'x':-1,'X':1}[lado]; fx=x1 if s>0 else x0; bx=x0 if s>0 else x1
+        c.cx(min(bx,bx+s*.15),max(bx,bx+s*.15),y0,y1,z,z+3.2,BR_,LISO); [c.cx(x0,x1,y-.06,y+.06,z,z+3.2,BR_,LISO) for y in (y0,y1)]; c.cx(x0,x1,y0,y1,z+3.2,z+3.3,BR_,LISO); c.cx(min(fx,fx+s*.12),max(fx,fx+s*.12),y0,y1,z+2.55,z+3.25,cor,LISO)
+        c.cx(*sorted((fx-s*.9,fx-s*.3)),y0+.3,y1-1.3,z,z+1.05,MD,MAD); c.cx(*sorted((fx-s*.95,fx-s*.25)),y0+.25,y1-1.25,z+1.05,z+1.1,(.92,.9,.86),PORC)
+        for h in (.9,1.5,2.1):
+            c.cx(*sorted((bx+s*.15,bx+s*.5)),y0+.2,y1-.2,z+h,z+h+.04,MD,LISO); y=y0+.35
+            while y<y1-.5: w=rd.uniform(.14,.34); c.cx(*sorted((bx+s*.2,bx+s*.42)),y,y+w,z+h+.04,z+h+rd.uniform(.2,.42),cores[rd.randrange(6)] if rd.random()<.6 else (.9,.88,.84),LISO,'xXyYZ'); y+=w+.05
+        l.luz.append(((x0+x1)/2,(y0+y1)/2,z+2.9,220,(1.,.88,.70),.3))
+    def piso_(x0,x1,y0,y1,z): c.cx(x0,x1,y0,y1,z-.2,z,PI_,PORC,'xXyYzZ')
+    for z in (F_,): piso_(-51,-17,-37,37,z); piso_(17,51,-37,37,z); piso_(-17,17,15,37,z)
+    piso_(-51.9,51.9,10,38,S2); c.cx(-52,52,9.8,10,S2,S1,(.86,.85,.82),LISO,'yY'); c.cx(-52,52,10,38,S1-.5,S1-.3,(.90,.90,.88),LISO,'z')
+    for z in (F_+.05,F_+6.05):                                        # colunas e luz de teto em linha
+        for s in (-1,1):
+            for x in (26,42):
+                for y in (-28,-14,0,14,30): c.cil(s*x,y,.34,z-.05,z+5.1,(.93,.92,.89),LISO,12); c.cil(s*x,y,.37,z-.05,z+.25,CZ,INOX,12)
+            for x in (22,34,46): c.cx(s*x-.09,s*x+.09,-35,36,z+4.86,z+4.92,(1.,.98,.93),LISO,'xXyYz'); l.luz+=[(s*x,y,z+4.6,520,(1.,.93,.80),.6) for y in (-28,-12,4,20,32)]
+        l.luz+=[(x,26,z+4.6,520,(1.,.93,.80),.6) for x in (-10,0,10)]
+    for x in range(-48,49,12): c.cx(x-4,x+4,23.9,24.1,S1-.56,S1-.5,(1.,.98,.93),LISO,'xXyYz'); l.luz+=[(x,17,S1-.9,520,(1.,.94,.82),.6),(x,31,S1-.9,520,(1.,.94,.82),.6)]
+    # elevadores: um em cada ala, do embarque ao terraco
+    for s in (-1,1):
+        x=s*34; c.cx(x-1.5,x+1.5,18.6,21.6,S2,F_+15.9,(.88,.87,.84),LISO,'xXyYZ')
+        for z in (S2,F_,F_+6.02,F_+12.92): c.cx(x-.62,x-.01,18.52,18.6,z,z+2.25,(.66,.67,.68),INOX,'xXyZ'); c.cx(x+.01,x+.62,18.52,18.6,z,z+2.25,(.66,.67,.68),INOX,'xXyZ'); c.cx(x-.78,x+.78,18.5,18.58,z+2.25,z+2.55,CZ,LISO); c.cx(x+.85,x+.99,18.5,18.58,z+1.,z+1.3,(.15,.16,.17),LISO)
+    # terreo: bilheterias no fundo, lojas dos lados, bancos, totem
+    for i in range(8):
+        x=-14.4+i*3.6+1.8-1.8+.9; c.cx(x-1.6,x+1.6,30.2,30.9,F_,F_+1.05,MD,MAD); c.cx(x-1.65,x+1.65,30.1,31.,F_+1.05,F_+1.1,(.93,.92,.88),PORC); c.cx(x-.05+1.7,x+.05+1.7,30.2,33,F_,F_+2.4,BR_,LISO); c.cx(x-.35,x+.35,30.7,30.76,F_+1.15,F_+1.6,(.12,.14,.16),ESP)
+    c.cx(-17,17,29.9,30.2,F_+2.6,F_+3.5,AZ1,LISO); c.cx(-17,17,33,33.15,F_,F_+4.9,(.90,.89,.85),LISO)
+    for s in (-1,1):
+        for i,y in enumerate((-33,-25,-17,-9,-1,7)): loja(*sorted((s*50.6,s*46.4)),y,y+7,F_,cores[(i+(s>0)*3)%6],'x' if s>0 else 'X'); 
+        for y in (-24,-8,6): banco(s*30,y,F_,5,1); banco(s*38,y+4,F_,5,1); planta_(s*34,y+2,F_)
+        c.cx(s*24-.45,s*24+.45,-20.1,-19.9,F_,F_+2.3,(.14,.17,.20),LISO); c.cx(s*24-.38,s*24+.38,-20.13,-20.1,F_+.7,F_+2.2,(.30,.56,.78),LISO,'y'); planta_(s*20,-34,F_); planta_(s*48,-35.6,F_)
+    # primeiro andar: praca de alimentacao
+    z=F_+6.02
+    for s in (-1,1):
+        for i,y in enumerate((-33,-25,-17,-9,-1,7)): loja(*sorted((s*50.6,s*46.4)),y,y+7,z,cores[(i*5+1+(s>0))%6],'x' if s>0 else 'X')
+        for x in (22.5,30,37.5):
+            for y in (-32,-25,-18,-11,-4,3,10):
+                X=s*x+rd.uniform(-.4,.4); c.cil(X,y,.05,z,z+.72,CZ,INOX,5,topo=False); c.cil(X,y,.48,z+.72,z+.76,(.93,.91,.86),LISO,12)
+                for a in (0,1.57,3.14,4.71): u,v=X+.82*math.cos(a),y+.82*math.sin(a); k=cores[(int(y)+int(x))%5]; c.cx(u-.21,u+.21,v-.21,v+.21,z+.43,z+.48,k,LISO,'xXyYZ'); c.cx(u-.17,u+.17,v-.17,v+.17,z,z+.43,CZ,INOX,'xXyY') if 0 else c.cx(u-.03,u+.03,v-.03,v+.03,z,z+.43,CZ,INOX,'xXyY'); b=(u+.19*math.cos(a),v+.19*math.sin(a)); c.cx(b[0]-.2*abs(math.sin(a))-.02,b[0]+.2*abs(math.sin(a))+.02,b[1]-.2*abs(math.cos(a))-.02,b[1]+.2*abs(math.cos(a))+.02,z+.5,z+.86,k,LISO,'xXyYZ')
+        planta_(s*20,-35.4,z); planta_(s*20,13,z); planta_(s*43,15,z)
+    for x in (-12,-6,0,6,12): banco(x,26,z,4); 
+    # embarque: bancos, catracas e numero por cima das portas
+    for x in range(-46,47,8):
+        if abs(abs(x)-34)>3: banco(x,20,S2,5); 
+        banco(x,26.5,S2,5)
+    for i in range(6):
+        x=51-(5.4+i*17.)
+        for d in (-1.1,0,1.1): c.cx(x+d-.12,x+d+.12,34.6,35.8,S2,S2+1.,(.70,.71,.72),INOX)
+        c.cx(x-2.2,x+2.2,37.5,37.6,S2+2.85,S2+3.5,AZ1,LISO); planta_(x-4.4,36.6,S2); planta_(x+4.4,36.6,S2)
+def rodo(ab=0):
+    AB[0]=ab
     l=Lote(1.,(0,0),-28.95,((0,0),(-7437,4045)),[(0,0),(1,0),(1,1)]); l.n='rodo'; l.torre=None; l.T=[]; l.dif=False
     a=math.radians(-28.95); inv=lambda x,z:((x+7437)*math.cos(a)+(z-4045)*math.sin(a),-(x+7437)*math.sin(a)+(z-4045)*math.cos(a)); l.terr=[inv(*p) for p in ((-7468,3833),(-7577,3945),(-7586,3965),(-7581,4002),(-7401,4245),(-7247,4147),(-7431,3906))]
     c=Cena(); F_=4.6; S1=F_-5.; S2=F_-9.3; rd=random.Random(4)
@@ -26,10 +98,14 @@ def rodo():
     for x0,x1,y0,y1 in alas:
         for k in (0,1):
             z0,z1=F_+k*6+(.15 if k else .1),F_+(k+1)*6-.9; e=1.2
-            for p in ((x0+e,y0+e,x1-e,y0+e),(x1-e,y0+e,x1-e,y1-e),(x1-e,y1-e,x0+e,y1-e),(x0+e,y1-e,x0+e,y0+e)): vidraca(c,*p,z0,z1)
+            for p in ((x0+e,y0+e,x1-e,y0+e),(x1-e,y0+e,x1-e,y1-e),(x1-e,y1-e,x0+e,y1-e),(x0+e,y1-e,x0+e,y0+e)):
+                lado=abs(p[0]-p[2])<.1 and abs(p[0])<20; fr=p[1]==p[3] and p[1]<0; L_=abs(p[2]-p[0])+abs(p[3]-p[1]); emenda=lado and (p[3]>p[1])
+                # portas: frente, lado do patio e a ligacao com o bloco do fundo
+                q=[] if not ab else ([(L_/2-2.2,L_/2+2.2)] if fr and not k else []) if fr else ([(12.,16.4)] if not k else [])+[(52.6,73.)] if lado and emenda else ([(L_-16.4,L_-12.)] if not k else [])+[(L_-73.,L_-52.6)] if lado else []
+                vidraca(c,*p,z0,z1,porta=q)
         for x in (x0+.5,x1-.5):
             for y in np.linspace(y0+.5,y1-.5,7): c.cx(x-.28,x+.28,y-.28,y+.28,F_-.2,F_+12,BR_,LISO,'xXyY')
-    for k in (0,1): vidraca(c,17,15.2,-17,15.2,F_+k*6+.1,F_+(k+1)*6-.9) if 0 else vidraca(c,-17,15.2,17,15.2,F_+k*6+.1,F_+(k+1)*6-.9); vidraca(c,17,36.8,-17,36.8,F_+k*6+.1,F_+(k+1)*6-.9)
+    for k in (0,1): vidraca(c,17,15.2,-17,15.2,F_+k*6+.1,F_+(k+1)*6-.9) if 0 else vidraca(c,-17,15.2,17,15.2,F_+k*6+.1,F_+(k+1)*6-.9,porta=[(14.5,19.5)] if ab and not k else ()); vidraca(c,17,36.8,-17,36.8,F_+k*6+.1,F_+(k+1)*6-.9)
     for x0,x1,y0,y1 in (*alas,fundo): laje(c,x0-(1.5 if x0<0 else 0),x1+(1.5 if x1>0 else 0),y0-(1.5 if y0<0 else 0),y1+1.5,F_+6)
     laje(c,-64,64,-43,-39.4,F_+6.1,1.1)                              # a grande linha branca da frente
     for x in (-60,-53,53,60): c.cx(x-.3,x+.3,-41.5,-40.9,F_-3,F_+5,BR_,LISO,'xXyY')
@@ -38,7 +114,7 @@ def rodo():
     for x0,x1,y0,y1 in ((-52,-18,-38,-34),(18,52,-38,-34),(-56,-53,-36,38),(53,56,-36,38),(-20,-18,-34,12),(18,20,-34,12)):  # jardim no terraco
         for i in range(int((x1-x0)/3.1)+1):
             for j in range(int((y1-y0)/3.1)+1):
-                g=rd.uniform(.75,1.2); x,y=min(x0+i*3.1,x1-1.5),min(y0+j*3.1,y1-1.5); c.fofo(x,x+rd.uniform(1.3,2.8),y,y+rd.uniform(1.3,2.6),F_+12.8,F_+12.9+rd.uniform(.5,1.3),(.30*g,.40*g,.15*g),FOLHA,.2)
+                g=rd.uniform(.75,1.2); x,y=min(x0+i*3.1,x1-1.5),min(y0+j*3.1,y1-1.5); (c.torno(x+.9,y+.9,[(1.,F_+12.7),(1.05,F_+13.2),(.05,F_+13.5+.5*g)],(.30*g,.40*g,.15*g),FOLHA,8) if ab else c.fofo(x,x+rd.uniform(1.3,2.8),y,y+rd.uniform(1.3,2.6),F_+12.8,F_+12.9+rd.uniform(.5,1.3),(.30*g,.40*g,.15*g),FOLHA,.2))
     for s in (-1,1):                                                # volumes claros no terraco
         x0,x1=sorted((s*49,s*28)); c.cx(x0,x1,-14,16,F_+12.9,F_+19.5,BG,LISO,'xXyYZ'); c.cx(x0-.15,x1+.15,-14.15,16.15,F_+19.3,F_+19.6,(.60,.56,.50),LISO,'xXyYZ')
         N=np.broadcast_to([0,-1.,0],(2,2,3)); c.ret([[(x0+2,-14.04,F_+13.2),(x1-2,-14.04,F_+13.2)],[(x0+2,-14.04,F_+15.8),(x1-2,-14.04,F_+15.8)]],VID,ESP,N)
@@ -55,13 +131,13 @@ def rodo():
         for y in (-30,-16,-2,10): c.cil(x,y,.06,F_,F_+4,ESC,INOX,6); l.luz.append((x,y,F_+4.2,700,(1.,.80,.52),.15))
     # --- dois pavimentos embaixo: concreto pre-moldado com janelas em fita; no fundo, o embarque
     for k,(z0,z1) in enumerate(((S1,F_-.3),(S2-16,S1))):
-        c.cx(-52,52,-38,38,z0,z1,CC_,LISO,'xXyY')
+        c.cx(-52,52,-38,38,z0,z1,CC_,LISO,'xXy' if ab and k else 'xXyY')
         for s in (-1,1):
             N=np.broadcast_to([s,0.,0.],(2,2,3))
             for i in range(7):
                 y=-36+i*10.4; z=(S1 if k==0 else S2); c.ret([[(s*52.04,y+.6,z+2.2),(s*52.04,y+9.4,z+2.2)],[(s*52.04,y+.6,z+3.7),(s*52.04,y+9.4,z+3.7)]],VID,ESP,N); c.cx(s*52-.25,s*52+.25,y-.25,y+.25,z0,z1,(.58,.57,.55),LISO,'xXyY')
         if k==0: vidraca(c,51,38.1,-51,38.1,S1+.9,F_-1.1,2.)
-    vidraca(c,51,38.1,-51,38.1,S2+.1,S1-.9,2.5)
+    vidraca(c,51,38.1,-51,38.1,S2+.1,S1-.9,2.5,porta=[(3.2+i*17.,7.6+i*17.) for i in range(6)] if ab else ())
     for x in np.linspace(-51,51,13): c.cx(x-.3,x+.3,37.7,38.5,S2-16,F_-.2,(.58,.57,.55),LISO,'xXyY')
     c.cx(-54,54,38,46,S2-16,S2+.18,(.72,.70,.66),PORC,'xXyYZ'); laje(c,-56,56,37.5,57,S2+6.2,.7)   # calcada e cobertura das 18 plataformas
     for x in np.linspace(-52,52,10): c.cx(x-.25,x+.25,44,44.5,S2-16,S2+5.5,BR_,LISO,'xXyY'); l.luz.append((float(x),48.,S2+5.2,900,(1.,.88,.68),.2))
@@ -79,7 +155,8 @@ def rodo():
     l.arv([(0,-20),(-4,0),(5,2)],(.8,1.05)); [i.append(F_) for i in l.I['arl']]; l.fila([(-60,-69),(60,-69)],9); l.fila([(-71,-60),(-71,95)],9); l.fila([(67,-55),(67,98)],9); l.arv([(x,-46) for x in (-50,-40,-28,28,40,50)],(.5,.7),'palma')
     for x in (-50,-25,0,25,50): l.lampada(x,-56,5,900)
     for x in (-40,0,40): l.lampada(x,88,6,900)
-    l.laz=c; l.w=202; return l
+    if ab: dentro_rodo(l,c,F_,S1,S2); l.interno=1
+    AB[0]=0; l.laz=c; l.w=202; return l
 def ifsp():
     l=Lote(1.,(0,0),0.,((0,0),(-7371,3838)),[(-72,-42),(-48,-62),(95,-60),(104,-40),(104,64),(-28,66),(-46,40),(-66,-10)]); l.n='ifsp'; l.torre=None; l.T=[]; l.dif=False
     c=Cena(); V1=(.13,.34,.20); V2=(.40,.62,.46); W_=(.90,.91,.90)
@@ -118,7 +195,7 @@ def ifsp():
     for p in ((-30,-15.5),(0,-15.5),(30,-15.5),(70,9),(70,43),(-58,-30)): l.lampada(*p,5,800)
     for x in (-20,0,20): l.luz+=[(x,28.,2.6,420,(1.,.88,.66),.2),(x,-25.,2.8,420,(1.,.88,.66),.2)]
     l.laz=c; l.w=130; return l
-L.P['rodo']=rodo; L.P['ifsp']=ifsp
+L.P['rodo']=rodo; L.P['rodop']=lambda:rodo(1); L.P['ifsp']=ifsp
 def cor_(t,s_=.52,v=.86):                                              # arco-iris suave
     import colorsys; return colorsys.hsv_to_rgb(t%1.,s_,v)
 def auti():

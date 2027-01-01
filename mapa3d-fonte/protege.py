@@ -15,6 +15,6 @@ if 'href="../direitos/"' not in h:
 AV="/* (c) 2026-2027 Jackson de Almeida Pires, CRECI-SP 323400, jacksonpires.com. Todos os direitos reservados. Lei 9.609/98 e Lei 9.610/98. Proibido copiar, adaptar ou usar para treinar IA. JP323400 */\n"
 LK='if(!/^(localhost|127\\.0\\.0\\.1|(www\\.)?jacksonpires\\.com|(jacksonpires|fernandabrandao-ab276)(--[a-z0-9-]+)?\\.(web\\.app|firebaseapp\\.com))$/.test(location.hostname)){location.replace("https://jacksonpires.com/");throw 0}\n'
 T='/home/claude/nmt/node_modules/.bin/terser'
-for f in ('cidade/cidade.js','creta/planta.js','creta/predio.js','zafira/planta.js','zafira/predio.js','dentro/dentro.js'):
+for f in ('cidade/cidade.js','creta/planta.js','creta/predio.js','zafira/planta.js','zafira/predio.js','dentro/dentro.js','dentro/jogo.js'):
     r=subprocess.run([T,M+f,'--compress','--mangle'],capture_output=True,text=True); assert r.returncode==0,r.stderr
     o=M+f.replace('.js','.pub.js'); open(o,'w').write(AV+LK+r.stdout); print(f,os.path.getsize(M+f),'->',os.path.getsize(o))
