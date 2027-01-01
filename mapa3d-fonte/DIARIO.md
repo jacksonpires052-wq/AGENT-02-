@@ -22,3 +22,9 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Ordem: cine, layout, gente, temas, monta. Teste: `ver.sh`.
 - Ônibus de verdade (31/12/2026): `urbes.txt` tem as 134 linhas da consulta oficial de itinerários da Urbes (rua por rua). `urbes.py` cruza com as ruas e os 2.017 pontos do OpenStreetMap e gera `cid/linhas.json` (1.840 pontos com linha). O mapa mostra linha direta ou uma troca, onde pegar e onde descer.
 - Conferido no Google Maps: São Bento (160), Wanel Ville (250 e 63), Éden (31), Vitória Régia (110 e 200). Nada foi copiado do Google. Refazer a coleta quando a Urbes mudar linhas.
+
+## v46 (01/01/2027)
+- Como chegar: origem, ate 5 destinos, carro, onibus e a pe, caminho nas ruas (rota.js, rota.css, malha.py). Um depois do outro, comparar, melhor ordem.
+- Saiu o Tempo (previsao).
+- Abertura mais rapida (leve.py, roda depois do temas.py): pred.bin enxuto (1,9 MB no lugar de 4), tudo baixa junto, foto Z13 no celular, webp e bin guardados 7 dias. Mudou um .bin ou .webp? Suba o ?v= dele no codigo.
+- Ordem: cine, layout, gente, temas, leve, monta.

@@ -40,7 +40,7 @@ i=s.index("    h+='<h3>O que tem no bairro</h3>'"); j=s.index("const st=C.scroll
 s=s[:i]+"    h+='<p style=\"margin-top:12px\">Lugares do OpenStreetMap, pode faltar algum. Tempo de carro calculado pelas ruas, sem trânsito.</p>'; "+s[j:]
 tj("+GT.video(b.n); const nm_=","+GT.video(b.n)+'<div id=\"tem\"></div>'; const nm_=")
 tj("<b>${fmt(b.im)}</b> imóveis anunciados</div>`:'')+(modo==='furto'","<b>${fmt(b.im)}</b> imóveis anunciados</div>`:'')+'<div id=\"tem\"></div>'+(modo==='furto'")
-tj("""+'<p style="margin-top:10px">Lugar do OpenStreetMap.""","""+'<div id="tem"></div><p style="margin-top:10px">Lugar do OpenStreetMap.""")
+tj("""+'<p style="margin-top:10px">Lugar do OpenStreetMap.""","""+`<button class="acao b" data-g_="p|${l[2]}|${l[3]}|${E(l[1])}">Ir para cá</button>`+'<div id="tem"></div><p style="margin-top:10px">Lugar do OpenStreetMap.""")
 tj("const lugar=l=>{ fecha(); cmp=null;","const lugar=l=>{ fecha(); cmp=null; PG=[l[2],l[3]];")
 tj("const card_=()=>{ $('card').hidden=true;","const card_=()=>{ PG=null; PLC.md=''; $('card').hidden=true; $('card').textContent='';")
 tj("const card=()=>{ const b=sel, C=$('card');","const card=()=>{ const b=sel, C=$('card'); PG=null;")
@@ -50,6 +50,7 @@ tj("if(modo&&modo!=='com') muda(modo)","if(modo) muda(modo)",2)
 tj("[/^lugares$/,'lugar'],[/^comercios?$/,'com'],","")
 c={0:3,1:14,2:15,3:16,4:0}; 
 tj("const LT=[['Shoppings','#ff62a6'],['Parques','#4cc26a'],['Terminais e aeroporto','#ffb347'],['Cultura e mercados','#c08bff'],['Faculdades','#6aa8ff']]","const LT=[['Shoppings','#ff4fa3'],['Parques','#0f8a3c'],['Terminais e aeroporto','#8f2f63'],['Cultura','#d9b8ff'],['Faculdades','#3b82ff']]")
+tj('const passo=ms=>{ ','const passo=ms=>{ GT.tic(); '); tj('for(const n of nos) if(n.v){ const r=n.e.getBoundingClientRect(); if(e.clientX>r.left-4','if(!GT.pk()) for(const n of nos) if(n.v){ const r=n.e.getBoundingClientRect(); if(e.clientX>r.left-4'); tj('r.at(b,h); return true; } } return false; }; if(sel&','r.at(b,h); return true; } } return false; }; if(GT.pk()){ if(acha(0)) GT.noMapa(h.x,h.z); return; } if(sel&')
 # tour: so nos empreendimentos prontos (entra sozinho o que for posto em LANC)
 i=s.index("  const rota=()=>{ const K="); j=s.index("return K; };",i)+len("return K; };")
 s=s[:i]+r"""  const rota=()=>{ const m=innerWidth<760?1.35:1, K=[['Tour pelos empreendimentos prontos',-1373,886,4600,3300]]; for(const l of LANC){ const o=l.o||[-.93,.36], g=Math.atan2(o[0],o[1]); K.push([l.n+' · '+l.e,l.x,l.z,430*m,250*m,g-.45],[l.n+' · '+l.t[0],l.x,l.z,215*m,105*m,g-.15],[l.n+' · '+l.t[1],l.x,l.z,165*m,70*m,g+.15],[l.n+' · '+(l.t[3]||l.t[2]),l.x,l.z,190*m,150*m,g+.45]); } K[0].push(K[1][5]-.5); { const q=K[K.length-1].slice(); q[5]+=.2; K.push(q); } return K; };"""+s[j:]
