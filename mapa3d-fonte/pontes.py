@@ -84,27 +84,63 @@ for w in ways:
     for q in (w['p'],w['p'][::-1]):
         y=elev.get(q[0],0)
         if y<1.2 or len(q)<2 or dentro.contains(Point(LineString(q).interpolate(min(9,LineString(q).length*.6)))): continue
-        Q=LineString(q); lim=min(Q.length,90); N=max(2,int(lim/6)); VD.append(dict(k=w['k'],h=y,p=[(c.x,c.y,y*(1-sm(i/N))) for i in range(N+1) for c in [Q.interpolate(lim*i/N)]],n='alca '+w['t'].get('name',''),r=(0,0),l=round(lim),mio=(0,0))); nx+=1; break
+        Q=LineString(q); lim=min(Q.length,90); N=max(2,int(lim/6)); y1=elev.get(q[-1],0) if lim==Q.length else 0; y1=y1 if y1>.3 else 0 # se a alca termina em outra rampa, chega na altura dela
+        VD.append(dict(k=w['k'],h=max(y,y1),p=[(c.x,c.y,y+(y1-y)*sm(i/N)) for i in range(N+1) for c in [Q.interpolate(lim*i/N)]],n='alca '+w['t'].get('name',''),r=(0,0),l=round(lim),mio=(0,0))); nx+=1; break
+# dois viadutos seguidos na mesma pista: um descia ao chao no ponto em que o outro ja estava no alto. Vira um so, com a maior altura
+def noeixo(L,p,c): # altura do perfil p em cima do ponto c, ou None se c esta fora do eixo
+    q=Point(c[:2])
+    if L.distance(q)>.6: return None
+    s=L.project(q); ac=0
+    for a,b in zip(p,p[1:]):
+        l=d(a[:2],b[:2])
+        if ac+l>=s-1e-6: return a[2]+(b[2]-a[2])*max(0,min(1,(s-ac)/(l or 1)))
+        ac+=l
+    return p[-1][2]
+jun=0; mud=True
+while mud:
+    mud=False
+    for i,v in enumerate(VD):
+        for j,w in enumerate(VD):
+            if i==j or v['n'].startswith('alca') or w['n'].startswith('alca'): continue
+            for p in (v['p'],v['p'][::-1]):
+                for q in (w['p'],w['p'][::-1]):
+                    if p[-1][2]>.3 or q[0][2]>.3: continue
+                    a=LineString([c[:2] for c in p]); b=LineString([c[:2] for c in q])
+                    if a.distance(Point(q[0][:2]))>.6 or b.distance(Point(p[-1][:2]))>.6 or a.distance(Point(q[-1][:2]))<5 or b.distance(Point(p[0][:2]))<5: continue
+                    k=b.project(Point(p[-1][:2])); m,o=b.interpolate(k-1 if k>1 else 0),b.interpolate(k+1); u,t=un(p[-2],p[-1]),un((m.x,m.y),(o.x,o.y)) # sentido no mesmo ponto (vale em alca de volta inteira)
+                    if u[0]*t[0]+u[1]*t[1]<.8: continue
+                    s0=a.project(Point(q[0][:2])); A_=[(c[0],c[1],max(c[2],noeixo(b,q,c) or 0)) for c in p]; fim=b.project(Point(p[-1][:2]))
+                    B_=[(c[0],c[1],max(c[2],noeixo(a,p,c) or 0)) for c in q if b.project(Point(c[:2]))>fim+1]
+                    v.update(p=A_+B_,h=max(v['h'],w['h']),l=round(a.length+b.length-(a.length-s0)),mio=(0,0)); VD.pop(j); jun+=1; mud=True; break
+                if mud: break
+            if mud: break
+        if mud: break
+print('viadutos seguidos unidos',jun)
 print('pontes',len(cad),'erguidas',len(VD),'viadutos',sum(v['h']>5 for v in VD),'alcas',nx)
 for v in VD:
     if 'Raposo' in v['n'] or 'Comendador Per' in v['n']: print(v['n'],v['k'],v['h'],'rampas',v['r'],v['l'],[tuple(map(round,c)) for c in v['p'][::max(1,len(v['p'])//4)]])
-# tira do chao os trechos paralelos ja erguidos
-seg=[];
+# tira do chao os trechos paralelos ja erguidos. Passou da ponta da rampa, a pista do chao continua: antes o corte avancava ate 4,5 m e abria a fresta
+seg=[]
 for v in VD:
-    for a,b in zip(v['p'],v['p'][1:]): seg.append((LineString([a[:2],b[:2]]),un(a,b)))
+    v['p']=[c for i,c in enumerate(v['p']) if i in(0,len(v['p'])-1) or d(c[:2],v['p'][0][:2])>.3 and d(c[:2],v['p'][-1][:2])>.3]; n=len(v['p'])-1
+    for i,(a,b) in enumerate(zip(v['p'],v['p'][1:])):
+        if d(a[:2],b[:2])>.05: seg.append((LineString([a[:2],b[:2]]),un(a,b),i==0 and a[2]<.3,i==n-1 and b[2]<.3))
 S_=STRtree([s[0] for s in seg]); R=[];cort=0
 def alto(x,z,u):
     q=Point(x,z)
-    return any(seg[j][0].distance(q)<4.5 and abs(seg[j][1][0]*u[0]+seg[j][1][1]*u[1])>.93 for j in S_.query(q.buffer(5)))
+    for j in S_.query(q.buffer(5)):
+        g,t,p0,p1=seg[j]
+        if g.distance(q)>=4.5 or abs(t[0]*u[0]+t[1]*u[1])<=.93: continue
+        a=g.coords[0]; k=(x-a[0])*t[0]+(z-a[1])*t[1]
+        if p0 and k<0 or p1 and k>g.length: continue
+        return True
+    return False
 def poe(k,Q):
-    if len(Q)<2: return
-    Q=[(round(x),round(z)) for x,z in LineString(Q).simplify(.8).coords]; o=[k,*Q[0]]
-    for a,b in zip(Q,Q[1:]): o+=[b[0]-a[0],b[1]-a[1]]
-    R.append(o)
+    if len(Q)>1: R.append([k,[(round(x),round(z)) for x,z in LineString(Q).simplify(.8).coords],1])
 for r in C['r']:
     Q=ab(r); L=LineString(Q)
-    if L.length<1 or not len(S_.query(L.buffer(5))): R.append(r); continue
-    n=max(1,round(L.length/4)); cur=[]; ds=sorted({i*L.length/n for i in range(n+1)}|{L.project(Point(c)) for c in Q})
+    if L.length<1 or not len(S_.query(L.buffer(8))): R.append([r[0],Q,0,r]); continue
+    n=max(1,round(L.length/1.5)); cur=[]; ds=sorted({i*L.length/n for i in range(n+1)}|{L.project(Point(c)) for c in Q})
     for i,s in enumerate(ds):
         c=L.interpolate(s); a,b=L.interpolate(max(0,s-2)),L.interpolate(min(L.length,s+2)); al=alto(c.x,c.y,un((a.x,a.y),(b.x,b.y)))
         if al: cur.append((c.x,c.y)) if cur else None; poe(r[0],cur) if len(cur)>1 else None; cur=[]; cort+=1
@@ -112,7 +148,53 @@ for r in C['r']:
             if not cur and i: e=L.interpolate(ds[i-1]); cur=[(e.x,e.y)]
             cur.append((c.x,c.y))
     poe(r[0],cur) if len(cur)>1 else None
-print('ruas',len(C['r']),'->',len(R),'pontos cortados',cort); C['r']=R
+# emenda: a ponta da pista do chao vai para o ponto exato da ponta da rampa (o cidade.js usa a mesma largura e o mesmo angulo ali)
+emen=0; sem=[]
+for iv,v in enumerate(VD):
+    ks=[]
+    for P in (v['p'],v['p'][::-1]):
+        if P[0][2]>.3: continue
+        e=(round(P[0][0],1),round(P[0][1],1)); j=next((i for i in range(1,len(P)) if d(P[i][:2],e)>5),len(P)-1); u=un(P[j][:2],e); ach=[]
+        for i,r in enumerate(R):
+            for o in (0,-1):
+                q=r[1][o]
+                if abs(q[0]-e[0])>12 or abs(q[1]-e[1])>12: continue
+                Q=r[1] if o==0 else r[1][::-1]; L=LineString(Q); m=L.interpolate(min(10,L.length)); t=un(q,(m.x,m.y)); w=(q[0]-e[0],q[1]-e[1]); al=w[0]*u[0]+w[1]*u[1]; la=abs(w[1]*u[0]-w[0]*u[1])
+                if t[0]*u[0]+t[1]*u[1]>.8 and -7<al<9 and la<4.6: ach.append((math.hypot(*w),la,i,o,Q,L))
+        ach.sort(key=lambda a:a[0])
+        if not ach: sem.append((iv,e,v['n'])); continue
+        for n,(dd,la,i,o,Q,L) in enumerate(ach):
+            if n and dd>2.6: break
+            s0=max(0,L.project(Point(e))); cv=s0+(0 if la<.4 else 10+7*la); N_=[c for c in Q[1:] if L.project(Point(c))>cv+2]
+            if la>=.4 and L.length>cv+6: c=L.interpolate(cv); N_=[(round(c.x,1),round(c.y,1))]+N_
+            if not N_: N_=[Q[-1]]
+            if d(N_[0],e)<.5: continue
+            Q=[e]+N_; R[i][1]=Q if o==0 else Q[::-1]; R[i][2]=1; emen+=1
+            if not n: ks.append(R[i][0])
+    if len(ks)==2 and ks[0]==ks[1] and ks[0]!=v['k']: v['k']=max(1,ks[0]) if v['k']>1 else ks[0]
+# ponta que ficou solta porque o pedacinho de rua do OpenStreetMap (menos de 30 m) tinha sumido da base simplificada: poe o pedaco de volta
+LIM=Polygon(ab(C['lim'],0)).buffer(0); novo=0; resta=[]; TR=STRtree([LineString(r[1]) for r in R]); LR=[LineString(r[1]) for r in R]
+for iv,e,nm in sem:
+    E=Point(e)
+    if not LIM.contains(E): resta.append(('fora do limite',e,nm)); continue
+    if any(LR[j].distance(E)<1.5 for j in TR.query(E.buffer(2))) or any(j!=iv and min(d(v['p'][o][:2],e) for o in(0,-1))<1 for j,v in enumerate(VD)): continue
+    ac=0
+    for w in ways:
+        if w['b']: continue
+        for q in (w['p'],w['p'][::-1]):
+            if d(q[0],e)>.15 or len(q)<2: continue
+            L=LineString(q)
+            if L.length>30 or alto(*L.interpolate(L.length/2).coords[0],un(q[0],q[-1])): continue
+            R.append([w['k'],[e]+[(round(x,1),round(z,1)) for x,z in q[1:]],1]); ac=1; novo+=1
+    if not ac: resta.append(('sem pista',e,nm))
+print('pedacos devolvidos',novo); sem=resta
+print('emendas coladas',emen,'pontas sem pista do chao',len(sem)); [print('  ',*q) for q in sem]
+nu=lambda x:int(x) if abs(x-round(x))<.05 else round(x,1)
+def cod(k,Q):
+    o=[k,nu(Q[0][0]),nu(Q[0][1])]; x,z=map(lambda c:round(c,1),Q[0])
+    for a in Q[1:]: o+=[nu(round(a[0]-x,1)),nu(round(a[1]-z,1))]; x,z=round(a[0],1),round(a[1],1)
+    return o
+print('ruas',len(C['r']),'->',len(R),'pontos cortados',cort); C['r']=[cod(r[0],r[1]) if r[2] else r[3] for r in R]
 VP=[]; rw=[6.2,7.5,9.5,11.5]; todas=STRtree([LineString([c[:2] for c in v['p']]) for v in VD]); LV=[LineString([c[:2] for c in v['p']]) for v in VD]
 for iv,v in enumerate(VD):
     if v['h']<5: continue
@@ -123,4 +205,7 @@ for iv,v in enumerate(VD):
         if ok: VP.append([round(c.x*10),round(c.y*10),round(math.degrees(math.atan2(u[1],u[0]))),v['k'],round(y*10)]); s+=20
         else: s+=4
 print('pilares',len(VP)); C['vp']=VP
-C['vd']=[[v['k'],[round(c*10) for q in v['p'] for c in q]] for v in VD]; json.dump(C,open('cid/cidade.json','w'),ensure_ascii=False,separators=(',',':'))
+C['vd']=[[v['k'],[round(c*10) for q in v['p'] for c in q]] for v in VD]; 
+import os
+if os.path.exists('cid/cidade.json'): J=json.load(open('cid/cidade.json')); J.update({k:C[k] for k in('r','vd','vp')}); C=J   # o resto do mapa (bairros, lugares, predios) fica como esta
+json.dump(C,open('cid/cidade.json','w'),ensure_ascii=False,separators=(',',':'))
