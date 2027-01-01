@@ -1,0 +1,224 @@
+{
+ "atualizado": "2027-01-01",
+ "agente": "Duda",
+ "regras": "Sem valores em reais. null = a página não mostra ou não foi lida. Obra sem lugar claro não vira ponto.",
+ "ja_no_mapa": [
+  {
+   "nome": "Zafira",
+   "construtora": "JCR",
+   "cidade": "Sorocaba",
+   "bairro": "Zona Sul",
+   "tipologia": null,
+   "metragem": null,
+   "situacao": "Lançamento",
+   "registro": null,
+   "fontes": [
+    "https://jcrincorporadora.com.br/"
+   ],
+   "conferido": "2027-01-01",
+   "obs": "Situação lida na página inicial da JCR. A página própria do Zafira não abriu nesta rodada. A página antiga de pré-lançamento ainda está no ar dizendo breve lançamento e sem registro."
+  },
+  {
+   "nome": "Villa Creta",
+   "construtora": "JCR",
+   "cidade": "Sorocaba",
+   "bairro": "Jardim São Carlos",
+   "tipologia": "2 dormitórios",
+   "metragem": "41,15 a 47,74 m²",
+   "situacao": "Lançamento",
+   "registro": "nº 5 da matrícula 130.644, 19/11/2026",
+   "fontes": [
+    "https://jcrincorporadora.com.br/",
+    "https://jcrincorporadora.com.br/villa-creta/"
+   ],
+   "conferido": "2027-01-01",
+   "obs": "A página mostra dois totais de obra que não batem (25,82% e 35,19%). A confirmar com a JCR, não usar."
+  }
+ ],
+ "lancamentos": [
+  {
+   "nome": "Pateo Aruba",
+   "construtora": "Magnum",
+   "cidade": "Sorocaba",
+   "bairro": "Jardim Josane, região de Aparecidinha",
+   "tipologia": "Casas e apartamentos, 2 dormitórios, 1 vaga",
+   "metragem": "casas 55 m², apartamentos 47 m² (imprensa)",
+   "situacao": "Em obras",
+   "registro": null,
+   "fontes": [
+    "https://www.magnumconstrutora.com.br/empreendimento/pateo-aruba",
+    "https://www.cruzeirofm.com.br/2026/08/28/noticias/magnum-lanca-empreendimento-com-124-casas-e-apartamentos-em-sorocaba/"
+   ],
+   "conferido": "2027-01-01",
+   "endereco": "Rua Ordália Benedita de Souza, 300",
+   "unidades": "124 (imprensa)",
+   "data_noticia": "2026-08-28",
+   "ponto": {
+    "x": 7480,
+    "z": -4629,
+    "precisao": "meio da rua, não o lote"
+   }
+  },
+  {
+   "nome": "Magnifique",
+   "construtora": "Planeta",
+   "cidade": "Sorocaba",
+   "bairro": null,
+   "tipologia": "3 e 4 dormitórios, 2 ou 3 suítes",
+   "metragem": null,
+   "situacao": "Breve lançamento",
+   "registro": null,
+   "fontes": [
+    "https://lp.construtoraplaneta.com.br/futuro-lancamento"
+   ],
+   "conferido": "2027-01-01",
+   "obs": "Bairro Mangal aparece só no portal Apto, a confirmar. Endereço e registro não aparecem na página oficial."
+  },
+  {
+   "nome": "Ecco Esplanada",
+   "construtora": "Magnum",
+   "cidade": "Sorocaba",
+   "bairro": null,
+   "tipologia": "2 dormitórios com suíte",
+   "metragem": null,
+   "situacao": "Lançamento em construção",
+   "registro": null,
+   "fontes": [
+    "https://www.magnumconstrutora.com.br/"
+   ],
+   "conferido": "2027-01-01",
+   "pagina": "https://www.magnumconstrutora.com.br/empreendimento/ecco-esplanada",
+   "obs": "Só a lista da página inicial foi lida nesta rodada."
+  },
+  {
+   "nome": "Ecco Boa Vista",
+   "construtora": "Magnum",
+   "cidade": "Sorocaba",
+   "bairro": null,
+   "tipologia": "2 dormitórios, 1 suíte",
+   "metragem": null,
+   "situacao": "Lançamento em construção",
+   "registro": null,
+   "fontes": [
+    "https://www.magnumconstrutora.com.br/"
+   ],
+   "conferido": "2027-01-01",
+   "pagina": "https://www.magnumconstrutora.com.br/empreendimento/ecco-boa-vista",
+   "obs": "Só a lista da página inicial foi lida nesta rodada."
+  },
+  {
+   "nome": "Evolution Unique",
+   "construtora": "Magnum",
+   "cidade": "Sorocaba",
+   "bairro": null,
+   "tipologia": "2 suítes com lavabo ou 3 dormitórios com 2 suítes",
+   "metragem": null,
+   "situacao": "Lançamento em construção",
+   "registro": null,
+   "fontes": [
+    "https://www.magnumconstrutora.com.br/"
+   ],
+   "conferido": "2027-01-01",
+   "pagina": "https://www.magnumconstrutora.com.br/empreendimento/evolution-unique",
+   "obs": "Só a lista da página inicial foi lida nesta rodada."
+  },
+  {
+   "nome": "Vila Évora",
+   "construtora": "Magnum",
+   "cidade": "Sorocaba",
+   "bairro": "Alto da Boa Vista",
+   "tipologia": "Casas em condomínio, 2 e 3 dormitórios",
+   "metragem": null,
+   "situacao": "Obras avançadas (etiqueta ambígua na página)",
+   "registro": null,
+   "fontes": [
+    "https://www.magnumconstrutora.com.br/"
+   ],
+   "conferido": "2027-01-01",
+   "pagina": "https://www.magnumconstrutora.com.br/empreendimento/vila-evora",
+   "obs": "Só a lista da página inicial foi lida nesta rodada."
+  }
+ ],
+ "fora_de_sorocaba": [
+  {
+   "nome": "Garden Ville",
+   "construtora": "JCR",
+   "cidade": "Votorantim",
+   "bairro": "Jardim Clarice",
+   "tipologia": "2 dormitórios e duplex",
+   "metragem": "40,56 a 47,62 m², duplex 69,46 e 69,76 m²",
+   "situacao": "Breve lançamento",
+   "registro": null,
+   "fontes": [
+    "https://jcrincorporadora.com.br/",
+    "https://jcrincorporadora.com.br/garden-ville/"
+   ],
+   "conferido": "2027-01-01",
+   "endereco": "Av. Rogério Cassola, s/n",
+   "obs": "A própria página diz que só será vendido depois do registro de incorporação."
+  }
+ ],
+ "obras": [
+  {
+   "nome": "Complexo viário Parque São Bento e Carandá, com ponte no rio Sorocaba",
+   "lugar": "Zona Norte, entre Parque São Bento, Carandá e Altos do Ipanema",
+   "situacao": "Fase final. Ponte 98%, pavimentação 90%",
+   "previsao_da_fonte": "1º trimestre de 2027",
+   "data_noticia": "2026-11-27",
+   "fonte": "https://noticias.sorocaba.sp.gov.br/obras-do-complexo-viario-entre-os-bairros-caranda-e-parque-sao-bento-entra-na-fase-final/",
+   "ponto": null,
+   "obs": "Lugar conhecido, falta o traçado exato da ponte para pôr no mapa.",
+   "conferido": "2027-01-01"
+  },
+  {
+   "nome": "Revitalização da Praça Aquiles Soares",
+   "lugar": "Central Parque, Zona Oeste",
+   "situacao": "Iniciada em 10/12/2026",
+   "previsao_da_fonte": "60 dias de execução",
+   "data_noticia": "2026-12-10",
+   "fonte": "https://noticias.sorocaba.sp.gov.br/prefeitura-da-inicio-a-revitalizacao-da-praca-aquiles-soares-na-zona-oeste/",
+   "ponto": {
+    "x": -6604,
+    "z": 2930,
+    "precisao": "praça no OpenStreetMap"
+   },
+   "conferido": "2027-01-01"
+  },
+  {
+   "nome": "Dique de contenção do Mineirão",
+   "lugar": "Fim das ruas Antônio Furtado Lopes e Guilherme Tersi, Mineirão, Zona Norte",
+   "situacao": "Anunciado. Início não confirmado",
+   "previsao_da_fonte": "até 60 dias de obra",
+   "data_noticia": "2026-11-25",
+   "fonte": "https://noticias.sorocaba.sp.gov.br/prefeitura-anuncia-dique-de-contencao-para-conter-alagamentos-no-mineirao/",
+   "ponto": {
+    "x": -1709,
+    "z": -3266,
+    "precisao": "aproximado, entre o fim das duas ruas"
+   },
+   "conferido": "2027-01-01"
+  }
+ ],
+ "a_confirmar": [
+  {
+   "nome": "Marginal Direita do Rio Sorocaba",
+   "situacao": "Liberada pela Justiça em 2025, faltava ordem de início. Sem notícia mais nova nesta rodada.",
+   "data_noticia": "2025-10-08",
+   "fonte": "https://noticias.sorocaba.sp.gov.br/prefeitura-assina-acordo-e-tem-construcao-da-marginal-direita-do-rio-sorocaba-liberada-pela-justica/"
+  },
+  {
+   "nome": "Construtora Planeta: três lançamentos em 2027",
+   "situacao": "Previsão do diretor, sem nome nem bairro",
+   "data_noticia": "2026-11",
+   "fonte": "https://www.jornalcruzeiro.com.br/sorocaba/noticias/2026/11/768286-diretor-da-construtora-planeta-visita-fua-e-preve-tres-lancamentos-em-2027.html"
+  }
+ ],
+ "proxima_rodada": [
+  "Página própria do Zafira",
+  "Marginal Itanguá fase 2: notícia atual",
+  "Reservatórios de cheias do Saae (Jd. Maria do Carmo e Vitória Régia II): data e fase",
+  "MRV, Tenda, Cury e Direcional: abrir as páginas de Sorocaba",
+  "Páginas da Magnum: endereço, metragem e registro",
+  "DER, Artesp, Urbes e concessionárias: notícia atual"
+ ]
+}
