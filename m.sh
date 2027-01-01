@@ -8,7 +8,10 @@ mkdir public/cidade; for f in index.html cidade.js cidade.json pred.json arv.web
 curl -fsSL ${U%/mapa3d}/deploy/jp.js -o public/jp.js
 mkdir public/zafira public/lancamentos public/creta; for f in index.html planta.js predio.js t1n.webp t2n.webp lazern.webp chao_luzn.webp cena.json torre.bin lazer.bin t1.webp t2.webp lazer.webp chao.webp chao_luz.webp entorno.webp entorno.json ap_A.bin ap_A.webp ap_B.bin ap_B.webp ap_C.bin ap_C.webp ap_D.bin ap_D.webp ap_E1.bin ap_E1.webp ap_E2.bin ap_E2.webp ap_F1.bin ap_F1.webp ap_F2.bin ap_F2.webp m_arb.bin m_arv.bin m_palma.bin m_car0.bin m_car1.bin m_car2.bin m_car3.bin; do curl -fsSL $U/zafira/$f -o public/zafira/$f; done
 for f in index.html planta.js predio.js cena.json torre.bin lazer.bin t1.webp t1n.webp lazer.webp lazern.webp chao.webp chao_luz.webp chao_luzn.webp entorno.webp entorno.json ap_A.bin ap_A.webp ap_B.bin ap_B.webp ap_C.bin ap_C.webp ap_D.bin ap_D.webp m_arb.bin m_arv.bin m_palma.bin m_car0.bin m_car1.bin m_car2.bin m_car3.bin; do curl -fsSL $U/creta/$f -o public/creta/$f; done
-for f in index.html zafira.webp creta.webp; do curl -fsSL $U/lancamentos/$f -o public/lancamentos/$f; done
+for f in index.html zafira.webp creta.webp itav.webp camp.webp apoe.webp hort.webp boav.webp dour.webp davo.webp alte.webp; do curl -fsSL $U/lancamentos/$f -o public/lancamentos/$f; done
+mkdir -p public/lanc; for f in m_arl m_kh0 m_kh1 m_kh2 m_kl0 m_kl1 m_kp; do curl -fsSL $U/lanc/$f.bin -o public/lanc/$f.bin; done
+lc(){ k=$1; shift; mkdir -p public/lanc/$k; for f in cena.json ent.json lazer.bin lazer.webp lazern.webp chao.webp chaon.webp $*; do curl -fsSL $U/lanc/$k/$f -o public/lanc/$k/$f; done; }
+T2="torre.bin t1.webp t1n.webp t2.webp t2n.webp"; T1="torre.bin t1.webp t1n.webp"; lc itav $T2; lc hort $T2; lc boav $T2; lc camp $T2 t3.webp t3n.webp; lc apoe $T1; lc dour $T1; lc davo $T1; lc alte
 grep -q 'self.CHAVE=' public/index.html || { echo "sem chave"; exit 1; }
 cat > firebase.json <<'J'
 {"hosting":{"site":"jacksonpires","public":"public","headers":[{"source":"**","headers":[{"key":"X-Robots-Tag","value":"noindex"},{"key":"Cache-Control","value":"no-cache"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]},{"source":"**/*.@(webp|bin)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}}

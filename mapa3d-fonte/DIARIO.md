@@ -58,3 +58,11 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - `imoveis.py`: cartao do bairro e da zona mostra os imoveis (fotos, tipo, comprar/alugar) e o link ja filtrado. Bia: ao atualizar o estoque, rodar imoveis.py e subir `imoveis.json?v=`.
 - `escolas.py`: botao Escolas. 138 publicas com Ideb (14 notas sao de edicao anterior, o cartao avisa) e 5 particulares pelo Enem 2025. Para mudar dado: editar dados/escolas.json ou a lista T, rodar o script e subir `escolas.json?v=`.
 - Nada publicado ainda. Em andamento: 8 lancamentos novos em 3D (Mirage Itavuvu, Mirage Clube de Campo, Apoena, Morada do Horto, Morada Boa Vista, Campos Dourados, Lago de Davos, Ecivitas Alteza) em `colab/lanc`.
+
+
+## v51 (01/01/2027, 12h40): 8 lancamentos em 3D e capricho nos 200 m em volta
+- `colab/lanc/lanc.py` (7 predios), `alteza.py` (bairro), `tudo.py` (assa dia e noite). Caderno: `colab/lancamentos.ipynb`, sai `lancamentos-3d.zip` com a mesma pasta de `mapa3d/lanc`.
+- O que esta em `mapa3d/lanc` foi assado SEM placa (1024, 24 amostras). FALTA rodar o caderno na placa do Colab (2048, 256), trocar a pasta (nao apagar os ent.json) e subir `V_='?v=2'` no lanc3d.py.
+- `lanc3d.py`: ficha, carregador, tira as casas do terreno. Para mexer no carregador: voltar o cidade.js do commit ef742c5 e rodar de novo. `entorno200.py`: calcada, guia, faixa, poste, arvore, carro e lugares vistos no satelite (rodar depois do lanc3d.py).
+- Posicoes: Boa Vista pelo contorno do OSM; Horto, Dourados, Davos, Clube de Campo e Itavuvu pela implantacao do book + satelite; Apoena pelo endereco; Alteza com erro medio de 15 m.
+- Chute assumido: andares do Mirage Itavuvu (24) e do Boa Vista (22) contados na imagem, nao escritos na ficha. Implantacao do Boa Vista e aproximada (o book nao traz).
