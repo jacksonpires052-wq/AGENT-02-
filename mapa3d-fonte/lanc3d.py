@@ -49,6 +49,7 @@ def t_(a,b,n=1):
 fj='/*lz*/const FZ='+json.dumps({k:dict(v,b=v.get('b',[]),o=DIR[k]) for k,v in FI.items()},ensure_ascii=False,separators=(',',':'))+'; for(const k in FZ) if(D.lz&&D.lz[k]) LANC.push({k,x:D.lz[k].o[0],z:D.lz[k].o[1],...FZ[k]});/*fz*/'
 if '/*lz*/' in s: s=re.sub(r'/\*lz\*/.*?/\*fz\*/',lambda m:fj,s,flags=re.S)
 else:
+    import lanc_cine; s=lanc_cine.antes(s)
     a=s.index('mt=(t,tn)=>{ const m=new THREE.MeshBasicMaterial({map:t,vertexColors:true'); b=s.index("m.customProgramCacheKey=()=>'zaf'; return m; };",a); mt=s[a:b]+"m.customProgramCacheKey=()=>'zaf'; return m; }"
     t_("  const lanca=l=>{ GT.conta('l',l.n);",'  '+fj+"\n  const lanca=l=>{ GT.conta('l',l.n);")
     t_("  const PD=[{u:'../zafira/'",r"""  // lancamentos do colab/lanc: predios sobre o relevo, sem pagina de plantas (lanc3d.py)
@@ -70,6 +71,9 @@ else:
   const PD=[{u:'../zafira/'""")
     t_("const MT_;","const "+mt+";")
     t_("const zaf=()=>{ const dd=","const zaf=()=>{ lz3(); ent3(); const dd=")
+    s=lanc_cine.depois(s)
 open(p,'w').write(s)
-h=open(C+'index.html').read(); h=re.sub(r'(cidade\.js\?v=)\d+',r'\g<1>51',h); h=re.sub(r'(cidade\.json\?v=)\d+',r'\g<1>4',h); h=re.sub(r'(pred\.bin\?v=)\d+',r'\g<1>2',h); open(C+'index.html','w').write(h)
+h=open(C+'index.html').read(); h=re.sub(r'(cidade\.js\?v=)\d+',r'\g<1>52',h)
+if 'cine-v1' not in h: h=h.replace('</style>','/*cine-v1*/body:has(#sair:not([hidden]))::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 46%,transparent 54%,rgba(0,0,0,.46) 100%)}\n</style>',1)
+for f_ in __import__('glob').glob(C+'../lanc/*/cena.json'): q_=json.load(open(f_)); q_['sol']=62 if '/itav/' in f_ else 32; json.dump(q_,open(f_,'w'),separators=(',',':')); h=re.sub(r'(cidade\.json\?v=)\d+',r'\g<1>4',h); h=re.sub(r'(pred\.bin\?v=)\d+',r'\g<1>2',h); open(C+'index.html','w').write(h)
 s=open(p).read(); s=re.sub(r'(cidade\.json\?v=)\d+',r'\g<1>4',s); s=re.sub(r'(pred\.bin\?v=)\d+',r'\g<1>2',s); open(p,'w').write(s)

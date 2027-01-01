@@ -66,3 +66,10 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - `lanc3d.py`: ficha, carregador, tira as casas do terreno. Para mexer no carregador: voltar o cidade.js do commit ef742c5 e rodar de novo. `entorno200.py`: calcada, guia, faixa, poste, arvore, carro e lugares vistos no satelite (rodar depois do lanc3d.py).
 - Posicoes: Boa Vista pelo contorno do OSM; Horto, Dourados, Davos, Clube de Campo e Itavuvu pela implantacao do book + satelite; Apoena pelo endereco; Alteza com erro medio de 15 m.
 - Chute assumido: andares do Mirage Itavuvu (24) e do Boa Vista (22) contados na imagem, nao escritos na ficha. Implantacao do Boa Vista e aproximada (o book nao traz).
+
+
+## v52 (01/01/2027, 14h) cinema nos lançamentos
+- `lanc_cine.py` (chamado pelo `lanc3d.py`): no material dos prédios (Zafira, Creta e os 8 novos) entrou reflexo de nuvens e do chão no vidro, brilho largo do sol, luz de borda com a cor do céu, degradê de base para topo e curva de contraste.
+- Sombra das torres caindo na rua e nos vizinhos: uma malha leve por lançamento, na direção do sol da luz assada (`sol` no `cena.json`, 32 graus, Itavuvu 62). Some à noite.
+- Botão "Passeio de cinema: do dia até a noite" no cartão de cada lançamento: a câmera dá a volta em 6 pontos e a hora vai de 15h24 até 20h18. Volta a hora de antes ao terminar. Vinheta escura nas bordas durante qualquer tour.
+- Testado no computador (sem erro de shader). Falta: medir fps no celular de verdade, e a parte de deixar a cidade mais leve para abrir.

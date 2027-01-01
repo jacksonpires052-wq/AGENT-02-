@@ -68,7 +68,7 @@ def um(n):
         r=A.assa('l',lc,RS//2 if len(lc.R)<900 else RS,AM,extra=junta(T+ex),saida=D+'/lazer'+sf,**K)
         if not sf: grava(D+'/lazer.bin',lc,*r,extra=dict(luz=4.5))
         c=Cena(); c.quad((-W,-W,0),(W,-W,0),(W,W,0),(-W,W,0),(.46,.49,.38)); A.assa('c',c,RS,AM,extra=junta(T+[lz]+inst),saida=D+'/luz'+sf,**K)
-    tx=piso(l,D+'/chao',D+'/luz.png',D+'/luzn.png'); json.dump(dict(t=[[*map(lambda v:round(v,3),p),(i if l.dif else 0)] for i,p in enumerate(l.T)],nt=len(qt),tx=tx,i={k:v for k,v in l.I.items() if v},lg=G,pl=int(n in('itav','apoe'))),open(D+'/cena.json','w'),separators=(',',':'))
+    tx=piso(l,D+'/chao',D+'/luz.png',D+'/luzn.png'); json.dump(dict(sol=getattr(l,'sol',SOL[1]),t=[[*map(lambda v:round(v,3),p),(i if l.dif else 0)] for i,p in enumerate(l.T)],nt=len(qt),tx=tx,i={k:v for k,v in l.I.items() if v},lg=G,pl=int(n in('itav','apoe'))),open(D+'/cena.json','w'),separators=(',',':'))
     for f in os.listdir(D):
         if f[0] in 'tl' and f.endswith('.png'):
             if f[:3]!='luz': Image.open(D+'/'+f).save(D+'/'+f[:-3]+'webp',quality=82,method=6)
