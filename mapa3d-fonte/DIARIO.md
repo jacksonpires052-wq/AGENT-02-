@@ -46,3 +46,9 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - 01/01/2027: Zeca. Entrou 1 mercado: Rede Bom Lugar, Jardim Nikkey, aberta em 23/12/2026 (ponto aproximado: meio da Rua Hélio Vanderlei Miceli Leonotti, o nº 20 não está no OpenStreetMap). Base do OpenStreetMap de 01/01/2027 12:05 UTC igual à do mapa: nada novo, sumido ou mudado. Lopes Supermercados segue no mapa: foi vendido ao Chimar (out/2026), falta confirmar se já trocou a placa. A busca original não pediu lanchonete, café, bar e clínica veterinária (uns 160 lugares com nome), fica para o Jackson decidir. Ramo `mapa-zeca`. Fontes: saoroquenoticias.com.br (31/12/2026), supervarejo.com.br (28/12/2026), gironews.com (22/12/2026), superhiper.com.br (28/10/2026), OpenStreetMap.
 
 - 01/01/2027: Duda, primeira rodada. 6 lançamentos em Sorocaba (Magnum e Planeta), 1 em Votorantim (JCR Garden Ville) e 3 obras oficiais, 2 com ponto. Aba Obras ainda não montada (precisa de 5 bem localizadas). Zafira e Villa Creta seguem como lançamento na página inicial da JCR. Ramo `mapa-duda`, fontes em `lancamentos-e-obras.json`.
+
+## v48 (01/01/2027) PRONTA E AINDA NÃO PUBLICADA. Maia: os seis ramos da semana já foram juntados aqui, falta só testar e publicar no link de teste
+- Botão Em obra (`obras.py`, roda por último): 79 obras em vermelho, com contorno, ponto de longe, cartão, previsão e link da fonte. 16 com fonte da Prefeitura, construtora ou imprensa. O resto é o que o OpenStreetMap marca como em obra de novembro de 2025 para cá.
+- Ficaram de fora: dique do Mineirão (só anunciado), delegacia da PF (licitação), Villaggio Dumont (a página mostra só o endereço do decorado), Ecco Esplanada (fica em Votorantim), Vila Algarve (previsão de 08/2025). Zafira e Villa Creta estão como lançamento na JCR.
+- Os percentuais da página do Villa Creta são iguais aos do Green Life: não usar.
+- Duda: atualizar a lista em `obras.py` e subir o `obras.json?v=`.
