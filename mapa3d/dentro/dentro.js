@@ -1,5 +1,5 @@
 (async()=>{
-const $=i=>document.getElementById(i),V3=THREE.Vector3,V='?v=4',LC=self.PREDIO.dir||'../lanc/'+self.PREDIO.k+'/',gl=(a,b,u)=>a+(b-a)*Math.max(0,Math.min(1,u)),gh=self.PREDIO.publico?(x,z)=>Math.abs(x)<57.6&&z>-38.4&&z<78?-9:z<-58?gl(4.5,9,(-58-z)/60):z<-38?4.5:z<80?gl(4.5,-5,(z+38)/118):gl(-5,-9.4,(z-80)/60):()=>0,cel=innerWidth<760,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,WPP='5515988432387';
+const $=i=>document.getElementById(i),V3=THREE.Vector3,V='?v=5',LC=self.PREDIO.dir||'../lanc/'+self.PREDIO.k+'/',gl=(a,b,u)=>a+(b-a)*Math.max(0,Math.min(1,u)),gh=self.PREDIO.publico?(x,z)=>Math.abs(x)<57.6&&z>-38.4&&z<78?-9:z<-58?gl(4.5,9,(-58-z)/60):z<-38?4.5:z<80?gl(4.5,-5,(z+38)/118):gl(-5,-9.4,(z-80)/60):()=>0,cel=innerWidth<760,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,WPP='5515988432387';
 // dados do book do corretor
 const PR=self.PREDIO,TP=PR.tp,N1=PR.torres;
 const ren=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'}); ren.setPixelRatio(Math.min(devicePixelRatio,cel?1.75:2)); ren.setClearColor(0xe9e3da);
@@ -29,7 +29,7 @@ try{
     for(let i=0;i<n;i++){ const x=b[i*6]/10,z=b[i*6+1]/10,w=b[i*6+2]/10,l=b[i*6+3]/10,h=Math.max(2.8,b[i*6+5]/10),k=W[(i*7)%6]; Q.setFromAxisAngle(Y,-b[i*6+4]/100); A.setMatrixAt(i,m.compose(new V3(x,gh(x,z)-.3,z),Q,new V3(w,h+.3,l))); ka.set(k,i*3); if(h<11&&w*l<320){ const t=.9+.2*((i*13%10)/10); kb.set([.74*t,.42*t,.28*t],q*3); B.setMatrixAt(q++,m.compose(new V3(x,gh(x,z)+h,z),Q,new V3(w+.7,Math.min(w,l)*.24,l+.7))); } }
     B.count=q; gp.setAttribute('kc',new THREE.InstancedBufferAttribute(ka,3)); gt.setAttribute('kc',new THREE.InstancedBufferAttribute(kb,3)); A.frustumCulled=B.frustumCulled=false; fora.add(A,B); }
   for(const n in vz.i) ce.i[n]=(ce.i[n]||[]).concat(cel?vz.i[n].filter((_,i)=>i%3<2):vz.i[n]);
-  real=to; ce.t.forEach((t,i)=>{const g=new THREE.Group(); g.add(new THREE.Mesh(ZM.geo(to,0,to.ni),(NT.T[t[3]]=NT.T[t[3]]||M(tt[t[3]],to,false,{neb:NB}))),ZM.vidro(to,vi,[0])); g.position.set(t[0],0,t[1]); g.rotation.y=-t[2]; fora.add(g); torres.push(g);});
+  real=to; ce.t.forEach((t,i)=>{const g=new THREE.Group(); g.add(new THREE.Mesh(ZM.geo(to,0,to.ni),(NT.T[t[3]]=NT.T[t[3]]||(m=>{m.defines.ANDAR=PR.h.toFixed(3);m.defines.BASE=PR.base.toFixed(3);return m;})(M(tt[t[3]],to,false,{neb:NB})))),ZM.vidro(to,vi,[0])); g.position.set(t[0],0,t[1]); g.rotation.y=-t[2]; fora.add(g); torres.push(g);});
   fora.add(new THREE.Mesh(ZM.geo(la,0,la.ni),NT.l=(m=>{if(PR.publico)m.defines.MINL='.24';return m;})(M(ll,la,false,{neb:NB}))),ZM.vidro(la,vi,[0]));
   // copias: palmeiras, arvores, carros
   const lu=new THREE.DataTexture(new Uint8Array([122,114,108,255]),1,1,THREE.RGBAFormat); lu.needsUpdate=true; const ln_=new THREE.DataTexture(new Uint8Array([62,70,92,255]),1,1,THREE.RGBAFormat); ln_.needsUpdate=true;

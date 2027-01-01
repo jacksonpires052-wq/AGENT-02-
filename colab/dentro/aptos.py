@@ -1,5 +1,5 @@
 import math,random,json,sys,numpy as np
-from motor import *; from plantas import P,COR
+from motor import *; from plantas import P,COR; import decora as DE
 BR=(.90,.89,.86); CL=(.80,.79,.76); ESC=(.17,.16,.155); MD=(.72,.57,.42); MDE=(.47,.35,.25); CZ=(.52,.50,.49); CZE=(.30,.30,.31); PT=(.045,.045,.05); LOU=(.93,.93,.92); GR=(.66,.61,.56); VD=(.24,.42,.14)
 PD=2.70; HC=1.25; ESP_=.13
 def lat(c,x0,x1,y0,y1,z0,z1,cor,mat=LISO,r=.015): c.fofo(x0,x1,y0,y1,z0,z1,cor,mat,r)
@@ -116,6 +116,7 @@ def monta(nome):
         x0,x1,y0,y1=X(a),X(d),Y(b),Y(f); n=max(1,int((x1-x0)/2.2)); mat={'mad':MAD,'ban':AZUL,'por':PORC,'ter':PORC}[k]; cr={'mad':(.76,.63,.50),'ban':(.86,.86,.85),'por':(.70,.69,.67),'ter':(.62,.61,.60)}[k]
         z=.0 if k!='ban' else -.0; c.quad((x0,y0,z),(x1,y0,z),(x1,y1,z),(x0,y1,z),cr,mat)
         if k!='ter': c.ret([[(x0,y0,PD),(x0,y1,PD)],[(x1,y0,PD),(x1,y1,PD)]],(.95,.95,.94),TETO,np.broadcast_to([0,0,-1.],(2,2,3)),2)
+        if k!='ter': DE.spots(c,x0,x1,y0,y1)
     for a,b,d,f in seg: c.quad((min(a,d)-t,min(b,f)-t,-.012),(max(a,d)+t,min(b,f)-t,-.012),(max(a,d)+t,max(b,f)+t,-.012),(min(a,d)-t,max(b,f)+t,-.012),(.5,.5,.5))
     ob=[(X(m[1]),Y(m[2]),X(m[3]),Y(m[4])) for m in p['mo'] if m[3] and m[0] not in('tapr','tapq','tapc','arm')]
     ext=[]
@@ -137,6 +138,20 @@ def monta(nome):
                     for cam,h0,h1 in ((0,z0+s,min(z1-s,HC)),(1,max(z0+s,HC),z1-s)):
                         if h1>h0: c.vidro((u0,vv,h0),(u1,vv,h0),(u1,vv,h1),(u0,vv,h1),cam)
                 c.cam=0
+                if k in 'jv' and L>.9:
+                    ar={}
+                    for sg in (-1,1):
+                        mx,my=(a+d)/2*e+OX+(0 if hz else -sg*.3*e),(b+f)/2*e+OY+(sg*.3*e if hz else 0); q=[(g_[3]-g_[1])*(g_[4]-g_[2]) for g_ in p['pf'] if g_[1]<mx<g_[3] and g_[2]<my<g_[4] and g_[0]!='ban']; ar[sg]=max(q) if q else 0
+                    sg=max(ar,key=ar.get)
+                    if ar[sg]:
+                        tem=[1,1]
+                        for m_ in p['mo']:
+                            if m_[0] not in('cama','camas','arm','gela','tv','escr','criado','shaft') or not m_[3]: continue
+                            u0,u1=(X(m_[1])-x0,X(m_[3])-x0) if hz else (Y(m_[2])-y0,Y(m_[4])-y0); w0_,w1_=(Y(m_[2])-y0,Y(m_[4])-y0) if hz else (x0-X(m_[3]),x0-X(m_[1])); n0=min(abs(w0_),abs(w1_)); mesmo=(w0_+w1_)*sg>0 and n0<.3
+                            if not mesmo or m_[0] in('cama','camas') and len(m_)>5 and m_[5] not in(('N','S') if hz else ('E','W')): continue
+                            for q_,(a0,a1) in enumerate(((-.14,.30),(L-.30,L+.14))):
+                                if u0<a1 and u1>a0: tem[q_]=0
+                        DE.cortina(c,L,sg,k=='v',tem=tem)
                 if k in 'jb' and z0<HC: c.fofo(-.03,L+.03,-t-.02,t+.02,z0-.03,z0,GR,GRAN,.006)
             else:
                 fora=[sg for sg in (-1,1) if not dentro_pf(p,(a+d)/2*e+OX+(0 if hz else sg*.3*e),(b+f)/2*e+OY+(sg*.3*e if hz else 0))]
@@ -180,7 +195,7 @@ def monta(nome):
             vaso_planta(c,px,py,0,.16,.82,int(a)%2,26,(max([-99]+[v+q for v in vx if v<px]),min([99]+[v-q for v in vx if v>px]),max([-99]+[v+q for v in vy if v<py]),min([99]+[v-q for v in vy if v>py]))); continue
         if k=='shaft': continue
         if k=='tapr': c.disco((x0+x1)/2,(y0+y1)/2,(x1-x0)/2,.012,(.25,.32,.38),TAPR,40); continue
-        if k in('tapq','tapc'): c.cx(x0,x1,y0,y1,0,.012,(.46,.42,.42) if k=='tapq' else (.48,.47,.46),TAPR); continue
+        if k in('tapq','tapc'): DE.tapete(c,x0,x1,y0,y1,cor,int(a)); continue
         if k=='box':
             c.cam=0; vs=[q for q in p['mo'] if q[0]=='vaso']; q=min(vs,key=lambda q:abs((q[1]+q[3])/2-(a+d)/2)+abs((q[2]+q[4])/2-(b+f)/2)); vx,vy=X((q[1]+q[3])/2),Y((q[2]+q[4])/2); cxm,cym=(x0+x1)/2,(y0+y1)/2; hz=abs(vy-cym)>abs(vx-cxm)
             A,B=((x0-.02,y1 if vy>cym else y0),(x1+.02,y1 if vy>cym else y0)) if hz else ((x1 if vx>cxm else x0,y0-.02),(x1 if vx>cxm else x0,y1+.02))
@@ -198,11 +213,12 @@ def monta(nome):
                     else: qx,qy,g=((x0+(x1-x0)*f_,y0-.05,0) if sg<0 else (x0+(x1-x0)*f_,y1+.05,math.pi)); px,py=qx,(y0+.15 if sg<0 else y1-.15)
                     with em(c,qx,qy,0,g): cadeira(c)
                     c.torno(px,py,[(.118,.777),(.115,.779),(.07,.765),(.0,.764)],LOU,LISO,18)
-            vaso_planta(c,(x0+x1)/2,(y0+y1)/2,.76,.05,.26,1,9); continue
+            vaso_planta(c,(x0+x1)/2,(y0+y1)/2,.76,.05,.26,1,9); DE.mesa(c,x0,x1,y0,y1,la); continue
         if k in('redonda','redb','lat'):
             r=(x1-x0)/2; qx,qy=(x0+x1)/2,(y0+y1)/2; z={'redonda':.73,'redb':.36,'lat':.5}[k]; tp=MD if k!='redb' else (.70,.57,.40); c.torno(qx,qy,[(r*.97,z-.03),(r,z-.015),(r*.985,z),(0,z)],tp,MOVEL,28)
             if k=='redb': c.cil(qx,qy,r*.85,.02,z-.03,(.2,.2,.17),TEC,24,topo=False); c.disco(qx,qy,r*.36,z+.004,LOU,LISO,20); vaso_planta(c,qx,qy,z,.06,.25,1,10)
             else: c.cil(qx,qy,.03,.02,z-.03,CZE,INOX,10,topo=False); c.torno(qx,qy,[(r*.6,0),(r*.58,.015),(0,.03)],CZE,INOX,20); vaso_planta(c,qx,qy,z,.055,.24,1,10)
+            if k=='redonda': DE.pendente(c,qx,qy,1.62,DE.OU,.14,1)
             if k=='redonda':
                 w,h=[(q[3]-q[1],q[4]-q[2]) for q in p['pf'] if q[1]<(a+d)/2<q[3] and q[2]<(b+f)/2<q[4]][0]; ve=p.get('ve',0)
                 for sg in (-1,1):
@@ -222,7 +238,7 @@ def monta(nome):
         W,D=(x1-x0,y1-y0) if la in 'NS' else (y1-y0,x1-x0); o={'N':(x0,y0,0),'S':(x1,y1,math.pi),'W':(x0,y1,-math.pi/2),'E':(x1,y0,math.pi/2)}[la]; w0=len(ka)
         CUBA[0]=m[6] if len(m)>6 else .68
         with em(c,o[0],o[1],0,o[2]):
-            movel(c,k,W,D,cor,ka)
+            movel(c,k,W,D,cor,ka); DE.poe(c,k,W,D,cor,sum(map(ord,nome))+int(a+b),CUBA[0])
             if k=='bancada': c.cam=1; lat(c,0,W,.0,.33,1.5,2.2,LOU,LISO,.008); [lat(c,W*i/3+.004,W*(i+1)/3-.004,.33,.348,1.51,2.19,(MD if i==1 else LOU),MOVEL if i==1 else LISO,.004) for i in range(3)]; c.cam=0
     return c,dict(OX=OX,OY=OY,e=e,seg=seg,ab=ab,ext=ext)
 if __name__=='__main__':
