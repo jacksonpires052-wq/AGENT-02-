@@ -1,0 +1,217 @@
+# obras da cidade em 3D: nova rodoviaria (projeto divulgado pela Prefeitura em 26/12/2022 e foto da obra de 29/07/2026) e campus do IFSP (foto de abril de 2026).
+# posicao tirada do satelite. Estudo ilustrativo: nao e o projeto executivo.
+import math,random,numpy as np
+import lanc as L
+from lanc import *
+BR_=(.90,.89,.86); CC_=(.66,.65,.63); BG=(.72,.67,.60); ESC=(.16,.17,.18)
+def vidraca(c,ax,ay,bx,by,z0,z1,mod=1.5,cor=(.86,.86,.84)):        # pele de vidro com montantes brancos
+    w=math.hypot(bx-ax,by-ay); ux,uy=(bx-ax)/w,(by-ay)/w; nx,ny=uy,-ux; N=np.broadcast_to([nx,ny,0.],(2,2,3)); P=lambda u,z,d=0:(ax+ux*u+nx*d,ay+uy*u+ny*d,z); m=max(1,round(w/9))
+    for i in range(m): a,b=w*i/m,w*(i+1)/m; c.ret([[P(a,z0),P(b,z0)],[P(a,z1),P(b,z1)]],VID,ESP,N)
+    n=max(1,round(w/mod))
+    for i in range(n+1): u=min(max(w*i/n,.06),w-.06); c.ret([[P(u-.05,z0,.07),P(u+.05,z0,.07)],[P(u-.05,z1,.07),P(u+.05,z1,.07)]],cor,LISO,N)
+    for z in (z0+1.1,): c.ret([[P(0,z-.05,.08),P(w,z-.05,.08)],[P(0,z+.05,.08),P(w,z+.05,.08)]],cor,LISO,N)
+def laje(c,x0,x1,y0,y1,z,e=.9,cor=BR_): c.cx(x0,x1,y0,y1,z-e,z,cor,LISO,'xXyYzZ')
+def onibus(c,x,y,z,g,cor):
+    with em(c,x,y,z,g):
+        c.cx(-1.28,1.28,-6.2,6.2,.35,3.35,cor,LISO,'xXyYZ')
+        for s in (-1,1): N=np.broadcast_to([s,0.,0.],(2,2,3)); c.ret([[(s*1.31,-5.9,1.55),(s*1.31,5.9,1.55)],[(s*1.31,-5.9,2.75),(s*1.31,5.9,2.75)]],VID,ESP,N)
+        for s in (-1,1): N=np.broadcast_to([0.,s,0.],(2,2,3)); c.ret([[(-1.15,s*6.23,1.3),(1.15,s*6.23,1.3)],[(-1.15,s*6.23,2.9),(1.15,s*6.23,2.9)]],VID,ESP,N)
+        for s in (-4.,3.6): c.cx(-1.3,1.3,s-.5,s+.5,0,.9,(.07,.07,.07),LISO,'xXyY')
+def rodo():
+    l=Lote(1.,(0,0),-28.95,((0,0),(-7437,4045)),[(0,0),(1,0),(1,1)]); l.n='rodo'; l.torre=None; l.T=[]; l.dif=False
+    a=math.radians(-28.95); inv=lambda x,z:((x+7437)*math.cos(a)+(z-4045)*math.sin(a),-(x+7437)*math.sin(a)+(z-4045)*math.cos(a)); l.terr=[inv(*p) for p in ((-7468,3833),(-7577,3945),(-7586,3965),(-7581,4002),(-7401,4245),(-7247,4147),(-7431,3906))]
+    c=Cena(); F_=4.6; S1=F_-5.; S2=F_-9.3; rd=random.Random(4)
+    # --- centro comercial em U: duas alas e o fundo
+    alas=((-52,-17,-38,38),(17,52,-38,38)); fundo=(-17,17,14,38)
+    for x0,x1,y0,y1 in alas:
+        for k in (0,1):
+            z0,z1=F_+k*6+(.15 if k else .1),F_+(k+1)*6-.9; e=1.2
+            for p in ((x0+e,y0+e,x1-e,y0+e),(x1-e,y0+e,x1-e,y1-e),(x1-e,y1-e,x0+e,y1-e),(x0+e,y1-e,x0+e,y0+e)): vidraca(c,*p,z0,z1)
+        for x in (x0+.5,x1-.5):
+            for y in np.linspace(y0+.5,y1-.5,7): c.cx(x-.28,x+.28,y-.28,y+.28,F_-.2,F_+12,BR_,LISO,'xXyY')
+    for k in (0,1): vidraca(c,17,15.2,-17,15.2,F_+k*6+.1,F_+(k+1)*6-.9) if 0 else vidraca(c,-17,15.2,17,15.2,F_+k*6+.1,F_+(k+1)*6-.9); vidraca(c,17,36.8,-17,36.8,F_+k*6+.1,F_+(k+1)*6-.9)
+    for x0,x1,y0,y1 in (*alas,fundo): laje(c,x0-(1.5 if x0<0 else 0),x1+(1.5 if x1>0 else 0),y0-(1.5 if y0<0 else 0),y1+1.5,F_+6)
+    laje(c,-64,64,-43,-39.4,F_+6.1,1.1)                              # a grande linha branca da frente
+    for x in (-60,-53,53,60): c.cx(x-.3,x+.3,-41.5,-40.9,F_-3,F_+5,BR_,LISO,'xXyY')
+    for x0,x1,y0,y1 in alas: laje(c,x0-(5 if x0<0 else 0),x1+(0 if x1<0 else 5),y0-5,y1+3,F_+12.9,1.1)
+    laje(c,-17,17,13,41,F_+12.9,1.1)
+    for x0,x1,y0,y1 in ((-52,-18,-38,-34),(18,52,-38,-34),(-56,-53,-36,38),(53,56,-36,38),(-20,-18,-34,12),(18,20,-34,12)):  # jardim no terraco
+        for i in range(int((x1-x0)/3.1)+1):
+            for j in range(int((y1-y0)/3.1)+1):
+                g=rd.uniform(.75,1.2); x,y=min(x0+i*3.1,x1-1.5),min(y0+j*3.1,y1-1.5); c.fofo(x,x+rd.uniform(1.3,2.8),y,y+rd.uniform(1.3,2.6),F_+12.8,F_+12.9+rd.uniform(.5,1.3),(.30*g,.40*g,.15*g),FOLHA,.2)
+    for s in (-1,1):                                                # volumes claros no terraco
+        x0,x1=sorted((s*49,s*28)); c.cx(x0,x1,-14,16,F_+12.9,F_+19.5,BG,LISO,'xXyYZ'); c.cx(x0-.15,x1+.15,-14.15,16.15,F_+19.3,F_+19.6,(.60,.56,.50),LISO,'xXyYZ')
+        N=np.broadcast_to([0,-1.,0],(2,2,3)); c.ret([[(x0+2,-14.04,F_+13.2),(x1-2,-14.04,F_+13.2)],[(x0+2,-14.04,F_+15.8),(x1-2,-14.04,F_+15.8)]],VID,ESP,N)
+    for i in range(23):                                              # cobertura de laminas brancas sobre a praca
+        x=-24+i*48/22; z=F_+18.6-i*.11; c.cx(x-.22,x+.22,-22,20,z-1.0,z,BR_,LISO,'xXyYzZ')
+    for y in (-22,20): c.cx(-25,25,y-.35,y+.35,F_+16.,F_+16.9,BR_,LISO,'xXyYzZ')
+    for x in (-22.5,22.5):
+        for y in (-20,18): c.cx(x-.3,x+.3,y-.3,y+.3,F_+12.8,F_+16.2,BR_,LISO,'xXyY')
+    c.cx(-17,17,-38,15,F_-.25,F_,(.70,.67,.62),PORC,'xXyYZ')
+    for i in range(7): c.cx(-19,19,-44-i*.9,-37.9,F_-9,F_-.02-i*.17,(.66,.64,.60),PORC,'xXyYZ')   # escadaria larga da frente
+    c.cx(-56,56,-43,-37.9,F_-9,F_-.06,(.66,.64,.60),PORC,'xXyYZ')             # praca interna
+    for x0,x1,y0,y1 in ((-7,7,-26,-14),(-7,7,-8,6)): c.fofo(x0,x1,y0,y1,F_,F_+.7,(.30,.36,.16),FOLHA,.25)
+    for x in (-13,13):
+        for y in (-30,-16,-2,10): c.cil(x,y,.06,F_,F_+4,ESC,INOX,6); l.luz.append((x,y,F_+4.2,700,(1.,.80,.52),.15))
+    # --- dois pavimentos embaixo: concreto pre-moldado com janelas em fita; no fundo, o embarque
+    for k,(z0,z1) in enumerate(((S1,F_-.3),(S2-16,S1))):
+        c.cx(-52,52,-38,38,z0,z1,CC_,LISO,'xXyY')
+        for s in (-1,1):
+            N=np.broadcast_to([s,0.,0.],(2,2,3))
+            for i in range(7):
+                y=-36+i*10.4; z=(S1 if k==0 else S2); c.ret([[(s*52.04,y+.6,z+2.2),(s*52.04,y+9.4,z+2.2)],[(s*52.04,y+.6,z+3.7),(s*52.04,y+9.4,z+3.7)]],VID,ESP,N); c.cx(s*52-.25,s*52+.25,y-.25,y+.25,z0,z1,(.58,.57,.55),LISO,'xXyY')
+        if k==0: vidraca(c,51,38.1,-51,38.1,S1+.9,F_-1.1,2.)
+    vidraca(c,51,38.1,-51,38.1,S2+.1,S1-.9,2.5)
+    for x in np.linspace(-51,51,13): c.cx(x-.3,x+.3,37.7,38.5,S2-16,F_-.2,(.58,.57,.55),LISO,'xXyY')
+    c.cx(-54,54,38,46,S2-16,S2+.18,(.72,.70,.66),PORC,'xXyYZ'); laje(c,-56,56,37.5,57,S2+6.2,.7)   # calcada e cobertura das 18 plataformas
+    for x in np.linspace(-52,52,10): c.cx(x-.25,x+.25,44,44.5,S2-16,S2+5.5,BR_,LISO,'xXyY'); l.luz.append((float(x),48.,S2+5.2,900,(1.,.88,.68),.2))
+    cores=((.86,.86,.85),(.20,.38,.62),(.86,.86,.85),(.70,.18,.14),(.90,.72,.18),(.24,.48,.34))
+    for i in range(18):
+        x=-51+i*6.; c.cx(x-.08,x+.08,46.2,58,S2+.03,S2+.05,(.92,.90,.80),LISO,'Z')
+        if rd.random()<.72 and i<17: onibus(c,x+3.,53.2,S2+.05,0,rd.choice(cores))
+    for i in range(-1,2):
+        for z in (F_+2.5,F_+8.5): l.luz+=[(s*(34+i*9),-35.,z,1100,(1.,.84,.60),.3) for s in (-1,1)]
+    c.cx(-58,58,45.9,78,S2-16,S2+.02,(.30,.29,.30),LISO,'xXyYZ')          # patio dos onibus
+    # --- chao
+    l.pol([(-130,-225),(140,-225),(140,215),(-130,215)],GR); l.pol([(-62,-60),(62,-60),(62,-38),(-62,-38)],CO); l.via([(-74,-66),(74,-66)],9,AS,True); l.via([(-66,-95),(-66,100)],8,AS,True); l.via([(62,-62),(62,104)],8,AS,True); l.via([(-66,100),(62,104)],8,AS,True); l.ret(-58,78,56,98,AS)
+    for y in (82,93): l.vagas(-56,y-2.5,54,y+2.5,2.5,.6)
+    l.ret(-58,-110,40,-72,AS); [l.vagas(-54,y-2.5,36,y+2.5,2.5,.62) for y in (-106,-95,-90,-79)]
+    l.arv([(0,-20),(-4,0),(5,2)],(.8,1.05)); [i.append(F_) for i in l.I['arl']]; l.fila([(-60,-69),(60,-69)],9); l.fila([(-71,-60),(-71,95)],9); l.fila([(67,-55),(67,98)],9); l.arv([(x,-46) for x in (-50,-40,-28,28,40,50)],(.5,.7),'palma')
+    for x in (-50,-25,0,25,50): l.lampada(x,-56,5,900)
+    for x in (-40,0,40): l.lampada(x,88,6,900)
+    l.laz=c; l.w=202; return l
+def ifsp():
+    l=Lote(1.,(0,0),0.,((0,0),(-7371,3838)),[(-72,-42),(-48,-62),(95,-60),(104,-40),(104,64),(-28,66),(-46,40),(-66,-10)]); l.n='ifsp'; l.torre=None; l.T=[]; l.dif=False
+    c=Cena(); V1=(.13,.34,.20); V2=(.40,.62,.46); W_=(.90,.91,.90)
+    def bloco(x0,x1,y0,y1,pav,h0=3.7,patio=True):
+        H=pav*h0+.5; c.cx(x0,x1,y0,y1,-9,.05,(.60,.59,.57),LISO,'xXyY')
+        E=((x0,y1,x1,y1),(x1,y1,x1,y0),(x1,y0,x0,y0),(x0,y0,x0,y1))
+        for ax,ay,bx,by in E:
+            w=math.hypot(bx-ax,by-ay); ux,uy=(bx-ax)/w,(by-ay)/w; nx,ny=-uy,ux; N=np.broadcast_to([nx,ny,0.],(2,2,3)); P=lambda u,z,d=0:(ax+ux*u+nx*d,ay+uy*u+ny*d,z); m=max(2,round(w/7)); 
+            def f(a,b,z0,z1,k,mat=FACH,d=0.): c.ret([[P(a,z0,d),P(b,z0,d)],[P(a,z1,d),P(b,z1,d)]],k,mat,N)
+            for k in range(pav):
+                z=k*h0
+                for i in range(m):
+                    a,b=w*i/m,w*(i+1)/m; q=(i+k)%3; f(a,b,z,z+1.0,(V1,W_,V2)[q]); f(a,b,z+1.0,z+2.5,W_); f(a,b,z+2.5,z+h0+(.5 if k==pav-1 else 0),(V2,V1,W_)[q] if i%2==0 else (W_ if q else V1))
+                    if i%5!=4: f(a+.5,b-.5,z+1.1,z+2.4,(.93,.93,.92),LISO,.03); [f(a+.6+j*(b-a-1.2)/4,a+.6+(j+1)*(b-a-1.2)/4-.08,z+1.18,z+2.32,VID,ESP,.05) for j in range(4)]
+                    else: f(a+1.5,b-1.5,z+.05,z+2.3,(.34,.36,.37),LISO,.03)
+            f(0,w,H-.12,H,(.80,.81,.80),LISO,.08)
+        n=max(3,round((x1-x0)/6))
+        c.cx(x0+.25,x1-.25,y0+.25,y1-.25,H-.55,H-.45,(.86,.87,.86),LISO,'Z')
+        for i in range(n):                                          # telhas brancas em faixas
+            a,b=x0+.6+(x1-x0-1.2)*i/n,x0+.6+(x1-x0-1.2)*(i+1)/n; c.cx(a+.1,b-.1,y0+.7,(y0+y1)/2-.5,H-.45,H-.25,(.90,.91,.90),LISO,'xXyYZ'); c.cx(a+.1,b-.1,(y0+y1)/2+.5,y1-.7,H-.45,H-.25,(.90,.91,.90),LISO,'xXyYZ')
+        c.cx(x0+1,x1-1,(y0+y1)/2-.4,(y0+y1)/2+.4,H-.45,H+.35,(.78,.80,.79),LISO,'xXyYZ')
+    bloco(-23,13,-52,-28,2); bloco(-28,28,-3,25,1); bloco(-26,24,31,55,1)
+    # passarela do andar de cima ate a avenida
+    c.cx(-52,-23,-41.2,-38.8,3.5,3.75,(.60,.60,.60),LISO,'xXyYzZ')
+    for y in (-41.1,-38.9):
+        c.cx(-52,-23,y-.03,y+.03,4.75,4.83,ESC,INOX,'yYZ'); [c.cx(x-.03,x+.03,y-.03,y+.03,3.75,4.8,ESC,INOX,'xXyY') for x in np.linspace(-51.5,-23.5,12)]
+    for x in (-50,-41,-32): c.cx(x-.25,x+.25,-40.3,-39.7,-9,3.5,(.62,.61,.60),LISO,'xXyY')
+    # portal da entrada, na avenida
+    with em(c,-60,-33,0,math.radians(-45)):
+        c.cx(-13,13,-2.2,2.2,4.4,6.,W_,LISO,'xXyYzZ'); c.cx(-13,-5,-2.25,2.25,4.9,6.02,V1,LISO,'xXyYZ')
+        for x0,x1,k in ((-13,-12.4,W_),(-5.6,-1.2,V1),(12.3,13,V2)): c.cx(x0,x1,-2,2,-4,4.4,k,LISO,'xXyY')
+        c.cx(-5.65,-1.15,-2.05,2.05,1.4,3.,W_,LISO,'xXyY'); N=np.broadcast_to([0,-1.,0],(2,2,3)); c.ret([[(-4.6,-2.09,1.6),(-2.2,-2.09,1.6)],[(-4.6,-2.09,2.7),(-2.2,-2.09,2.7)]],VID,ESP,N); c.cx(-1.2,12.3,-.05,.05,0,2.,ESC,INOX,'yYZ')
+    l.ret(-80,-70,110,70,GR); l.ret(-33,-25,33,-6,CO); l.ret(-33,-6,33,58,CO); l.ret(-26,-55,16,-25,CO); l.via([(-58,-30),(-40,-15.5),(40,-15.5),(60,-10)],7,AS,True); l.ret(44,-4,98,58,AS)
+    for y in (3,15,20,32,37,49): l.vagas(47,y-2.5,95,y+2.5,2.5,.5)
+    l.fila([(-34,-4),(-34,56)],8,(.5,.7)); l.fila([(38,-4),(38,56)],8,(.5,.7)); l.fila([(22,-54),(95,-54)],9)
+    for p in ((-30,-15.5),(0,-15.5),(30,-15.5),(70,9),(70,43),(-58,-30)): l.lampada(*p,5,800)
+    for x in (-20,0,20): l.luz+=[(x,28.,2.6,420,(1.,.88,.66),.2),(x,-25.,2.8,420,(1.,.88,.66),.2)]
+    l.laz=c; l.w=130; return l
+L.P['rodo']=rodo; L.P['ifsp']=ifsp
+def cor_(t,s_=.52,v=.86):                                              # arco-iris suave
+    import colorsys; return colorsys.hsv_to_rgb(t%1.,s_,v)
+def auti():
+    # Cidade dos Autistas, Jardim Botanico. NAO existe projeto divulgado: so o programa (parque sensorial, acolhimento, minicidade do transito, salas de atendimento, sala de leitura, ~1,3 mil m2).
+    # desenho livre a partir desse programa; lugar aproximado: gramado a esquerda da entrada, onde a imprensa viu a placa "em implantacao".
+    l=Lote(1.,(0,0),5.,((0,0),(581,-3070)),[(-46,-21),(97,-22),(78,20),(-87,22)]); l.n='auti'; l.torre=None; l.T=[]; l.dif=False
+    c=Cena(); rd=random.Random(9); BC=(.93,.91,.87); MD=(.70,.50,.31); MC=(.80,.62,.42); rgb=lambda k:tuple(int(v*255) for v in k); pi=math.pi
+    disco=lambda x,y,r,n=40:[(x+r*math.cos(2*pi*i/n),y+r*math.sin(2*pi*i/n)) for i in range(n)]
+    def anel(x,y,r0,r1,z,k,mat=LISO,n=48,a0=0.,a1=2*pi):             # coroa horizontal
+        up=np.broadcast_to([0,0,1.],(2,2,3))
+        for i in range(n):
+            a,b=a0+(a1-a0)*i/n,a0+(a1-a0)*(i+1)/n; p=lambda r,t:(x+r*math.cos(t),y+r*math.sin(t),z); c.ret([[p(r0,a),p(r0,b)],[p(r1,a),p(r1,b)]],k(i/n) if callable(k) else k,mat,up)
+    def pav(x,y,r,t0,h=3.9):                                          # pavilhao redondo: vidro, brises de madeira, aba com fita de cor, teto verde e claraboia
+        n=max(20,round(r*3.6)); l.op.append(('p',[l.q(*p) for p in disco(x,y,r+4.2)],(206,198,184)))
+        for i in range(n):
+            a,b=2*pi*i/n,2*pi*(i+1)/n; m=(a+b)/2; N=np.broadcast_to([math.cos(m),math.sin(m),0.],(2,2,3)); p=lambda t,z,q=r:(x+q*math.cos(t),y+q*math.sin(t),z); painel=i%5==0
+            c.ret([[p(a,.14),p(b,.14)],[p(a,h),p(b,h)]],cor_(t0+i/n*.25,.42,.90) if painel else VID,LISO if painel else ESP,N)
+            u=(math.cos(a),math.sin(a)); w=(-u[1],u[0]); q=lambda d,s_,z:(x+u[0]*(r+d)+w[0]*s_,y+u[1]*(r+d)+w[1]*s_,z)       # brise
+            for s_ in (-1,1): c.ret([[q(0,s_*.05,.14),q(.55,s_*.05,.14)],[q(0,s_*.05,h),q(.55,s_*.05,h)]],MD,LISO,np.broadcast_to([w[0]*s_,w[1]*s_,0.],(2,2,3)))
+            c.ret([[q(.55,-.05,.14),q(.55,.05,.14)],[q(.55,-.05,h),q(.55,.05,h)]],MC,LISO,np.broadcast_to([u[0],u[1],0.],(2,2,3)))
+        R=r+2.1; anel(x,y,r-.2,R,h,(.78,.60,.41)); 
+        for i in range(64):                                           # forro para baixo e fita colorida da aba
+            a,b=2*pi*i/64,2*pi*(i+1)/64; m=(a+b)/2; p=lambda q,t,z:(x+q*math.cos(t),y+q*math.sin(t),z)
+            c.ret([[p(r,a,h-.02),p(r,b,h-.02)],[p(R,a,h-.02),p(R,b,h-.02)]],MC,LISO,np.broadcast_to([0,0,-1.],(2,2,3))); c.ret([[p(R,a,h-.02),p(R,b,h-.02)],[p(R,a,h+.5),p(R,b,h+.5)]],cor_(t0+i/64,.55,.92),LISO,np.broadcast_to([math.cos(m),math.sin(m),0.],(2,2,3)))
+        anel(x,y,R-.5,R,h+.5,BC); anel(x,y,2.2,R-.5,h+.42,(.40,.52,.24),GRAMA if 'GRAMA' in globals() else FOLHA); c.torno(x,y,[(2.3,h+.3),(2.3,h+1.),(1.9,h+1.35),(.05,h+1.7)],VID,ESP,28)
+        for i in range(int(r*3)): a,q_=rd.uniform(0,2*pi),rd.uniform(3.2,R-1.4); k=rd.uniform(.5,1.3); X,Y=x+q_*math.cos(a),y+q_*math.sin(a); c.torno(X,Y,[(k*.5,h+.3),(k*.5,h+.45+k*.2),(.04,h+.55+k*.4)],cor_(rd.random(),.45,.85) if i%3==0 else (.34,.47,.19),FOLHA,8)
+        for i in range(10): a=2*pi*i/10; l.luz.append((x+(r+1.2)*math.cos(a),y+(r+1.2)*math.sin(a),h-.4,150,(1.,.84,.58),.15))
+    l.ret(-92,-30,102,30,(116,146,72))
+    P_=((-29,-8,8.2,.55),(-55,10,8.6,.05),(-32,11.5,6.6,.30),(-12,3,5.6,.80))
+    for (ax,ay,*_),(bx,by,*_) in ((P_[0],P_[2]),(P_[2],P_[1]),(P_[0],P_[3]),(P_[2],P_[3])): l.via([(ax,ay),((ax+bx)/2+1,(ay+by)/2+1.5),(bx,by)],3.4,(206,198,184))
+    for p in P_: pav(*p)
+    # portal de laminas coloridas na chegada
+    for i in range(26): x=-20+i*.95; y=-18.6+1.5*math.sin(i*.42); hh=3.2+1.5*math.sin(i*.30+.6); c.cx(x-.07,x+.07,y-.45,y+.45,-2,hh,cor_(i/26,.55,.93),LISO,'xXyYZ')
+    l.ret(-12,-22,-4,20,(206,198,184)); [l.pol(disco(-8,-14+i*5.5,1.5,24),rgb(cor_(i/6,.38,.95))) for i in range(6)]
+    # minicidade do transito
+    l.ret(-2.5,-18,40.5,18,(132,164,84)); W=2.9; X0,X1,Y0,Y1=.5,37.5,-14.5,14.5
+    for P in ([(X0+3,Y0),(X1-3,Y0),(X1,Y0+3),(X1,Y1-3),(X1-3,Y1),(X0+3,Y1),(X0,Y1-3),(X0,Y0+3),(X0+3,Y0),(X0+6,Y0)],[(X0,0),(14,0)],[(24,0),(X1,0)],[(19,Y0),(19,-5)],[(19,5),(19,Y1)]): l.via(P,W,AS,True)
+    l.pol(disco(19,0,5.9),(196,192,184)); l.pol(disco(19,0,5.6),AS); l.pol(disco(19,0,2.7),(196,192,184)); l.pol(disco(19,0,2.4),(120,160,76))
+    for i in range(16): a=2*pi*i/16; c.fofo(19+1.6*math.cos(a)-.4,19+1.6*math.cos(a)+.4,1.6*math.sin(a)-.4,1.6*math.sin(a)+.4,0,.55,cor_(i/16,.55,.9),FOLHA,.2)
+    c.torno(19,0,[(.9,0),(.7,.5),(.15,.9),(.12,2.1),(.45,2.5),(.05,2.9)],(.90,.88,.84),LISO,16)
+    for cx_,cy,v in ((11.2,0,1),(26.8,0,1),(19,-7.6,0),(19,7.6,0),(8,Y0,1),(30,Y0,1),(8,Y1,1),(30,Y1,1)):
+        for i in range(5): o=-1.15+i*.52; l.ret(*((cx_-.45,cy+o,cx_+.45,cy+o+.28) if v else (cx_+o,cy-.45,cx_+o+.28,cy+.45)),(244,242,236))
+    def casa(x,y,t,a=1.55,b=1.35,h=2.1,T=(.80,.45,.32)):
+        k=cor_(t,.38,.93); c.cx(x-a,x+a,y-b,y+b,-1,h,k,LISO,'xXyY'); c.cx(x-a-.05,x+a+.05,y-b-.05,y+b+.05,-1,.25,BC,LISO,'xXyYZ')
+        for s_ in (-1,1):
+            N=np.broadcast_to([0,s_*.66,.75],(2,2,3)); c.ret([[(x-a-.25,y+s_*(b+.3),h-.2),(x+a+.25,y+s_*(b+.3),h-.2)],[(x-a-.25,y,h+1.2),(x+a+.25,y,h+1.2)]],T,LISO,N)
+            N=np.broadcast_to([float(s_),0,0],(2,2,3)); c.ret([[(x+s_*a,y-b,h),(x+s_*a,y+b,h)],[(x+s_*a,y-.02,h+1.15),(x+s_*a,y+.02,h+1.15)]],k,LISO,N); c.ret([[(x+s_*(a+.03),y-.45,.9),(x+s_*(a+.03),y+.45,.9)],[(x+s_*(a+.03),y-.45,1.7),(x+s_*(a+.03),y+.45,1.7)]],VID,ESP,N)
+            N=np.broadcast_to([0,float(s_),0],(2,2,3)); d=y+s_*(b+.03); q=lambda u0,u1,z0,z1,k_,m_,e=0.:c.ret([[(x+u0,d+s_*e,z0),(x+u1,d+s_*e,z0)],[(x+u0,d+s_*e,z1),(x+u1,d+s_*e,z1)]],k_,m_,N)
+            q(-.42,.42,0,1.6,BC,LISO); q(-.35,.35,0,1.53,cor_(t+.5,.5,.75),LISO,.02); q(.68,1.32,.85,1.65,BC,LISO); q(.75,1.25,.92,1.58,VID,ESP,.02); q(-1.32,-.68,.85,1.65,BC,LISO); q(-1.25,-.75,.92,1.58,VID,ESP,.02)
+        c.cx(x+.7,x+1.05,y+.3,y+.65,h+.3,h+1.35,BC,LISO,'xXyYZ')
+    for i,(x,y) in enumerate(((5,-9.4),(10,-5.2),(13.4,-10),(5,4.6),(9.6,9.4),(14,10),(24.6,-10),(28,-5),(33,-9.4),(24.4,10),(28.6,5.2),(33,9.2))): casa(x,y,i/12*.95)
+    for x,y in ((11.9,-2.2),(26.1,2.2),(16.8,-7.),(21.2,7.)):
+        c.cil(x,y,.06,0,2.3,(.25,.26,.27),INOX,8); c.fofo(x-.17,x+.17,y-.15,y+.15,1.75,2.75,(.16,.16,.17),LISO,.05)
+        for z,k in ((2.58,(.95,.15,.1)),(2.25,(1.,.78,.1)),(1.92,(.1,.85,.35))):
+            for s_ in (-1,1): N=np.broadcast_to([0,float(s_),0],(2,2,3)); c.ret([[(x-.1,y+s_*.17,z-.1),(x+.1,y+s_*.17,z-.1)],[(x-.1,y+s_*.17,z+.1),(x+.1,y+s_*.17,z+.1)]],k,LISO,N)
+    for i,(x,y,a) in enumerate(((6,Y0+.6,0),(28,Y0-.6,0),(X1-.6,6,1),(X0+.6,-6,1),(32,.65,0),(8,-.65,0))):             # carrinhos de pedal
+        u,v=(1.,.55) if not a else (.55,1.); c.fofo(x-u,x+u,y-v,y+v,.16,.62,cor_(i/6+.1,.7,.92),LISO,.12); c.fofo(x-u*.45,x+u*.35,y-v*.7,y+v*.7,.6,.98,(.20,.24,.28),ESP,.1); [c.cx(x+sx*u*.62-.15,x+sx*u*.62+.15,y+sy*v*.9-.15,y+sy*v*.9+.15,0,.3,(.1,.1,.1),LISO,'xXyYZ') for sx in (-1,1) for sy in (-1,1)]
+    # parque sensorial: trilha do infinito em arco-iris
+    l.ret(42,-21,92,20,(124,158,78)); CX,A_=66,20.5; L8=lambda t:(CX+A_*math.cos(t)/(1+math.sin(t)**2),A_*1.25*math.sin(t)*math.cos(t)/(1+math.sin(t)**2)-.5); n=150
+    for w,esc in ((2.35,None),(2.0,1)):
+        for i in range(n):
+            t0,t1=2*pi*i/n,2*pi*(i+1)/n; (x0,y0),(x1,y1)=L8(t0),L8(t1); e=math.hypot(x1-x0,y1-y0); nx,ny=-(y1-y0)/e,(x1-x0)/e; (xa,ya),(xb,yb)=L8(t0-.02),L8(t1+.02)
+            l.pol([(xa+nx*w,ya+ny*w),(xb+nx*w,yb+ny*w),(xb-nx*w,yb-ny*w),(xa-nx*w,ya-ny*w)],(236,230,218) if esc is None else rgb(cor_(i/n,.50,.93)))
+    for i in range(9):                                                # tunel de arcos coloridos numa das curvas
+        t=-.62+i*.155; (x0,y0),(x1,y1)=L8(t-.01),L8(t+.01); e=math.hypot(x1-x0,y1-y0); nx,ny=-(y1-y0)/e,(x1-x0)/e; x,y=L8(t); c.tubo([(x+nx*2.7*math.cos(a),y+ny*2.7*math.cos(a),-.3+3.5*math.sin(a)) for a in np.linspace(0,pi,15)],.11,cor_(i/9,.62,.95),LISO,8); l.luz.append((x,y,2.9,60,cor_(i/9,.4,1.),.1))
+    fx=CX-12.2; c.cil(fx,-.5,3.5,-1,.34,(.86,.83,.77),PORC,40); c.cil(fx,-.5,3.2,.34,.36,AG,AGUA,40); l.luz+=[(fx+2*math.cos(a),-.5+2*math.sin(a),.7,110,(.45,.85,1.),.1) for a in np.linspace(0,5.2,5)]
+    for i in range(10): a=2*pi*i/10; x,y=fx+2.3*math.cos(a),-.5+2.3*math.sin(a); c.tubo([(x-(x-fx)*q,y-(y+.5)*q,.36+1.9*4*q*(1-q)*.9) for q in np.linspace(0,.85,9)],.035,(.88,.95,.98),LISO,5)
+    gx=CX+12.2; l.pol(disco(gx,-.5,3.9),(226,198,150))                # domo de escalar
+    V=lambda a,b_:(gx+3.1*math.cos(a)*math.cos(b_),-.5+3.1*math.sin(a)*math.cos(b_),2.9*math.sin(b_)); k=0
+    for j,b_ in enumerate((0,.42,.84,1.2)):
+        for i in range(10):
+            a=2*pi*(i+(j%2)*.5)/10; a2=a+2*pi/10; c.tubo([V(a,b_),V(a2,b_)],.045,cor_(k/40,.6,.95),INOX,6); k+=1
+            if j<3: bn=(.42,.84,1.2)[j]; [c.tubo([V(a,b_),V(a+s_*pi/10,bn)],.045,cor_(k/40,.6,.95),INOX,6) for s_ in (-1,1)]
+    # canteiros de flores em ondas, por cor
+    for j,(y0,am,ph) in enumerate(((-17.6,.9,0.),(16.6,.9,1.6))):
+        for i in range(62):
+            x=44+i*.74; 
+            if x>(92-j*9): break
+            for q_ in range(3): y=y0+am*math.sin(x*.28+ph)+(q_-1)*.85; g=rd.uniform(.5,.78); c.torno(x,y,[(g*.5,-.3),(g*.55,g*.35),(.04,g*.75)],cor_(i/62+q_*.03,.58,.92) if (i+q_)%4 else (.36,.50,.20),FOLHA,7)
+    # instrumentos, balancos, bancos redondos
+    for i in range(9): x=49+i*.62; c.cil(x,11.2,.07,.9,2.9-i*.16,cor_(i/9,.55,.92),INOX,10)
+    c.tubo([(48.4,11.2,0),(48.4,11.2,3.1),(54.6,11.2,3.1),(54.6,11.2,0)],.09,MD,LISO,8)
+    for i in range(3):
+        x=79.5+i*2.1; c.tubo([(x-.9,-13,0),(x-.9,-13,2.7),(x+.9,-13,2.7),(x+.9,-13,0)],.07,cor_(.1+i*.3,.55,.9),LISO,8); [c.tubo([(x+s_,-13,2.7),(x+s_,-13.3,.6)],.02,(.3,.3,.3),INOX,4) for s_ in (-.45,.45)]; c.torno(x,-13.3,[(.62,.62),(.5,.38),(.05,.34)],cor_(.1+i*.3,.55,.95),LISO,16)
+    l.pol([(77,-16),(86.5,-16),(86.5,-10.4),(77,-10.4)],(226,198,150)); play(c,50,-11.4,(cor_(.55,.5,.9),cor_(.13,.5,.95),cor_(.33,.45,.85))); l.pol(disco(49.6,-11.4,4.2),(228,190,140))
+    for x,y in ((60,-11.5),(66,10.5),(72.5,-11),(44.5,2)): c.cil(x,y,1.3,-1,.45,MC,LISO,28); c.cil(x,y,.75,.45,.5,(.5,.4,.3),LISO,20); c.fofo(x-.6,x+.6,y-.6,y+.6,.45,1.15,(.38,.52,.22),FOLHA,.25)
+    # varal de luzinhas
+    M_=[(45,-7),(56,9.5),(66,-9),(76,9),(86,-5)]
+    for x,y in M_: c.cil(x,y,.07,-1,5.2,MD,LISO,8)
+    for (ax,ay),(bx,by) in zip(M_,M_[1:]):
+        Q=[(ax+(bx-ax)*q,ay+(by-ay)*q,5.1-3.6*q*(1-q)) for q in np.linspace(0,1,15)]; c.tubo(Q,.018,(.2,.2,.2),LISO,4)
+        for i,(x,y,z) in enumerate(Q[1:-1]): c.torno(x,y,[(.03,z-.27),(.1,z-.16),(.03,z-.04)],(1.,.93,.74),LISO,6); (i%3==1) and l.luz.append((x,y,z-.4,70,(1.,.82,.52),.1))
+    l.fila([(-42,-19.2),(-22,-19.6)],6,(.6,.85)); l.fila([(-80,20),(-8,19)],7,(.55,.9)); l.fila([(-2,-20),(92,-20.6)],8,(.6,.9)); l.fila([(0,18.9),(76,18.9)],9,(.55,.8)); l.arv([(-44,0),(-20,-1),(-43,18),(-66,18),(43,-14),(43,13),(60,14),(72,13.5),(88,-16)],(.7,1.))
+    for p in ((-4,-9),(-4,9),(19,-17.4),(19,17.4),(0,0),(38,0),(-42,-12),(-45,3)): l.lampada(*p,3.4,260)
+    l.laz=c; l.w=100; return l
+L.P['auti']=auti

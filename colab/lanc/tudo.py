@@ -1,6 +1,6 @@
 # assa os 8 lancamentos (dia e noite). uso: blender -b --python tudo.py -- RES AMOSTRAS SAIDA [quais...]   (ou python3 com bpy)
 import sys,os,json,math,warnings; os.environ['MPLBACKEND']='Agg'; AQ=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[AQ+'/lib',AQ,AQ+'/../creta']; import numpy as np; warnings.filterwarnings('ignore')
-from motor import *; import assa as A, fora, lanc as L, alteza
+from motor import *; import assa as A, fora, lanc as L, alteza, publico
 from shapely.geometry import Polygon,LineString; from shapely.ops import unary_union
 from PIL import Image,ImageDraw,ImageFilter
 AR=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]; RS,AM,SA=int(AR[0]),int(AR[1]),AR[2]; Q=AR[3:] or list(L.P)
