@@ -58,3 +58,13 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - `imoveis.py`: cartao do bairro e da zona mostra os imoveis (fotos, tipo, comprar/alugar) e o link ja filtrado. Bia: ao atualizar o estoque, rodar imoveis.py e subir `imoveis.json?v=`.
 - `escolas.py`: botao Escolas. 138 publicas com Ideb (14 notas sao de edicao anterior, o cartao avisa) e 5 particulares pelo Enem 2025. Para mudar dado: editar dados/escolas.json ou a lista T, rodar o script e subir `escolas.json?v=`.
 - Nada publicado ainda. Em andamento: 8 lancamentos novos em 3D (Mirage Itavuvu, Mirage Clube de Campo, Apoena, Morada do Horto, Morada Boa Vista, Campos Dourados, Lago de Davos, Ecivitas Alteza) em `colab/lanc`.
+
+## v51 (01/01/2027) · Nando · todas as pistas refeitas, nada em cima delas (ramo `mapa-nando`, em cima da v50, FALTA publicar no link de teste)
+- Pedido do Jackson: analisar e ajustar todas as pistas, sem água e sem nada em cima.
+- `pistas.py` monta as ruas direto do OpenStreetMap (antes vinha uma versão simplificada, com erro de até 7 m). Largura pelo número de faixas, mão única, alça e rotatória em curva, esquina arredondada, faixa apagada no cruzamento, amarela no meio só em mão dupla.
+- `pontes.py` usa essa base. Viaduto com a largura certa e sem mureta na boca da alça. Corredor de chão fora do limite (`cx`): a Raposo voltou a ser contínua no trecho de Votorantim (20 vias novas do Overpass, 01/01/2027, já no av.e.json.gz).
+- `livra.py` (depois do pontes.py): corta a água no caminho da pista; 24.012 construções encostavam na área da pista (com 0,9 m de folga): 21.545 recortadas e 2.467 zeradas (ficam na lista com tamanho 0 para não trocar a cor dos telhados). Rodar sempre a partir do pred.bin do commit ef742c5, não do já recortado.
+- Árvore fica a 4,2 m da borda, ponto de ônibus foi para a calçada, trilho passa por baixo do asfalto.
+- Medido em 3,4 milhões de pontos da pista (`nando/audita.js`, relevo de mentira): água em cima, de 54 para 0. Nome de rua a mais de 3 m do eixo: de 673 para 76. Triângulos das vias: 182.292 para 204.880 (12% a mais); num relevo bem mais bravo deu 253 mil, acima do teto, então conferir no relevo real. Abertura no teste: 2,75 s para 3,0 s.
+- Formato novo no cidade.json: `r` em decímetros (`rx`=10), `ra` = [largura dm, faixas*10+mão única, juntas], `vd` com largura e faixas, `cx`. Mudou cidade.json v=4, pred.bin v=2, cidade.js v=51.
+- Sem número de faixas no OpenStreetMap, usei o comum da classe (rua comum 6,2 m). Falta: ver no satélite real, medir no notebook, faixa de pedestre (sem fonte na base), 3 pontas na divisa e a alça embaixo do Viaduto Marcos Jacob.
