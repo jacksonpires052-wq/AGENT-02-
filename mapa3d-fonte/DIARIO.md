@@ -52,3 +52,9 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Ficaram de fora: dique do Mineirão (só anunciado), delegacia da PF (licitação), Villaggio Dumont (a página mostra só o endereço do decorado), Ecco Esplanada (fica em Votorantim), Vila Algarve (previsão de 08/2025). Zafira e Villa Creta estão como lançamento na JCR.
 - Os percentuais da página do Villa Creta são iguais aos do Green Life: não usar.
 - Duda: atualizar a lista em `obras.py` e subir o `obras.json?v=`.
+
+
+## v50 (01/01/2027, 11h40): imoveis e escolas
+- `imoveis.py`: cartao do bairro e da zona mostra os imoveis (fotos, tipo, comprar/alugar) e o link ja filtrado. Bia: ao atualizar o estoque, rodar imoveis.py e subir `imoveis.json?v=`.
+- `escolas.py`: botao Escolas. 138 publicas com Ideb (14 notas sao de edicao anterior, o cartao avisa) e 5 particulares pelo Enem 2025. Para mudar dado: editar dados/escolas.json ou a lista T, rodar o script e subir `escolas.json?v=`.
+- Nada publicado ainda. Em andamento: 8 lancamentos novos em 3D (Mirage Itavuvu, Mirage Clube de Campo, Apoena, Morada do Horto, Morada Boa Vista, Campos Dourados, Lago de Davos, Ecivitas Alteza) em `colab/lanc`.
