@@ -28,3 +28,5 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Saiu o Tempo (previsao).
 - Abertura mais rapida (leve.py, roda depois do temas.py): pred.bin enxuto (1,9 MB no lugar de 4), tudo baixa junto, foto Z13 no celular, webp e bin guardados 7 dias. Mudou um .bin ou .webp? Suba o ?v= dele no codigo.
 - Ordem: cine, layout, gente, temas, leve, monta.
+
+- 01/01/2027: Duda, primeira rodada. 6 lançamentos em Sorocaba (Magnum e Planeta), 1 em Votorantim (JCR Garden Ville) e 3 obras oficiais, 2 com ponto. Aba Obras ainda não montada (precisa de 5 bem localizadas). Zafira e Villa Creta seguem como lançamento na página inicial da JCR. Ramo `mapa-duda`, fontes em `lancamentos-e-obras.json`.
