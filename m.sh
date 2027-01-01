@@ -13,12 +13,12 @@ for f in index.html zafira.webp creta.webp itav.webp camp.webp apoe.webp hort.we
 mkdir -p public/lanc; for f in m_arl m_kh0 m_kh1 m_kh2 m_kl0 m_kl1 m_kp; do curl -fsSL $U/lanc/$f.bin -o public/lanc/$f.bin; done
 lc(){ k=$1; shift; mkdir -p public/lanc/$k; for f in cena.json ent.json lazer.bin lazer.webp lazern.webp chao.webp chaon.webp $*; do curl -fsSL $U/lanc/$k/$f -o public/lanc/$k/$f; done; }
 T2="torre.bin t1.webp t1n.webp t2.webp t2n.webp"; T1="torre.bin t1.webp t1n.webp"; lc itav $T2; lc hort $T2; lc boav $T2; lc camp $T2 t3.webp t3n.webp; lc apoe $T1; lc dour $T1; lc davo $T1; lc alte
-pb(){ mkdir -p public/lanc/$1; for f in cena.json lazer.bin lazer.webp lazern.webp chao.webp chaon.webp; do curl -fsSL $U/lanc/$1/$f -o public/lanc/$1/$f; done; }; pb rodo; pb ifsp
+pb(){ mkdir -p public/lanc/$1; for f in cena.json lazer.bin lazer.webp lazern.webp chao.webp chaon.webp; do curl -fsSL $U/lanc/$1/$f -o public/lanc/$1/$f; done; }; pb rodo; pb ifsp; pb rodop
 for k in zafira creta; do mkdir -p public/lanc/$k; curl -fsSL $U/lanc/$k/ent.json -o public/lanc/$k/ent.json; done
 mkdir -p public/dentro; for f in index.html $(for k in it1 it2 cp46 cp38 cp37 bv46 bv50 ht47 ht43 mr1 mr2 ap97 ap93 ap99 ap91; do echo ap_$k.bin ap_$k.webp; done); do curl -fsSL $U/dentro/$f -o public/dentro/$f; done
-mkdir -p public/dentro/viz; for k in itav camp apoe hort boav dour davo; do for x in json webp; do curl -fsSL $U/dentro/viz/$k.$x -o public/dentro/viz/$k.$x; done; done
+mkdir -p public/dentro/viz; for k in itav camp apoe hort boav dour davo rodo; do for x in json webp; do curl -fsSL $U/dentro/viz/$k.$x -o public/dentro/viz/$k.$x; done; done
 # codigo embaralhado, com aviso e trava (protege.py)
-for f in cidade/cidade creta/planta creta/predio zafira/planta zafira/predio dentro/dentro; do curl -fsSL $U/$f.pub.js -o public/$f.js; done
+for f in cidade/cidade creta/planta creta/predio zafira/planta zafira/predio dentro/dentro dentro/jogo; do curl -fsSL $U/$f.pub.js -o public/$f.js; done
 grep -q 'self.CHAVE=' public/index.html || { echo "sem chave"; exit 1; }
 cat > firebase.json <<'J'
 {"hosting":{"site":"jacksonpires","public":"public","headers":[{"source":"**","headers":[{"key":"X-Robots-Tag","value":"noindex, noai, noimageai"},{"key":"tdm-reservation","value":"1"},{"key":"X-Frame-Options","value":"SAMEORIGIN"},{"key":"Content-Security-Policy","value":"frame-ancestors 'self'"},{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Permissions-Policy","value":"camera=(), payment=(), usb=()"},{"key":"Cache-Control","value":"no-cache"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]},{"source":"**/*.@(webp|bin)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}}

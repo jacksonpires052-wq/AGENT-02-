@@ -64,13 +64,13 @@ for k,(base,h,n) in B_.items():
 # ---- pagina
 p=M+'dentro/index.html'; h=open(p).read(); i=h.index('{const L={')+9; J,f=json.JSONDecoder().raw_decode(h[i:])
 for k in cfg: J.setdefault(k,{}).update(cfg[k]); k in('dour','davo') and J[k].update(escada=1)
-h=h[:i]+json.dumps(J,ensure_ascii=False,separators=(',',':'))+h[i+f:]; h=h if 'jogo.js' in h else h.replace('<script src="dentro.js','<script src="jogo.js?v=1"></script><script src="dentro.js'); h=re.sub(r'dentro\.js\?v=\d+','dentro.js?v=4',h).replace('" por dentro, em 3D"','" em 3D"').replace('Abrindo o apartamento','Montando o prédio').replace('Planta em 3D. Arraste para girar.','Prédio em 3D. Arraste para girar.'); open(p,'w').write(h)
+h=h[:i]+json.dumps(J,ensure_ascii=False,separators=(',',':'))+h[i+f:]; h=h if 'jogo.js' in h else h.replace('<script src="dentro.js','<script src="jogo.js?v=2"></script><script src="dentro.js'); h=re.sub(r'dentro\.js\?v=\d+','dentro.js?v=4',h).replace('" por dentro, em 3D"','" em 3D"').replace('Abrindo o apartamento','Montando o prédio').replace('Planta em 3D. Arraste para girar.','Prédio em 3D. Arraste para girar.'); open(p,'w').write(h)
 s=open(M+'creta/predio.js').read()
 def tr(a,b,n=1):
     global s; assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
 tr("V='?v=2'","V='?v=4',LC=self.PREDIO.dir||'../lanc/'+self.PREDIO.k+'/',gl=(a,b,u)=>a+(b-a)*Math.max(0,Math.min(1,u)),gh=self.PREDIO.publico?(x,z)=>Math.abs(x)<57.6&&z>-38.4&&z<78?-9:z<-58?gl(4.5,9,(-58-z)/60):z<-38?4.5:z<80?gl(4.5,-5,(z+38)/118):gl(-5,-9.4,(z-80)/60):()=>0")
 i=s.index("  const [ce,to,la,ll,cl,ch,...tt]"); j=s.index("  const NB='float ne"); s=s[:i]+"""  const td=u=>new Promise((o,e)=>tl.load(u+V,t=>{t.anisotropy=ren.capabilities.getMaxAnisotropy();o(t);},0,e)), jz=u=>fetch(u+V).then(r=>{if(!r.ok)throw u;return r.json();});
-  const [ce,to,la,ll,ch,vz,vt,...tt]=await Promise.all([jt(jz(LC+'cena.json')),jt(PR.publico?null:bin(LC+'torre.bin')),jt(bin(LC+'lazer.bin')),jt(tex(LC+'lazer.webp')),jt(td(LC+'chao.webp')),jz('viz/'+PR.k+'.json'),td('viz/'+PR.k+'.webp'),...N1.map(n=>jt(tex(LC+n+'.webp')))]); CE=ce;
+  const [ce,to,la,ll,ch,vz,vt,...tt]=await Promise.all([jt(jz(LC+'cena.json')),jt(PR.publico?Promise.resolve(null):bin(LC+'torre.bin')),jt(bin(LC+'lazer.bin')),jt(tex(LC+'lazer.webp')),jt(td(LC+'chao.webp')),jz('viz/'+PR.k+'.json'),td('viz/'+PR.k+'.webp'),...N1.map(n=>jt(tex(LC+n+'.webp')))]); CE=ce;
 """+s[j:]
 i=s.index("  // chao\n"); j=s.index("  real=to;"); s=s[:i]+"""  // chao: ruas em volta e o terreno por cima
   const sh=(vs,fs,u)=>{const m=new THREE.ShaderMaterial({uniforms:Object.assign({noite:ZM.U.noite,olho:{value:new V3()}},u),vertexShader:vs,fragmentShader:'precision highp float;uniform vec3 olho;varying vec3 vW;'+ZM.RU+fs}); mats.push(m); return m;};
@@ -113,6 +113,7 @@ tr("CE=ce;","CE=ce; self.VZ_=vz; self.LA_=la;")
 tr("ZM.U.noite.value=modo==='fora'?(NT.v<.004?0:NT.v):0;","ZM.U.noite.value=modo==='fora'||PR.publico?(NT.v<.004?0:NT.v):0;")
 tr("if(d.n){anoitece();}","if(d.n){anoitece();} else if(d.j){zf.liga();}")
 s=s.rstrip(); assert s.endswith('})();'); s=s[:-5]+"self.JOGO&&JOGO(self.zf);\n})();\n"
+tr("NT.l=M(ll,la,false,{neb:NB})","NT.l=(m=>{if(PR.publico)m.defines.MINL='.24';return m;})(M(ll,la,false,{neb:NB}))")
 tr("ctl.maxDistance=330","ctl.maxDistance=520")
 tr("modo='andar';modoI();vaiR(0,true);","modo='andar';modoI();vaiR(Math.max(0,ent.h.nav.r.findIndex(r=>/^Sala|^Living|^Estar/.test(r[0]))),true);")
 tr("const ceu=new THREE.Mesh","const ceu=PR.ceu=new THREE.Mesh"); tr("ceu(vec3(n.x,max(n.y,.001),n.z))*1.05","ceu(vec3(n.x,max(n.y,.001),n.z))*1.05"); tr("rot(); ren.render(cena,cam);","PR.ceu&&PR.ceu.position.copy(cam.position); rot(); ren.render(cena,cam);")

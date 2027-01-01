@@ -80,3 +80,10 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - `protege.py` (roda por ULTIMO, sempre que mudar qualquer .js): trava de dominio do site, avisos de direitos, pagina /direitos/ e `.pub.js` embaralhado. O m.sh publica o `.pub.js` no lugar do `.js`. Precisa do terser em /home/claude/nmt (npm i terser).
 - Ordem: git checkout do cidade.js limpo (9fdcef2), limpa.py, leve2.py, protege.py.
 - ATENCAO: o travas_firebase.py do site manda microphone=(). Quando o mapa for para o site, liberar o microfone em /cidade/ ou a busca por voz para.
+
+## v54 a v57 (01/01/2027)
+- v54: 15 plantas por dentro em 7 lancamentos (colab/dentro).
+- v55: pagina /dentro/ virou predio inteiro igual ao Creta (`predio_todos.py` gera dentro.js a partir do creta/predio.js; `dentro/viz/` = casas e ruas em volta). Nova rodoviaria e IFSP (`colab/lanc/publico.py`, `publico3d.py`), capricho no viaduto do Itangua, tour por tudo.
+- v56: Cidade dos Autistas fora ate sair projeto oficial (modelo guardado em publico.py, funcao `auti`). Ruas ligando cada projeto na pista (`cj['lig']`).
+- v57: modo jogo (`dentro/jogo.js`): direcional, torre, elevador ou escada, corredor, apartamento; rodoviaria por dentro (`rodop`, desenho ilustrativo). Varios videos por bairro (`videos_ig.py`). Dedo para cima olha para cima.
+- Ordem: publico3d.py, predio_todos.py, protege.py. Luz com chuvisco: limpar com OIDN (`limpa_luz.py`).

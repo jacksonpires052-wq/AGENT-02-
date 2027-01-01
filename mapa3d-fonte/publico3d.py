@@ -1,7 +1,7 @@
 # nova rodoviaria e IFSP em 3D (colab/lanc/publico.py) e capricho no viaduto do Itangua. Roda depois do dentro.py e antes do protege.py. Idempotente.
 import json,re,os,gzip,numpy as np
 from shapely.geometry import Polygon,Point
-M='../mapa3d/'; C=M+'cidade/'; KS=('rodo','ifsp'); V='56'
+M='../mapa3d/'; C=M+'cidade/'; KS=('rodo','ifsp'); V='57'
 cj=json.load(open(C+'cidade.json')); LZ=cj['lz']
 for k in KS: LZ[k]=json.load(open(M+'lanc/'+k+'/lugar.json'))
 def mundo(j,p): a=np.radians(j['g']); return (j['o'][0]+p[0]*np.cos(a)-p[1]*np.sin(a),j['o'][1]+p[0]*np.sin(a)+p[1]*np.cos(a))
@@ -55,8 +55,21 @@ if '/*itg*/' not in s:
       """
     s=s.replace(a,n+a)
 s=s.replace('pred.bin?v=2','pred.bin?v=3').replace('obras.json?v=1','obras.json?v=2').replace('cidade.json?v=4','cidade.json?v=5')
-a='<button class="acao" data-g_="p|${o.x}'
-if 'dentro/?p=rodo' not in s: assert s.count(a)==1; s=s.replace(a,"${o.n==='Nova rodoviária'&&self.RODO3D?'<a class=\"acao\" href=\"../dentro/?p=rodo\">Andar na rodoviária em 3D</a>':''}"+a)
+a='<button class="acao" data-g_="p|${o.x}|${o.z}|${E(o.n)}">Ir para cá</button>${b&&b.im?'
+if 'dentro/?p=rodo' not in s: i=s.index(a,s.index('<span class="obt">Em obra</span>')); s=s[:i]+"${o.n==='Nova rodoviária'?'<a class=\"acao\" href=\"../dentro/?p=rodo\">Andar na rodoviária em 3D</a>':''}"+s[i:]
+# videos por lugar: agora cabem varios no mesmo bairro
+if 'VL=new Map' not in s:
+    def tr(a,b):
+        global s; assert s.count(a)==1,(s.count(a),a[:70]); s=s.replace(a,b)
+    tr("let V=new Map(), MU=[];","let V=new Map(), VL=new Map(), MU=[];")
+    tr("for(const [n,u] of L) if(n&&okU(u)) V.set(nm(n),[n,u]); };","for(const [n,u,t] of L) if(n&&okU(u)){ const k=nm(n), a=VL.get(k)||[]; V.set(k,[n,u]); if(!a.some(q=>q[0]===u)) a.push([u,t||'']); VL.set(k,a); } };")
+    i=s.index("const video=n=>{ const v=vd(n);"); j=s.index("};",i)+2
+    s=s[:i]+'const video=n=>{ const a=VL.get(nm(n))||[], b=([u,t])=>`<a class="vdb" style="width:100%;display:flex;align-items:center;text-decoration:none;margin-top:6px;box-sizing:border-box;padding:10px 14px;height:auto;min-height:44px;text-align:left;line-height:1.25" href="${E(u)}" target="_blank" rel="noopener">▶&nbsp; ${E(t||\'Ver o vídeo no \'+app(u))}</a>`; return a.length<3?a.map(b).join(\'\'):b(a[0])+`<details style="margin-top:6px"><summary style="cursor:pointer;padding:10px 4px;color:#fff">Mais ${a.length-1} vídeos daqui</summary>${a.slice(1).map(b).join(\'\')}</details>`; };'+s[j:]
+    i=s.index("<ul class=\"twl\">${N.map(v=>`<li><button data-v_"); j=s.index("</ul>`",i)
+    s=s[:i]+"<ul class=\"twl\">${N.flatMap(v=>(VL.get(nm(v[0]))||[[v[1],'']]).map(([u,t])=>`<li><a href=\"${E(u)}\" target=\"_blank\" rel=\"noopener\" style=\"display:flex;justify-content:space-between;gap:10px;padding:11px 4px;color:inherit;text-decoration:none\"><span>▶ ${E(v[0])}</span><small>${E(t||app(u))}</small></a></li>`)).join('')}"+s[j:]
+    tr("videos.json?v=1","videos.json?v=2")
+    tr("const l=LANC.find(l=>nm(l.n)===q); if(l) return [l.x,l.z,0,-1];","const l=LANC.concat(PUB).find(l=>nm(l.n)===q)||PUB.find(l=>0); if(l) return [l.x,l.z,0,-1];")
+    tr("pz.b=cl(pz.b+(e.clientY-y)*k,-1.1,1.3)","pz.b=cl(pz.b-(e.clientY-y)*k,-1.1,1.3)")
 # tour: todos os lancamentos e as obras da cidade, do mais perto para o mais perto
 if 'LANC.concat(PUB' not in s:
     i=s.index("  const rota=()=>{"); j=s.index("\n",i)

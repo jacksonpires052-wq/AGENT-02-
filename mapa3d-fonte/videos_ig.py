@@ -1,0 +1,15 @@
+# videos do Instagram do Jackson por bairro (lidos do perfil em 01/01/2027). [lugar, link, titulo]
+import json
+U='https://www.instagram.com/reel/%s/'; L=[]
+def v(c,t,*lug): L.extend([l,U%c,t] for l in lug)
+v('DgfFM8tqxNI','Série das Zonas: Zona Oeste','Zona Oeste'); v('Dgin2W3KLM7','Série das Zonas: Zona Leste','Zona Leste'); v('Dgls97Sq-RW','Série das Zonas: Zona Norte','Zona Norte'); v('DgpPdzaKdgf','Série das Zonas: Zona Industrial','Zona Industrial'); v('Dgsjt0fxnps','Série das Zonas: Zona Sul','Zona Sul')
+v('DhatJ1KqCM0','O novo Campolim da Zona Leste','Alto da Boa Vista'); v('DhWaIRlKrTr','O bairro mais frio de Sorocaba','Residencial Granja Olga'); v('DhOrGDmqvOv','O bairro colado no Cacau Park','Cajuru do Sul')
+v('DhTcY_5KluY','A história do bairro e do zoológico','Vila Hortência'); v('DhPCJDtKPjU','O zoológico está sobrevivendo?','Vila Hortência'); v('DhlvqMQKQtY','Já teve vaca no meio da rua aqui','Parque São Bento')
+v('DhnRhk5q2sF','A fábrica de 1890 que deu nome ao bairro','Jardim Santa Rosália'); v('DhprabJKWem','Por que a avenida é tão larga','Além Ponte'); v('Dhp0Z5UqAQr','Simus ou Campolim: qual aluga por mais','Jardim Simus','Parque Campolim')
+v('DhNdVVZqQwR','Ceagesp e os 6 bairros em volta','Jardim Bertanha','Parque Santa Isabel','Jardim Deolinda Guerra','Jardim Capitão','Vila Rica','Jardim São Paulo'); v('DhaZyHgqB0a','As ruas do bairro na prova do IBGE','Parque Campolim','Aparecidinha'); v('DhahnwOK_5g','Quanto custa parar na Zona Azul','Centro')
+v('DhRNRuGqu4_','Quanto tempo do Centro até aqui às 18h','Jardim Santa Rosália','Vila Hortência','Parque Campolim','Cajuru do Sul','Parque São Bento'); v('DhYquItKXd2','Ranking do calor: mais quentes e mais frescos','Vila Fiori','Parque Vitória Régia','Parque São Bento','Vila Barcelona','Vila Assis','Residencial Granja Olga','Jardim Pagliato','Parque Campolim')
+v('Dha0vifqNgT','Ranking de casas furtadas em 2026','Vila Barão','Vila Haro','Parque São Bento','Vila Mineirão','Vila Barcelona'); v('DgIjCxgK3Pu','Onde a água entra dentro de casa','Parque Vitória Régia','Vila Mineirão')
+v('DhbDYVNqsKg','Emprego no Cacau Park','Cacau Park'); v('DgbKYzcxnbr','Vai nascer o novo Campolim aqui?','Cacau Park'); v('DhcxZV-qcrq','O que fazer com um terreno perto do parque','Cacau Park')
+v('DgapgzkqfR7','Conheça o lançamento','Villa Creta'); v('DgUnyZMKLIh','Conheça o lançamento','Zafira'); v('Dg3nemgqZ_8','Casa de campo, sauna e rooftop','Mirage Clube de Campo'); v('DgR_ieIqoB6','Longe demais ou no lugar certo?','Nova rodoviária'); v('DgQy-mHqxlw','A avenida que liga a Oeste à Norte','Jardim Itanguá')
+B={b[0] for b in json.load(open('../mapa3d/cidade/cidade.json'))['b']}; print('sem bairro no mapa:',[l for l,_,_ in L if l not in B and l not in('Zona Oeste','Zona Leste','Zona Norte','Zona Sul','Zona Industrial','Cacau Park','Villa Creta','Zafira','Mirage Clube de Campo','Nova rodoviária')]); print(len(L),'ligacoes,',len({u for _,u,_ in L}),'videos,',len({l for l,_,_ in L}),'lugares')
+json.dump(L,open('../mapa3d/cidade/videos.json','w'),ensure_ascii=False,separators=(',',':'))
