@@ -38,3 +38,19 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Para a Maia priorizar: no celular (390x780), com Furtos, Alagou, Imóveis ou Lançamentos ligado, a barra da direita encolhe e corta Imóveis ao meio; Lançamentos some e só aparece rolando a barra.
 - Saíram do mapa, por isso não testei: Lugares e Comércio (v45) e Tempo (v46).
 - Link de teste vence em 30/01/2027: faltam 29 dias.
+
+## 01/01/2027 · Tião · rodada extra da v46 (mesmo ramo, continua v47)
+- Chrome do Jackson desconectado a rodada inteira: velocidade e tempo de abertura no PC dele seguem NÃO MEDIDOS.
+- Abertura no Chromium daqui (aproximado: internet limitada a 10 Mbps, placa por software, satélite e relevo de mentira): PC 8,0 s até a tela liberar, 6,8 MB; celular 7,9 s com processador 4x mais lento, 5,6 MB. Sem contar as fotos de verdade.
+- Como chegar funciona no PC e no celular: carro, ônibus, a pé, 2 e 3 destinos, comparar, melhor ordem (1h16 virou 1h05), inverter, Onde estou (localização simulada), tocar no mapa, limpar. Sem erro no console.
+- Consertado: (1) depois de usar Comparar e voltar para um destino só, o tempo grande sumia; (2) o ônibus dizia "Precisa trocar mais de uma vez" sem ter certeza. Agora diz que não achou linha direta nem com uma troca no mesmo ponto.
+- Para a Maia: o ônibus só aceita troca no MESMO ponto. Ex.: São Bento até Campolim dá com uma troca andando uns 190 m (621 ou 160, depois 200, perto da Av. Ipanema), e o mapa não mostra. Pelos dados do ramo, não conferi na Urbes.
+- **São Bento até Zona Industrial, 35 min (34,7) contra 27 do Google.** Refeito com os dados do ramo:
+  - O mapa vai pelo Centro: 21,6 km. O caminho direto pela Av. Antônio Silva Saladino e Av. General Motors tem 13,1 km.
+  - Causa: falta a conversão da General Motors para a Victor Andrew no sentido Zona Industrial, perto de -23.4339, -47.4366. Com uma ligação de teste ali o resultado cai para 31,6 min e 13,1 km. A volta, que não precisa dela, já dá 31,7.
+  - A base `av.e.json` não tem nenhuma via secondary_link nem tertiary_link. Provavelmente é esse o motivo, falta confirmar no OpenStreetMap.
+  - Sobram uns 5 min de velocidade: 4,6 km desse caminho são ruas sem tipo, contadas a 20 km/h. Não mexi: Éden e Vitória Régia já saem mais rápidos que o Google, então subir tudo piora os outros.
+  - Não coloquei a ligação à mão, para não inventar rua. Proposta para Nando e Maia: baixar de novo com secondary_link e tertiary_link, incluir os dois em `V`, gerar `malha.bin` (subir o ?v=) e conferir os 4 trajetos. 3% dos pares de bairros têm ida 5 min ou mais acima da volta; parte pode ser a mesma falta.
+- O cartão do bairro (`tempo.bin` e `tm`) ignora mão única e pode dar tempo diferente do Como chegar: diferença de 5 min ou mais em 5% dos pares.
+- Há dois bairros chamados Iporanga (zonas diferentes), um com 29 imóveis e outro com 0. Conferir se é isso mesmo.
+- Validade do link: o pedido da rodada diz 31/01/2027 (30 dias); o manual ainda diz 30/01.
