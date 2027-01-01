@@ -124,7 +124,7 @@ def rodo(ab=0):
     for x in (-22.5,22.5):
         for y in (-20,18): c.cx(x-.3,x+.3,y-.3,y+.3,F_+12.8,F_+16.2,BR_,LISO,'xXyY')
     c.cx(-17,17,-38,15,F_-.25,F_,(.70,.67,.62),PORC,'xXyYZ')
-    for i in range(7): c.cx(-19,19,-44-i*.9,-37.9,F_-9,F_-.02-i*.17,(.66,.64,.60),PORC,'xXyYZ')   # escadaria larga da frente
+    for i in range(0 if ab else 7): c.cx(-19,19,-44-i*.9,-37.9,F_-9,F_-.02-i*.17,(.66,.64,.60),PORC,'xXyYZ')   # escadaria larga da frente
     c.cx(-56,56,-43,-37.9,F_-9,F_-.06,(.66,.64,.60),PORC,'xXyYZ')             # praca interna
     for x0,x1,y0,y1 in ((-7,7,-26,-14),(-7,7,-8,6)): c.fofo(x0,x1,y0,y1,F_,F_+.7,(.30,.36,.16),FOLHA,.25)
     for x in (-13,13):
