@@ -111,3 +111,7 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 
 ## v61 (01/01/2027)
 - Aba Videos no celular: painel menor (31dvh), linhas de uma altura so, para o mapa aparecer.
+
+## v62 (01/01/2027)
+- Botoes de girar do mapa: o da esquerda gira para a esquerda. Medido todo o resto (dedo e direcional) no celular: certo.
+- `dentro/vida.js`: gente andando, na fila, sentada e comendo na rodoviaria; onibus chegam, entram de re, esperam e saem. Horario (FA) buscado para nao haver encontro; se mudar as vagas vazias, refazer.
