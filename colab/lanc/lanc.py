@@ -114,6 +114,70 @@ def play(c,x,y,cores=((.85,.30,.12),(.95,.74,.15),(.12,.50,.42))):
         c.cx(x+i-.8,x+i+.8,y-.8,y+.8,1.1,1.2,cores[2]); c.torno(x+i,y,[(1.15,2.4),(.05,3.3)],cores[0],LISO,8)
     c.ret([[(x-.8,y-.35,1.2),(x-.8,y+.35,1.2)],[(x-3.2,y-.35,.15),(x-3.2,y+.35,.15)]],cores[2],LISO)
 def guarda(c,x0,y0,x1,y1,z=0,h=1.0): c.cx(min(x0,x1)-.03,max(x0,x1)+.03,min(y0,y1)-.03,max(y0,y1)+.03,z,z+h,(.20,.20,.21),INOX,'xXyYZ')
+# ---- fachada do Mirage Itavuvu, pela perspectiva do book: canto liso, sacada embutida, moldura branca em grupos de andar, tijolo so embaixo
+def mirage(c,R,n,h,base):
+    pol=unary_union([box(*r).buffer(.001,join_style=2) for r in R]).simplify(.02); H=base+n*h; E=list(pol.exterior.coords)
+    if not pol.exterior.is_ccw: E=E[::-1]
+    BR,CZ,TI,DK,DT=(.87,.87,.885),(.56,.555,.57),(.40,.225,.16),(.20,.195,.205),(.245,.165,.135)
+    GR_=[(0,3,TI),(5,6,CZ),(8,10,BR),(12,14,BR),(16,18,BR),(20,23,BR)]; esc={4,7,11,15,19}
+    zona=lambda k:next((q[2] for q in GR_ if q[0]<=k<=q[1]),DK); fundo_=lambda k:DT if k<4 else DK; faixa=lambda k:(.84,.83,.83) if k<4 else (.50,.495,.51) if k<8 else (.70,.70,.72)
+    for (ax,ay),(bx,by) in zip(E,E[1:]):
+        L=math.hypot(bx-ax,by-ay)
+        if L<.05: continue
+        ux,uy=(bx-ax)/L,(by-ay)/L; nx,ny=uy,-ux; N=np.broadcast_to([nx,ny,0.],(2,2,3)); up=np.broadcast_to([0,0,1.],(2,2,3)); P=lambda u,d,z:(ax+ux*u+nx*d,ay+uy*u+ny*d,z)
+        def face(a,b,z0,z1,k,mat=FACH,d=0.): c.ret([[P(a,d,z0),P(b,d,z0)],[P(a,d,z1),P(b,d,z1)]],k,mat,N)
+        def lado(u,s,d0,d1,z0,z1,k,mat=FACH): c.ret([[P(u,d0,z0),P(u,d1,z0)],[P(u,d0,z1),P(u,d1,z1)]],k,mat,np.broadcast_to([ux*s,uy*s,0.],(2,2,3)))
+        def tampa(a,b,d0,d1,z,s,k,mat=LISO): c.ret([[P(a,d0,z),P(b,d0,z)],[P(a,d1,z),P(b,d1,z)]],k,mat,up*s)
+        def rel(a,b,z0,z1,d,k,lados=True):                     # relevo saindo da parede
+            face(a,b,z0,z1,k,FACH,d); tampa(a,b,0,d,z1,1,k); tampa(a,b,0,d,z0,-1,k)
+            if lados: lado(a,-1,0,d,z0,z1,k); lado(b,1,0,d,z0,z1,k)
+        def jl(u,lg,z0,z1,d=.0): a=u-lg/2; face(a-.06,a+lg+.06,z0-.06,z1+.06,(.93,.93,.93),LISO,d+.02); face(a,a+lg,z0,z1,VID,ESP,d+.035); lg>1 and face(u-.025,u+.025,z0,z1,(.93,.93,.93),LISO,d+.05)
+        if L<15:                                                # empena de janelas com pilar branco
+            i=0
+            while i<n:
+                j=i
+                while j+1<n and zona(j+1)==zona(i) and fundo_(j+1)==fundo_(i) and j-i<4: j+=1
+                face(0,L,base+i*h-(4. if i==0 else 0),base+(j+1)*h,TI if i<4 else DK); i=j+1
+            cols=max(4,round(L/2.1)); w=L/cols
+            for a_,b_,k_ in GR_:
+                z0,z1=base+a_*h,base+(b_+1)*h; cr=tuple(v*.84 for v in TI) if k_==TI else k_
+                if k_!=TI: rel(0,L,z1-.34,z1,.13,cr); rel(0,L,z0,z0+.30,.13,cr)
+                for q in range(cols+1):
+                    lg=.34 if q in(0,cols) else .52+.22*(q%2); u=min(max(q*w,lg/2),L-lg/2); (rel(u-lg/2,u+lg/2,z0+.30,z1-.34,.11,cr) if k_!=TI else (q%2 and face(u-lg/2,u+lg/2,z0,z1,cr,FACH,.012)))
+            for k in range(n):
+                z=base+k*h
+                for q in range(cols): jl((q+.5)*w,1.15 if q%3!=1 else .62,z+(.98 if q%3!=1 else 1.4),z+2.12)
+        else:
+            CP=4.4; FR=.55; rabo=5.2 if L>27 else 0; ini=FR+rabo; fim=L-CP; mod=[('S',3.1),('J',1.85),('S',2.5),('J',1.85),('J',1.85)]; V=[]; t=0; i=0
+            while t<fim-ini-1.2: V.append(mod[i%5]); t+=V[-1][1]; i+=1
+            k_=(fim-ini)/t; u=fim; B=[]                        # comeca no canto liso
+            for m_,lg in V: B.append((m_,u-lg*k_,u)); u-=lg*k_
+            # canto liso, por grupo de andares
+            for a_,b_,cr in GR_+[(e,e,DK) for e in sorted(esc)]:
+                z0,z1=base+a_*h,base+(b_+1)*h; z0-=4. if a_==0 else 0; face(fim,L,z0,z1,cr,FACH,.0)
+                if cr==BR or cr==CZ: rel(fim,L,z1-.16,z1,.07,cr,False); rel(0,FR,z0,z1,.12,cr)
+                else: face(0,FR,z0,z1,cr)
+                for z in np.arange(z0+h,z1-.5,h): face(fim,L,z-.018,z+.018,tuple(v*.72 for v in cr),FACH,.006)
+                if rabo:                                         # fim da fachada: reentrancia escura e moldura com janelas
+                    face(FR,ini,z0,z1,DT if a_<4 else DK)
+                    if cr!=DK: rel(FR,ini-1.7,z1-.3,z1,.12,tuple(v*.84 for v in cr) if cr==TI else cr); [rel(x,x+.42,z0+(4. if a_==0 else 0),z1-.3,.12,tuple(v*.84 for v in cr) if cr==TI else cr) for x in (FR+1.35,ini-2.1)]
+            for k in range(n):
+                z=base+k*h; cr=faixa(k); rel(ini,fim,z-.32,z+.50,.10,cr,False); face(ini,fim,z+.50,z+.56,(.93,.93,.94),LISO,.105)
+                if rabo: jl(FR+.75,1.0,z+.98,z+2.12); jl(FR+2.35,.6,z+1.4,z+2.12); jl(ini-.85,1.1,z+.98,z+2.12)
+                for m_,a,b in B:
+                    zt=z+h-.32
+                    if m_=='J': face(a,b,z+.5,zt,fundo_(k)); jl((a+b)/2,1.2,z+.95,z+2.15)
+                    else:
+                        D=-1.35; q=(.80,.72,.60); face(a,b,z,zt,(.74,.70,.64),LISO,D); dv=a+(b-a)*.62; face(a+.12,dv,z+.03,z+2.2,VID,ESP,D+.03); face((a+.12+dv)/2-.03,(a+.12+dv)/2+.03,z+.03,z+2.2,(.93,.93,.93),LISO,D+.05)
+                        lado(a,1,D,0,z,zt,fundo_(k)); lado(b,-1,D,0,z,zt,fundo_(k)); tampa(a,b,D,0,z+.02,1,(.66,.63,.60),PORC); tampa(a,b,D,0,zt,-1,q); tampa(a,b,-.06,.1,z+.56,1,cr); lado_=face(a,b,z+.0,z+.5,cr,LISO,-.08)
+                        c.ret([[P(a,.02,z+.98),P(b,.02,z+.98)],[P(a,.02,z+1.03),P(b,.02,z+1.03)]],(.22,.22,.23),INOX,N)
+                        for g in range(1,7): x=a+(b-a)*g/7; face(x-.012,x+.012,z+.56,z+.98,(.22,.22,.23),INOX,.02)
+        face(0,L,H,H+1.5,BR); rel(-.08,L+.08,H+1.28,H+1.5,.12,(.93,.93,.94),False)
+    for r in F.rets(pol): c.quad((r[0],r[2],H+.03),(r[1],r[2],H+.03),(r[1],r[3],H+.03),(r[0],r[3],H+.03),(.50,.42,.36),PORC)
+    c.cx(-7,3,-9,-3,H,H+3.1,(.30,.29,.30),LISO,'xXyY'); c.cx(-7.15,3.15,-9.15,-2.85,H+3.0,H+3.2,(.24,.23,.24),LISO,'xXyYZ'); rd=random.Random(5)
+    for r in F.rets(pol.buffer(-.35,join_style=2)):
+        for (p,q,s_,t) in ((r[0],r[1],r[2],r[2]+.7),(r[0],r[1],r[3]-.7,r[3])):
+            for i in range(int((q-p)/2.2)): g=rd.uniform(.8,1.2); c.fofo(p+i*2.2,p+i*2.2+1.9,s_,t,H,H+rd.uniform(1.1,1.6),(.23*g,.36*g,.13*g),FOLHA,.2)
 P={}
 # ---------------- Mirage Itavuvu: duas torres em L, giradas 180 graus uma da outra
 def itav():
@@ -121,7 +185,7 @@ def itav():
     ter=(.46,.24,.16); dk=(.235,.225,.235); br=(.84,.83,.84); mid=(.58,.57,.60)
     cor=lambda k,nx,ny,L: dk if k in (1,6,7,13,20) else ter if k<6 else mid if k<13 and (k//3)%2 else br
     R=[(-19,-13,19,1),(6,1,19,17)]                             # L com o braco virado para a avenida
-    tc=Cena(); torre(tc,R,24,2.86,cor,6.1,sac=lambda nx,ny,L:abs(ny)>.5,base=3.2,topo=(.30,.29,.30),pain=lambda k,nx,ny:dk if k%7 not in (6,) and k>=6 else None,deck=(.50,.42,.36),verde=.01,platibanda=1.3); l.torre=tc
+    tc=Cena(); mirage(tc,R,24,2.86,3.2); l.torre=tc
     a=l.q(751,476); l.T=[[a[0],a[1],0],[*l.q(450,533),math.pi]]; l.dif=True
     c=Cena(); q=l.q; emb=(.62,.57,.52)
     # embasamento: garagem de dois niveis sob o jardim
@@ -135,7 +199,7 @@ def itav():
     for z in (.9,1.8,2.7): c.cx(a-.05,d+.05,b-.06,b,3.1+z-.03,3.1+z+.03,(.7,.7,.7),INOX,'yYZ')
     a,b=q(188,612); d,e=q(243,655); casinha(c,a,d,b,e,6.2,(.70,.64,.58),.5,'xy',fundo=-3.1); play(c,*q(236,478))
     # lojas e portaria na avenida
-    a,b=q(872,300); d,e=q(905,640); c.cx(a,d,b,e,3.5,3.9,(.22,.21,.21),LISO,'xXyYzZ'); casinha(c,a,d-2,b+4,e-4,3.5,(.50,.46,.43),.2,'X')
+    a,b=q(872,300); d,e=q(905,640); c.cx(a,d+.6,b,e,3.7,4.25,(.82,.79,.75),LISO,'xXyYzZ'); casinha(c,a,d-2,b+4,e-4,3.7,(.27,.19,.155),.05,'X',(.27,.19,.155)); c.cx(a,a+3,b,e,4.25,6.1,(.27,.19,.155),LISO,'xXyYZ'); c.cx(a-.1,a+3.2,b-.1,e+.1,6.1,6.4,(.84,.82,.79),LISO,'xXyYzZ')
     l.ret(128,200,1000,672,GR); l.pol([(880,290),(1000,262),(950,672),(845,672)],CO); l.vagas(905,330,935,470); l.via([(1140,180),(1000,690)],17,AS,True); l.fila([(1005,250),(925,640)],9); l.fila([(150,388),(600,292),(860,235)],7)
     l.arv([(150,385),(185,390),(215,395),(140,455),(150,565),(215,520),(510,495),(555,495),(595,495),(660,505),(718,505)],(.55,.8),'palma'); [i.append(3.1) for i in l.I['palma']]
     for x in (300,400,500,600,700,800): l.lampada(x,500,6.5,700)
