@@ -19,7 +19,7 @@ mkdir -p public/dentro; for f in index.html danca.bin viola.mp3 $(for k in it1 i
 mkdir -p public/dentro/viz; for k in itav camp apoe hort boav dour davo rodo ifsp; do for x in json webp; do curl -fsSL $U/dentro/viz/$k.$x -o public/dentro/viz/$k.$x; done; done
 mkdir public/b; for k in $(curl -fsSL $U/b/lista.txt); do mkdir public/b/$k; for f in index.html f.jpg; do curl -fsSL $U/b/$k/$f -o public/b/$k/$f; done; sed -i 's#__H__#https://jacksonpires--mapa-e4bn49wv.web.app#g' public/b/$k/index.html; done
 # codigo embaralhado, com aviso e trava (protege.py)
-for f in cidade/cidade creta/planta creta/predio zafira/planta zafira/predio dentro/dentro dentro/jogo dentro/vida dentro/danca dentro/musica; do curl -fsSL $U/$f.pub.js -o public/$f.js; done
+for f in cidade/cidade creta/planta creta/predio zafira/planta zafira/predio dentro/dentro dentro/jogo dentro/vida dentro/danca dentro/musica dentro/original; do curl -fsSL $U/$f.pub.js -o public/$f.js; done
 grep -q 'self.CHAVE=' public/index.html || { echo "sem chave"; exit 1; }
 cat > firebase.json <<'J'
 {"hosting":{"site":"jacksonpires","public":"public","headers":[{"source":"**","headers":[{"key":"X-Robots-Tag","value":"noindex, noai, noimageai"},{"key":"tdm-reservation","value":"1"},{"key":"X-Frame-Options","value":"SAMEORIGIN"},{"key":"Content-Security-Policy","value":"frame-ancestors 'self'"},{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Permissions-Policy","value":"camera=(), payment=(), usb=()"},{"key":"Cache-Control","value":"no-cache"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]},{"source":"**/*.@(webp|bin)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}}

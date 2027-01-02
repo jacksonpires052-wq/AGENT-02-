@@ -162,3 +162,7 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - `?musica=1` no /dentro/ mostra Usar minha musica: declaracao, arquivo do aparelho, toca so ali. Nada vai para o servidor.
 - Corrigido: com a resolucao caindo no celular, a camera do passeio perdia o angulo (v73b.py).
 - Patio do IF no modelo (`ifsp_dentro.patio`): piso de placas, roda de danca, bancos, canteiros e postes. Assar em 4K no Colab: `colab/melhorias.ipynb`.
+
+## v74 (02/01/2027)
+- Rodoviaria: Ouvir a original abre o tocador oficial do YouTube numa janelinha visivel (`dentro/original.js`, `PR.original` = {v,t}). Video qqe9CBj8rl0, canal Almir Sater - Topic, incorporacao liberada no oEmbed. Nada copiado.
+- `recebe_colab.py` recebe o melhorias-3d.zip. Ao trocar lazer/chao, subir o `V='?v=6'` do dentro.js: webp e bin ficam 7 dias no cache.
