@@ -1,5 +1,5 @@
 (async()=>{
-const $=i=>document.getElementById(i),V3=THREE.Vector3,V='?v=6',LC=self.PREDIO.dir||'../lanc/'+self.PREDIO.k+'/',gl=(a,b,u)=>a+(b-a)*Math.max(0,Math.min(1,u)),gh=self.PREDIO.k==='rodo'?(x,z)=>Math.abs(x)<57.6&&z>-38.4&&z<78?-9:z<-58?gl(4.5,9,(-58-z)/60):z<-38?4.5:z<80?gl(4.5,-5,(z+38)/118):gl(-5,-9.4,(z-80)/60):()=>0,cel=innerWidth<760,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,WPP='5515988432387';
+const $=i=>document.getElementById(i),V3=THREE.Vector3,V='?v=7',LC=self.PREDIO.dir||'../lanc/'+self.PREDIO.k+'/',gl=(a,b,u)=>a+(b-a)*Math.max(0,Math.min(1,u)),gh=self.PREDIO.k==='rodo'?(x,z)=>Math.abs(x)<57.6&&z>-38.4&&z<78?-9:z<-58?gl(4.5,9,(-58-z)/60):z<-38?4.5:z<80?gl(4.5,-5,(z+38)/118):gl(-5,-9.4,(z-80)/60):()=>0,cel=innerWidth<760,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,WPP='5515988432387';
 // dados do book do corretor
 const RDV=self.PREDIO.k==='rodo',PR=self.PREDIO,TP=PR.tp,N1=PR.torres;
 const ren=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'}); const AQ={M:Math.min(devicePixelRatio,cel?1.5:2),m:cel?.75:.8,p:Math.min(devicePixelRatio,cel?1.2:1.75),t:0,n:0,r:0}; ren.setPixelRatio(AQ.p); ren.setClearColor(0xe9e3da); if(self.COR){COR.liga(ren);COR.botao();}

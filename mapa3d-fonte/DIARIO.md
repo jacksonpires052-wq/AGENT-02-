@@ -183,3 +183,6 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 
 ## v79 (02/01/2027): música discreta
 - O tocador do YouTube não abre mais sozinho. Entra só o som, baixo, com um ícone pequeno de liga e desliga. O vídeo só abre perto do notebook, se a pessoa pedir, e fecha quando ela sai. Lugar para MP3 licenciado: "mp3" na ficha rodo, "musica" no IF.
+
+## v80 (02/01/2027): plantas sem porta
+- Pedido do Jackson: todas as 29 plantas sem folha de porta nos quartos e banheiros, passagem mais larga para andar. A porta de entrada do apartamento fica. `sem_porta.py` tira do arquivo pronto; `colab/sem_portas.ipynb` refaz a luz sem a sombra da porta.

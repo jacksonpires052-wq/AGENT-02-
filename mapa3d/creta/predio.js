@@ -1,5 +1,5 @@
 (async()=>{
-const $=i=>document.getElementById(i),V3=THREE.Vector3,V='?v=2',cel=innerWidth<760,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,WPP='5515988432387';
+const $=i=>document.getElementById(i),V3=THREE.Vector3,V='?v=3',cel=innerWidth<760,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,WPP='5515988432387';
 // dados do book do corretor
 const PR=self.PREDIO,TP=PR.tp,N1=PR.torres;
 const ren=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'}); const AQ={M:Math.min(devicePixelRatio,cel?1.5:2),m:cel?.75:.8,p:Math.min(devicePixelRatio,cel?1.2:1.75),t:0,n:0,r:0}; ren.setPixelRatio(AQ.p); ren.setClearColor(0xe9e3da); if(self.COR){COR.liga(ren);COR.botao();}
