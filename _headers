@@ -1,0 +1,5 @@
+/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=604800
+  X-Robots-Tag: noindex, noai, noimageai
+  X-Content-Type-Options: nosniff
