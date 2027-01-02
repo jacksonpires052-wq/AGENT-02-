@@ -19,7 +19,14 @@ print(len(w),len(C))
 
 
 # todas as fotos dos escolhidos, 2 imoveis por folha
-L=json.load(open('amostras/vitrine/escolhidos.json')); D={i['c']:i for i in w}
+import os
+D={i['c']:i for i in w}
+if 'NOVOS' in open('amostras/vitrine/pedido.txt').read():
+    jt=set(os.listdir('tratadas'))
+    N=[i for i in C if 200000<=num(i.get('v'))<=600000 and len(i['f'])>=10 and i['c'] not in jt and 'Sorocaba' in str(i.get('ci')) and re.fullmatch(r'WD\d+',i['c'])]
+    N.sort(key=lambda i:-int(i['c'][2:])); L=[i['c'] for i in N[:40]]
+    json.dump([{k:v for k,v in i.items() if k!='f'}|{'fotos':len(i['f'])} for i in N[:120]],open('amostras/vitrine/novos.json','w'),ensure_ascii=False,indent=0)
+else: L=json.load(open('amostras/vitrine/escolhidos.json'))
 def baixa(u):
     try: a=Image.open(io.BytesIO(requests.get(u,timeout=40).content)); from PIL import ImageOps; a=ImageOps.exif_transpose(a).convert('RGB'); a.thumbnail((225,225)); return a
     except Exception as e: print(e); return Image.new('RGB',(200,150))
