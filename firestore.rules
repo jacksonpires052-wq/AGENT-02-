@@ -58,12 +58,13 @@ service cloud.firestore {
     }
     // comentarios do mapa: o visitante so envia. Ficam escondidos ate o dono aprovar (ai vao para sites/{site}/mural)
     match /privado/{site}/mural/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['n','b','v','t','q'])
+      allow create: if request.resource.data.keys().hasOnly(['n','b','v','t','q','e'])
                     && request.resource.data.keys().hasAll(['n','b','v','t','q'])
                     && request.resource.data.n is string && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 30
                     && request.resource.data.b is string && request.resource.data.b.size() >= 1 && request.resource.data.b.size() <= 80
-                    && request.resource.data.v in ['m','t','j','v','c']
+                    && request.resource.data.v in ['m','t','j','v','c','a']
                     && request.resource.data.t is string && request.resource.data.t.size() >= 8 && request.resource.data.t.size() <= 240
+                    && (!('e' in request.resource.data) || (request.resource.data.e is int && request.resource.data.e >= 1 && request.resource.data.e <= 5))
                     && request.resource.data.q == request.time;
       allow read, delete: if dono(site);
     }

@@ -377,7 +377,7 @@ async function imoveis(L) {
 }
 
 /* ---------- mapa 3D: mais abertos, comentarios e videos ---------- */
-const VIN = { m: "mora no bairro", t: "trabalha no bairro", j: "já morou", v: "conhece", c: "é seu cliente" };
+const VIN = { m: "mora no bairro", t: "trabalha no bairro", j: "já morou", v: "conhece", c: "é seu cliente", a: "foi atendido" };
 let BAI = null, MPD = {};
 const lista = async (...p) => { const o = []; (await fb.getDocs(fb.collection(db, ...p))).forEach(x => o.push({ id: x.id, ...x.data() })); return o; };
 const tq = q => { try { return ddmm(new Date(q.toMillis() - BR).toISOString().slice(0, 10)); } catch (e) { return ""; } };
@@ -398,7 +398,7 @@ async function mapa3d(L) {
   const top = (t, n) => Object.entries(T).filter(([k]) => k[0] === t && k[1] === "_").map(([k, v]) => ({ n: NO[k.slice(2)] || k.slice(2), v })).sort((a, b) => b.v - a.v).slice(0, n);
   const bl = (tit, L, u, m) => L.length ? `<h3>${tit}</h3>` + fila(L, u, m, L.reduce((t, x) => t + x.v, 0)) : "";
   pend.sort((a, b) => (b.q?.toMillis?.() || 0) - (a.q?.toMillis?.() || 0)); pub.sort((a, b) => (b.q?.toMillis?.() || 0) - (a.q?.toMillis?.() || 0)); vids.sort((a, b) => String(a.alvo).localeCompare(String(b.alvo), "pt-BR"));
-  const cm = (c, bts) => `<div class="mp-c"><p>${esc(c.t)}</p><small>${esc(c.n)}, ${esc(VIN[c.v] || "")} · ${esc(c.b)}${tq(c.q) ? " · " + tq(c.q) : ""}</small><div class="ac">${bts}</div></div>`;
+  const cm = (c, bts) => `<div class="mp-c">${+c.e >= 1 ? `<p aria-label="Nota ${+c.e} de 5" style="color:#b07a00;letter-spacing:1px">${"★".repeat(Math.min(5, +c.e))}${"☆".repeat(5 - Math.min(5, +c.e))}</p>` : ""}<p>${esc(c.t)}</p><small>${esc(c.n)}, ${esc(VIN[c.v] || "")} · ${esc(c.b)}${tq(c.q) ? " · " + tq(c.q) : ""}</small><div class="ac">${bts}</div></div>`;
   cx.innerHTML = (erro ? `<p class="vazio">Não consegui carregar tudo agora. Toque em atualizar.</p>` : "")
     + `<h3>Comentários esperando você (${pend.length})</h3>` + (pend.length ? pend.map(c => cm(c, `<button class="bt" data-ok="${esc(c.id)}">Publicar no mapa</button><button class="bt c" data-no="${esc(c.id)}">Apagar</button>`)).join("") : `<p class="vazio">Nenhum comentário novo.</p>`)
     + (pub.length ? `<h3>Já publicados (${pub.length})</h3>` + pub.map(c => cm(c, `<button class="bt c" data-tira="${esc(c.id)}">Tirar do mapa</button>`)).join("") : "")
@@ -407,7 +407,7 @@ async function mapa3d(L) {
     + bl("Bairros mais abertos", top("b", 8), "vez", "vezes") + bl("Onde as pessoas trabalham", top("t", 6), "vez", "vezes") + bl("Vídeos mais clicados", top("v", 6), "clique", "cliques") + bl("Lançamentos mais abertos", top("l", 4), "vez", "vezes")
     + (Object.keys(T).length ? `<p class="nota">Cada pessoa conta uma vez por item em cada visita.</p>` : `<p class="nota">A contagem do mapa começa quando alguém abrir um bairro.</p>`);
   const faz = (at, f) => $$("[" + at + "]").forEach(b => b.onclick = async () => { b.disabled = true; try { await f(b.getAttribute(at)); mapa3d(L); } catch (e) { b.disabled = false; b.textContent = "Não deu, tente de novo"; } });
-  faz("data-ok", async id => { const c = pend.find(x => x.id === id), w = fb.writeBatch(db); w.set(fb.doc(db, "sites", SITE, "mural", id), { n: c.n, b: c.b, v: c.v, t: c.t, q: c.q }); w.delete(fb.doc(db, "privado", SITE, "mural", id)); await w.commit(); });
+  faz("data-ok", async id => { const c = pend.find(x => x.id === id), w = fb.writeBatch(db); w.set(fb.doc(db, "sites", SITE, "mural", id), { n: c.n, b: c.b, v: c.v, t: c.t, q: c.q, ...(+c.e >= 1 ? { e: +c.e } : {}) }); w.delete(fb.doc(db, "privado", SITE, "mural", id)); await w.commit(); });
   faz("data-no", id => fb.deleteDoc(fb.doc(db, "privado", SITE, "mural", id)));
   faz("data-tira", id => fb.deleteDoc(fb.doc(db, "sites", SITE, "mural", id)));
   faz("data-vx", id => fb.deleteDoc(fb.doc(db, "sites", SITE, "mapavideos", id)));

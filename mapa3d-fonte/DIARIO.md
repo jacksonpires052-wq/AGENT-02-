@@ -93,3 +93,11 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Vidro com sala e cortina atrás, reflexo de céu e cidade; parede com grão; cor mais viva (textura.py).
 - Decoração dos apartamentos em colab/*/decora.py: painel ripado, quadros próprios, cortina, pendente, tapete. Luz assada no ambiente e limpa com limpa_luz.py.
 - Selo amarelo "Interior ilustrativo. Móveis e decoração não inclusos." em toda tela de dentro (selo.py, depois do predio_todos.py e antes do protege.py).
+
+## v59 (01/01/2027)
+- Entrada direta no apartamento (sem elevador; rodoviaria mantem). Arrastar para a esquerda vira para a esquerda.
+- `arvore.js`: arvore com folha, vento, folha caindo e no chao (Creta, Zafira, /dentro/ e em volta dos lancamentos no mapa). Arvores da cidade toda balancam.
+- `negocios.py` + `cidade/negocios.json`: negocio parceiro com pino, busca, cupom e nota de 1 a 5; comentario em obra e lancamento; fila de bairros sem video mais comentados.
+- Silvana: pino aproximado (`ap`), falta endereco, fotos da sala (`f`) e ok dela.
+- firestore.rules e deploy/acessos aceitam nota (`e`) e "foi atendido" (`a`). So publicar depois do "pode ligar".
+- Pendente do Colab: torres-3d.zip (fachada nova do Mirage), decoracao.zip, rodoviaria-3d.zip.
