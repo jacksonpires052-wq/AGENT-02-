@@ -208,8 +208,9 @@ def ifsp():
         for i in range(n):                                          # telhas brancas em faixas
             a,b=x0+.6+(x1-x0-1.2)*i/n,x0+.6+(x1-x0-1.2)*(i+1)/n; c.cx(a+.1,b-.1,y0+.7,(y0+y1)/2-.5,H-.45,H-.25,(.90,.91,.90),LISO,'xXyYZ'); c.cx(a+.1,b-.1,(y0+y1)/2+.5,y1-.7,H-.45,H-.25,(.90,.91,.90),LISO,'xXyYZ')
         c.cx(x0+1,x1-1,(y0+y1)/2-.4,(y0+y1)/2+.4,H-.45,H+.35,(.78,.80,.79),LISO,'xXyYZ')
-    bloco(-23,13,-52,-28,2); 
-    with em(c,0,0,3.2): bloco(-28,28,-3,25,1)
+    if AB[0]!=2:                                                    # por dentro, quem desenha e o ifsp_dentro.py
+        bloco(-23,13,-52,-28,2)
+        with em(c,0,0,3.2): bloco(-28,28,-3,25,1)
     with em(c,0,0,1.2): bloco(-26,24,31,55,1)
     # muro branco, talude, escadaria com corrimao e torre de agua
     c.torno(38,-46,[(2.1,-.5),(2.1,15.4),(1.95,15.8),(.1,16.1)],(.62,.65,.68),INOX,24); [c.torno(38,-46,[(2.13,z-.05),(2.15,z),(2.13,z+.05)],(.48,.51,.54),INOX,24) for z in np.arange(1.6,15,1.6)]
@@ -327,3 +328,4 @@ def auti():
     for p in ((-4,-9),(-4,9),(19,-17.4),(19,17.4),(0,0),(38,0),(-42,-12),(-45,3)): l.lampada(*p,3.4,260)
     l.laz=c; l.w=100; return l
 L.P['auti']=auti
+import ifsp_dentro

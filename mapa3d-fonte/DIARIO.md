@@ -142,3 +142,8 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Cartão do bairro: resumo (a partir de quanto, minutos até o Centro), Quero morar aqui, Quero vender aqui; no celular puxa com o dedo (p, médio, c).
 - Velocidade: de longe os prédios viram um desenho só (LJ1): 468 desenhos por quadro viraram 29 no celular. Resolução baixa mais cedo se ficar abaixo de 37 quadros por segundo e o aparelho lembra (localStorage qual1). Parado no celular, desenha metade dos quadros.
 - `v68.py` aplica tudo em cima da v67. Rodar uma vez só.
+
+## v69 (02/01/2027)
+- IFSP por dentro: `colab/lanc/ifsp_dentro.py` (modelo), `v68if.py` (pagina e atalhos no mapa). Assado aqui em 2048 com 14 amostras e limpo com `limpa_luz.py` (limpar tambem o chao). Interior ilustrativo.
+- Turma dancando no hall: `dentro/danca.js` + `danca.bin` (13,6 KB a 15 quadros/s). Passos tirados do video do Jackson com MediaPipe Pose (`danca_passos.py`), avatares originais. Som original em Web Audio, 85 bpm. `PR.musica` aceita um arquivo licenciado. Ordem: v68, v68if, v68danca, fotos_bairro, protege.
+- Foto propria de 20 bairros para a previa do WhatsApp: `fotos_bairro.py` gera `b/<bairro>/`. O `__H__` vira o endereco do site no m.sh.
