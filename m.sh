@@ -15,7 +15,7 @@ lc(){ k=$1; shift; mkdir -p public/lanc/$k; for f in cena.json ent.json lazer.bi
 T2="torre.bin t1.webp t1n.webp t2.webp t2n.webp"; T1="torre.bin t1.webp t1n.webp"; lc itav $T2; lc hort $T2; lc boav $T2; lc camp $T2 t3.webp t3n.webp; lc apoe $T1; lc dour $T1; lc davo $T1; lc alte
 pb(){ mkdir -p public/lanc/$1; for f in cena.json lazer.bin lazer.webp lazern.webp chao.webp chaon.webp; do curl -fsSL $U/lanc/$1/$f -o public/lanc/$1/$f; done; }; pb rodo; pb ifsp; pb rodop; pb ifspp
 for k in zafira creta; do mkdir -p public/lanc/$k; curl -fsSL $U/lanc/$k/ent.json -o public/lanc/$k/ent.json; done
-mkdir -p public/dentro; for f in index.html danca.bin $(for k in it1 it2 cp46 cp38 cp37 bv46 bv50 ht47 ht43 mr1 mr2 ap97 ap93 ap99 ap91; do echo ap_$k.bin ap_$k.webp; done); do curl -fsSL $U/dentro/$f -o public/dentro/$f; done
+mkdir -p public/dentro; for f in index.html danca.bin viola.mp3 $(for k in it1 it2 cp46 cp38 cp37 bv46 bv50 ht47 ht43 mr1 mr2 ap97 ap93 ap99 ap91; do echo ap_$k.bin ap_$k.webp; done); do curl -fsSL $U/dentro/$f -o public/dentro/$f; done
 mkdir -p public/dentro/viz; for k in itav camp apoe hort boav dour davo rodo ifsp; do for x in json webp; do curl -fsSL $U/dentro/viz/$k.$x -o public/dentro/viz/$k.$x; done; done
 mkdir public/b; for k in $(curl -fsSL $U/b/lista.txt); do mkdir public/b/$k; for f in index.html f.jpg; do curl -fsSL $U/b/$k/$f -o public/b/$k/$f; done; sed -i 's#__H__#https://jacksonpires--mapa-e4bn49wv.web.app#g' public/b/$k/index.html; done
 # codigo embaralhado, com aviso e trava (protege.py)

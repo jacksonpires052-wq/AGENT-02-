@@ -147,3 +147,8 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - IFSP por dentro: `colab/lanc/ifsp_dentro.py` (modelo), `v68if.py` (pagina e atalhos no mapa). Assado aqui em 2048 com 14 amostras e limpo com `limpa_luz.py` (limpar tambem o chao). Interior ilustrativo.
 - Turma dancando no hall: `dentro/danca.js` + `danca.bin` (13,6 KB a 15 quadros/s). Passos tirados do video do Jackson com MediaPipe Pose (`danca_passos.py`), avatares originais. Som original em Web Audio, 85 bpm. `PR.musica` aceita um arquivo licenciado. Ordem: v68, v68if, v68danca, fotos_bairro, protege.
 - Foto propria de 20 bairros para a previa do WhatsApp: `fotos_bairro.py` gera `b/<bairro>/`. O `__H__` vira o endereco do site no m.sh.
+
+## v70 (02/01/2027)
+- Rodoviaria: botao Ligar a musica, viola original (`viola.py` gera `dentro/viola.mp3`, 83 s, repete sem corte). Baixa so quando a pessoa aperta.
+- IF: botoes Dancar junto e Ligar o som aparecem ja na entrada.
+- Musicas comerciais (videos do TikTok) nao entram sem o arquivo oficial e a licenca escrita para site.
