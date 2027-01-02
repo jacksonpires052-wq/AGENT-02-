@@ -212,3 +212,8 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - `#passear` abre um painel com foto (`cidade/pas.webp`, 5x4 quadros de 320x200, na ordem da lista em `P3`): Nova rodoviaria, IF, 10 predios e 8 lugares na rua. Predio novo = linha em P3 + quadro no pas.webp.
 - Andar na rua em frente: `comeca('pe',[x,z,0,deX,deZ])` ou `[x,z,raio]` (acha sozinho um ponto de rua sem predio na frente, `veja`).
 - Rodoviaria e IF sairam do painel Lancamentos (pedido do Jackson): nao voltar.
+
+## NO AR (02/01/2027): mapa e botao no jacksonpires.com, liberado pelo Jackson
+- `no_ar.sh COMMIT` publica so o mapa e o botao. `mapa_site.sh` faz a montagem e tambem roda dentro do `travas_publica.sh` (atualizacao do estoque). Copia de antes em `~/bkp_antes_do_mapa` no Cloud Shell.
+- Comentarios e notas escondidos (`sem-com`) e regras de comentario e contador do mapa com `if false` no firestore.rules ate o Jackson dizer "pode ligar".
+- LIMITE: Firebase gratis = uns 360 MB por dia no projeto todo. Visita ao mapa gasta 3 a 8 MB. Antes do video viral, tirar os arquivos pesados do Firebase (Cloudflare Pages, conta criada por ele). jsDelivr nao serve: proibe codigo embaralhado e hospedagem geral.

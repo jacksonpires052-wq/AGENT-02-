@@ -50,7 +50,7 @@ service cloud.firestore {
     // mapa 3D: quantas vezes cada bairro, lancamento, video ou trabalho foi escolhido
     match /sites/{site}/acessos/{dia}/mapa/{cod} {
       allow read, delete: if dono(site);
-      allow create: if dia.matches('20[0-9][0-9]-[01][0-9]-[0-3][0-9]') && diaValido(dia)
+      allow create: if false && /* desligado ate o Jackson dizer "pode ligar" */ dia.matches('20[0-9][0-9]-[01][0-9]-[0-3][0-9]') && diaValido(dia)
                     && cod.matches('[blvt]_[a-z0-9-]{1,70}')
                     && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
       allow update: if dia.matches('20[0-9][0-9]-[01][0-9]-[0-3][0-9]') && diaValido(dia)
@@ -58,7 +58,7 @@ service cloud.firestore {
     }
     // comentarios do mapa: o visitante so envia. Ficam escondidos ate o dono aprovar (ai vao para sites/{site}/mural)
     match /privado/{site}/mural/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['n','b','v','t','q','e'])
+      allow create: if false && /* desligado ate o Jackson dizer "pode ligar" */ request.resource.data.keys().hasOnly(['n','b','v','t','q','e'])
                     && request.resource.data.keys().hasAll(['n','b','v','t','q'])
                     && request.resource.data.n is string && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 30
                     && request.resource.data.b is string && request.resource.data.b.size() >= 1 && request.resource.data.b.size() <= 80

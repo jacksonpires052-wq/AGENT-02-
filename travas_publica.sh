@@ -10,6 +10,7 @@ cp public/novo/index.html public/index.html; sed -i 's#og:url" content="https://
 [ -f public/wd.json ] || { [ -f ${U}deploy/wd.json ] && cp ${U}deploy/wd.json public/wd.json && echo "wd.json do GitHub copiado"; }
 python3 ${U}seo_paginas.py public | tail -1
 cp ${U}deploy/google*.html public/ 2>/dev/null; cp ${U}deploy/robots.txt public/robots.txt; python3 ${U}travas_firebase.py firebase.json
+bash ${U}mapa_site.sh ${U} public firebase.json || echo "AVISO_MAPA: o mapa ou o botao 3D nao entrou, conferir"
 # As regras do banco sobem ANTES do site: o contador novo grava campos que so as regras novas aceitam.
 # Se as regras nao subirem, o site nao e publicado (o site antigo continua contando normal).
 R=$(cd ~/site-jackson && pwd); mkdir -p ~/regras && cp ${U}firestore.rules ~/regras/firestore.rules
