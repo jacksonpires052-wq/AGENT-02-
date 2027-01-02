@@ -235,3 +235,4 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - "A cor deixa frio e excluir o resto": `cor.js` ficou so com Frio, igual para todo mundo, e o botao Cor saiu (nao ha o que escolher).
 - "No jogo coloca na 3 pessoa": `v91_terceira.py`. Boneco ilustrativo proprio (BN), anda, corre, dobra joelho e cotovelo. Camera atras; raio nas paredes encurta a distancia. Em lugar apertado (menos de 1,1 m) a camera vai para os olhos dele e volta com 1,35 m.
 - No "Dancar junto" some o boneco, porque a danca ja tem o dela. Partida do Instituto foi para o lado do notebook.
+- O ponto de partida do Instituto fica no `ini` do dentro/index.html: [-28.9,-15].
