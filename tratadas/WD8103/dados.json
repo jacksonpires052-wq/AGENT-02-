@@ -1,0 +1,22 @@
+{
+  "codigo": "WD8103",
+  "titulo": "Apartamento Parque Campolim",
+  "tipo": "Apartamento",
+  "preco": 550000,
+  "bairro": "Parque Campolim",
+  "cidade": "Sorocaba",
+  "condo": "Edifício Barão de Iguatemi Residencial Clube",
+  "area": 67,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "banheiros": 1,
+  "condominio": 709.58,
+  "terreno": 79,
+  "iptu": 837.2,
+  "carac": [
+    "Varanda",
+    "Portaria 24 horas",
+    "Área de serviço"
+  ]
+}

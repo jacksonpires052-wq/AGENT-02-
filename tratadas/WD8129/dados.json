@@ -1,0 +1,27 @@
+{
+  "codigo": "WD8129",
+  "titulo": "Apartamento Jardim das Estrelas",
+  "tipo": "Apartamento",
+  "preco": 339000,
+  "bairro": "Jardim das Estrelas",
+  "cidade": "Sorocaba",
+  "condo": "",
+  "area": 48,
+  "quartos": 2,
+  "suites": 0,
+  "vagas": 1,
+  "banheiros": 1,
+  "condominio": 250,
+  "areaTipo": "construid",
+  "iptu": 200,
+  "carac": [
+    "Armários planejados na cozinha",
+    "Armários planejados nos quartos",
+    "Automação",
+    "Churrasqueira",
+    "Espaço gourmet",
+    "Varanda",
+    "Varanda gourmet",
+    "Armários planejados"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "codigo": "WD8157",
+  "titulo": "Casa Vila Angélica",
+  "tipo": "Casa",
+  "preco": 500000,
+  "bairro": "Vila Angélica",
+  "cidade": "Sorocaba",
+  "condo": "",
+  "area": 84,
+  "quartos": 2,
+  "suites": 1,
+  "vagas": 2,
+  "banheiros": 1,
+  "condominio": 0,
+  "terreno": 125,
+  "iptu": 450,
+  "carac": [
+    "Área de serviço"
+  ]
+}
