@@ -127,3 +127,6 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 
 ## v65 (02/01/2027) protecao
 - Segunda trava dentro do cidade.js, LICENSE, prova de data no m.sh (guarda em ~/provas do Cloud Shell). Repositorio fica publico por decisao do Jackson.
+
+## v66 (02/01/2027) rodape
+- Creditos em uma linha de 9 px (Esri e OpenStreetMap precisam ficar a vista). O resto abre no botao "Fontes". Paineis do celular desceram para 28 px do fundo.
