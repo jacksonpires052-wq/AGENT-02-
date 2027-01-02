@@ -24,7 +24,7 @@ def assa(nome,c,res,am,sol=(38,215,3.2,9),ceu=1.0,extra=None,cor_ceu=(.86,.92,1.
     if extra: obj('extra',*extra)
     im=bpy.data.images.new('l',res,res,float_buffer=True); im.generated_color=(0,0,0,1); q=nt.nodes.new('ShaderNodeTexImage'); q.image=im; nt.nodes.active=q
     w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(*cor_ceu,1); w.node_tree.nodes['Background'].inputs[1].default_value=ceu
-    if sol: L=bpy.data.lights.new('s','SUN'); L.energy=sol[2]; L.angle=math.radians(sol[3]); L.color=(1,.90,.76); so=bpy.data.objects.new('s',L); so.rotation_euler=(math.radians(90-sol[0]),0,math.radians(sol[1])); S.collection.objects.link(so)
+    if sol: L=bpy.data.lights.new('s','SUN'); L.energy=sol[2]; L.angle=math.radians(sol[3]); L.color=sol[4] if len(sol)>4 else (1,.90,.76); so=bpy.data.objects.new('s',L); so.rotation_euler=(math.radians(90-sol[0]),0,math.radians(sol[1])); S.collection.objects.link(so)
     for lx,ly,lz_,pw,cr,rz in luzes or []:
         L=bpy.data.lights.new('p','POINT'); L.energy=pw; L.color=cr; L.shadow_soft_size=rz; q_=bpy.data.objects.new('p',L); q_.location=(lx,-ly,lz_); S.collection.objects.link(q_)
     S.cycles.sample_clamp_indirect=4 if luzes else 0

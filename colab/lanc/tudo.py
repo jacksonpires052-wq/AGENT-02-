@@ -4,7 +4,7 @@ from motor import *; import assa as A, fora, lanc as L, alteza, publico
 from shapely.geometry import Polygon,LineString; from shapely.ops import unary_union
 from PIL import Image,ImageDraw,ImageFilter
 AR=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]; RS,AM,SA=int(AR[0]),int(AR[1]),AR[2]; Q=AR[3:] or list(L.P)
-SOL=(38,32,4.2,2.5)
+TARDE=bool(os.environ.get('TARDE')); SOL=(25,32,5.6,1.6,(1,.80,.56)) if TARDE else (38,32,4.2,2.5)   # TARDE=1: sol baixo e quente, sombra comprida
 def simples(c): UV=[np.zeros(r[0].shape[:2]+(2,)) for r in c.R]; return malha(c,UV)
 def junta(M):
     V=[];J=[];C=[];n=0
@@ -63,7 +63,7 @@ def um(n):
     for k,V in l.I.items():
         for p in V: m=mod[k]; v=fora.pose(m[0],*p[:4]); v=v+[0,0,p[4]] if len(p)>4 else v; inst.append((v,inv(m[4]),m[2]))
     T=[(fora.pose(TM[0],*p),inv(TM[4]),TM[2]) for p in l.T]; lz=(LM[0],inv(LM[4]),LM[2]); W=l.w; pl=(np.array([[-W*4,-W*4,-.02],[W*4,-W*4,-.02],[W*4,W*4,-.02],[-W*4,W*4,-.02]]),np.array([[0,3,2,1]]),np.array([[.46,.49,.38,0]]*4))
-    s=math.radians(l.g); CE=dict(sol=(SOL[0],getattr(l,'sol',SOL[1]),*SOL[2:]),ceu=.85,cor_ceu=(.80,.86,1.0),escala=4.5,fora=()); NO=dict(sol=None,ceu=.045,cor_ceu=(.45,.6,1.),escala=1.5,fora=(),luzes=l.luz)
+    s=math.radians(l.g); CE=dict(sol=(SOL[0],getattr(l,'sol',SOL[1]),*SOL[2:]),ceu=.95 if TARDE else .85,cor_ceu=(.68,.82,1.0) if TARDE else (.80,.86,1.0),escala=4.5,fora=()); NO=dict(sol=None,ceu=.045,cor_ceu=(.45,.6,1.),escala=1.5,fora=(),luzes=l.luz)
     if getattr(l,'interno',0): CE=dict(sol=(SOL[0],32,*SOL[2:]),ceu=1.1,cor_ceu=(.86,.90,1.0),escala=4.5,fora=(),luzes=l.luz)   # por dentro: luz acesa tambem de dia
     qt=range(len(l.T)) if l.dif or not l.T else [len(l.T)//2]; ex=inst+[pl]
     for sf,K in (('',CE),('n',NO)):
