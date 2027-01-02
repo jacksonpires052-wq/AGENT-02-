@@ -87,6 +87,6 @@ sai(); {const f=PR.frente;cam.position.set(f[1][0]+(f[0][0]-f[1][0])*1.7-40,f[0]
 if(RDV&&self.VIDA){ try{ PR.vida=VIDA({fora,la:self.LA_,noite:ZM.U.noite,cel,calmo}); { const c0=self.zf.casas; self.zf.casas=p=>{c0(p);PR.vida.solido(p);}; } }catch(e){ console.warn('vida',e); } }
 if(PR.k==='ifsp'&&self.DANCA)DANCA({fora,noite:ZM.U.noite,cel,calmo,cam,centro:[-5,.02,-24.6],dados:'danca.bin?v=1',musica:PR.musica}).then(d=>{PR.danca=PR.vida=d;}).catch(e=>console.warn('danca',e));
 if(RDV&&self.DANCA)DANCA({fora,noite:ZM.U.noite,cel,calmo,cam,centro:[-5.2,gh(-5.2,-47.5)+.02,-47.5],giro:Math.PI,viola:1}).then(d=>{PR.mus=d;}).catch(e=>console.warn('viola',e));
-if(RDV&&PR.original&&self.ORIG){const x=4.9,z=-46.6;PR.telao=ORIG.telao({fora,cam,noite:ZM.U.noite,pos:[x,gh(x,z)+.02,z],giro:Math.PI+.3,w:5.6,on:()=>!!self.zf.jogo&&cam.position.z<-39});const c0=self.zf.casas;self.zf.casas=p=>{c0(p);PR.telao.solido(p);};}
+if(RDV&&PR.original&&self.ORIG&&PR.vida&&PR.vida.telas)PR.telao=ORIG.telas(PR.vida.telas,cam,()=>!!self.zf.jogo&&Math.abs(cam.position.x)<53&&cam.position.z>-38);
 self.JOGO&&JOGO(self.zf);
 })();

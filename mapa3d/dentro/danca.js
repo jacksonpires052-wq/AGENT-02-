@@ -21,7 +21,10 @@ const G=[h1('p2',LJ,'r',cb,PR_,BR,{x:0,z:2.3,e:1,lider:1}),
  h1('p1',VM,'k',cb,JE,BR,{x:-2.1,z:1.2,e:1.04}),h1('p3',VE,'l',ca,PR_,AM,{x:2.1,z:1.2,e:.97}),h1('p4',AM,'k',ca,AZ,BR,{x:-1.05,z:.35,e:1.05,m:1}),h1('p2',VM,'l',cr,CQ,PR_,{x:1.05,z:.35,e:.96,m:1}),
  h1('p1',VE,'r',cl,JE,BR,{x:-3.1,z:-.2,e:.97}),h1('p4',VM,'b',ca,PR_,VM,{x:3.1,z:-.2,e:1.03}),h1('p3',VM,'k',ca,JE,BR,{x:-2.05,z:-1.3,e:1.06,m:1}),h1('p1',AM,'l',cb,AZ,BR,{x:0,z:-1.2,e:.95}),h1('p2',VE,'k',cb,CQ,PR_,{x:2.05,z:-1.3,e:1.05,m:1}),
  h1('p3',[.46,.24,.68],'k',ca,JE,BR,{x:.85,z:2.3,e:1.02,eu:1,fora:1})];
-if(cel)G.splice(5,2);if(viola){G.length=0;G.push(h1('p2',[.90,.89,.84],'k',ca,JE,[.36,.22,.13],{x:0,z:0,e:1.06,viola:1}));}
+if(cel)G.splice(5,2);if(viola){G.length=0;G.push(h1('p2',[.90,.89,.84],'k',ca,JE,[.36,.22,.13],{x:0,z:0,e:1.06,viola:1}));
+ // plateia em meia roda, com um vao para quem chega ver o violeiro. a = angulo em graus, r = distancia, q = o que a pessoa faz
+ const A=[['p1',VM,'l',cb,JE,BR,-112,2.3,'palma',.97],['p3',BR,'k',ca,PR_,BR,-88,2.5,'bala',1.05],['p2',AM,'r',cb,AZ,BR,-66,2.9,'filma',.96],['p4',AZ,'k',ca,CQ,PR_,2,3.1,'palma',1.06],['p1',[.30,.55,.50],'b',cl,JE,VM,22,2.8,'braco',.97],['p2',[.62,.60,.58],'k',[.62,.60,.58],PR_,PR_,44,3.1,'cruza',1.03],['p3',LJ,'l',ca,JE,BR,64,2.7,'bala',.95],['p1',VE,'k',cr,AZ,BR,82,2.1,'palma',.70],['p4',[.55,.36,.62],'r',ca,PR_,BR,104,2.5,'filma',.98]];
+ A.forEach((q,i)=>{if(cel&&(i===1||i===5||i===8))return;const a=q[6]*PI/180;G.push(h1(q[0],q[1],q[2],q[3],q[4],q[5],{x:Math.sin(a)*q[7],z:Math.cos(a)*q[7],e:q[9],r:a+PI,q:q[8],f:i*1.7}));});}
 const MX={c:18,s:44,t:1,k:1,l:1,b:1},IM={},mt=new THREE.ShaderMaterial({uniforms:{noite},vertexShader:'attribute vec3 kc;varying vec3 vN,vC,vW;void main(){vC=kc;mat3 m=mat3(instanceMatrix);vec3 s=vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]));vN=normalize(mat3(modelMatrix)*(m*(normal/s)));vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:'precision highp float;uniform float noite;varying vec3 vN,vC,vW;void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vW);if(!gl_FrontFacing)N=-N;float d=max(dot(N,normalize(vec3(.35,.75,.60))),0.),r=pow(1.-max(dot(N,V),0.),3.),e=pow(max(dot(N,normalize(V+normalize(vec3(.35,.75,.60)))),0.),28.);vec3 c=vC*(vec3(.50,.50,.54)+vec3(.60,.55,.48)*d+.10*N.y)+r*vec3(.16,.16,.19)+e*.07;gl_FragColor=vec4(c*mix(1.,.86,noite),1.);}',side:THREE.DoubleSide});
 for(const k in GE){const n=MX[k]*G.length,m=new THREE.InstancedMesh(GE[k],mt,n);GE[k].setAttribute('kc',m.cor=new THREE.InstancedBufferAttribute(new Float32Array(n*3),3));m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.cor.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;m.count=0;fora.add(m);IM[k]=m;}
@@ -41,7 +44,16 @@ const MA=[.52,.27,.11],MC=[.86,.62,.32],ESC_=[.13,.08,.05],PAL=[.88,.74,.46],vp=
 const instr=e=>{pv(-.06,0,0,.205,.175,.052,MA,e);pv(.16,0,0,.145,.132,.050,MA,e);pv(-.06,0,.022,.192,.162,.040,MC,e);pv(.16,0,.022,.133,.120,.038,MC,e);pv(.075,0,.058,.043,.043,.007,ESC_,e);pv(-.115,0,.062,.011,.052,.008,ESC_,e);vp(.27,0,.045,e);J[18].copy(q1);vp(.66,0,.03,e);J[19].copy(q1);mem(J[18],J[19],.021*e,ESC_,VF);pv(.715,0,.022,.072,.034,.012,MA,e);for(const u of [-.012,0,.012]){vp(-.11,u,.070,e);J[18].copy(q1);vp(.67,u*.8,.055,e);J[19].copy(q1);mem(J[18],J[19],.0013*e,[.95,.93,.85],VF);}
  J[18].set(J[0].x,0,J[0].z-.03);J[19].set(J[0].x,J[0].y-.10*e,J[0].z-.03);mem(J[18],J[19],.17,[.40,.25,.14],q3);
  const C=J[17];q5.copy(O[3]);q4.copy(O[4]).addScaledVector(q5,-O[4].dot(q5)*.85).normalize();q5.addScaledVector(q4,-q5.dot(q4)).normalize();q6.crossVectors(q5,q4);const ch=(b,c,x,y,w,k)=>{q1.copy(C).addScaledVector(q5,b*e).addScaledVector(q4,c*e);bx('s',q1,q6,q5,q4,x*e,y*e,w*e,k);};ch(.078,-.005,.205,.013,.215,PAL);ch(.115,-.015,.108,.085,.122,PAL);ch(.095,-.013,.113,.020,.127,[.30,.13,.08]);};
-const boneco=(g,t,i)=>{const e=g.e;if(g.viola)toca(t,e);else pega(t,g.m);const pele=TOM[g.s],esc=g.c.map(v=>v*.82);
+// quem assiste: em pe, virado para o violeiro, no compasso da musica
+const ED=new V3(0,1,0),assiste=(g,t)=>{const on=api.toca?1:.4,w=t*2*PI*.62+g.f*.15,s=Math.sin(w),y=Math.sin(w*.5+g.f),p=g.q==='palma',k=p?Math.max(0,Math.sin(w*2))*on:0,a=(n,x,Y,z)=>O[n].set(x,Y,z).normalize();rx=s*.05*on;
+ a(0,1,s*.05*on,0);a(1,s*.05*on,1,.02);a(2,1,-s*.03*on,0);a(3,-s*.04*on,1,.05);a(4,y*.16,-.10+.05*Math.sin(w*2)*on,1);a(9,.07+s*.03*on,-1,.05+.04*on*Math.max(0,s));a(10,-.02,-1,-.06-.05*on*Math.max(0,s));a(11,.22,-.12,1);a(12,-.07+s*.03*on,-1,.05+.04*on*Math.max(0,-s));a(13,.02,-1,-.06-.05*on*Math.max(0,-s));a(14,-.22,-.12,1);
+ if(p){a(5,.30,-.82,.46);a(6,-.86+k*.42,.34,.52);a(7,-.30,-.82,.46);a(8,.86-k*.42,.34,.52);}
+ else if(g.q==='filma'){a(5,.28,-.42,.86);a(6,-.42,.72,.55);a(7,-.16,-1,.06);a(8,-.02,-.96,.26);}
+ else if(g.q==='braco'){a(5,.42+s*.14,.86,.16);a(6,-.02+s*.30,1,.08);a(7,-.42+s*.14,.86,.16);a(8,.02+s*.30,1,.08);}
+ else if(g.q==='cruza'){a(5,.24,-.90,.34);a(6,-.90,.18,.38);a(7,-.24,-.90,.34);a(8,.90,.06,.42);}
+ else{a(5,.20+.05*s,-1,.10);a(6,.04,-.95,.34+.12*s*on);a(7,-.20+.05*s,-1,.10);a(8,-.04,-.95,.34-.12*s*on);}
+ for(let n=0;n<15;n++)O[n].applyAxisAngle(ED,g.r);};
+const boneco=(g,t,i)=>{const e=g.e;if(g.viola)toca(t,e);else if(g.q)assiste(g,t);else pega(t,g.m);const pele=TOM[g.s],esc=g.c.map(v=>v*.82);
  J[0].set(0,0,0);ad(J[1],J[0],O[0],.088*e);ad(J[2],J[0],O[0],-.088*e);ad(J[3],J[0],O[1],.47*e);ad(J[4],J[3],O[2],.165*e);ad(J[5],J[3],O[2],-.165*e);
  ad(J[6],J[4],O[5],.265*e);ad(J[7],J[6],O[6],.235*e);ad(J[8],J[5],O[7],.265*e);ad(J[9],J[8],O[8],.235*e);ad(J[10],J[1],O[9],.415*e);ad(J[11],J[10],O[10],.405*e);ad(J[12],J[11],O[11],.13*e);ad(J[13],J[2],O[12],.415*e);ad(J[14],J[13],O[13],.405*e);ad(J[15],J[14],O[14],.13*e);ad(J[16],J[3],O[3],.085*e);ad(J[17],J[3],O[3],.235*e);
  const mi=Math.min(J[11].y,J[12].y+.03,J[14].y,J[15].y+.03)-.085*e;q1.set(g.x-(g.lider&&api.on?.85:0)+rx*(api.on?.6:1),-mi,g.z);for(let k=0;k<18;k++)J[k].add(q1);
@@ -57,6 +69,7 @@ const boneco=(g,t,i)=>{const e=g.e;if(g.viola)toca(t,e);else pega(t,g.m);const p
  no(0,.022,-.012);bx('k',q1,q6,T.copy(q5).addScaledVector(q4,-.34).normalize(),J[18].crossVectors(q6,T).normalize(),.110*e,.122*e,.118*e,g.cc);
  if(g.cab==='l'){no(0,.0,-.045);bx('l',q1,q6,q5,q4,.105*e,.125*e,.085*e,g.cc);} else if(g.cab==='r'){no(0,.075,-.125);bo(q1,.042*e,g.cc);no(0,.03,-.16);const ba=Math.sin(t*BPM/60*PI)*.35;J[18].copy(q1);ad(J[19],J[18],q5,-.24*e);J[19].addScaledVector(q6,ba*.16*e).addScaledVector(q4,-.05*e);mem(J[18],J[19],.046*e,g.cc,q3);bo(J[19],.037*e,g.cc);} else if(g.cab==='b'){no(0,.145,-.03);bo(q1,.06*e,g.cc);}
  if(g.viola)instr(e);
+ if(g.q==='filma'){ad(q1,J[7],O[6],.10*e);q5.set(0,1,0);bx('s',q1,q2,q5,q3,.045*e,.085*e,.010*e,[.06,.07,.09]);}
  M.makeScale(1,1,1).setPosition((J[11].x+J[14].x)/2,.012,(J[11].z+J[14].z)/2);som_.setMatrixAt(som_.count++,M);};
 // ---- letreiros
 const letra=(t,w,h,x,y,zz,f,c='#fff')=>{const q=document.createElement('canvas'),k=160;q.width=w*k;q.height=h*k;const g=q.getContext('2d');g.fillStyle=f;g.fillRect(0,0,q.width,q.height);g.fillStyle=c;let s=q.height*.6;g.textAlign='center';g.textBaseline='middle';do{g.font=`700 ${s}px system-ui,Roboto,sans-serif`;s*=.94;}while(g.measureText(t).width>q.width*.9);g.fillText(t,q.width/2,q.height*.53);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(q)}));m.position.set(x,y,zz);fora.add(m);};

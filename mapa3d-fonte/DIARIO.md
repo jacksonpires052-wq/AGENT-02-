@@ -171,5 +171,5 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - `v75.py`: ceu novo (`ceuB`), nuvem que anda, sombra de nuvem, ar com profundidade (`ZM.NB`), parede com relevo fino e encardido, gramado natural. Creta, Zafira e /dentro/. Celular usa conta mais curta (`CL`). O mapa da cidade nao mudou.
 - `colab/predios.ipynb`: 6 predios do /dentro/ em 2K com `TARDE=1` (sol baixo e quente). Entra em `mapa3d/lanc/<k>x` com `PR.dir`. Ver `/tmp/foto.py` no fim do nome T.
 - Colab so aceita 1 sessao com placa por vez. Tela desconectada nao quer dizer que a rodada caiu: clicar em Reconectar.
-- v76: `v76.py`, telao na praca da rodoviaria (`ORIG.telao` em original.js). O tocador do YouTube e encaixado nos 4 cantos da tela 3D so com CSS. Ao apertar, a camera vira para ele. Longe, de costas ou dentro do predio volta para a janelinha (o tocador precisa ficar a vista).
+- v76: `v76.py`. O Jackson nao quis telao novo na praca: o tocador do YouTube entra nas 4 telas de anuncio que ja existem (`f.telas` em vida.js, `ORIG.telas` em original.js), so com CSS. Botao `Ver na tela grande`. Fora das telas, janelinha. Plateia do violeiro em danca.js (`assiste`): palma, balanco, celular, braco para cima.
 - `recebe_predios.py`: encaixa os zips do predios.ipynb em `lanc/<k>x`, testado com o Horto.
