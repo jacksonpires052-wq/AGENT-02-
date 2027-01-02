@@ -152,3 +152,7 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Rodoviaria: botao Ligar a musica, viola original (`viola.py` gera `dentro/viola.mp3`, 83 s, repete sem corte). Baixa so quando a pessoa aperta.
 - IF: botoes Dancar junto e Ligar o som aparecem ja na entrada.
 - Musicas comerciais (videos do TikTok) nao entram sem o arquivo oficial e a licenca escrita para site.
+
+## v71 (02/01/2027)
+- IF: a turma danca no patio, em frente a porta. Entrada do passeio mais longe para ver a roda inteira. Duas pessoas paradas sairam do modelo (`v71.py`).
+- Rodoviaria: violeiro sentado na praca da frente (mesmo `danca.js`, com `viola:1`), mao direita dedilha e a esquerda anda no braco. Som fica mais alto perto dele. `v71.py` roda uma vez so.
