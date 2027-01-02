@@ -7,11 +7,12 @@ def pega(d,p,L):
     os.makedirs(d,exist_ok=True)
     for f in L: open(d+'/'+f.split('/')[-1]+'.py','wb').write(u.urlopen(u.Request(R+(f if '/' in f else p+'/'+f)+'.py?t=%d'%time.time(),headers={'User-Agent':'creta'}),timeout=60).read())
 pega('/content/dec/dentro','dentro',('motor','assa','plantas','aptos','nav','decora','aps'))
-for d in ('creta','zafira'): pega('/content/dec/'+d,d,('motor','assa','plantas','aptos','nav','comodos','decora','dentro/aps'))
+for d in ('creta','zafira'): pega('/content/dec/'+d,d,('motor','assa','plantas','aptos','nav','comodos','fora','decora','dentro/aps'))
 B=glob.glob('/content/blender-*/blender'); assert B,'sem blender: rode antes a celula da rodoviaria'
 t=time.time()
-for d in ('dentro','creta','zafira'):
-    sh(f'cp -r /content/creta/lib /content/dec/{d}/lib'); p=subprocess.Popen(f'{B[0]} -b --python aps.py -- 2048 512 /content/saidec/{d}',shell=True,cwd='/content/dec/'+d,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True); L=[]
+import sys
+for d in (sys.argv[1:] or ('dentro','creta','zafira')):
+    sh(f'rm -rf /content/dec/{d}/lib'); sh(f'cp -r /content/creta/lib /content/dec/{d}/lib'); p=subprocess.Popen(f'{B[0]} -b --python aps.py -- 2048 512 /content/saidec/{d}',shell=True,cwd='/content/dec/'+d,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True); L=[]
     for l in p.stdout:
         L.append(l)
         if 'PRONTO' in l or 'Error' in l: print(round(time.time()-t),d,l.strip(),flush=True)
