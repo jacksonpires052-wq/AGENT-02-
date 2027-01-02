@@ -230,3 +230,8 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Medido depois: pagina inicial ainda gasta ~1,4 MB por visita no Firebase (fundo.mp4 695 KB, wd.json 298, mundo.json 122), ~250 visitas novas/dia no limite de 360 MB. O mapa direto (/cidade/) gasta ~0,1 MB.
 - Satelite da Esri: ~220 quadradinhos por abertura no computador; cota gratis de 2 milhoes/mes, perto de 9 mil aberturas/mes.
 - Falta o sim do Jackson para mandar o video da capa e as imagens da pagina inicial para o Cloudflare.
+
+## 02/01/2027, 16:05 a 16:20: so a cor Frio e jogo em 3a pessoa
+- "A cor deixa frio e excluir o resto": `cor.js` ficou so com Frio, igual para todo mundo, e o botao Cor saiu (nao ha o que escolher).
+- "No jogo coloca na 3 pessoa": `v91_terceira.py`. Boneco ilustrativo proprio (BN), anda, corre, dobra joelho e cotovelo. Camera atras; raio nas paredes encurta a distancia. Em lugar apertado (menos de 1,1 m) a camera vai para os olhos dele e volta com 1,35 m.
+- No "Dancar junto" some o boneco, porque a danca ja tem o dela. Partida do Instituto foi para o lado do notebook.
