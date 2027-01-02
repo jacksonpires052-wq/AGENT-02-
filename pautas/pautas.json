@@ -2531,7 +2531,7 @@
     "fonte": "Brain Inteligência Estratégica, via Revista Oeste",
     "link": "https://revistaoeste.com/economia/credito-caro-adia-planos-de-compra-da-casa-propria-em-2027/",
     "data_noticia": "2026-12-27",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261229-inadimplencia-familias-63",
@@ -2615,7 +2615,7 @@
     "fonte": "Exame, com dados da B3",
     "link": "https://exame.com/invest/mercados/fundos-imobiliarios-giram-r-114-bilhoes-mas-caem-em-2026-o-que-pode-mudar-em-2027/",
     "data_noticia": "2026-12-27",
-    "usada": false
+    "usada": "vencida"
   },
   {
     "id": "20261231-juro-credito-livre-504",
@@ -2656,6 +2656,104 @@
     "pra_voce": "Lá fora, juro alto já fez a casa parar de subir. Aqui o imóvel ainda sobe acima da inflação, mesmo com Selic alta, porque falta moradia e o Minha Casa, Minha Vida segura a demanda.",
     "fonte": "Nationwide (via Financial Reporter)",
     "link": "https://www.financialreporter.co.uk/house-prices-end-2026-in-decline-as-higher-mortgage-rates-weigh-on-demand-nationwide.html",
+    "data_noticia": "2026-12-30",
+    "usada": false
+  },
+  {
+    "id": "20270102-ifix-2026-397",
+    "coletada_em": "2027-01-02 04:50",
+    "categoria": "Investimento/FII",
+    "titulo": "Fundos imobiliários fecham 2026 com queda de 3,97%",
+    "fato": "O IFIX, índice dos fundos imobiliários da B3, terminou 2026 aos 3.625,52 pontos, com queda de 3,97% no ano. Em 2025 ele tinha subido 21,15%.",
+    "numero": "-3,97%",
+    "detalhe": "A conta não inclui os aluguéis pagos todo mês. Com os rendimentos, vários fundos grandes fecharam o ano no azul, como MCCI11 (+12,3%) e KNRI11 (+9,6%), segundo a Elos Ayta.",
+    "pra_voce": "Cota mais barata significa rendimento maior sobre o preço pago. Quem investe em imóvel pela Bolsa começa 2027 comprando mais barato que um ano atrás.",
+    "fonte": "FIIs.com.br (Suno) e Seu Dinheiro/Elos Ayta",
+    "link": "https://fiis.com.br/noticias/ifix-fechamento-30-dezembro-2026",
+    "data_noticia": "2026-12-30",
+    "usada": false
+  },
+  {
+    "id": "20270102-caged-construcao-41mil",
+    "coletada_em": "2027-01-02 04:50",
+    "categoria": "Brasil",
+    "titulo": "Construção fecha 41,9 mil vagas em novembro",
+    "fato": "A construção civil perdeu 41.933 vagas com carteira em novembro, o pior setor do mês no Caged. Construção de edifícios respondeu por 15.309 dessas perdas.",
+    "numero": "41.933 vagas",
+    "detalhe": "No acumulado de janeiro a novembro, o setor ainda criou 152.354 vagas, alta de 5,16%. Fim de ano costuma ter mais demissões em obra.",
+    "pra_voce": "Menos gente nas obras pode atrasar entregas e segurar lançamentos em 2027. Vale conferir o andamento da obra antes de fechar na planta.",
+    "fonte": "Ministério do Trabalho e Emprego (Novo Caged)",
+    "link": "https://agenciagov.ebc.com.br/noticias/202612/brasil-registra-saldo-positivo-de-1-2-milhao-de-empregos-formais-de-janeiro-a-novembro-de-2026",
+    "data_noticia": "2026-12-30",
+    "usada": false
+  },
+  {
+    "id": "20270102-sorocaba-caged-436",
+    "coletada_em": "2027-01-02 04:50",
+    "categoria": "Sorocaba e região",
+    "titulo": "Sorocaba fecha 436 vagas em novembro; obra lidera",
+    "fato": "Sorocaba terminou novembro com saldo negativo de 436 empregos formais, o primeiro resultado negativo para o mês na série do Caged. A construção teve 855 demissões e só 602 contratações.",
+    "numero": "-436 vagas",
+    "detalhe": "Comércio e serviços contrataram mais do que demitiram. E o próprio setor reclama de falta de mão de obra qualificada na cidade, com idade média de 42 anos.",
+    "pra_voce": "Obra com menos gente pode atrasar. Quem compra imóvel na planta em Sorocaba deve acompanhar o cronograma e o histórico da construtora.",
+    "fonte": "Jornal Cruzeiro do Sul (dados do Caged)",
+    "link": "https://www.jornalcruzeiro.com.br/sorocaba/noticias/2026/12/770514-sorocaba-fecha-novembro-com-saldo-negativo-de-emprego-pela-primeira-vez.html",
+    "data_noticia": "2026-12-30",
+    "usada": false
+  },
+  {
+    "id": "20270102-reforma-tributaria-marco",
+    "coletada_em": "2027-01-02 04:50",
+    "categoria": "Brasil",
+    "titulo": "Novo imposto sobre imóvel fica para 1º de março",
+    "fato": "A cobrança da CBS e do IBS, os novos impostos da reforma tributária, que começaria em 1º de janeiro de 2027, foi adiada para 1º de março. Receita e Comitê Gestor publicaram o ato em 30 de dezembro.",
+    "numero": "2 meses",
+    "detalhe": "O adiamento veio de acordo homologado pelo ministro Dias Toffoli, do STF, e ainda passa pelo plenário. A data é tratada como única e sem nova prorrogação.",
+    "pra_voce": "Em janeiro e fevereiro, venda e aluguel de imóvel seguem as regras de 2026. Quem vai fechar negócio ganha dois meses sem mudança de imposto.",
+    "fonte": "Abrainc e Ato Conjunto RFB/CGIBS nº 30",
+    "link": "https://abrainc.org.br/noticias/reforma-tributaria-stf-adia-cobranca-do-ibs-cbs-e-imposto-seletivo-para-marco-de-2027",
+    "data_noticia": "2026-12-30",
+    "usada": false
+  },
+  {
+    "id": "20270102-fii-ofertas-153bi",
+    "coletada_em": "2027-01-02 04:50",
+    "categoria": "Investimento/FII",
+    "titulo": "FIIs pedem R$ 153 bi em 2026, mas captam R$ 81,8 bi",
+    "fato": "Os fundos imobiliários registraram 479 ofertas de novas cotas em 2026, pedindo até R$ 153 bilhões, 33,9% mais que em 2025. O dinheiro que entrou de fato nas ofertas encerradas foi de R$ 81,8 bilhões.",
+    "numero": "R$ 81,8 bi",
+    "detalhe": "Ainda há 150 ofertas abertas, com R$ 36,2 bilhões. Se captarem no mesmo ritmo, a safra de 2026 pode chegar perto de R$ 107 bilhões.",
+    "pra_voce": "Tem muito fundo querendo dinheiro novo para comprar imóvel. Para o investidor, é hora de escolher com calma e olhar preço e histórico de cada oferta.",
+    "fonte": "InfoMoney (dados da CVM)",
+    "link": "https://infomoney.com.br/onde-investir/fiis-ofertas-153-bilhoes-captacao-2026/",
+    "data_noticia": "2026-12-29",
+    "usada": false
+  },
+  {
+    "id": "20270102-china-venda-nova-258",
+    "coletada_em": "2027-01-02 04:50",
+    "categoria": "Mundo",
+    "titulo": "China: venda de imóvel novo cai 25,8% em dezembro",
+    "fato": "A venda de imóveis novos nas 50 principais cidades da China caiu 25,8% em dezembro, na comparação com um ano antes. No ano todo, a queda foi de 11,5%.",
+    "numero": "-25,8%",
+    "detalhe": "O usado foi na direção contrária: a venda subiu 8,3% em 2026, porque o preço do usado caiu em 99 de 100 cidades e atraiu o comprador.",
+    "pra_voce": "Preço mais baixo atrai comprador em qualquer país. No Brasil, imóvel usado bem negociado também pode sair mais em conta que o lançamento.",
+    "fonte": "China Index Academy, via AssetGrow e Zhitong Finance",
+    "link": "https://www.assetgrow.lt/en/naujienos/kinijos-nauju-bustu-pardavimai-50-miestu-gruodi-smuko-25-8-antrine-rinka-augo-7",
+    "data_noticia": "2026-12-31",
+    "usada": false
+  },
+  {
+    "id": "20270102-espanha-vendas-169",
+    "coletada_em": "2027-01-02 04:50",
+    "categoria": "Mundo",
+    "titulo": "Espanha: venda de casa cai 16,9%, mas preço sobe 14,5%",
+    "fato": "A Espanha vendeu 51.356 imóveis em novembro, 16,9% menos que um ano antes, segundo os cartórios. Mesmo assim, o preço do apartamento subiu 14,5%, para 2.587 euros o metro quadrado.",
+    "numero": "-16,9%",
+    "detalhe": "O preço sobe há 40 meses seguidos porque falta oferta. E o financiamento também caiu: foram 18,1% menos hipotecas no mês.",
+    "pra_voce": "Vender menos nem sempre derruba o preço. Quando falta imóvel, o valor segue subindo, e esperar pode sair mais caro.",
+    "fonte": "Qué! e El Inmobiliario mes a mes (dados dos cartórios)",
+    "link": "https://www.que.es/2026/12/30/ventas-vivienda-noviembre-caen-16-9/",
     "data_noticia": "2026-12-30",
     "usada": false
   }
