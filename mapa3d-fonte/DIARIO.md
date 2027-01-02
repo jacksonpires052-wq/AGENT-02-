@@ -207,3 +207,8 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - `botao3d.py` poe o botao Sorocaba 3D embaixo do Buscar. Nao foi para `deploy/` de proposito: o site real so muda com "pode colocar o mapa".
 - `trava_copia.py`: sem copiar texto, botao direito, arrastar, salvar, ver codigo e imprimir, em todas as paginas menos acessos e painel. Entra pelo `m.sh`. Ao liberar o site real, rodar igual e deixar a trava de endereco SEM o endereco de teste.
 - `botao3d.py` tambem poe "Ver em 3D" nos 10 lancamentos do site com maquete (cartao, vitrine e pagina). Ecivitas Alteza e terreno e nao esta na lista do site.
+
+## v86 (02/01/2027): botao de andar com tudo que existe em 3D
+- `#passear` abre um painel com foto (`cidade/pas.webp`, 5x4 quadros de 320x200, na ordem da lista em `P3`): Nova rodoviaria, IF, 10 predios e 8 lugares na rua. Predio novo = linha em P3 + quadro no pas.webp.
+- Andar na rua em frente: `comeca('pe',[x,z,0,deX,deZ])` ou `[x,z,raio]` (acha sozinho um ponto de rua sem predio na frente, `veja`).
+- Rodoviaria e IF sairam do painel Lancamentos (pedido do Jackson): nao voltar.
