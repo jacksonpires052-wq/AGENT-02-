@@ -173,3 +173,7 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Colab so aceita 1 sessao com placa por vez. Tela desconectada nao quer dizer que a rodada caiu: clicar em Reconectar.
 - v76: `v76.py`. O Jackson nao quis telao novo na praca: o tocador do YouTube entra nas 4 telas de anuncio que ja existem (`f.telas` em vida.js, `ORIG.telas` em original.js), so com CSS. Botao `Ver na tela grande`. Fora das telas, janelinha. Plateia do violeiro em danca.js (`assiste`): palma, balanco, celular, braco para cima.
 - `recebe_predios.py`: encaixa os zips do predios.ipynb em `lanc/<k>x`, testado com o Horto.
+
+## v77 (02/01/2027): notebook e caixa de som; Veredas
+- Rodoviária: notebook na mesinha ao lado do violeiro, caixa de som do lado, e o vídeo do YouTube abre na tela do notebook. IF: notebook e som na frente da turma que dança (tela com barras, falta o nome da música).
+- Residencial Veredas (MRV) a partir do book: 3 torres, lazer, portaria e plantas 44,17 e 43,56. Página /dentro/?p=vere. Luz feita no Colab (colab/veredas.ipynb), encaixe com recebe_veredas.py. Falta: ficha própria no mapa e em Lançamentos, entorno de 200 m.
