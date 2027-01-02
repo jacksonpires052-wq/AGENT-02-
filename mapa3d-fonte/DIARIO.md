@@ -108,3 +108,6 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Mirage com a fachada nova. Casinha da frente fora (mapa e pagina). Loja vizinha baixa e branca.
 - Travamento: resolucao ajustada sozinha em /dentro/, creta e zafira (AQ); no mapa, um modelo por vez (self.CRG) e foto de perto so quando o passeio para.
 - Assado no ambiente do Claude (1536 a 2048, 10 a 14 amostras + OIDN). Codigo: colab/lanc/publico.py, mapa3d-fonte/v60.py.
+
+## v61 (01/01/2027)
+- Aba Videos no celular: painel menor (31dvh), linhas de uma altura so, para o mapa aparecer.
