@@ -120,3 +120,7 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - dentro/vida.js: espaco da Silvana no saguao (x 6,4 a 15,6, z 15,8 a 20,6), ela, cliente na cadeira, atendente, fila, telas de anuncio que trocam a cada 7 s. Parede bate no modo andar (`VIDA().solido`). Botoes "Falar com a Silvana" e "Instagram dela" perto do espaco (jogo.js).
 - cidade.js: `studio(o)` desenha o Studio; negocios.json com `st,r,e,tel,ig,msg`. Clique no modelo ou no nome abre o cartao. Posicao aproximada, sem bloco nem apartamento.
 - Instagram certo: silvanaassafestetica (o silvanaassafsobrancelhas nao existe mais).
+
+## v64 (02/01/2027) tela preta na rodoviaria
+- O primeiro quadro pode vir com hora anterior ao carregamento: dt negativo quebrava o caminho do onibus e parava tudo. dt agora nunca e negativo, e erro em vida.js nao derruba mais a tela.
+- REGRA DE TESTE: alem dos testes com reduced_motion, rodar sempre /tmp/br.py e /tmp/neg.py (animacao ligada e primeiro quadro atrasado). Copia em mapa3d-fonte/teste_quadro.py.
