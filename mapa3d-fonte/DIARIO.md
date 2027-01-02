@@ -226,3 +226,7 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Projeto Pages `sorocaba3d`, ramo `cdn`, endereco https://sorocaba3d.pages.dev (gratis). Outros ramos nao publicam la.
 - `mapa3d-fonte/cdn.txt` guarda o endereco. Apagar esse arquivo e publicar de novo volta tudo para o Firebase.
 - Mudou .bin, .webp, .json ou .mp3 do mapa: atualizar tambem o ramo `cdn`, senao o site usa o arquivo velho.
+- Publicado no jacksonpires.com as ~16:15 de 02/01/2027 (commit 798ce4c, FIM-NO-AR). Conferido: cidade, IF, rodoviaria, Veredas, Zafira e Creta puxam tudo do Cloudflare.
+- Medido depois: pagina inicial ainda gasta ~1,4 MB por visita no Firebase (fundo.mp4 695 KB, wd.json 298, mundo.json 122), ~250 visitas novas/dia no limite de 360 MB. O mapa direto (/cidade/) gasta ~0,1 MB.
+- Satelite da Esri: ~220 quadradinhos por abertura no computador; cota gratis de 2 milhoes/mes, perto de 9 mil aberturas/mes.
+- Falta o sim do Jackson para mandar o video da capa e as imagens da pagina inicial para o Cloudflare.
