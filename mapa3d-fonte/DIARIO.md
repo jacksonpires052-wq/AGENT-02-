@@ -166,3 +166,8 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 ## v74 (02/01/2027)
 - Rodoviaria: Ouvir a original abre o tocador oficial do YouTube numa janelinha visivel (`dentro/original.js`, `PR.original` = {v,t}). Video qqe9CBj8rl0, canal Almir Sater - Topic, incorporacao liberada no oEmbed. Nada copiado.
 - `recebe_colab.py` recebe o melhorias-3d.zip. Ao trocar lazer/chao, subir o `V='?v=6'` do dentro.js: webp e bin ficam 7 dias no cache.
+
+## v75 (02/01/2027): so nos predios separados
+- `v75.py`: ceu novo (`ceuB`), nuvem que anda, sombra de nuvem, ar com profundidade (`ZM.NB`), parede com relevo fino e encardido, gramado natural. Creta, Zafira e /dentro/. Celular usa conta mais curta (`CL`). O mapa da cidade nao mudou.
+- `colab/predios.ipynb`: 6 predios do /dentro/ em 2K com `TARDE=1` (sol baixo e quente). Entra em `mapa3d/lanc/<k>x` com `PR.dir`. Ver `/tmp/foto.py` no fim do nome T.
+- Colab so aceita 1 sessao com placa por vez. Tela desconectada nao quer dizer que a rodada caiu: clicar em Reconectar.
