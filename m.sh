@@ -25,6 +25,21 @@ grep -q 'self.CHAVE=' public/index.html || { echo "sem chave"; exit 1; }
 cat > firebase.json <<'J'
 {"hosting":{"site":"jacksonpires","public":"public","headers":[{"source":"**","headers":[{"key":"X-Robots-Tag","value":"noindex, noai, noimageai"},{"key":"tdm-reservation","value":"1"},{"key":"X-Frame-Options","value":"SAMEORIGIN"},{"key":"Content-Security-Policy","value":"frame-ancestors 'self'"},{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Permissions-Policy","value":"camera=(), payment=(), usb=()"},{"key":"Cache-Control","value":"no-cache"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]},{"source":"**/*.@(webp|bin)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}}
 J
+# site completo no link de teste: copia do que esta publicado hoje + botao Sorocaba 3D + mapa. O site real nao muda e as regras do banco nao sobem
+S=~/site-jackson; R=${U%/mapa3d}
+if [ -f $S/public/novo/index.html ] && [ -f ~/fbcfg.txt ]; then
+  curl -fsSL $U/s3d.webp -o public/s3d.webp; curl -fsSL $R/mapa3d-fonte/botao3d.py -o botao3d.py
+  cp -r $S/public tudo; rm -f public/index.html public/robots.txt; cp -r public/. tudo/
+  python3 botao3d.py $S/public/index.html tudo/index.html; python3 botao3d.py $S/public/novo/index.html tudo/novo/index.html
+  python3 - $S/firebase.json <<'PY'
+import json,sys
+t=json.load(open('firebase.json'))['hosting']; c=json.load(open(sys.argv[1]))['hosting']; c=c[0] if isinstance(c,list) else c
+for k in ('rewrites','redirects','cleanUrls','trailingSlash'):
+    if k in c: t[k]=c[k]
+t['public']='tudo'; json.dump({'hosting':t},open('firebase.json','w')); print('site completo:',[k for k in t])
+PY
+  echo "tamanho: $(du -sh tudo | cut -f1), $(find tudo -type f | wc -l) arquivos"
+fi
 (command -v firebase >/dev/null && firebase hosting:channel:deploy mapa --project $P --expires 30d --non-interactive || npx -y firebase-tools hosting:channel:deploy mapa --project $P --expires 30d --non-interactive) | grep -iE "url|https|erro|error" 
 # prova de data gratis (OpenTimestamps). Se falhar, a publicacao nao para
 ( mkdir -p ~/provas; cd ~/provas; N=mapa-$(date +%Y%m%d-%H%M).sha256; (cd $D/public; find . -type f -print0 | sort -z | xargs -0 sha256sum) > $N; pip install -q --user opentimestamps-client >/dev/null 2>&1; timeout 60 ~/.local/bin/ots stamp $N >/dev/null 2>&1 && echo "prova de data: $N" ) || true  # PROVA.sha256

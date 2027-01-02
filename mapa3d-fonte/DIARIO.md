@@ -201,3 +201,7 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 ## v84 (02/01/2027): Bate Coxa no notebook do IF
 - Saíram as placas Esquerda e Direita e a faixa Pensa diferente, a pedido do Jackson. Não trazer de volta.
 - Clipe oficial JwY-gRQ57ys no tocador do YouTube, na tela do notebook, que agora olha para quem chega. Começa no primeiro toque. Longe da tela por 6 s, fecha.
+
+## v85 (02/01/2027): site completo no link de teste
+- `m.sh`: o link de teste agora e o site inteiro (copia do que esta no ar + botao + mapa em /cidade/). Se faltar a pasta do site no Cloud Shell, sobe so o mapa, como antes.
+- `botao3d.py` poe o botao Sorocaba 3D embaixo do Buscar. Nao foi para `deploy/` de proposito: o site real so muda com "pode colocar o mapa".
