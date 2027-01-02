@@ -6,7 +6,7 @@ from shapely.ops import unary_union
 from motor import *
 import fora as F
 VID=(.34,.44,.54); AG=(.16,.52,.62)
-GR,AS,CO,PI,VG=(104,130,62),(92,89,92),(200,193,182),(188,184,178),(186,182,174); DK=(170,120,80); AZ=(66,170,196)
+GR,AS,CO,PI,VG=(104,130,62),(128,125,122),(200,193,182),(188,184,178),(186,182,174); DK=(170,120,80); AZ=(66,170,196)
 class Lote:
     def __init__(s,esc,c,g,anc,terr,lim=14): s.e=esc; s.c=c; s.g=g; a=math.radians(g); s.r=(math.cos(a),math.sin(a)); p=s.q(*anc[0]); s.o=[anc[1][0]-p[0]*s.r[0]+p[1]*s.r[1],anc[1][1]-p[0]*s.r[1]-p[1]*s.r[0]]; s.terr=[s.q(*p) for p in terr]; s.T=[]; s.op=[]; s.I={k:[] for k in ('palma','arl','arb','car0','car1','car2','car3')}; s.luz=[]; s.rd=random.Random(7); s.lz=[]; s.lim=lim
     def q(s,x,y): return ((x-s.c[0])*s.e,(y-s.c[1])*s.e)

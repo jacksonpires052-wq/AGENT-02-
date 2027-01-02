@@ -101,3 +101,10 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Silvana: pino aproximado (`ap`), falta endereco, fotos da sala (`f`) e ok dela.
 - firestore.rules e deploy/acessos aceitam nota (`e`) e "foi atendido" (`a`). So publicar depois do "pode ligar".
 - Pendente do Colab: torres-3d.zip (fachada nova do Mirage), decoracao.zip, rodoviaria-3d.zip.
+
+## v60 (01/01/2027)
+- Rodoviaria refeita pela imagem oficial (noticias.sorocaba.sp.gov.br, 26/12/2022): vidro escuro por fora (uniform `den` no vidro do planta.js), forro de madeira, verde caindo da laje, onibus com rodas, pessoas, patio claro.
+- IFSP refeito pela foto do Portal Porque (05/2026): faixas em dois verdes e branco, bloco A com placas, torre de agua.
+- Mirage com a fachada nova. Casinha da frente fora (mapa e pagina). Loja vizinha baixa e branca.
+- Travamento: resolucao ajustada sozinha em /dentro/, creta e zafira (AQ); no mapa, um modelo por vez (self.CRG) e foto de perto so quando o passeio para.
+- Assado no ambiente do Claude (1536 a 2048, 10 a 14 amostras + OIDN). Codigo: colab/lanc/publico.py, mapa3d-fonte/v60.py.
