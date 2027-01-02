@@ -221,3 +221,8 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 ## Cloudflare (02/01/2027)
 - Ramo `cdn` = so os arquivos pesados (bin, webp, json, mp3), para o Cloudflare Pages servir de graca. Mudou modelo ou foto do mapa: atualizar tambem o ramo `cdn`.
 - `cdn.py PASTA ENDERECO` faz o mapa buscar la e voltar para o site se falhar. Liga quando `mapa3d-fonte/cdn.txt` tiver o endereco.
+
+## 02/01/2027 tarde: Cloudflare ligado
+- Projeto Pages `sorocaba3d`, ramo `cdn`, endereco https://sorocaba3d.pages.dev (gratis). Outros ramos nao publicam la.
+- `mapa3d-fonte/cdn.txt` guarda o endereco. Apagar esse arquivo e publicar de novo volta tudo para o Firebase.
+- Mudou .bin, .webp, .json ou .mp3 do mapa: atualizar tambem o ramo `cdn`, senao o site usa o arquivo velho.
