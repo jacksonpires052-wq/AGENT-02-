@@ -20,7 +20,7 @@ def grupos(c):                                               # pecas que se toca
         k+=1
     c.R=[(*r[:4],int(q)) for r,q in zip(c.R,g)]; return [[round(float(v),1) for v in ((lo[g==i].min(0)+hi[g==i].max(0))/2)] for i in range(k)]
 def piso(l,arq,dia,noite):
-    T=Polygon(l.terr).buffer(0); M=T.buffer(.8); x0,y0,x1,y1=M.bounds; W=4096 if max(x1-x0,y1-y0)>300 or getattr(l,'interno',0) else 2048; W=min(W,max(1024,RS*2)); k=W/max(x1-x0,y1-y0); SS=1; w,h=round((x1-x0)*k),round((y1-y0)*k); im=Image.new('RGB',(w,h),L.GR); d=ImageDraw.Draw(im); q=lambda P:[((x-x0)*k,(y-y0)*k) for x,y in P]; rd=l.rd
+    T=Polygon(l.terr).buffer(0); M=T.buffer(.8); x0,y0,x1,y1=M.bounds; W=4096 if max(x1-x0,y1-y0)>300 or getattr(l,'interno',0) or getattr(l,'fino',0) else 2048; W=min(W,max(1024,RS*2)); k=W/max(x1-x0,y1-y0); SS=1; w,h=round((x1-x0)*k),round((y1-y0)*k); im=Image.new('RGB',(w,h),L.GR); d=ImageDraw.Draw(im); q=lambda P:[((x-x0)*k,(y-y0)*k) for x,y in P]; rd=l.rd
     def manchas(n,a,b):
         for _ in range(n): x,y,r=rd.uniform(x0,x1),rd.uniform(y0,y1),rd.uniform(a,b); g=rd.randint(-12,12); d.ellipse([*q([(x-r,y-r*.7)])[0],*q([(x+r,y+r*.7)])[0]],fill=(102+g,128+g,60+g//2))
     first=True

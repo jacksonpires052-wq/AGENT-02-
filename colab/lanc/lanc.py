@@ -178,6 +178,67 @@ def mirage(c,R,n,h,base):
     for r in F.rets(pol.buffer(-.35,join_style=2)):
         for (p,q,s_,t) in ((r[0],r[1],r[2],r[2]+.7),(r[0],r[1],r[3]-.7,r[3])):
             for i in range(int((q-p)/2.2)): g=rd.uniform(.8,1.2); c.fofo(p+i*2.2,p+i*2.2+1.9,s_,t,H,H+rd.uniform(1.1,1.6),(.23*g,.36*g,.13*g),FOLHA,.2)
+# ---- fachada do Residencial Veredas (MRV), pela perspectiva e pelas plantas do book: duas alas e o miolo da escada em terracota
+def veredas(c,n=16,h=2.72):
+    BG,TA,MA,FR,NU,BC=(.815,.78,.705),(.72,.60,.485),(.555,.43,.355),(.46,.37,.31),(.72,.615,.505),(.93,.93,.93); H=n*h; GRP=[(2,7),(9,14)]; X0,X1,M,Y=20.35,3.0,8.55,7.6; REC=1.05; CO=5.75
+    # contorno: ala esquerda, miolo um pouco para dentro e mais alto, ala direita. xr = trecho recuado dos quartos
+    def lado_(ax,ay,bx,by,seg):
+        L=math.hypot(bx-ax,by-ay); ux,uy=(bx-ax)/L,(by-ay)/L; nx,ny=uy,-ux; N=np.broadcast_to([nx,ny,0.],(2,2,3)); up=np.broadcast_to([0,0,1.],(2,2,3)); Q=lambda u,d,z:(ax+ux*u+nx*d,ay+uy*u+ny*d,z)
+        def face(a,b,z0,z1,k,mat=FACH,d=0.): c.ret([[Q(a,d,z0),Q(b,d,z0)],[Q(a,d,z1),Q(b,d,z1)]],k,mat,N)
+        def lat(u,s,d0,d1,z0,z1,k,mat=FACH): c.ret([[Q(u,d0,z0),Q(u,d1,z0)],[Q(u,d0,z1),Q(u,d1,z1)]],k,mat,np.broadcast_to([ux*s,uy*s,0.],(2,2,3)))
+        def tampa(a,b,d0,d1,z,s,k,mat=LISO): c.ret([[Q(a,d0,z),Q(b,d0,z)],[Q(a,d1,z),Q(b,d1,z)]],k,mat,up*s)
+        def jan(u,lg,z0,z1,d=0.): a=u-lg/2; face(a-.07,a+lg+.07,z0-.07,z1+.07,BC,LISO,d+.03); face(a,a+lg,z0,z1,VID,ESP,d+.045); lg>.9 and face(u-.025,u+.025,z0,z1,BC,LISO,d+.06)
+        def moldura(a,b,z0,z1,cor,d=0.,w=.20):
+            face(a,b,z0,z1,cor,FACH,d+.012)
+            for q in ((a,b,z1-w,z1),(a,b,z0,z0+w),(a,a+w,z0,z1),(b-w,b,z0,z1)): face(*q,FR,FACH,d+.03)
+        def topo(a,b,d,z): face(a,b,z,z+1.15,BG,FACH,d); tampa(a-.06,b+.06,d-.25,d+.08,z+1.17,1,(.72,.67,.58)); face(a-.06,b+.06,z+1.0,z+1.17,(.72,.67,.58),LISO,d+.08)
+        for tp,a,b in seg:
+            if tp=='ponta':                                     # empena: duas colunas de janela e paineis nos cantos
+                for k in range(0,n,4): face(a,b,k*h-(3. if k==0 else 0),(k+4)*h,BG)
+                topo(a,b,0,H)
+                for g0,g1 in GRP: moldura(a+.02,a+3.1,g0*h-.1,(g1+1)*h-.45,TA); moldura(b-2.5,b-.02,(g0-1)*h+.9,(g1)*h+.55,TA)
+                for k in range(n):
+                    for u in (.385,.60): jan(a+(b-a)*u,1.12,k*h+.98,k*h+2.15)
+            elif tp=='canto':                                   # quarto e banho, com painel marrom
+                for k in range(0,n,4): face(a,b,k*h-(3. if k==0 else 0),(k+4)*h,BG)
+                topo(a,b,0,H); inv=b>L/2; q=lambda u:(b-u if inv else a+u)
+                for g0,g1 in GRP: moldura(a+.02,b-.02,g0*h-.1,(g1+1)*h-.45,MA)
+                for k in range(n): jan(q(1.45),1.45,k*h+.98,k*h+2.15); jan(q(3.25),.62,k*h+1.45,k*h+2.12)
+            elif tp=='sac':                                     # duas sacadas embutidas, uma do lado da outra
+                m=(a+b)/2; topo(a,b,0,H); face(a,b,-3.,.02,BG)
+                for k in range(n):
+                    z=k*h; zt=z+h
+                    for u0,u1 in ((a,m),(m,b)):
+                        D=-1.15; face(u0,u1,z,zt-.22,(.80,.72,.60),LISO,D); jx=u0+.35 if u0==a else u1-2.15; face(jx,jx+1.8,z+.04,z+2.15,VID,ESP,D+.03); face(jx+.87,jx+.93,z+.04,z+2.15,BC,LISO,D+.05); s0=u1-.95 if u0==a else u0+.35; face(s0,s0+.62,z+1.1,z+2.1,VID,ESP,D+.03)
+                        lat(u0+.07,1,D,0,z,zt,BG); lat(u1-.07,-1,D,0,z,zt,BG); tampa(u0,u1,D,0,z+.03,1,(.72,.70,.67),PORC); tampa(u0,u1,D,0,zt-.22,-1,(.86,.80,.70))
+                        face(u0-.0,u0+.07,z,zt,BG); face(u1-.07,u1,z,zt,BG)
+                        face(u0,u1,z-.22 if k else -1.,z+.62,BG); tampa(u0,u1,-.12,.02,z+.62,1,(.74,.69,.60)); lat(u0,1,0,0.01,z,z+.1,BG); face(u0+.07,u1-.07,z+1.02,z+1.07,(.45,.36,.28),INOX,-.03); [face(x-.012,x+.012,z+.62,z+1.02,(.45,.36,.28),INOX,-.03) for x in np.linspace(u0+.3,u1-.3,6)]
+                    face(a,b,zt-.22,zt,BG)
+            elif tp=='rec':                                     # quartos, mais para dentro
+                for k in range(0,n,4): face(a,b,k*h-(3. if k==0 else 0),(k+4)*h,(.79,.75,.675),FACH)
+                topo(a,b,0,H)
+                for k in range(n): jan(a+(b-a)*.27,1.3,k*h+.98,k*h+2.15); jan(a+(b-a)*.76,1.3,k*h+.98,k*h+2.15)
+            elif tp=='lisa':
+                face(a,b,-3.,H,BG); topo(a,b,0,H)
+            elif tp=='miolo':
+                for k in range(0,n,4): face(a,b,k*h-(3. if k==0 else 0),(k+4)*h,NU)
+                face(a,b,H,H+4.4,NU)
+                for k in range(1,n): jan((a+b)/2,.62,k*h+1.15,k*h+2.15)
+                face((a+b)/2-1.1,(a+b)/2+1.1,0,2.35,(.30,.24,.20),LISO,.03); face((a+b)/2-.95,(a+b)/2+.95,.05,2.2,VID,ESP,.05); c.ret([[Q((a+b)/2-1.9,.05,2.6),Q((a+b)/2+1.9,.05,2.6)],[Q((a+b)/2-1.9,1.7,2.6),Q((a+b)/2+1.9,1.7,2.6)]],(.86,.84,.80),LISO,up); c.ret([[Q((a+b)/2-1.9,1.7,2.38),Q((a+b)/2+1.9,1.7,2.38)],[Q((a+b)/2-1.9,1.7,2.6),Q((a+b)/2+1.9,1.7,2.6)]],MA,LISO,N)
+    yr=Y-REC; A=X0-4.05; B=A-7.65; C_=X1
+    # volta inteira, sentido anti-horario
+    for s in (1,-1):                                            # s=1 lado de baixo (y negativo) ; s=-1 lado de cima, girado 180
+        g=lambda x,y:(x*s,y*s)
+        lado_(*g(-X0,-Y),*g(-A,-Y),[('canto',0,X0-A)]); lado_(*g(-A,-Y),*g(-B,-Y),[('sac',0,A-B)]); lado_(*g(-B,-Y),*g(-B,-yr),[('lisa',0,REC)]); lado_(*g(-B,-yr),*g(-C_,-yr),[('rec',0,B-C_)]); lado_(*g(-C_,-yr),*g(C_,-yr),[('miolo',0,2*C_)]); lado_(*g(C_,-yr),*g(B,-yr),[('rec',0,B-C_)]); lado_(*g(B,-yr),*g(B,-Y),[('lisa',0,REC)]); lado_(*g(B,-Y),*g(A,-Y),[('sac',0,A-B)]); lado_(*g(A,-Y),*g(X0,-Y),[('canto',0,X0-A)]); lado_(*g(X0,-Y),*g(X0,Y),[('ponta',0,2*Y)])
+    for x0,x1,y in ((-X0,-B,Y),(B,X0,Y),(-B,-C_,yr),(C_,B,yr)): c.quad((x0,-y,H+.04),(x1,-y,H+.04),(x1,y,H+.04),(x0,y,H+.04),(.60,.58,.55),PORC)
+    for s in (1,-1): N_=np.broadcast_to([s*1.,0,0],(2,2,3)); c.ret([[(s*C_,-yr,H),(s*C_,yr,H)],[(s*C_,-yr,H+4.4),(s*C_,yr,H+4.4)]],NU,FACH,N_)
+    c.quad((-C_,-yr,H+4.4),(C_,-yr,H+4.4),(C_,yr,H+4.4),(-C_,yr,H+4.4),(.58,.56,.53),PORC)
+    # muro baixo dos quintais do terreo
+    for s in (1,-1):
+        for a,b in ((-X0-2.4,-C_-.6),(C_+.6,X0+2.4)):
+            y=s*(Y+2.3); c.cx(a,b,y-.07,y+.07,-3,1.45,BG,LISO,'xXyYZ')
+            for x in (a,b): c.cx(x-.07,x+.07,min(s*(Y-.9),y),max(s*(Y-.9),y),-3,1.45,BG,LISO,'xXyYZ')
+    for x in (-X0-2.4,X0+2.4): c.cx(x-.07,x+.07,-Y-2.3,Y+2.3,-3,1.45,BG,LISO,'xXyYZ')
 P={}
 # ---------------- Mirage Itavuvu: duas torres em L, giradas 180 graus uma da outra
 def itav():
@@ -297,6 +358,60 @@ def mrv(tipo):
 def pares(l,L):                                              # (x esquerda, y, quantos blocos lado a lado, passo)
     for x,y,n,p in L:
         for i in range(n): l.T.append([*[round(v,2) for v in l.q(x+i*p,y)],0])
+def vere():
+    # implantacao do book (pagina 38). Norte do desenho para a direita. Encaixe pelo canto noroeste do terreno no OpenStreetMap
+    TR=[(222,332),(1640,332),(1656,520),(1668,708),(555,708),(540,655),(510,595),(470,545),(425,510),(370,487),(315,466),(265,432),(236,390)]; A=Polygon(TR).area; e=math.sqrt(17055.62/A)
+    l=Lote(e,(1000,520),-90,((1640,332),(-5749,744)),TR); l.n='vere'; q=l.q; c=Cena(); tc=Cena(); veredas(tc); l.torre=tc; l.dif=True; l.fino=1
+    l.T=[[*q(1175,467),0],[*q(843,467),0],[*q(1173,658),math.pi]]; TE,MR,BGE=(.64,.50,.41),(.58,.47,.40),(.84,.80,.72)
+    l.op.append(('p',l.terr,GR)); l.op.append(('l',[q(1672,250),q(1672,332),q(1684,520),q(1706,708),q(1722,800)],9.5,AS)); l.op.append(('f',[q(1672,250),q(1672,332),q(1684,520),q(1706,708),q(1722,800)]))
+    for P,w in (([(427,375),(1354,375)],5.8),([(1340,362),(1340,706)],5.8),([(1009,388),(1009,706)],5.6),([(678,388),(678,514)],5.6),([(676,558),(1575,558)],6.8),([(1568,558),(1580,500),(1592,455),(1650,395)],5.2),([(1450,560),(1470,606),(1500,620),(1664,620)],5.2)): l.via(P,w)
+    for x in (688,768,849,930): l.via([(x,575),(x,706)],5.4)
+    for v in ((428,334,1352,358),(458,392,634,412),(698,392,992,412),(1028,392,1322,412),(680,519,990,540),(1028,519,1292,540),(1390,518,1530,540),(1048,578,1292,600),(1470,578,1530,600)): l.vagas(*v,2.4,.5)
+    for v in ((640,395,662,512),(618,420,639,458),(696,416,716,514),(972,416,993,514),(1026,416,1046,514),(1301,392,1322,478),(1358,366,1379,500),(652,580,674,705),(702,585,723,705),(733,585,754,705),(783,585,804,705),(814,585,835,705),(864,585,885,705),(895,585,916,705),(945,585,966,705),(976,585,996,705),(1026,578,1046,705),(1301,648,1322,705),(1358,640,1379,705)): l.vagas(*v,2.4,.55)
+    for x in (1298,1356):                                       # vagas PCD
+        for y in (484,500,516,594,612,630): l.ret(x,y,x+27,y+13,(112,110,110)); l.ret(x+7,y+2,x+20,y+11,(64,104,196))
+    for y in (541,580):                                         # faixas de pedestre
+        for i in range(7): x=1322+i*5; l.ret(x,y-5,x+2.6,y+4,(232,232,226))
+    for i in range(7): y=531+i*7.6; l.ret(1383,y,1391,y+4,(232,232,226)); l.ret(1536,y,1543,y+4,(232,232,226))
+    l.ret(740,510,1298,518,CO); l.ret(1384,410,1391,705,CO); l.ret(1640,332,1652,395,CO); l.op.append(('l',[q(1646,332),q(1660,520),q(1674,708)],2.2,CO))
+    # piscinas, deck, apoio
+    l.ret(1391,431,1524,506,(206,196,184)); piscina(l,c,1430,450,1503,486,False,.10); piscina(l,c,1407,448,1424,486,False,.10)
+    for x0,y0,x1,y1 in ((1424,448,1430,488),(1490,474,1506,490)): a,b=q(x0,y0); d,f=q(x1,y1); c.cx(a,d,b,f,0,.45,BGE,LISO,'xXyYZ'); c.fofo(a+.1,d-.1,b+.1,f-.1,.4,1.0,(.36,.50,.16),FOLHA,.2)
+    for x in range(1434,1502,8): a,b=q(x,494); c.cx(a-.3,a+.3,b-.9,b+.9,.28,.36,(.52,.30,.20),MAD,'xXyYZz'); c.cx(a-.3,a+.3,b+.7,b+.95,.36,.85,(.52,.30,.20),MAD,'xXyYZ')
+    for x,y in ((1400,455),(1400,498),(1414,498)): a,b=q(x,y); c.cx(a-.04,a+.04,b-.04,b+.04,0,2.5,(.75,.75,.75),INOX,'xXyY'); c.torno(a,b,[(1.5,2.25),(.05,2.85)],(.93,.91,.86),LISO,10); c.torno(a,b,[(.5,.72),(.5,.76),(.02,.76)],(.40,.26,.18),MAD,12)
+    for x0,y0,x1,y1,hh in ((1391,408,1463,430,3.1),(1541,412,1557,497,3.1),(1577,374,1603,407,3.0),(1612,636,1638,655,2.6)): a,b=q(x0,y0); d,f=q(x1,y1); casinha(c,a,d,b,f,hh,BGE,.12,('X' if x0==1577 else 'x' if x0==1541 else 'Y') if hh>2.7 else '',(.84,.80,.72)); c.cx(a+.4,d-.4,b+.4,f-.4,hh+.2,hh+.34,(.66,.66,.66),LISO)
+    for P in ([(1388,508),(1526,508)],[(1388,430),(1388,508)],[(1526,430),(1526,508)]):
+        (a,b),(d,f)=q(*P[0]),q(*P[1]); guarda(c,a,b,d,f,0,1.1)
+    # portaria: guarita e portico
+    a,b=q(1541,572); d,f=q(1563,598); casinha(c,a,d,b,f,3.2,BGE,.1,'xXy',(.84,.80,.72)); pz=q(1552,505); pf=q(1552,640)
+    for y in (512,568,602,640): u,v=q(1556,y); c.cx(u-.35,u+.35,v-.35,v+.35,-1,5.3,TE,LISO,'xXyY')
+    u,v0=q(1556,512); _,v1=q(1556,640); c.cx(u-.55,u+.55,v0-.5,v1+.5,5.2,6.2,TE,LISO,'xXyYzZ')
+    # salao de festas e gourmet
+    a,b=q(1486,641); d,f=q(1553,676); casinha(c,a,d,b,f,3.5,BGE,.25,'yY',(.84,.80,.72)); c.cx(a+.6,d-.6,b+.6,f-.6,3.6,3.85,(.70,.69,.68),LISO); a,b=q(1452,641); d,f=q(1486,698); c.cx(a,d,b,f,3.2,3.6,BGE,LISO,'xXyYzZ')
+    for x,y in ((1454,643),(1454,670),(1454,696),(1484,696)): u,v=q(x,y); c.cx(u-.18,u+.18,v-.18,v+.18,0,3.2,BGE,LISO,'xXyY')
+    l.ret(1448,638,1560,702,CO); u,v=q(1474,690); c.cx(u-1.6,u+1.6,v-.4,v+.4,0,1.0,(.55,.32,.22),LISO,'xXyYZ')
+    for x in (1460,1472): u,v=q(x,662); c.cx(u-.8,u+.8,v-.5,v+.5,.70,.76,(.50,.34,.22),MAD); c.cx(u-.05,u+.05,v-.05,v+.05,0,.7,(.3,.3,.3),INOX,'xXyY')
+    # reservatorio: nove caixas azuis
+    l.ret(1568,638,1630,702,CO)
+    for i in range(3):
+        for j in range(3): u,v=q(1578+i*13,664+j*14); c.torno(u,v,[(1.08,0),(1.16,1.2),(1.10,2.3),(.9,2.7),(.3,2.95),(.02,2.95)],(.19,.20,.44),LISO,16)
+    # playground, garrafao e pet place
+    l.ret(1397,644,1442,671,(24,92,88)); play(c,*q(1421,657)); l.ret(1400,675,1446,706,(46,116,78)); l.pol([(1415,706),(1415,690),(1424,683),(1433,690),(1433,706)],(168,98,62)); u,v=q(1424,704); c.cx(u-.07,u+.07,v-.07,v+.07,0,3.2,(.8,.8,.8),INOX,'xXyY'); c.cx(u-.9,u+.9,v-1.2,v-1.12,2.7,3.8,(.95,.95,.95),LISO,'xXyYzZ')
+    u,v=q(1414,614)
+    for i in range(44): a=2*math.pi*i/44; c.cx(u+3.*math.cos(a)-.06,u+3.*math.cos(a)+.06,v+3.*math.sin(a)-.06,v+3.*math.sin(a)+.06,0,.95,(.96,.96,.95),LISO,'xXyYZ')
+    c.tubo([(u-.9,v+.6,.45),(u+.9,v+.6,.45)],.38,(.16,.24,.60),LISO,10)
+    # divisas: muro marrom; frente com gradil
+    muro(l,c,[(1638,332),(222,332),(236,390),(265,432),(315,466),(370,487),(425,510),(470,545),(510,595),(540,655),(555,708),(1664,708)],2.3,MR)
+    for P in ([(1640,334),(1644,380)],[(1656,440),(1662,545)],[(1665,640),(1668,706)]): muro(l,c,P,1.9,MR)
+    # verde
+    l.fila([(740,418),(950,418)],9,(.3,.45)); l.fila([(1070,418),(1290,418)],9,(.3,.45)); l.fila([(1060,612),(1290,612)],9,(.3,.45))
+    for x in (728,808,890,971): l.arv([(x,y) for y in (600,642,698)],(.45,.6))
+    l.arv([(642,600),(642,642),(642,698),(560,420),(420,420),(330,370),(600,520),(560,590)],(.55,.85)); l.arv([(1378,342),(1454,342),(1540,342),(1618,342)],(.6,.8),'palma'); l.arv([(1405,392),(1480,378),(1430,372),(1510,392),(1530,370),(1560,360),(1622,455),(1625,572),(1424,632),(1390,696),(1570,425),(1440,625),(1640,560)],(.45,.7))
+    for x,y in ((1400,402),(1440,402),(1480,420),(1510,418),(1530,440),(1530,470),(1448,672),(1448,690),(1600,612),(1620,604)): u,v=q(x,y); l.I['arb'].append([round(u,2),round(v,2),l.rd.uniform(0,6),.9])
+    for x in range(470,1340,110): l.lampada(x,372,5.5,900)
+    for x in range(720,1560,105): l.lampada(x,562,5.5,900)
+    for x,y in ((688,650),(849,650),(1009,640),(1340,450),(1340,660),(1466,440),(1466,500),(1400,470),(1519,690),(1552,540),(1552,618),(1420,660)): l.lampada(x,y,3.8,620)
+    l.laz=c; l.w=140; l.fila([(1650,345),(1662,500)],12,(.5,.7)); return l
 def dour():
     l=Lote(.483,(895,345),0,((798,555),(0,0)),[(803,128),(820,116),(838,122),(880,165),(935,200),(985,222),(1004,245),(1006,285),(998,420),(994,535),(930,552),(850,568),(808,566),(800,545)]); l.n='dour'
     # encaixe pelos cantos do terreno no satelite: canto da frente (NE), ponta (SO)
@@ -322,7 +437,7 @@ def davo():
     for y in range(490,1260,70): l.lampada(646 if y<740 else 684,y,6,1100)
     for y in Y: l.lampada(560,y+49,6,1000)
     l.laz=c; l.w=262; l.dif=False; return l
-P.update(itav=itav,camp=camp,apoe=apoe,hort=hort,boav=boav,dour=dour,davo=davo)
+P.update(itav=itav,camp=camp,apoe=apoe,hort=hort,boav=boav,dour=dour,davo=davo,vere=vere)
 def leve(alt=6.5,sem=1):                                     # arvore barata, para mata e avenida
     c=Cena(); rd=random.Random(sem); c.tubo([(0,0,0),(0,0,alt*.5)],.13,(.36,.28,.21),LISO,4)
     for x,y,z,r in ((0,0,.66,.27),(.17,.06,.55,.19),(-.13,.13,.56,.20),(-.03,-.17,.54,.19)):
