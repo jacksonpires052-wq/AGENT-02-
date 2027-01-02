@@ -90,6 +90,7 @@ def movel(c,t,W,D,cor,k):
         z=.74; lat(c,0,.5,0,D,z,z+.035,(.72,.60,.46),MOVEL,.006); lat(c,.5,W,D-.5,D,z,z+.035,(.72,.60,.46),MOVEL,.006); lat(c,W-.04,W,D-.48,D-.02,0,z,LOU); lat(c,.02,.48,0,.04,0,z,LOU); lat(c,.02,.3,D-.35,D-.02,0,z,LOU)
         lat(c,.10,.13,D*.36,D*.36+.55,z+.12,z+.46,PT,INOX,.006); lat(c,.09,.22,D*.36+.22,D*.36+.33,z+.035,z+.05,CZE); lat(c,.26,.40,D*.36+.08,D*.36+.47,z+.035,z+.05,LOU); abajur(c,W-.18,D-.2,z+.035); vaso_planta(c,.2,.16,z+.035,.05,.25,2,10)
 def aberturas(p): return [(k,*s) for k in 'djbv' for s in p.get(k,[])]
+PORTA=False                                            # pedido de 02/01/2027: plantas sem folha de porta, passagem livre (a porta de entrada fica)
 Z_={'d':(0,2.12),'j':(1.0,2.2),'b':(1.55,2.15),'v':(0,2.2)}
 def dentro_pf(p,x,y,pad=0): return any(a+pad<x<b-pad and d+pad<y<e-pad for _,a,d,b,e in p['pf'])
 def monta(nome):
@@ -162,7 +163,7 @@ def monta(nome):
                     ext.append((x0,y0,L,hz))
                     for cam,h0,h1 in ((0,0,HC),(1,HC,2.09)): c.cam=cam; c.cx(.03,L-.03,-.02,.02,h0,h1,MDE,MOVEL,topo=ESC)
                     c.cam=0; v_=fora[0]*-1; c.cx(L-.14,L-.05,min(v_*.02,v_*.07),max(v_*.02,v_*.07),1.0,1.03,INOXC,INOX)
-        if k=='d' and not fora:                          # folha aberta encostada na parede mais proxima
+        if PORTA and k=='d' and not fora:                          # folha aberta encostada na parede mais proxima
             best=None
             for e0 in (0,1):
                 hx,hy=(x0+(L-.03 if e0 else .03),y0) if hz else (x0,y0+(L-.03 if e0 else .03))

@@ -12,7 +12,7 @@ def nav(n,i):
         if k in 'dv':
             fora=k=='d' and any(abs(a-q[0])<.01 and abs(b-q[1])<.01 for q in i['ext'])
             if not fora:
-                m=.2; hz=b==f; W&=~r(min(a,d)+(m if hz else -.5),min(b,f)+(-.5 if hz else m),max(a,d)-(m if hz else -.5),max(b,f)-(-.5 if hz else m))
+                m=.1; hz=b==f; W&=~r(min(a,d)+(m if hz else -.5),min(b,f)+(-.5 if hz else m),max(a,d)-(m if hz else -.5),max(b,f)-(-.5 if hz else m))
                 if k=='v': W|=r(min(a,d)+0,min(b,f)-.1,(a+d)/2-.1,max(b,f)+.1) if 0 else np.zeros_like(W)
     for m in p['mo']:
         if m[3] and m[0] not in('tapr','tapq','tapc','box','cook') and not (m[0][:3]=='esc'): f_=.03 if m[0] in('sofae','polt','redb','pufe') else .12; W|=r(X(m[1])-f_,Y(m[2])-f_,X(m[3])+f_,Y(m[4])+f_)
