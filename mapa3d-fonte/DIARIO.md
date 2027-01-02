@@ -189,3 +189,8 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 
 ## v81 (02/01/2027): andar dentro do apartamento
 - Controle para o lado vira a pessoa (antes andava de lado), frente e trás andam. Nas quinas ela desliza e acha a porta. Tocar no chão leva até o ponto. Botão "Ir para um cômodo" leva andando. Rodoviária e IF continuam como estavam.
+
+## v82 (02/01/2027): Veredas como jogo, no mapa e em Lançamentos; turma do IF na quina
+- Veredas: `passeio` e `entradas` na ficha ligam o passeio por fora (portaria, placa laranja, apartamento, volta). Controle vira como dentro de casa. Os outros prédios continuam entrando direto.
+- Veredas entrou no mapa (`vere_mapa.py`), em Lançamentos e no entorno de 200 m, sem preço.
+- IF: turma, notebook e som em [-29, -22.2], na quina do prédio da frente (print do Jackson). Falta o link do clipe: `"original":{"v":"ID","t":"Nome"}` na ficha ifsp liga o botão Ver o clipe no notebook.

@@ -6,8 +6,9 @@ s=open('predio_todos.py').read(); i=s.index('# ---- pagina'); s=s[:i]
 s=re.sub(r"B_=dict\(.*?\)\)","B_=dict(vere=(0,2.72,16))",s,1,re.S); s=re.sub(r"DIR=dict\(.*?\)\)","DIR=dict(vere=(.62,-.78))",s,1,re.S)
 s=re.sub(r"RES=dict\(.*?'\)","RES=dict(vere='São 3 torres de 16 pavimentos com o térreo, 368 apartamentos, todos com varanda ou área privativa.')",s,1,re.S)
 s=s.replace("cj=json.load(open(C+'cidade.json'));","cj=CJ_;"); g={'CJ_':cj}; exec(compile(s,'pt','exec'),g); cf=g['cfg']['vere']
-x=dict(mapa='#aqui=-23.50079,-47.50111',nome='Residencial Veredas',sub='Vale do Sereno, Zona Oeste',k='vere',tp=dict(ve1=dict(m='44,17',c='2 dorms, suíte',q='2 dormitórios, 1 suíte',f='Varanda e 1 vaga',p=['ve1']),ve2=dict(m='43,56',c='2 dormitórios',q='2 dormitórios',f='Varanda e 1 vaga',p=['ve2'])),
+x=dict(nome='Residencial Veredas',sub='Vale do Sereno, Zona Oeste',k='vere',tp=dict(ve1=dict(m='44,17',c='2 dorms, suíte',q='2 dormitórios, 1 suíte',f='Varanda e 1 vaga',p=['ve1']),ve2=dict(m='43,56',c='2 dormitórios',q='2 dormitórios',f='Varanda e 1 vaga',p=['ve2'])),
  inc='MRV. Modelo feito a partir do book do corretor: implantação, fachada e plantas. Confirme a entrega e o registro comigo.',**cf)
+x['passeio']=[92,8,1,-1.5708]; x['entradas']=[[-30.3,.4,0,1],[34.6,.4,0,1],[33.5,17,0,-1]]
 x['frente']=[[158,34,112],[10,17,2]]; x['vistas']=dict(lazer=[[128,26,52],[88,2,-4]],cima=[[24,235,10],[10,0,0]])
 p=M+'dentro/index.html'; h=open(p).read(); i=h.index('{const L={')+9; J,f=json.JSONDecoder().raw_decode(h[i:]); J['vere']=x
 h=h[:i]+json.dumps(J,ensure_ascii=False,separators=(',',':'))+h[i+f:]; open(p,'w').write(h); print('pagina ok')
