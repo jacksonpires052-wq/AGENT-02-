@@ -194,3 +194,6 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Veredas: `passeio` e `entradas` na ficha ligam o passeio por fora (portaria, placa laranja, apartamento, volta). Controle vira como dentro de casa. Os outros prédios continuam entrando direto.
 - Veredas entrou no mapa (`vere_mapa.py`), em Lançamentos e no entorno de 200 m, sem preço.
 - IF: turma, notebook e som em [-29, -22.2], na quina do prédio da frente (print do Jackson). Falta o link do clipe: `"original":{"v":"ID","t":"Nome"}` na ficha ifsp liga o botão Ver o clipe no notebook.
+
+## v83 (02/01/2027): toque na tela em todo lugar
+- Tocar no chão leva a pessoa até lá também no IF, na rodoviária e no condomínio (antes só no apartamento), com anel laranja no ponto. Com um dedo no direcional, o segundo dedo olha em volta (testado com dois toques).
