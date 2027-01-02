@@ -118,7 +118,7 @@ def guarda(c,x0,y0,x1,y1,z=0,h=1.0): c.cx(min(x0,x1)-.03,max(x0,x1)+.03,min(y0,y
 def mirage(c,R,n,h,base):
     pol=unary_union([box(*r).buffer(.001,join_style=2) for r in R]).simplify(.02); H=base+n*h; E=list(pol.exterior.coords)
     if not pol.exterior.is_ccw: E=E[::-1]
-    BR,CZ,TI,DK,DT=(.87,.87,.885),(.56,.555,.57),(.40,.225,.16),(.20,.195,.205),(.245,.165,.135)
+    BR,CZ,TI,DK,DT=(.87,.87,.885),(.56,.555,.57),(.345,.222,.172),(.205,.20,.205),(.225,.165,.145)
     GR_=[(0,3,TI),(5,6,CZ),(8,10,BR),(12,14,BR),(16,18,BR),(20,23,BR)]; esc={4,7,11,15,19}
     zona=lambda k:next((q[2] for q in GR_ if q[0]<=k<=q[1]),DK); fundo_=lambda k:DT if k<4 else DK; faixa=lambda k:(.84,.83,.83) if k<4 else (.50,.495,.51) if k<8 else (.70,.70,.72)
     for (ax,ay),(bx,by) in zip(E,E[1:]):
