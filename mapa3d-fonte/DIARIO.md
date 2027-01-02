@@ -135,3 +135,10 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - Pedido do Jackson: furto, alagamento e escolas sairam dos botoes e da busca. Agora aparecem como descricao no cartao quando o bairro sobe (`desc()` e `XT.escB`).
 - Escolas: no bairro e as mais perto, com Ideb (publicas) e Enem 2025 (publicas e particulares). `escolas2.py` junta dados/enem2025.json (81 escolas, 27 particulares). Sesi Mangal e Colegio Unico ficaram fora: sem lugar certo.
 - NAO sugerir "menos furto" como filtro ou pergunta do "Achar meu bairro".
+
+## v68 (02/01/2027)
+- Tela limpa: busca em pílula, faixa de botões que desliza, ícones na lateral, dia e noite atrás do botão de sol (celular). Abertura com a câmera descendo do céu.
+- Achar meu bairro (modo `ach`): valor, quartos e casa ou apartamento; acende 3 bairros; WhatsApp vai com as respostas.
+- Cartão do bairro: resumo (a partir de quanto, minutos até o Centro), Quero morar aqui, Quero vender aqui; no celular puxa com o dedo (p, médio, c).
+- Velocidade: de longe os prédios viram um desenho só (LJ1): 468 desenhos por quadro viraram 29 no celular. Resolução baixa mais cedo se ficar abaixo de 37 quadros por segundo e o aparelho lembra (localStorage qual1). Parado no celular, desenha metade dos quadros.
+- `v68.py` aplica tudo em cima da v67. Rodar uma vez só.
