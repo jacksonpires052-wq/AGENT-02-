@@ -180,3 +180,6 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 
 ## v78 (02/01/2027): música começa sozinha
 - Ao entrar na rodoviária (YouTube) ou no IF (batida própria), a música liga sem apertar "Ouvir". Pelo botão "Andar como num jogo" toca na hora; abrindo direto pelo link, o navegador segura o som e o primeiro toque em qualquer lugar já liga. Quem fechar fica sem música até entrar de novo.
+
+## v79 (02/01/2027): música discreta
+- O tocador do YouTube não abre mais sozinho. Entra só o som, baixo, com um ícone pequeno de liga e desliga. O vídeo só abre perto do notebook, se a pessoa pedir, e fecha quando ela sai. Lugar para MP3 licenciado: "mp3" na ficha rodo, "musica" no IF.
