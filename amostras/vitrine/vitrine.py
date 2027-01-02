@@ -14,6 +14,10 @@ for i in w:
     f=i.get('f') or []
     if str(i.get('c')) in feitos or len(f)<8: continue
     C.append(i)
+import os,datetime
+os.makedirs('estoque',exist_ok=True)
+_e=[x['codigo'] for x in json.load(open('estoque/estoque.json'))] if os.path.exists('estoque/estoque.json') else []
+json.dump({'data':datetime.datetime.utcnow().isoformat(timespec='minutes')+'Z','precos':{str(i['c']):num(i.get('v')) for i in w if str(i.get('c')) in _e}},open('estoque/site.json','w'),indent=0)
 json.dump(C,open('amostras/vitrine/todos.json','w'),ensure_ascii=False)
 print(len(w),len(C))
 
@@ -22,7 +26,7 @@ print(len(w),len(C))
 import os
 D={i['c']:i for i in w}
 if 'NOVOS' in open('amostras/vitrine/pedido.txt').read():
-    jt=set(os.listdir('tratadas'))
+    jt=set(os.listdir('tratadas'))|set(open('estoque/recusados.txt').read().split())
     N=[i for i in C if 200000<=num(i.get('v'))<=600000 and len(i['f'])>=10 and i['c'] not in jt and 'Sorocaba' in str(i.get('ci')) and re.fullmatch(r'WD\d+',i['c'])]
     N.sort(key=lambda i:-int(i['c'][2:])); L=[i['c'] for i in N[:40]]
     json.dump([{k:v for k,v in i.items() if k!='f'}|{'fotos':len(i['f'])} for i in N[:120]],open('amostras/vitrine/novos.json','w'),ensure_ascii=False,indent=0)

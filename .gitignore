@@ -3,3 +3,5 @@ config.json
 package-lock.json
 dados/*.log
 amostras/vitrine/todos.json
+
+__pycache__/
