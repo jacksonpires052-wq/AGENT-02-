@@ -31,6 +31,7 @@ if [ -f $S/public/novo/index.html ] && [ -f ~/fbcfg.txt ]; then
   curl -fsSL $U/s3d.webp -o public/s3d.webp; curl -fsSL $R/mapa3d-fonte/botao3d.py -o botao3d.py
   cp -r $S/public tudo; rm -f public/index.html public/robots.txt; cp -r public/. tudo/
   python3 botao3d.py $S/public/index.html tudo/index.html; python3 botao3d.py $S/public/novo/index.html tudo/novo/index.html
+  curl -fsSL $R/mapa3d-fonte/trava_copia.py -o trava_copia.py; python3 trava_copia.py tudo
   # a trava contra copia passa a aceitar o endereco de teste (so nesta copia)
   grep -rlF 'if(ok.indexOf(h)<0&&!/\.claude' tudo --include=*.html | tr '\n' '\0' | xargs -0 -r sed -i 's#if(ok.indexOf(h)<0&&!/\\.claude#if(ok.indexOf(h)<0\&\&!/^jacksonpires--[a-z0-9-]+\\.web\\.app$/.test(h)\&\&!/\\.claude#'
   grep -qF 'jacksonpires--[a-z0-9-]+' tudo/index.html || { echo "TRAVA: a pagina inicial mandaria o teste para o site"; exit 1; }

@@ -8,4 +8,14 @@ K='#hb .abas .ab-cc{position:relative'
 if 'class="s3d"' not in s:
     assert s.count(A)==1 and s.count(K)>=1,'a pagina inicial mudou: conferir o lugar do botao'
     s=s.replace(A,B).replace(K,CSS+'\n'+K,1)
-open(S,'w',encoding='utf-8').write(s); print('botao 3D ok')
+# "Ver em 3D" nos lancamentos que tem maquete: cartao da busca, vitrine e pagina do lancamento
+def um(a,b):
+    global s
+    assert s.count(a)==1,'mudou no site: '+a[:70]; s=s.replace(a,b)
+if 'const TEM3D=' not in s:
+    um('let TODOS = [], CAR_NOMES','const TEM3D={"Zafira":["zafira","/zafira/"],"Villa Creta":["creta","/creta/"],"Mirage Itavuvu":["itav"],"Mirage Clube":["camp"],"Apoena":["apoe"],"Morada do Horto":["hort"],"Morada Boa Vista":["boav"],"Campos Dourados":["dour"],"Lago de Davos":["davo"],"Veredas":["vere"]}, d3=i=>i.lanc&&Object.prototype.hasOwnProperty.call(TEM3D,i.nome)?TEM3D[i.nome]:null, d3u=t=>t[1]||"/dentro/?p="+t[0], CUBO=`<svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3zM3.5 7.3L12 12l8.5-4.7M12 12v9.5"/></svg>`;\nlet TODOS = [], CAR_NOMES')
+    um('<div class="cond">Entrega ${entregaTxt(i.entrega)}</div>`:""}\n','<div class="cond">Entrega ${entregaTxt(i.entrega)}</div>`:""}${d3(i)?`<a class="v3d" href="${d3u(d3(i))}" aria-label="Ver o ${esc(i.nome)} em 3D">${CUBO}Ver em 3D</a>`:""}\n')
+    um('<small>${esc(onde(i))}</small></div></a>`).join("")}</div></section>`:""}\n    ${tipos.length','<small>${esc(onde(i))}</small>${d3(i)?`<em class="t3d">${CUBO}Tem 3D</em>`:""}</div></a>`).join("")}</div></section>`:""}\n    ${tipos.length')
+    um('data-sc>Ver parcelas</a>`:""}\n','data-sc>Ver parcelas</a>`:""}\n      ${d3(i)?`<a class="s3d s3p" href="${d3u(d3(i))}"><img src="/lancamentos/${d3(i)[0]}.webp" alt="" width="1200" height="900"><span><b>Veja o ${esc(i.nome)} em 3D</b><small>Conheça o prédio e entre no apartamento. Imagem ilustrativa.</small></span><i aria-hidden="true">Ver em 3D</i></a>`:""}\n')
+    um(K,'.v3d{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:12px;border-radius:10px;background:#22262c;color:#fff;font-weight:700;font-size:15px;text-decoration:none}.v3d:hover{background:#3a4049}.v3d .svg,.t3d .svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}.t3d{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:4px 9px;border-radius:7px;background:#22262c;color:#fff;font-style:normal;font-weight:700;font-size:12px}.t3d .svg{width:14px;height:14px}.s3p{height:190px;margin:4px 0 16px}\n'+K) if s.count(K)==1 else sys.exit('K')
+open(S,'w',encoding='utf-8').write(s); print('botao 3D e Ver em 3D ok')

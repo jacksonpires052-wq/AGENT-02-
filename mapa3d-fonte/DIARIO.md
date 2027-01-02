@@ -205,3 +205,5 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 ## v85 (02/01/2027): site completo no link de teste
 - `m.sh`: o link de teste agora e o site inteiro (copia do que esta no ar + botao + mapa em /cidade/). Se faltar a pasta do site no Cloud Shell, sobe so o mapa, como antes.
 - `botao3d.py` poe o botao Sorocaba 3D embaixo do Buscar. Nao foi para `deploy/` de proposito: o site real so muda com "pode colocar o mapa".
+- `trava_copia.py`: sem copiar texto, botao direito, arrastar, salvar, ver codigo e imprimir, em todas as paginas menos acessos e painel. Entra pelo `m.sh`. Ao liberar o site real, rodar igual e deixar a trava de endereco SEM o endereco de teste.
+- `botao3d.py` tambem poe "Ver em 3D" nos 10 lancamentos do site com maquete (cartao, vitrine e pagina). Ecivitas Alteza e terreno e nao esta na lista do site.
