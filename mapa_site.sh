@@ -13,6 +13,8 @@ grep -q 'id="sem-com"' $T/cidade/index.html; grep -q 'self.CHAVE=' $T/cidade/ind
 cp -r $T/. $W/; rm -rf $T
 for f in $W/index.html $W/novo/index.html; do python3 $U/mapa3d-fonte/botao3d.py $f $f.tmp && mv $f.tmp $f; done
 python3 $U/mapa3d-fonte/trava_copia.py $W
+# arquivos pesados no Cloudflare: so quando o endereco esta em cdn.txt
+C=$(cat $U/mapa3d-fonte/cdn.txt 2>/dev/null || true); [ -z "$C" ] || python3 $U/mapa3d-fonte/cdn.py $W $C
 python3 - $F <<'P'
 import json,sys
 c=json.load(open(sys.argv[1])); h=c['hosting']; h=h[0] if isinstance(h,list) else h; L=h.setdefault('headers',[])

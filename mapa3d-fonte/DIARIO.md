@@ -217,3 +217,7 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 - `no_ar.sh COMMIT` publica so o mapa e o botao. `mapa_site.sh` faz a montagem e tambem roda dentro do `travas_publica.sh` (atualizacao do estoque). Copia de antes em `~/bkp_antes_do_mapa` no Cloud Shell.
 - Comentarios e notas escondidos (`sem-com`) e regras de comentario e contador do mapa com `if false` no firestore.rules ate o Jackson dizer "pode ligar".
 - LIMITE: Firebase gratis = uns 360 MB por dia no projeto todo. Visita ao mapa gasta 3 a 8 MB. Antes do video viral, tirar os arquivos pesados do Firebase (Cloudflare Pages, conta criada por ele). jsDelivr nao serve: proibe codigo embaralhado e hospedagem geral.
+
+## Cloudflare (02/01/2027)
+- Ramo `cdn` = so os arquivos pesados (bin, webp, json, mp3), para o Cloudflare Pages servir de graca. Mudou modelo ou foto do mapa: atualizar tambem o ramo `cdn`.
+- `cdn.py PASTA ENDERECO` faz o mapa buscar la e voltar para o site se falhar. Liga quando `mapa3d-fonte/cdn.txt` tiver o endereco.
