@@ -130,3 +130,8 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 
 ## v66 (02/01/2027) rodape
 - Creditos em uma linha de 9 px (Esri e OpenStreetMap precisam ficar a vista). O resto abre no botao "Fontes". Paineis do celular desceram para 28 px do fundo.
+
+## v67 (02/01/2027) descricao do bairro
+- Pedido do Jackson: furto, alagamento e escolas sairam dos botoes e da busca. Agora aparecem como descricao no cartao quando o bairro sobe (`desc()` e `XT.escB`).
+- Escolas: no bairro e as mais perto, com Ideb (publicas) e Enem 2025 (publicas e particulares). `escolas2.py` junta dados/enem2025.json (81 escolas, 27 particulares). Sesi Mangal e Colegio Unico ficaram fora: sem lugar certo.
+- NAO sugerir "menos furto" como filtro ou pergunta do "Achar meu bairro".

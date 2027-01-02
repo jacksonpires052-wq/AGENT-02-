@@ -1,0 +1,488 @@
+[
+{
+"n": "colégio uirapuru",
+"b": "jardim emilia",
+"m": 666.15,
+"p": 1
+},
+{
+"n": "colégio coc santa rosália",
+"b": "jardim santa rosalia",
+"m": 662.44,
+"p": 1
+},
+{
+"n": "Colégio Ser Sorocaba",
+"b": "parque campolim",
+"m": 661.52,
+"p": 1
+},
+{
+"n": "sorocaba colegio ensino infantil e fundamental",
+"b": "jardim maria eugenia",
+"m": 644.55,
+"p": 1
+},
+{
+"n": "Colégio Santa Escolástica",
+"b": "centro",
+"m": 635.59,
+"p": 1
+},
+{
+"n": "anglo sorocaba",
+"b": "jardim faculdade",
+"m": 626.1,
+"p": 1
+},
+{
+"n": "colégio veritas - jardim são paulo",
+"b": "vila espirito santo",
+"m": 622.37,
+"p": 1
+},
+{
+"n": "Colégio Salesiano São José",
+"b": "vila independência",
+"m": 614.53,
+"p": 1
+},
+{
+"n": "colégio ápice",
+"b": "vila carvalho",
+"m": 613.68,
+"p": 1
+},
+{
+"n": "Colégio Ose",
+"b": "centro",
+"m": 612.99,
+"p": 1
+},
+{
+"n": "objetivo sorocaba unidade centro 2 - ensino médio",
+"b": "centro",
+"m": 606.12,
+"p": 1
+},
+{
+"n": "colégio dom aguirre",
+"b": "jardim novo horizonte",
+"m": 605.44,
+"p": 1
+},
+{
+"n": "ifsp - campus sorocaba",
+"b": "jardim santa rosalia",
+"m": 604.69,
+"p": 0
+},
+{
+"n": "Colégio O Farol",
+"b": "jardim santa rosalia",
+"m": 599.93,
+"p": 1
+},
+{
+"n": "Colégio Montesso",
+"b": "vila jardini",
+"m": 599.23,
+"p": 1
+},
+{
+"n": "talentos colegio",
+"b": "vila jardini",
+"m": 596.44,
+"p": 1
+},
+{
+"n": "Colégio Adventista Sorocaba",
+"b": "jardim guadalajara",
+"m": 596.18,
+"p": 1
+},
+{
+"n": "rubens de faria e souza etec",
+"b": "jardim vergueiro",
+"m": 596.14,
+"p": 0
+},
+{
+"n": "veritas ensino medio",
+"b": "Vila Adelia",
+"m": 595.87,
+"p": 1
+},
+{
+"n": "fernando prestes etec",
+"b": "jardim paulistano",
+"m": 593.61,
+"p": 0
+},
+{
+"n": "objetivo sorocaba unidade zona norte",
+"b": "jardim sao camilo",
+"m": 592.22,
+"p": 1
+},
+{
+"n": "colégio politécnico de sorocaba",
+"b": "vila leao",
+"m": 592.15,
+"p": 1
+},
+{
+"n": "Colégio Renascer",
+"b": "central parque",
+"m": 590.68,
+"p": 1
+},
+{
+"n": "centro educacional sesi 123",
+"b": "mangal",
+"m": 588.58,
+"p": 1
+},
+{
+"n": "colégio primeiro mundo",
+"b": "vila nova sorocaba",
+"m": 563.81,
+"p": 1
+},
+{
+"n": "sorocaba escola tecnica estadual de",
+"b": "Jardim Parada do Alto",
+"m": 557.38,
+"p": 0
+},
+{
+"n": "escola luminova",
+"b": "jardim santa cecilia",
+"m": 548.26,
+"p": 1
+},
+{
+"n": "Colegio Tableau Sorocaba",
+"b": "vila hortencia",
+"m": 541.05,
+"p": 1
+},
+{
+"n": "senac sorocaba",
+"b": "vila colorau",
+"m": 539.55,
+"p": 1
+},
+{
+"n": "rafael orsi filho professor",
+"b": "Júlio de Mesquita Filho",
+"m": 535.55,
+"p": 0
+},
+{
+"n": "julio prestes de albuquerque doutor",
+"b": "centro",
+"m": 534.26,
+"p": 0
+},
+{
+"n": "aggeo pereira do amaral professor",
+"b": "alem ponte",
+"m": 533.08,
+"p": 0
+},
+{
+"n": "antonio miguel pereira junior",
+"b": "central parque sorocaba",
+"m": 529.84,
+"p": 0
+},
+{
+"n": "julio bierrenbach lima professor",
+"b": "jardim santa rosalia",
+"m": 528.77,
+"p": 0
+},
+{
+"n": "luiz gonzaga de camargo fleury professor",
+"b": "jardim guadalajara",
+"m": 523.04,
+"p": 0
+},
+{
+"n": "professor geraldo do espirito santo fogaca de almeida",
+"b": "jardim santa barbara",
+"m": 522.79,
+"p": 0
+},
+{
+"n": "genezia izabel cardoso mencacci professora",
+"b": "jardim novo horizonte",
+"m": 522.02,
+"p": 0
+},
+{
+"n": "jorge madureira professor",
+"b": "guaiba",
+"m": 521.58,
+"p": 0
+},
+{
+"n": "luiz nogueira martins senador",
+"b": "vila carvalho",
+"m": 521.31,
+"p": 0
+},
+{
+"n": "joao rodrigues bueno",
+"b": "vila carol",
+"m": 521.06,
+"p": 0
+},
+{
+"n": "colegio unico",
+"b": "vila santa rita",
+"m": 518.62,
+"p": 1
+},
+{
+"n": "jose reginato professor",
+"b": "jardim simus",
+"m": 518.61,
+"p": 0
+},
+{
+"n": "monteiro lobato",
+"b": "Parque Santa Isabel",
+"m": 518.51,
+"p": 0
+},
+{
+"n": "ossis salvestrini mendes professora",
+"b": "vila fiori",
+"m": 518.31,
+"p": 0
+},
+{
+"n": "Colégio Nippo",
+"b": "centro",
+"m": 517.21,
+"p": 1
+},
+{
+"n": "antonio padilha",
+"b": "centro",
+"m": 516.35,
+"p": 0
+},
+{
+"n": "jose odin de arruda professor",
+"b": "jardim vera cruz",
+"m": 516.08,
+"p": 0
+},
+{
+"n": "ana cecilia martins professora",
+"b": "parque esmeralda",
+"m": 515.73,
+"p": 0
+},
+{
+"n": "joaquim izidoro marins professor",
+"b": "vila angelica",
+"m": 513.6,
+"p": 0
+},
+{
+"n": "helio del cistia",
+"b": "jardim sao guilherme",
+"m": 513.1,
+"p": 0
+},
+{
+"n": "isabel lopes monteiro professora",
+"b": "vila helena",
+"m": 510.78,
+"p": 0
+},
+{
+"n": "dulce esmeralda basile ferreira professora",
+"b": "parque sao bento",
+"m": 508.89,
+"p": 0
+},
+{
+"n": "joao soares monsenhor",
+"b": "santa terezinha",
+"m": 506.46,
+"p": 0
+},
+{
+"n": "vergueiro senador",
+"b": "vila hortencia",
+"m": 506.11,
+"p": 0
+},
+{
+"n": "arthur cyrillo freire doutor",
+"b": "vila jardini",
+"m": 505.77,
+"p": 0
+},
+{
+"n": "marco antonio mencacci professor",
+"b": "jardim josane",
+"m": 504.71,
+"p": 0
+},
+{
+"n": "francisco coccaro professor",
+"b": "eden",
+"m": 503.88,
+"p": 0
+},
+{
+"n": "wilson ramos brandao professor",
+"b": "wanel ville",
+"m": 503.2,
+"p": 0
+},
+{
+"n": "beathris caixeiro del cistia professora",
+"b": "jardim sao conrado",
+"m": 500.78,
+"p": 0
+},
+{
+"n": "joao climaco de camargo pires",
+"b": "Jardim Alvorada",
+"m": 499.97,
+"p": 0
+},
+{
+"n": "guiomar camolesi souza professora",
+"b": "jardim maria eugenia",
+"m": 499.02,
+"p": 0
+},
+{
+"n": "diogenes almeida marins professor",
+"b": "vila artura",
+"m": 497.69,
+"p": 0
+},
+{
+"n": "professora maria ondina andrade",
+"b": "jardim santa esmeralda",
+"m": 495.65,
+"p": 0
+},
+{
+"n": "zelia dulce de campos maia professora",
+"b": "parque sao bento",
+"m": 495.22,
+"p": 0
+},
+{
+"n": "ceeja norberto soares ramos professor",
+"b": "vila hortencia",
+"m": 494.82,
+"p": 0
+},
+{
+"n": "antonio vieira campos",
+"b": "Júlio de Mesquita Filho",
+"m": 494.08,
+"p": 0
+},
+{
+"n": "francisco camargo cesar",
+"b": "jardim luciana maria",
+"m": 493.95,
+"p": 0
+},
+{
+"n": "francisco euphrasio monteiro",
+"b": "vila barcelona",
+"m": 493.3,
+"p": 0
+},
+{
+"n": "gualberto moreira doutor",
+"b": "eden",
+"m": 492.59,
+"p": 0
+},
+{
+"n": "lauro sanchez professor",
+"b": "Jardim Nair",
+"m": 491.79,
+"p": 0
+},
+{
+"n": "dionysio vieira professor",
+"b": "parque das paineiras",
+"m": 485.23,
+"p": 0
+},
+{
+"n": "jordina amaral arruda professora",
+"b": "recreio marajoara",
+"m": 484.18,
+"p": 0
+},
+{
+"n": "jose quevedo professor",
+"b": "cajuru do sul",
+"m": 484.09,
+"p": 0
+},
+{
+"n": "genesio machado professor",
+"b": "vila santana",
+"m": 480.54,
+"p": 0
+},
+{
+"n": "sarah salvestro professora",
+"b": "parque vitoria regia",
+"m": 480.27,
+"p": 0
+},
+{
+"n": "bairro do eden",
+"b": "eden",
+"m": 479.24,
+"p": 0
+},
+{
+"n": "maria helena gazzi bonadio professora",
+"b": "ipanema ville",
+"m": 477.91,
+"p": 0
+},
+{
+"n": "brigadeiro tobias",
+"b": "brigadeiro tobias",
+"m": 475.92,
+"p": 0
+},
+{
+"n": "rosemary de mello moreira pereira professora",
+"b": "parque vitoria regia",
+"m": 475.25,
+"p": 0
+},
+{
+"n": "ezequiel machado nascimento professor",
+"b": "jardim santa rosalia",
+"m": 470.15,
+"p": 0
+},
+{
+"n": "humberto de campos",
+"b": "jardim zulmira",
+"m": 463.11,
+"p": 0
+}
+]
