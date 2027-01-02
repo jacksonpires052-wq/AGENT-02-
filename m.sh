@@ -24,4 +24,6 @@ cat > firebase.json <<'J'
 {"hosting":{"site":"jacksonpires","public":"public","headers":[{"source":"**","headers":[{"key":"X-Robots-Tag","value":"noindex, noai, noimageai"},{"key":"tdm-reservation","value":"1"},{"key":"X-Frame-Options","value":"SAMEORIGIN"},{"key":"Content-Security-Policy","value":"frame-ancestors 'self'"},{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Permissions-Policy","value":"camera=(), payment=(), usb=()"},{"key":"Cache-Control","value":"no-cache"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]},{"source":"**/*.@(webp|bin)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}}
 J
 (command -v firebase >/dev/null && firebase hosting:channel:deploy mapa --project $P --expires 30d --non-interactive || npx -y firebase-tools hosting:channel:deploy mapa --project $P --expires 30d --non-interactive) | grep -iE "url|https|erro|error" 
+# prova de data gratis (OpenTimestamps). Se falhar, a publicacao nao para
+( mkdir -p ~/provas; cd ~/provas; N=mapa-$(date +%Y%m%d-%H%M).sha256; (cd $D/public; find . -type f -print0 | sort -z | xargs -0 sha256sum) > $N; pip install -q --user opentimestamps-client >/dev/null 2>&1; timeout 60 ~/.local/bin/ots stamp $N >/dev/null 2>&1 && echo "prova de data: $N" ) || true  # PROVA.sha256
 echo FIM-MAPA

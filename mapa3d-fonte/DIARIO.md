@@ -124,3 +124,6 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 ## v64 (02/01/2027) tela preta na rodoviaria
 - O primeiro quadro pode vir com hora anterior ao carregamento: dt negativo quebrava o caminho do onibus e parava tudo. dt agora nunca e negativo, e erro em vida.js nao derruba mais a tela.
 - REGRA DE TESTE: alem dos testes com reduced_motion, rodar sempre /tmp/br.py e /tmp/neg.py (animacao ligada e primeiro quadro atrasado). Copia em mapa3d-fonte/teste_quadro.py.
+
+## v65 (02/01/2027) protecao
+- Segunda trava dentro do cidade.js, LICENSE, prova de data no m.sh (guarda em ~/provas do Cloud Shell). Repositorio fica publico por decisao do Jackson.
