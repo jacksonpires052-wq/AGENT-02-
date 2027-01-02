@@ -177,3 +177,6 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 ## v77 (02/01/2027): notebook e caixa de som; Veredas
 - Rodoviária: notebook na mesinha ao lado do violeiro, caixa de som do lado, e o vídeo do YouTube abre na tela do notebook. IF: notebook e som na frente da turma que dança (tela com barras, falta o nome da música).
 - Residencial Veredas (MRV) a partir do book: 3 torres, lazer, portaria e plantas 44,17 e 43,56. Página /dentro/?p=vere. Luz feita no Colab (colab/veredas.ipynb), encaixe com recebe_veredas.py. Falta: ficha própria no mapa e em Lançamentos, entorno de 200 m.
+
+## v78 (02/01/2027): música começa sozinha
+- Ao entrar na rodoviária (YouTube) ou no IF (batida própria), a música liga sem apertar "Ouvir". Pelo botão "Andar como num jogo" toca na hora; abrindo direto pelo link, o navegador segura o som e o primeiro toque em qualquer lugar já liga. Quem fechar fica sem música até entrar de novo.
