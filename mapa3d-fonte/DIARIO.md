@@ -186,3 +186,6 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 
 ## v80 (02/01/2027): plantas sem porta
 - Pedido do Jackson: todas as 29 plantas sem folha de porta nos quartos e banheiros, passagem mais larga para andar. A porta de entrada do apartamento fica. `sem_porta.py` tira do arquivo pronto; `colab/sem_portas.ipynb` refaz a luz sem a sombra da porta.
+
+## v81 (02/01/2027): andar dentro do apartamento
+- Controle para o lado vira a pessoa (antes andava de lado), frente e trás andam. Nas quinas ela desliza e acha a porta. Tocar no chão leva até o ponto. Botão "Ir para um cômodo" leva andando. Rodoviária e IF continuam como estavam.
