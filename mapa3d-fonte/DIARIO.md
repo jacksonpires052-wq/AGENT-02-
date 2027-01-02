@@ -197,3 +197,7 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 
 ## v83 (02/01/2027): toque na tela em todo lugar
 - Tocar no chão leva a pessoa até lá também no IF, na rodoviária e no condomínio (antes só no apartamento), com anel laranja no ponto. Com um dedo no direcional, o segundo dedo olha em volta (testado com dois toques).
+
+## v84 (02/01/2027): Bate Coxa no notebook do IF
+- Saíram as placas Esquerda e Direita e a faixa Pensa diferente, a pedido do Jackson. Não trazer de volta.
+- Clipe oficial JwY-gRQ57ys no tocador do YouTube, na tela do notebook, que agora olha para quem chega. Começa no primeiro toque. Longe da tela por 6 s, fecha.

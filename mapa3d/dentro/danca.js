@@ -73,11 +73,11 @@ const boneco=(g,t,i)=>{const e=g.e;if(g.viola)toca(t,e);else if(g.q)assiste(g,t)
  M.makeScale(1,1,1).setPosition((J[11].x+J[14].x)/2,.012,(J[11].z+J[14].z)/2);som_.setMatrixAt(som_.count++,M);};
 // ---- letreiros
 const letra=(t,w,h,x,y,zz,f,c='#fff')=>{const q=document.createElement('canvas'),k=160;q.width=w*k;q.height=h*k;const g=q.getContext('2d');g.fillStyle=f;g.fillRect(0,0,q.width,q.height);g.fillStyle=c;let s=q.height*.6;g.textAlign='center';g.textBaseline='middle';do{g.font=`700 ${s}px system-ui,Roboto,sans-serif`;s*=.94;}while(g.measureText(t).width>q.width*.9);g.fillText(t,q.width/2,q.height*.53);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(q)}));m.position.set(x,y,zz);fora.add(m);};
-if(viola)letra('Viola ao vivo',1.25,.3,1.15,.72,.05,'#5b3a20','#f6e3b8');else{letra('Pensa diferente, dança junto',5.4,.5,0,2.72,-2.6,'#f2bf4a','#241a00');letra('Esquerda',1.5,.36,-2.3,2.3,-2.55,'#c62a2a');letra('Direita',1.5,.36,2.3,2.3,-2.55,'#0d7a43');}
+if(viola)letra('Viola ao vivo',1.25,.3,1.15,.72,.05,'#5b3a20','#f6e3b8');
 // ---- notebook na mesinha, virado para a turma, e caixa de som do lado
 let palco=null,tela_=null;{const g=new THREE.Group(),V=[],C=[],LZ=new V3(.35,.75,.60).normalize(),nn=new V3(),pp=new V3(),nq=new THREE.Matrix3();
  const pe=(geo,c,x,y,zz,ry=0,rx_=0,ox=0,oy=0,oz=0,or=0)=>{const q=geo.index?geo.toNonIndexed():geo,m=new THREE.Matrix4().makeRotationY(or).setPosition(ox,oy,oz).multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx_,ry,0,'YXZ')).setPosition(x,y,zz));nq.getNormalMatrix(m);const P=q.attributes.position,N=q.attributes.normal;for(let i=0;i<P.count;i++){pp.fromBufferAttribute(P,i).applyMatrix4(m);nn.fromBufferAttribute(N,i).applyMatrix3(nq).normalize();const k=.56+.58*Math.max(0,nn.dot(LZ))+.08*nn.y;V.push(pp.x,pp.y,pp.z);C.push(c[0]*k,c[1]*k,c[2]*k);}},B3=(a,b,c)=>new THREE.BoxGeometry(a,b,c),CI=(r,h,n=20,r2=r)=>new THREE.CylinderGeometry(r2,r,h,n);
- const MAD=[.66,.44,.26],PT=[.13,.14,.16],ALU=[.74,.76,.79],[NX,NZ,NR,CX_,CZ_,CR]=viola?[-1.42,.10,-.10,-2.42,-.16,.10]:[-1.75,4.5,PI-.38,-3.05,3.95,1.5];
+ const MAD=[.66,.44,.26],PT=[.13,.14,.16],ALU=[.74,.76,.79],[NX,NZ,NR,CX_,CZ_,CR]=viola?[-1.42,.10,-.10,-2.42,-.16,.10]:[-1.75,4.5,-.06,-2.85,4.1,.22];
  // mesa
  pe(B3(1.15,.05,.66),MAD,0,.74,0,0,0,NX,0,NZ,NR);for(const a of[-1,1])for(const b of[-1,1])pe(B3(.05,.72,.05),PT,a*.5,.36,b*.26,0,0,NX,0,NZ,NR);
  // notebook: base, teclas e tampa aberta
@@ -104,5 +104,5 @@ const api=(dt,t)=>{const p=cam.position,d=Math.hypot(p.x-CX,p.z-CZ),ver=d<60&&Ma
  let td=calmo&&!api.on&&!ligado&&!api.toca?4:t;if(ligado&&AC&&vo){if(arq)td=arq.currentTime;else{td=AC.currentTime-t0;while(prox<AC.currentTime+.14){passo_(ps++,prox);prox+=B/4;}}vo.gain.value=Math.max(0,.24*(1-Math.max(0,d-7)/26));if(arq)arq.volume=Math.max(0,Math.min(1,1-Math.max(0,d-7)/26));if(document.hidden)som();}
  if(api.on){const a=Math.sin(t*.35)*.42,r=4.3;cam.position.set(CX+Math.sin(a)*r,CY+1.55,CZ+1.7+Math.cos(a)*r);cam.lookAt(CX,CY+1.02,CZ+1.6);}
  if(!ver)return;for(const k in IM)IM[k].count=0;som_.count=0;if(palco)palco(td,ligado||api.toca);G.forEach((g,i)=>{if(!g.fora||api.on)boneco(g,td,i);});for(const k in IM){IM[k].instanceMatrix.needsUpdate=true;IM[k].cor.needsUpdate=true;}som_.instanceMatrix.needsUpdate=true;};
-api.tela=tela_;api.on=false;api.perto=P=>P.y<2&&Math.abs(P.x-CX)<6&&P.z>CZ-4.2&&P.z<CZ+16;api.som=som;api.som_=()=>ligado;api.junto=async()=>{api.on=!api.on;if(api.on&&!ligado)await som();};api.para=()=>{api.on=false;if(ligado)som();};
+api.tela=tela_;api.on=false;api.perto=P=>P.y<2&&Math.abs(P.x-CX)<6&&P.z>CZ-4.2&&P.z<CZ+16;api.som=som;api.som_=()=>ligado;api.junto=async()=>{api.on=!api.on;if(api.on&&self.ORIG)ORIG.fecha();if(api.on&&!ligado)await som();};api.para=()=>{api.on=false;if(ligado)som();};
 api.c=[CX,CZ];api.usa=async u=>{if(ligado)await som();if(arq)arq.pause();arq=new Audio(u);arq.loop=true;await som();};return api;};
