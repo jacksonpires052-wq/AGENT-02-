@@ -20,13 +20,17 @@ def grupos(c):                                               # pecas que se toca
         k+=1
     c.R=[(*r[:4],int(q)) for r,q in zip(c.R,g)]; return [[round(float(v),1) for v in ((lo[g==i].min(0)+hi[g==i].max(0))/2)] for i in range(k)]
 def piso(l,arq,dia,noite):
-    T=Polygon(l.terr).buffer(0); M=T.buffer(.8); x0,y0,x1,y1=M.bounds; W=4096 if max(x1-x0,y1-y0)>300 else 2048; W=min(W,max(1024,RS*2)); k=W/max(x1-x0,y1-y0); SS=1; w,h=round((x1-x0)*k),round((y1-y0)*k); im=Image.new('RGB',(w,h),L.GR); d=ImageDraw.Draw(im); q=lambda P:[((x-x0)*k,(y-y0)*k) for x,y in P]; rd=l.rd
+    T=Polygon(l.terr).buffer(0); M=T.buffer(.8); x0,y0,x1,y1=M.bounds; W=4096 if max(x1-x0,y1-y0)>300 or getattr(l,'interno',0) else 2048; W=min(W,max(1024,RS*2)); k=W/max(x1-x0,y1-y0); SS=1; w,h=round((x1-x0)*k),round((y1-y0)*k); im=Image.new('RGB',(w,h),L.GR); d=ImageDraw.Draw(im); q=lambda P:[((x-x0)*k,(y-y0)*k) for x,y in P]; rd=l.rd
     def manchas(n,a,b):
         for _ in range(n): x,y,r=rd.uniform(x0,x1),rd.uniform(y0,y1),rd.uniform(a,b); g=rd.randint(-12,12); d.ellipse([*q([(x-r,y-r*.7)])[0],*q([(x+r,y+r*.7)])[0]],fill=(102+g,128+g,60+g//2))
     first=True
     for o in l.op:
         t=o[0]
         if t=='p' and len(o[1])>2: d.polygon(q(o[1]),fill=o[2]); (o[2]==L.GR) and manchas(260,.6,4)
+        elif t=='g':                                            # piso de placas com junta
+            a,b,c_,e=o[1]; nx_,ny_=max(1,round((c_-a)/o[2])),max(1,round((e-b)/o[2]))
+            for i in range(nx_):
+                for j in range(ny_): v=rd.randint(-9,9); p0,p1=q([(a+(c_-a)*i/nx_,b+(e-b)*j/ny_),(a+(c_-a)*(i+1)/nx_,b+(e-b)*(j+1)/ny_)]); d.rectangle([*p0,*p1],fill=tuple(w_+v for w_ in o[3]),outline=tuple(w_-34 for w_ in o[3]),width=max(1,round(.02*k)))
         elif t=='l' and len(o[1])>3 and LineString(o[1]).buffer(o[2]/2,join_style=1).interiors:      # rua em anel: nao pode tapar o miolo
             for lg,cr in (((o[2]+.5,(196,192,184)),) if o[3]==L.AS else ())+((o[2],o[3]),):
                 b=LineString(o[1]).buffer(lg/2,join_style=1); m_=Image.new('L',(w,h),0); dm=ImageDraw.Draw(m_); dm.polygon(q(b.exterior.coords),fill=255); [dm.polygon(q(r.coords),fill=0) for r in b.interiors]; im.paste(cr,(0,0),m_)

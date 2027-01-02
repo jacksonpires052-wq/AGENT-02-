@@ -152,6 +152,29 @@ def bloco_b(l,c,zb):
     for x in (-27,27): planta(c,x,11,z,rd)
     for i in range(10): c.cx(-9+i*.6,-8.45+i*.6,12.45,12.9,z,z+1.8,CO_[0] if i%2 else (.80,.84,.80),LISO,'xXyYZ') if -9+i*.6<-5.2 else None
     telhado(c,x0,x1,y0,y1,z+4.2)
+def patio(l,c):                                                 # piso de placas, roda de danca, bancos e canteiros na frente da porta
+    rd=random.Random(21); arc=lambda r,n=40:[(-5+r*math.cos(a),-24.2+r*math.sin(a)*.74) for a in np.linspace(0,2*math.pi,n,endpoint=False)]
+    l.op.append(('g',(-26,-27.9,16,-19.3),1.2,(176,170,160))); l.op.append(('g',(-33,-9.5,33,-6),1.2,(176,170,160)))
+    for r,k in ((5.0,(58,96,70)),(4.7,(226,214,186)),(3.9,(206,126,74)),(3.6,(236,224,198)),(2.1,(74,118,86)),(1.8,(236,224,198))): l.pol(arc(r),k)
+    for i in range(16):
+        a,b=2*math.pi*i/16,2*math.pi*(i+.5)/16; l.pol([(-5+r*math.cos(t),-24.2+r*math.sin(t)*.74) for r,t in ((2.2,a),(3.5,a),(3.5,b),(2.2,b))],(206,126,74) if i%2 else (58,96,70))
+    def banco(x,y,v=0):
+        w=1.1; f=(lambda a,b,d,e,z0,z1,k,m:c.cx(*((x+d,x+e,y+a,y+b) if v else (x+a,x+b,y+d,y+e)),z0,z1,k,m)); f(-w,w,-.24,-.13,.43,.48,MD,MAD); f(-w,w,-.09,.02,.43,.48,MD,MAD); f(-w,w,.06,.17,.43,.48,MD,MAD); f(-w,w,.20,.24,.56,.68,MD,MAD); f(-w,w,.22,.26,.74,.86,MD,MAD)
+        for u in (-.85,.85): f(u-.03,u+.03,-.22,.24,0,.43,CZ,INOX); f(u-.03,u+.03,.23,.27,.43,.88,CZ,INOX)
+    def canteiro(x0,x1,y0,y1):
+        for a,b,d,e in ((x0,x1,y0,y0+.12),(x0,x1,y1-.12,y1),(x0,x0+.12,y0,y1),(x1-.12,x1,y0,y1)): c.cx(a,b,d,e,0,.5,(.74,.72,.68),PORC)
+        c.cx(x0+.1,x1-.1,y0+.1,y1-.1,.3,.42,(.20,.14,.09),LISO,'Z'); n=int((x1-x0)/.55)
+        for i in range(n):
+            x=x0+.35+(x1-x0-.7)*i/max(1,n-1); y=(y0+y1)/2+rd.uniform(-.12,.12); g=rd.uniform(.8,1.2)
+            for t in np.linspace(0,5.4,7): c.folha((x,y,.4),(math.cos(t),math.sin(t),1.3),rd.uniform(.5,.85),.13,.45,(.20*g,.40*g,.15*g),3)
+            if i%2: c.torno(x,y,[(.05,.95),(.09,1.02),(.03,1.1)],rd.choice(((.90,.32,.22),(.96,.78,.25),(.92,.90,.86))),LISO,8)
+    for x in (-20.5,-13.8,3.2,9.6): canteiro(x-1.7,x+1.7,-27.3,-26.3)
+    for x in (-17.2,6.4): banco(x,-26.6)
+    for x in (-24,15): canteiro(x-.5,x+.5,-25.5,-20.5)
+    for x in (-14.5,4.5,9.5,-19.5): c.cil(x,-20.2,.16,0,.9,(.34,.36,.38),INOX,14); c.cil(x,-20.2,.18,.9,.95,(.88,.74,.30),LISO,14)
+    for x in (-12,2):                                               # postes do patio
+        c.cil(x,-20.2,.06,0,4.2,CZ,INOX,10); c.cx(x-.5,x+.5,-20.3,-20.1,4.15,4.27,CZ,INOX); c.cx(x-.45,x+.45,-20.28,-20.12,4.13,4.15,(1.,.96,.86),LISO,'z'); l.luz.append((x,-20.6,3.9,900,(1.,.84,.60),.25))
+    for x in (-9.5,-5,-.5): l.luz.append((x,-27.3,3.0,260,(1.,.86,.64),.3))
 def ifspp():
-    U.AB[0]=2; l=U.ifsp(); U.AB[0]=0; l.n='ifspp'; l.interno=1; c=l.laz; bloco_a(l,c); bloco_b(l,c,3.2); return l
+    U.AB[0]=2; G=U.gente; U.gente=lambda c,x,y,z,rd:G(Cena() if abs(x+5)<7.5 and abs(y+24.5)<4 else c,x,y,z,rd); l=U.ifsp(); U.gente=G; U.AB[0]=0; l.n='ifspp'; l.interno=1; c=l.laz; bloco_a(l,c); bloco_b(l,c,3.2); patio(l,c); return l
 L.P['ifspp']=ifspp

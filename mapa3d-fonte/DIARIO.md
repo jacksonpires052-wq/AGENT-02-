@@ -156,3 +156,9 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 ## v71 (02/01/2027)
 - IF: a turma danca no patio, em frente a porta. Entrada do passeio mais longe para ver a roda inteira. Duas pessoas paradas sairam do modelo (`v71.py`).
 - Rodoviaria: violeiro sentado na praca da frente (mesmo `danca.js`, com `viola:1`), mao direita dedilha e a esquerda anda no braco. Som fica mais alto perto dele. `v71.py` roda uma vez so.
+
+## v73 (02/01/2027)
+- Cor de cinema: `cor.js` poe o acerto de cor no fim de cada programa da placa (troca o `main` ao compilar), sem passada extra. Natural, Cinema (padrao), Dourado, Frio, Filme, Preto e branco. No mapa so vale no passe final.
+- `?musica=1` no /dentro/ mostra Usar minha musica: declaracao, arquivo do aparelho, toca so ali. Nada vai para o servidor.
+- Corrigido: com a resolucao caindo no celular, a camera do passeio perdia o angulo (v73b.py).
+- Patio do IF no modelo (`ifsp_dentro.patio`): piso de placas, roda de danca, bancos, canteiros e postes. Assar em 4K no Colab: `colab/melhorias.ipynb`.

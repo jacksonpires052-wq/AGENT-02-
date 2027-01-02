@@ -2,7 +2,7 @@
 const $=i=>document.getElementById(i),V3=THREE.Vector3,V='?v=6',LC=self.PREDIO.dir||'../lanc/'+self.PREDIO.k+'/',gl=(a,b,u)=>a+(b-a)*Math.max(0,Math.min(1,u)),gh=self.PREDIO.k==='rodo'?(x,z)=>Math.abs(x)<57.6&&z>-38.4&&z<78?-9:z<-58?gl(4.5,9,(-58-z)/60):z<-38?4.5:z<80?gl(4.5,-5,(z+38)/118):gl(-5,-9.4,(z-80)/60):()=>0,cel=innerWidth<760,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,WPP='5515988432387';
 // dados do book do corretor
 const RDV=self.PREDIO.k==='rodo',PR=self.PREDIO,TP=PR.tp,N1=PR.torres;
-const ren=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'}); const AQ={M:Math.min(devicePixelRatio,cel?1.5:2),m:cel?.75:.8,p:Math.min(devicePixelRatio,cel?1.2:1.75),t:0,n:0,r:0}; ren.setPixelRatio(AQ.p); ren.setClearColor(0xe9e3da);
+const ren=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'}); const AQ={M:Math.min(devicePixelRatio,cel?1.5:2),m:cel?.75:.8,p:Math.min(devicePixelRatio,cel?1.2:1.75),t:0,n:0,r:0}; ren.setPixelRatio(AQ.p); ren.setClearColor(0xe9e3da); if(self.COR){COR.liga(ren);COR.botao();}
 const cena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.3,1500),ctl=new THREE.OrbitControls(cam,ren.domElement); ctl.enableDamping=true; ctl.dampingFactor=.07; ctl.screenSpacePanning=false; ctl.maxPolarAngle=1.5;
 const fora=new THREE.Group(),dentro=new THREE.Group(); cena.add(fora,dentro); dentro.visible=false; const mats=[];
 let nb=0,tb=7+PR.torres.length; const passo=()=>$('car').querySelector('i').style.setProperty('--p',Math.min(100,4+96*(++nb)/tb)+'%');
@@ -38,7 +38,7 @@ try{
 passo();
 // ---- camera
 let voo=null; const suave=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2; const voa=(p,a,s=1.6)=>{ if(calmo){cam.position.copy(p);ctl.target.copy(a);ctl.update();return;} voo={p0:cam.position.clone(),a0:ctl.target.clone(),p:p,a:a,t:0,s}; };
-const off=()=>{const W=innerWidth,H=innerHeight,r=$('pe').getBoundingClientRect(); cam.aspect=W/H; if(modo==='andar')cam.clearViewOffset(); else if(W<980)cam.setViewOffset(W,H,0,(H-r.top)*.42,W,H); else cam.setViewOffset(W,H,-r.right*.42,0,W,H); cam.fov=modo==='andar'?(W<H?74:62):38; cam.updateProjectionMatrix(); ren.setSize(W,H,false);};
+const off=()=>{const W=innerWidth,H=innerHeight,r=$('pe').getBoundingClientRect(); cam.aspect=W/H; const jg=!!(self.zf&&zf.jogo); if(modo==='andar'||jg)cam.clearViewOffset(); else if(W<980)cam.setViewOffset(W,H,0,(H-r.top)*.42,W,H); else cam.setViewOffset(W,H,-r.right*.42,0,W,H); cam.fov=jg?(W<H?76:64):modo==='andar'?(W<H?74:62):38; cam.updateProjectionMatrix(); ren.setSize(W,H,false);};
 let modo='fora',tipo=null,pav=0,ap=null,ent=null; const larg=()=>Math.max(1,1.02/(innerWidth<980?innerWidth/(innerHeight*.72):1.2));
 const vistaF=()=>{const k=Math.min(2.3,larg());const a=new V3(...PR.frente[1]);voa(new V3(...PR.frente[0]).sub(a).multiplyScalar(k).add(a),a,1.8);};
 // ---- marca do apartamento escolhido

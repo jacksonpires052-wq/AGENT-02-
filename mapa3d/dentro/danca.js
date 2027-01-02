@@ -73,4 +73,4 @@ const api=(dt,t)=>{const p=cam.position,d=Math.hypot(p.x-CX,p.z-CZ),ver=d<60&&Ma
  if(api.on){const a=Math.sin(t*.35)*.42,r=4.3;cam.position.set(CX+Math.sin(a)*r,CY+1.55,CZ+1.7+Math.cos(a)*r);cam.lookAt(CX,CY+1.02,CZ+1.6);}
  if(!ver)return;for(const k in IM)IM[k].count=0;som_.count=0;G.forEach((g,i)=>{if(!g.fora||api.on)boneco(g,td,i);});for(const k in IM){IM[k].instanceMatrix.needsUpdate=true;IM[k].cor.needsUpdate=true;}som_.instanceMatrix.needsUpdate=true;};
 api.on=false;api.perto=P=>P.y<2&&Math.abs(P.x-CX)<6&&P.z>CZ-4.2&&P.z<CZ+16;api.som=som;api.som_=()=>ligado;api.junto=async()=>{api.on=!api.on;if(api.on&&!ligado)await som();};api.para=()=>{api.on=false;if(ligado)som();};
-api.c=[CX,CZ];return api;};
+api.c=[CX,CZ];api.usa=async u=>{if(ligado)await som();if(arq)arq.pause();arq=new Audio(u);arq.loop=true;await som();};return api;};
