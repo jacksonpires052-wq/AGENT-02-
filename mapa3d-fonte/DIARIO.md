@@ -115,3 +115,8 @@ Cada agente escreve aqui 1 linha por rodada: data, nome, o que achou, ramo com a
 ## v62 (01/01/2027)
 - Botoes de girar do mapa: o da esquerda gira para a esquerda. Medido todo o resto (dedo e direcional) no celular: certo.
 - `dentro/vida.js`: gente andando, na fila, sentada e comendo na rodoviaria; onibus chegam, entram de re, esperam e saem. Horario (FA) buscado para nao haver encontro; se mudar as vagas vazias, refazer.
+
+## v63 (01/01/2027) Silvana na rodoviaria e Studio no mapa
+- dentro/vida.js: espaco da Silvana no saguao (x 6,4 a 15,6, z 15,8 a 20,6), ela, cliente na cadeira, atendente, fila, telas de anuncio que trocam a cada 7 s. Parede bate no modo andar (`VIDA().solido`). Botoes "Falar com a Silvana" e "Instagram dela" perto do espaco (jogo.js).
+- cidade.js: `studio(o)` desenha o Studio; negocios.json com `st,r,e,tel,ig,msg`. Clique no modelo ou no nome abre o cartao. Posicao aproximada, sem bloco nem apartamento.
+- Instagram certo: silvanaassafestetica (o silvanaassafsobrancelhas nao existe mais).
